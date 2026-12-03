@@ -11,23 +11,52 @@
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
-    html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}
+    html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#f8fafc}
     iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0}
-    #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-      font:600 15px system-ui,sans-serif;color:#0f766e;background:#fff;transition:opacity .3s}
-    #splash img{width:96px;height:96px}
-    #splash.off{opacity:0;pointer-events:none}
+    /* Màn chờ: logo + DASCAP info ở GIỮA màn hình; app sẵn sàng → thu về góc trái (đúng chỗ logo của app) rồi mờ đi */
+    #ld{position:fixed;inset:0;z-index:2;background:#f8fafc;transition:opacity .3s}
+    #ld .hd{position:absolute;left:0;right:0;top:0;height:72px;background:#fff;border-bottom:1px solid #e2e8f0;opacity:0;transition:opacity .35s}
+    #ld .bx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.7);transform-origin:center;
+      display:flex;align-items:center;gap:9px;font:800 20px system-ui,-apple-system,'Segoe UI',sans-serif;color:#134e4a;letter-spacing:-.2px;white-space:nowrap;
+      transition:left .55s cubic-bezier(.4,0,.2,1),top .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1)}
+    #ld img{width:46px;height:40px;object-fit:contain}
+    #ld .col{display:flex;flex-direction:column;line-height:1.1}
+    #ld .col b i{font-style:normal;color:#14b8a6}
+    #ld .ln{display:flex;align-items:center;gap:6px;margin-top:3px}
+    #ld .ln s{position:relative;width:46px;height:3px;border-radius:3px;background:#ccfbf1;overflow:hidden}
+    #ld .ln s:after{content:'';position:absolute;top:0;left:-40%;width:40%;height:100%;border-radius:3px;background:#14b8a6;animation:bl 1s ease-in-out infinite}
+    #ld .ln em{font:600 10.5px system-ui,sans-serif;font-style:normal;color:#14b8a6;letter-spacing:.2px}
+    #ld.go .hd{opacity:1}
+    #ld.go .bx{left:calc(22px + var(--w,180px)/2);top:36px;transform:translate(-50%,-50%) scale(1)}
+    #ld.off{opacity:0;pointer-events:none}
+    @keyframes bl{to{left:100%}}
+    @media(max-width:720px){
+      #ld .hd{height:54px}#ld .bx{font-size:15px;transform:translate(-50%,-50%) scale(1.8)}#ld img{width:30px;height:27px}
+      #ld.go .bx{left:calc(10px + var(--w,140px)/2);top:27px;transform:translate(-50%,-50%) scale(1)}
+    }
   </style>
 </head>
 <body>
-  <div id="splash"><img src="icon-192.png" alt="">Đang mở DASCAP info…</div>
+  <div id="ld"><div class="hd"></div>
+    <div class="bx"><img src="logo.png" alt=""><span class="col"><b>DASCAP <i>info</i></b><span class="ln"><s></s><em>đang tải…</em></span></span></div>
+  </div>
   <!-- THAY link dưới bằng link /exec của Web App DASCAP (Triển khai → Quản lý triển khai → URL ứng dụng web) -->
-  <iframe id="app" src="https://script.google.com/macros/s/AKfycbybQyeiv0lpNAlDsogVjwFBP4PlUe1YSjdCHOMqAqdGyexYtPNYSpz5V6v908z051WR/exec"
+  <iframe id="app" src="https://script.google.com/macros/s/MA_TRIEN_KHAI_CUA_BAN/exec"
           allow="camera; clipboard-read; clipboard-write; fullscreen"></iframe>
   <script>
-    document.getElementById('app').addEventListener('load', function () {
-      setTimeout(function () { document.getElementById('splash').classList.add('off'); }, 400);
-    });
+    var ld = document.getElementById('ld'), done = false;
+    function ready() {
+      if (done) return; done = true;
+      var bx = ld.querySelector('.bx'); ld.style.setProperty('--w', bx.offsetWidth + 'px');
+      ld.classList.add('go');                                   // thu logo về góc trái
+      setTimeout(function () { ld.classList.add('off'); }, 600); // rồi mờ đi, lộ app phía sau
+      setTimeout(function () { ld.remove(); }, 1000);
+    }
+    // App DASCAP báo "đã hiện Tổng quan / màn đăng nhập"
+    window.addEventListener('message', function (e) { if (e.data && e.data.type === 'dascap-ready') ready(); });
+    // Dự phòng: khung đã tải mà chưa nhận tín hiệu → vẫn mở sau 6 giây
+    document.getElementById('app').addEventListener('load', function () { setTimeout(ready, 6000); });
+    setTimeout(ready, 20000);
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   </script>
 </body>
