@@ -47,7 +47,12 @@
     // Vỏ app giữ hộ phiên đăng nhập (bộ nhớ của vỏ không bị trình duyệt dọn như bộ nhớ khung bên trong)
     var KEY = 'DASCAP_WRAP_TOKEN', tok = '';
     try { tok = localStorage.getItem(KEY) || ''; } catch (e) {}
-    document.getElementById('app').src = EXEC + (tok ? '?wt=' + encodeURIComponent(tok) : '');
+    // Gửi vào app: phiên (wt), link vỏ app để làm mã QR (wu), mã QR khi mở từ camera điện thoại (qr)
+    var qs = ['wu=' + encodeURIComponent(location.origin + location.pathname)];
+    if (tok) qs.push('wt=' + encodeURIComponent(tok));
+    var m = location.search.match(/[?&]qr=(\d{4})/); if (m) qs.push('qr=' + m[1]);
+    document.getElementById('app').src = EXEC + '?' + qs.join('&');
+    if (m) try { history.replaceState(null, '', location.pathname); } catch (e) {}
     window.addEventListener('message', function (e) {
       if (!/\.googleusercontent\.com$/.test(e.origin) || !e.data || e.data.type !== 'dascap-token') return;
       try { e.data.token ? localStorage.setItem(KEY, e.data.token) : localStorage.removeItem(KEY); } catch (x) {}
@@ -63,8 +68,15 @@
     // App DASCAP báo "đã hiện Tổng quan / màn đăng nhập"
     window.addEventListener('message', function (e) { if (e.data && e.data.type === 'dascap-ready') ready(); });
     // Dự phòng: khung đã tải mà chưa nhận tín hiệu → vẫn mở sau 6 giây
-    document.getElementById('app').addEventListener('load', function () { setTimeout(ready, 6000); });
-    setTimeout(ready, 20000);
+    document.getElementById('app').addEventListener('load', function () { setTimeout(ready, 2500); });
+    // Quá 15 giây chưa vào được → hiện nút Tải lại (mạng chậm / Google lỗi)
+    setTimeout(function () {
+      if (done) return;
+      var b = document.createElement('button'); b.textContent = 'Tải lại';
+      b.style.cssText = 'position:absolute;left:50%;top:calc(50% + 70px);transform:translateX(-50%);padding:10px 22px;border-radius:10px;border:1px solid #99f6e4;background:#fff;color:#0f766e;font:700 15px system-ui,sans-serif';
+      b.onclick = function () { location.reload(); }; ld.appendChild(b);
+    }, 15000);
+    setTimeout(ready, 30000);
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   </script>
 </body>
