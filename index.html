@@ -23,6 +23,7 @@
     KHỐI JS-09  BANNER NGÀY LỄ
     KHỐI JS-10  TRA LIỀU · thuốc, gây mê trẻ em, gây tê vùng, phác đồ
     KHỐI JS-11  DANH BẠ
+    KHỐI JS-12  KIỂM THUỐC & VẬT TƯ · kiểm theo đợt, đối chiếu HIS, phiếu đã kiểm, quản lý (ĐD trưởng)
   Sửa mục nào thì chỉ sửa trong KHỐI của mục đó, giữ nguyên các dòng ████ phân cách.
 -->
 <meta charset="UTF-8">
@@ -201,12 +202,12 @@ html,body{overscroll-behavior-y:contain}
 }
 @media(max-width:440px){
   /* Tab có thanh chọn ngày (chỉ còn logo): đang tải = logo mờ-hiện từng phần */
-  body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .brand .bload{display:none!important}
-  body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .brand.ld .logo{-webkit-mask-image:conic-gradient(from var(--la),#000 0deg,#000 110deg,rgba(0,0,0,.18) 200deg,rgba(0,0,0,.18) 290deg,#000 360deg)!important;mask-image:conic-gradient(from var(--la),#000 0deg,#000 110deg,rgba(0,0,0,.18) 200deg,rgba(0,0,0,.18) 290deg,#000 360deg)!important;animation:lgsw 1.5s linear infinite!important}
+  body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .brand .bload{display:none!important}
+  body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .brand.ld .logo{-webkit-mask-image:conic-gradient(from var(--la),#000 0deg,#000 110deg,rgba(0,0,0,.18) 200deg,rgba(0,0,0,.18) 290deg,#000 360deg)!important;mask-image:conic-gradient(from var(--la),#000 0deg,#000 110deg,rgba(0,0,0,.18) 200deg,rgba(0,0,0,.18) 290deg,#000 360deg)!important;animation:lgsw 1.5s linear infinite!important}
 }
 /* Tab có thanh chọn ngày trên màn hẹp: chỉ giữ biểu tượng Làm mới */
-@media(max-width:440px){body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .bsync>.ic,body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .bsync b{display:none}
-  body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .bsync button{font-size:0;border:none;padding:0;margin:0}}
+@media(max-width:440px){body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .bsync>.ic,body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .bsync b{display:none}
+  body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .bsync button{font-size:0;border:none;padding:0;margin:0}}
 .mini{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);font-weight:600;font-size:13px;cursor:pointer;color:var(--text);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .mini:hover{border-color:var(--primary);color:var(--primary)}
 .mini.gd-add{border-color:var(--wait-bd);background:var(--wait-bg);color:var(--wait)}
@@ -1207,7 +1208,7 @@ details.fsec-d summary{font-size:12px;font-weight:800;color:var(--primary);curso
 @media(max-width:720px){.rmc .rl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hd-head .t span{font-size:12px}.hd-head .t{flex:1;min-width:0}.hd-head .clk{margin-left:0}}
 .logo{display:inline-block;flex:none;background:url(data:image/webp;base64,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) center/contain no-repeat}
 .brand{display:flex;align-items:center;gap:9px}.brand .logo{width:38px;height:34px}
-@media(max-width:440px){body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .brand{font-size:0;gap:0}}
+@media(max-width:440px){body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .brand{font-size:0;gap:0}}
 .auth-brand{display:flex;align-items:center;gap:10px}.auth-brand .logo{width:54px;height:49px}
 .hd-head .logo{width:58px;height:52px}
 @media(max-width:720px){.brand .logo{width:30px;height:27px}.hd-head .logo{display:none}}
@@ -1997,7 +1998,7 @@ body.ios #btnGoogle,body.ios .auth-or.g2w{display:none!important}
 .bload i:after{content:'';position:absolute;top:0;left:-40%;width:40%;height:100%;border-radius:3px;background:#14b8a6;animation:bl 1s ease-in-out infinite}
 .bload em{font-style:normal;font-size:10.5px;font-weight:600;color:#14b8a6;letter-spacing:.2px}
 @keyframes bl{0%{left:-40%}100%{left:100%}}
-@media(max-width:440px){body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]) .bload em{display:none}}
+@media(max-width:440px){body:not([data-tab=home]):not([data-tab=gd]):not([data-tab=thuoc]):not([data-tab=db]):not([data-tab=kt]) .bload em{display:none}}
 /* Danh bạ bệnh viện: số tầng to bên trái */
 .bvf{display:flex;margin-bottom:12px;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .bvf-s{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px 4px;background:linear-gradient(180deg,#0f766e,#14b8a6);color:#fff;text-align:center}
@@ -2018,7 +2019,7 @@ body.ios #btnGoogle,body.ios .auth-or.g2w{display:none!important}
 /* Nút + nổi: thêm liên hệ */
 .db-fab{position:fixed;right:20px;bottom:24px;z-index:30;width:56px;height:56px;border-radius:50%;border:none;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,118,110,.4)}
 .db-fab:hover{background:#115e59}.db-fab.hidden{display:none}
-body:not([data-tab=db]) .db-fab{display:none}
+body:not([data-tab=db]):not([data-tab=kt]) .db-fab{display:none}
 @media(max-width:860px){.db-fab{bottom:calc(76px + env(safe-area-inset-bottom));right:16px;width:52px;height:52px}}
 /* Quét mã */
 .scanwrap{display:flex;gap:6px;align-items:center}.scanwrap input{flex:1;min-width:0}
@@ -2512,6 +2513,172 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 .krow .kn{font-size:12px}.krow .kc{font-size:15px;min-width:16px}.krow .kb i{font-size:10px;padding:1px 4px}
 .krow .kbar{left:6px;right:6px;bottom:2px;border-radius:2px;overflow:hidden}
 @media(max-width:720px){.klist{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;gap:4px!important}.krow{padding:4px 6px 5px;gap:4px}.krow .kn{font-size:11px}.krow .kc{font-size:13.5px}.krow .kb i{font-size:9.5px;padding:0 3px}}
+/* ===== KIỂM THUỐC & VẬT TƯ (KHỐI JS-12) ===== */
+#ktSeg{margin-bottom:0}
+.kt-rooms{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;scrollbar-width:none}.kt-rooms::-webkit-scrollbar{display:none}
+.kt-room{flex:none;text-align:left;border:1px solid var(--border-strong);background:var(--surface);border-radius:9px;padding:4px 9px;cursor:pointer;display:flex;flex-direction:column;gap:0;color:var(--text);line-height:1.25}
+.kt-room b{font-size:13px}.kt-room small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.kt-room.done small{color:var(--done)}.kt-room.off{opacity:.55}
+.kt-room small.kt-rw{color:var(--in);font-weight:700}
+.kt-room.sel{border-color:var(--primary);background:var(--primary);color:#fff}.kt-room.sel small{color:#ccfbf1}.kt-room.sel small.kt-rw{color:#fde68a}
+.kt-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 4px}
+.kt-bar .search-box{width:220px}.kt-bar .search{height:34px}.kt-bar .seg{padding-top:5px;padding-bottom:5px}
+.kt-date{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--sub)}
+.kt-date input{height:34px;border:1px solid var(--border-strong);border-radius:8px;padding:0 6px;font:inherit;font-size:13px;color:var(--text);background:var(--surface)}
+.kt-tg{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);cursor:pointer;white-space:nowrap}
+.kt-editing{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#fef3c7;color:#92400e;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.kt-src{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0 2px 5px}.kt-src b{color:var(--sub)}
+.kt-list{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:clip}
+.kt-gh{display:flex;align-items:flex-end;gap:8px;position:sticky;top:var(--kth,0);z-index:3;background:#f1f5f9;border-bottom:1px solid var(--border);padding:4px 8px 3px 10px}
+.kt-gn{flex:1;font-size:11px;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.kt-cols i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap}
+.kt-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);border-left:3px solid transparent;padding:4px 8px 4px 7px}
+.kt-row:last-child{border-bottom:none}
+.kt-row.ok{border-left-color:var(--primary)}.kt-row.lech{border-left-color:var(--in);background:#fffbeb}.kt-row.lcs{border-left-color:#38bdf8}.kt-row.off{opacity:.6}
+.kt-n{flex:1;min-width:0;line-height:1.3}.kt-n b{font-size:13px;font-weight:600}.kt-n small{font-size:11px;color:var(--muted);margin-left:8px}
+.kt-bw{margin-left:6px}
+.kt-bd{display:inline-block;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 6px;line-height:16px;vertical-align:1px}
+.kt-bd.ok{color:var(--primary);padding:0 2px}.kt-bd.w{background:#fde68a;color:#92400e}.kt-bd.c{background:#e0f2fe;color:#0369a1}
+.kt-ins{display:grid;grid-template-columns:56px 68px 40px;gap:4px;align-items:center;flex:none}
+.kt-row .kt-ins:has(.f1),.kt-gh .kt-ins:has(.g){grid-template-columns:56px 68px 40px 160px}
+.kt-dau{text-align:center}.kt-dau b{font-size:13.5px;color:var(--sub)}
+.kt-in{width:100%;min-width:0;height:30px;border:1px solid var(--border-strong);border-radius:7px;padding:0 4px;text-align:center;font:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:var(--surface)}
+.kt-in::placeholder{color:#94a3b8;font-weight:500}
+.kt-in.f0{border-color:var(--primary)}.kt-in.f1{text-align:left;font-weight:400;font-size:12.5px;padding:0 7px}
+.kt-in.bad{border-color:var(--red);background:#fef2f2}
+.kt-eq{height:30px;border:1px dashed var(--border-strong);background:transparent;border-radius:7px;padding:0;font-size:10.5px;font-weight:700;color:var(--primary);cursor:pointer}.kt-eq.na{border:0}
+.kt-foot{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:0 -4px 14px rgba(15,23,42,.08);padding:6px 8px;margin-top:8px}
+.kt-foot #ktNote{flex:1;min-width:0;height:34px;border:1px solid var(--border-strong);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;background:var(--surface);color:var(--text)}
+.kt-foot #ktCount{font-size:12px;color:var(--sub);white-space:nowrap;display:flex;gap:8px}.kt-wl{color:var(--in)}
+.kt-foot .btn{height:34px}.kt-ss{display:none}.kt-srcs{display:none}
+.kt-eqa{width:100%;height:20px;border:0;border-radius:6px;background:var(--primary);color:#fff;font-size:10px;font-weight:700;cursor:pointer;padding:0}
+.kt-hl{padding:0;overflow:hidden}
+.kt-hr{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:none;border-bottom:1px solid var(--border);background:transparent;padding:9px 12px;cursor:pointer;color:var(--text);font:inherit}
+.kt-hr:last-child{border-bottom:none}.kt-hr:hover{background:var(--bg)}.kt-hr.off{opacity:.55}
+.kt-hd{display:flex;flex-direction:column;min-width:44px}.kt-hd b{font-size:13.5px}.kt-hd small{font-size:11px;color:var(--muted)}
+.kt-hm{flex:1;min-width:0;display:flex;flex-direction:column}.kt-hm b{font-size:13.5px;font-weight:600}.kt-hm small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kt-hs{font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:flex-end}.kt-hs em{font-style:normal;color:var(--in);font-weight:700}
+.kt-chips{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:55%}
+.kt-chips i{font-style:normal;font-size:11px;background:var(--primary-soft,#ccfbf1);color:var(--primary);border-radius:99px;padding:1px 7px;white-space:nowrap}.kt-chips i.na{background:#f1f5f9;color:var(--muted)}
+.kt-tw{overflow-x:auto;padding:0;max-height:65vh}
+.kt-t{border-collapse:collapse;width:100%;font-size:12.5px}
+.kt-t th,.kt-t td{border-bottom:1px solid var(--border);padding:5px 7px;text-align:center;white-space:nowrap}
+.kt-t th:first-child,.kt-t td:first-child{text-align:left;white-space:normal;min-width:160px;position:sticky;left:0;background:var(--surface)}
+.kt-t thead th{position:sticky;top:0;background:#f1f5f9;font-size:11.5px;z-index:1}.kt-t thead th:first-child{z-index:2;background:#f1f5f9}
+.kt-t th small{display:block;font-weight:400;color:var(--muted);font-size:10px}
+.kt-t td small{color:var(--muted);font-size:10.5px}.kt-t td.na{background:#f8fafc}
+.kt-t tr.lech td,.kt-t td.lech{background:#fef3c7}.kt-t tr.lech td:first-child{background:#fef3c7}
+.kt-mb{display:flex;gap:8px;align-items:center;margin-top:12px}.kt-del{color:var(--red)!important;border-color:#fecaca!important}
+.kt-ms{margin-bottom:8px}
+.kt-rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.kt-rc{display:flex;align-items:center;gap:6px;border:1px solid var(--border-strong);border-radius:9px;padding:5px 8px;font-size:13px;cursor:pointer;margin:0}
+.kt-rc.on{border-color:var(--primary);background:var(--primary-soft,#ccfbf1)}.kt-rc span{flex:1;min-width:0}
+.kt-rc .kt-cs{width:62px;height:30px;border:1px solid var(--border-strong);border-radius:7px;padding:0 5px;text-align:center;font:inherit;font-size:13px}
+.kt-all{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin:2px 0 6px}
+/* bảng sửa như Excel (quản lý) */
+.kt-gw{padding:0;overflow:auto;scroll-padding:36px 0 0 256px;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px)}
+.kt-g{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
+.kt-g th{position:sticky;top:0;z-index:2;background:#f1f5f9;color:#475569;font-size:11.5px;font-weight:600;text-align:left;padding:6px 7px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt-g th.cn{text-align:center}
+.kt-g td{padding:0;border-bottom:1px solid var(--border);border-right:1px solid #eef2f6;background:var(--surface);height:30px}
+.kt-g .xc{display:block;width:100%;min-width:0;height:30px;border:0;border-radius:0;background:transparent;padding:0 7px;font:inherit;font-size:13px;color:var(--text);outline:none;text-overflow:ellipsis}
+.kt-g td.cn .xc{text-align:center;padding:0 3px;font-weight:600}
+.kt-g .xc:focus{box-shadow:inset 0 0 0 2px var(--primary);background:#fff}
+.kt-g .xk{cursor:pointer;caret-color:transparent;color:var(--primary);font-weight:700;user-select:none}
+.kt-g td.ch{background:#fef9c3}
+.kt-g td.bad{background:#fee2e2}.kt-g td.bad .xc{color:#b91c1c}
+.kt-g td.ro .xc{color:var(--muted,#64748b)}
+.kt-g tr.nw td{background:#f0fdfa}.kt-g tr.nw td.ch{background:#fef9c3}
+.kt-g tr.off td .xc{color:#94a3b8}
+.kt-g .kt-gx,.kt-g .nm{position:sticky;left:0;z-index:1}
+.kt-g .nm{left:34px;box-shadow:1px 0 0 var(--border)}
+.kt-g th.kt-gx,.kt-g th.nm{z-index:3;background:#f1f5f9}
+.kt-g td.kt-gx{text-align:center;background:#f8fafc}
+.kt-g td.nm .xc{font-weight:600}
+.kt-gm{width:26px;height:24px;border:0;border-radius:6px;background:transparent;color:#64748b;font:inherit;font-weight:700;cursor:pointer;line-height:1}
+.kt-gm:hover{background:#e2e8f0;color:var(--text)}
+.kt-gbar{position:sticky;bottom:10px;z-index:6;display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 20px rgba(15,23,42,.12);font-size:13px}
+.kt-gbar.hidden{display:none}
+.kt-list.kt-xl .xc:focus{outline:2px solid var(--primary);outline-offset:0}
+@media(max-width:720px){
+  .kt-bar .search-box{flex:1;width:auto;min-width:150px}
+  .kt-src{font-size:11px}
+  .kt-row{display:grid;grid-template-columns:1fr;gap:3px;padding:5px 8px 6px 7px}
+  .kt-n small{margin-left:6px}
+  .kt-srcl{display:none}.kt-srcs{display:inline}.kt-bar .mini{display:none}#view-kt .toolbar>.mini{display:none}
+  .kt-ins,.kt-row .kt-ins:has(.f1),.kt-gh .kt-ins:has(.g){grid-template-columns:1fr 1.3fr 48px;width:100%}
+  .kt-in.f1,.kt-cols .g{grid-column:1/-1}
+  .kt-pv{display:block;margin:1px 0 0}.kt-his{flex-direction:column;align-items:stretch}.kt-sumc{gap:4px 12px}
+  .kt-gh{flex-wrap:wrap;gap:2px;padding:3px 8px 3px 10px}.kt-gn{flex-basis:100%}.kt-gh .kt-cols{width:100%}
+  .kt-in{height:32px}
+  .kt-foot{bottom:68px;padding:6px}.kt-foot #ktCount{flex-direction:column;gap:0;font-size:11px;line-height:1.25}
+  .kt-sl{display:none}.kt-ss{display:inline}.kt-foot .btn{padding:0 12px}
+  .kt-hr{flex-wrap:wrap}.kt-chips{max-width:100%;justify-content:flex-start}
+  .kt-gw{max-height:calc(100dvh - 300px);scroll-padding:36px 0 0 186px}.kt-gbar{bottom:72px}.kt-g td.nm{max-width:160px}
+}
+
+/* đợt kiểm, ghi chú đợt trước, đối chiếu HIS */
+.kt-rounds{display:flex;gap:5px;align-items:center;overflow-x:auto;padding:0 0 6px;scrollbar-width:none}.kt-rounds::-webkit-scrollbar{display:none}
+.kt-rl{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;flex:none}
+.kt-rd{flex:none;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;border:1px solid var(--border-strong);background:var(--surface);border-radius:9px;padding:3px 9px;cursor:pointer;color:var(--text);font:inherit}
+.kt-rd b{font-size:13px}.kt-rd small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.kt-rd.sel{background:#134e4a;border-color:#134e4a;color:#fff}.kt-rd.sel small{color:#ccfbf1}
+.kt-rn{flex:none;font-size:11.5px;color:var(--sub);white-space:nowrap;padding:0 4px}
+.kt-rlk{border:1px dashed var(--primary);background:transparent;border-radius:9px;padding:5px 9px;color:var(--primary);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.kt-pv{font-size:10.5px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.kt-pv em,.kt-pvc em{font-style:normal;font-weight:700}
+em.t,b.t{color:#b91c1c}em.d,b.d{color:#1d4ed8}
+.kt-ok{color:var(--done,#15803d);font-size:11.5px;font-weight:600}
+.kt-his{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f1f5f9;border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--sub);margin-bottom:6px}
+.kt-his.on{background:#f0fdfa;border-color:#99f6e4}.kt-his .btn{height:32px;flex:none}
+.kt-sumc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--sub);margin:0 2px 6px}.kt-sumc b{color:var(--text);font-size:14px}.kt-sumc .w b{color:#b91c1c}.kt-sumc small{color:var(--muted)}
+.kt-cmp td.mut{color:#cbd5e1}.kt-cmp td .kt-cd{display:block}.kt-cmp td:nth-last-child(-n+4){border-left:1px solid #eef2f6}
+.kt-pvc{color:var(--sub);font-size:12px}
+.kt-hx{margin-top:10px;padding:8px 10px}.kt-hx .kt-tw{max-height:40vh}
+.kt-paste{margin:6px 0}.kt-paste summary{cursor:pointer;font-size:12.5px;color:var(--primary);font-weight:600}
+.kt-paste textarea{width:100%;height:110px;margin-top:6px;font-family:ui-monospace,monospace;font-size:12px;border:1px solid var(--border-strong);border-radius:8px;padding:6px}
+.kt-hp{margin-top:8px;line-height:1.5;background:#f8fafc;border-radius:8px;padding:7px 9px}
+.kt-dw{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin-bottom:8px}.kt-dw .f{margin:0;min-width:220px}
+.kt-bar .inp{height:34px;border:1px solid var(--border-strong);border-radius:8px;padding:0 9px;font:inherit;font-size:13px;background:var(--surface);color:var(--text)}
+.kt-ac{display:flex;gap:4px;justify-content:flex-end}
+@media(max-width:720px){.kt-dw{flex-direction:column;align-items:stretch}.kt-pv{white-space:normal}}
+
+#ktSeg{scrollbar-width:none}#ktSeg::-webkit-scrollbar{display:none}
+#modalKt.modal.wide{max-width:1040px}
+.kt-rounds{flex-wrap:wrap;overflow:visible}
+.kt-rsel{flex:0 1 300px;min-width:0;height:34px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:600;padding:0 8px}
+.kt-rsel.ro{background:#f1f5f9;color:#475569}
+.kt-them{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;border:1px dashed var(--primary);border-radius:9px;background:transparent;color:var(--primary);font:inherit;font-size:12.5px;font-weight:700;padding:0 10px;cursor:pointer}.kt-them svg{width:14px;height:14px}
+.kt-eda{display:inline-flex;gap:5px;margin-left:6px;vertical-align:middle}.kt-eda .mini svg{width:12px;height:12px}.kt-eda .kt-del{color:#b91c1c}
+.kt-ro{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.kt-vw{padding:10px 12px}.kt-vh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}.kt-vh .msub{margin:2px 0 0}
+.kt-vt tr.lcs td{background:#fff7ed}
+@media(max-width:640px){.kt-rsel{flex:1 1 100%}.kt-vh{flex-direction:column}}
+
+.kt-pc{font-style:normal;font-size:9.5px;font-weight:700;margin-left:5px;padding:0 5px;border-radius:6px;background:#e0f2fe;color:#0369a1;vertical-align:1px}
+.kt-room.sel .kt-pc{background:#ccfbf1;color:#0f766e}.kt-room.ro{border-style:dashed}
+.kt-pcn{font-size:12px;padding:5px 9px;margin:0 0 6px;border-radius:8px;background:#f0f9ff;color:#075985;border:1px solid #bae6fd}
+.acct-pc{margin-top:10px;padding:8px 11px;border-radius:10px;background:var(--primary-soft);border:1px solid #99f6e4;display:flex;gap:10px;align-items:baseline;font-size:13px;line-height:1.45}
+.acct-pc>span{color:var(--sub);white-space:nowrap;font-size:12px}.acct-pc small{color:var(--sub);font-weight:600;font-size:12px}
+#syncInfo .email{cursor:pointer}#syncInfo .email:hover{text-decoration:underline}
+
+/* In đối chiếu gọn (A4 ngang, 3 cột bảng mỗi trang) */
+@media print{
+  body.ktprint>*:not(#printArea){display:none!important}body.ktprint #printArea{position:static}
+  #printArea .ktp h2{font-size:12px;margin:0 0 3px}
+  #printArea .ktp-s{font-size:8.5px;text-align:center;margin:0 0 5px}
+  #printArea .ktp-pg{display:flex;gap:5mm;align-items:flex-start}#printArea .ktp-pg.br{break-before:page;page-break-before:always}
+  #printArea .ktp-c{flex:1 1 0;min-width:0}
+  #printArea .ktp table{width:100%;font-size:8.5px;line-height:1.25;table-layout:fixed}
+  #printArea .ktp th,#printArea .ktp td{padding:1px 3px;border:1px solid #888}
+  #printArea .ktp th{font-size:8px}
+  #printArea .ktp .n{width:5.5mm;text-align:right;color:#666;font-size:7.5px}
+  #printArea .ktp .v{width:11mm;text-align:right;white-space:nowrap}
+  #printArea .ktp td i{color:#666;font-style:normal;font-size:7.5px}
+  #printArea .ktp tr.l td{font-weight:700;background:#fff7ed}
+  #printArea .ktp td.t{color:#b91c1c}#printArea .ktp td.d{color:#1d4ed8}
+  #printArea .ktp tr.g td{background:#eee;font-weight:700;font-size:8px;text-transform:uppercase}
+}
 </style>
 </head>
 <body>
@@ -2541,6 +2708,7 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
     <button class="tab" data-tab="gd" title="Giảm đau" onclick="switchTab('gd')"><span data-ic="pulse" data-s="18"></span>Giảm đau</button>
     <button class="tab" data-tab="pc" title="Phân công" onclick="switchTab('pc')"><span data-ic="users" data-s="18"></span>Phân công</button>
     <button class="tab" data-tab="thuoc" title="Tra liều / Phác đồ" onclick="switchTab('thuoc')"><span data-ic="pill" data-s="18"></span><span class="tl-f">Tra liều / Phác đồ</span><span class="tl-s">Tra liều/P. đồ</span></button>
+    <button class="tab" data-tab="kt" title="Kiểm thuốc & vật tư" onclick="switchTab('kt')"><span data-ic="kt" data-s="18"></span><span class="tl-f">Kiểm thuốc</span><span class="tl-s">Kiểm thuốc</span></button>
     <button class="tab" data-tab="db" title="Danh bạ" onclick="switchTab('db')"><span data-ic="phone" data-s="18"></span>Danh bạ</button>
   </nav>
   <div class="sync">
@@ -2646,6 +2814,12 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
   <!-- TRA LIỀU THUỐC -->
   <section id="view-thuoc" class="hidden"><div id="thuocBody"><div class="sk"></div></div></section>
 
+  <!-- KIỂM THUỐC & VẬT TƯ (KHỐI JS-12) -->
+  <section id="view-kt" class="hidden">
+    <div class="toolbar"><div class="segmented" id="ktSeg"></div><div class="spacer"></div><button class="mini" onclick="ktLoad(true)" title="Tải lại">Tải lại</button></div>
+    <div id="ktBody"><div class="sk"></div></div>
+  </section>
+
   <!-- DANH BẠ -->
   <section id="view-db" class="hidden">
     <div class="toolbar">
@@ -2713,6 +2887,7 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
   <div class="more-grid">
     <button class="qtile" onclick="closeAll();switchTab('pc')"><i class="mi" style="--mc:#7c3aed;--mb:#ede9fe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.1 4.3 1.8 4.8 4.8"/></svg></i>Phân công</button>
     <button class="qtile" onclick="closeAll();switchTab('thuoc')"><i class="mi" style="--mc:#0277bd;--mb:#e0f2fe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></svg></i>Tra liều/P. đồ</button>
+    <button class="qtile hidden" id="moreKt" onclick="closeAll();switchTab('kt')"><i class="mi" style="--mc:#0f766e;--mb:#ccfbf1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1"/><path d="m9 13 2 2 4-4"/></svg></i>Kiểm thuốc</button>
     <button class="qtile" onclick="closeAll();switchTab('db')"><i class="mi" style="--mc:#be185d;--mb:#fce7f3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Danh bạ</button>
     <button class="qtile" onclick="closeAll();PC_MODE='lt';switchTab('pc');switchPcMode('lt')"><i class="mi" style="--mc:#15803d;--mb:#dcfce7"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></svg></i>Lịch trực</button>
     <button class="qtile" onclick="closeAll();setTimeout(openSlideGB,60)"><i class="mi" style="--mc:#c2410c;--mb:#ffedd5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10 8.5v4l3.5-2z"/></svg></i>Slide GB</button>
@@ -3062,6 +3237,7 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 <datalist id="dl_gd"><option value="Tĩnh mạch"><option value="PCA"><option value="Gây tê vùng liên tục (OCK)"><option value="Gây tê vùng liên tục (Mạc chậu)"><option value="Gây tê single shot (ĐRTKCT)"><option value="Tĩnh mạch , Gây tê single shot (Scalp lock)"><option value="Ngoài màng cứng"></datalist>
 <datalist id="dl_gpb"><option value="GPB"><option value="Vi sinh"><option value="GPB + Vi sinh"><option value="Không"></datalist>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" class="hidden">Hoàn tác</button></div>
+<div class="modal wide" id="modalKt"><div id="ktMBody"></div></div>
 <div id="printArea"></div>
 
 <script>
@@ -3093,6 +3269,7 @@ window.addEventListener('error',e=>{try{
    ██████████████████████████████████████████████████████████████████████████████ */
 /* ================= BIỂU TƯỢNG ================= */
 const ICONS={
+  kt:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1"/><path d="m9 13 2 2 4-4"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
@@ -3124,8 +3301,9 @@ const ICONS={
 function ic(n,s){s=s||16;return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
 function paintIcons(){document.querySelectorAll('[data-ic]').forEach(el=>{el.outerHTML=ic(el.dataset.ic,+(el.dataset.s||16))});paintNavColor()}
 /* Icon nhiều màu cho mục đang chọn (mục chưa chọn: icon nét xám đơn giản) */
-const NAV_TONE={"home": ["#0f766e", "#ccfbf1", "#5eead4"], "lich": ["#15803d", "#dcfce7", "#86efac"], "spt": ["#1d4ed8", "#dbeafe", "#93c5fd"], "gd": ["#c2410c", "#ffedd5", "#fdba74"], "pc": ["#6d28d9", "#ede9fe", "#c4b5fd"], "thuoc": ["#0e7490", "#cffafe", "#67e8f9"], "db": ["#be185d", "#fce7f3", "#f9a8d4"]};
+const NAV_TONE={"home": ["#0f766e", "#ccfbf1", "#5eead4"], "lich": ["#15803d", "#dcfce7", "#86efac"], "spt": ["#1d4ed8", "#dbeafe", "#93c5fd"], "gd": ["#c2410c", "#ffedd5", "#fdba74"], "pc": ["#6d28d9", "#ede9fe", "#c4b5fd"], "thuoc": ["#0e7490", "#cffafe", "#67e8f9"], "db": ["#be185d", "#fce7f3", "#f9a8d4"], "kt": ["#0f766e", "#ccfbf1", "#5eead4"]};
 const NAV_TPL={
+  kt:(c,f,a)=>`<rect x="5" y="4.5" width="14" height="16.5" rx="2" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1" fill="${a}"/><path d="m9 13 2 2 4-4"/></g>`,
   home:(c,f,a)=>`<path d="M5.5 9.8V20h13V9.8" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5h4v5"/></g>`,
   lich:(c,f,a)=>`<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="${f}"/><path d="M3.5 9.5h17V7.5a2.5 2.5 0 0 0-2.5-2.5H6a2.5 2.5 0 0 0-2.5 2.5z" fill="${a}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></g><circle cx="8.5" cy="13.5" r="1.1" fill="${c}"/><circle cx="12" cy="13.5" r="1.1" fill="${c}"/><circle cx="15.5" cy="13.5" r="1.1" fill="${c}"/><circle cx="8.5" cy="17" r="1.1" fill="${c}"/>`,
   spt:(c,f,a)=>`<rect x="5" y="4.5" width="14" height="16.5" rx="2" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1" fill="${a}"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></g>`,
@@ -3139,7 +3317,7 @@ function paintNavColor(){document.querySelectorAll('.tabs-desk .tab[data-tab],.t
   const s=o.getAttribute('width');o.insertAdjacentHTML('afterend',`<svg class="icc" width="${s}" height="${s}" viewBox="0 0 24 24">${svg}</svg>`)})}
 
 /* ================= TRẠNG THÁI ================= */
-const TOKEN_KEY='DASCAP_WA_TOKEN',PACU_AUTO_MIN=240,TABS=['home','lich','spt','gd','pc','thuoc','db'],NO_DATE_TABS=['home','gd','thuoc','db'];
+const TOKEN_KEY='DASCAP_WA_TOKEN',PACU_AUTO_MIN=240,TABS=['home','lich','spt','gd','pc','thuoc','kt','db'],NO_DATE_TABS=['home','gd','thuoc','kt','db'];
 const ROOM_COLORS=['rc-green','rc-blue','rc-purple','rc-orange','rc-teal','rc-slate'];
 const ICU_ZONES=['Phòng hồi tỉnh','HSTC'];
 let APP={cases:[],gd:[],pc:null,staff:{},khoaList:[],perms:{},user:null};
@@ -3207,7 +3385,7 @@ function migrateOld(){
       const go=()=>{if(busyEdit())return setTimeout(go,3000);location.reload()};go()});
     window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{}));
   }catch(e){}})();
-function canView(t){if(GUEST)return t==='home';if(!APP.user)return true;if(t==='home'||t==='thuoc')return true;return APP.perms&&APP.perms[t]&&APP.perms[t]!=='Ẩn'}
+function canView(t){if(GUEST)return t==='home';if(t==='kt')return !!(APP.user&&APP.perms&&APP.perms.kt&&APP.perms.kt!=='Ẩn');if(!APP.user)return true;if(t==='home'||t==='thuoc')return true;return APP.perms&&APP.perms[t]&&APP.perms[t]!=='Ẩn'}
 function canEdit(t){return APP.perms&&APP.perms[t]==='Sửa'}
 
 /* ================= TIỆN ÍCH ================= */
@@ -3629,7 +3807,7 @@ function applyPerms(){
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('hidden',!canView(b.dataset.tab)));
   const otp=APP.user&&APP.user.authType!=='session';
   $('btnLogout').classList.toggle('hidden',!otp);
-  $('btnAddSpt').classList.toggle('hidden',!canEdit('spt'));$('btnAddDb').classList.toggle('hidden',!canEdit('db'));$('btnAddGd').classList.toggle('hidden',!canEdit('gd'));
+  $('btnAddSpt').classList.toggle('hidden',!canEdit('spt'));try{$('moreKt').classList.toggle('hidden',!canView('kt'))}catch(e){}$('btnAddDb').classList.toggle('hidden',!canEdit('db'));$('btnAddGd').classList.toggle('hidden',!canEdit('gd'));
   if(APP.noAccess||!vis.length){TABS.forEach(k=>$('view-'+k).classList.add('hidden'));$('view-noaccess').classList.remove('hidden');
     $('noAccessEmail').textContent=APP.user?'Email: '+APP.user.email:'';updatePcBars();return false}
   $('view-noaccess').classList.add('hidden');
@@ -3637,7 +3815,7 @@ function applyPerms(){
 }
 function switchTab(t,keep){
   if(GUEST&&t!=='home'){requireLogin(t);return}
-  if(!canView(t))return;try{$('tabMore').classList.toggle('active',['thuoc','db'].includes(t))}catch(e){}if(t!==TAB&&!BACKING){TAB_HIST.push(TAB);if(TAB_HIST.length>20)TAB_HIST.shift()}TAB=t;document.body.dataset.tab=t;try{LS.setItem('DASCAP_TAB',t)}catch(e){}
+  if(!canView(t))return;try{$('tabMore').classList.toggle('active',['thuoc','kt','db'].includes(t))}catch(e){}if(t!==TAB&&!BACKING){TAB_HIST.push(TAB);if(TAB_HIST.length>20)TAB_HIST.shift()}TAB=t;document.body.dataset.tab=t;try{LS.setItem('DASCAP_TAB',t)}catch(e){}
   TABS.forEach(k=>$('view-'+k).classList.toggle('hidden',k!==t));
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
 
@@ -3648,6 +3826,7 @@ function switchTab(t,keep){
   if(t==='home'){renderHome();if(!LOADING&&!DASH_LOADING&&(!DASH||Date.now()-DASH_AT>60000))loadDash(true)}
   if(t==='thuoc'&&(!DRUGS_DB||!$('thuocBody').dataset.ok)){loadDrugs();if(DRUGS_DB)$('thuocBody').dataset.ok=1}
   if(t==='db'&&(!DB||!$('dbBody').dataset.ok)){loadDb();if(DB)$('dbBody').dataset.ok=1}
+  if(t==='kt')ktOpen();
 }
 function shiftDate(n){AUTO_OFF=true;$('datePicker').value=addDays(curDate(),n);loadData()}
 function goToday(){AUTO_OFF=true;$('datePicker').value=todayStr();loadData()}
@@ -3701,7 +3880,7 @@ async function loadData(silent){
     $('syncInfo').innerHTML=esc(t)+(uName?`<span class="email"> · ${esc(uName)}</span>`:'');
     $('syncInfoM').textContent=t;$('syncT').textContent=nowHM();
     if(!applyPerms())return;prep();if(!same)renderAll();setTimeout(appReady,60);qrStop();if(APP.user&&APP.user.needWho)setTimeout(whoAsk,700);
-    if(window.__QR&&APP.user){const c=window.__QR;window.__QR='';setTimeout(()=>qrApprove(c),400)}try{const w=LS.getItem('DASCAP_WANT');if(w){LS.removeItem('DASCAP_WANT');if(canView(w)&&w!==TAB)switchTab(w)}}catch(e){}afterCore(split);if(TAB==='home'&&!res.dash){if(DASH)renderHmToday();else loadDash()}if(res.dash&&!SLIDES&&canSlide())loadSlides();
+    if(window.__QR&&APP.user){const c=window.__QR;window.__QR='';setTimeout(()=>qrApprove(c),400)}try{const w=LS.getItem('DASCAP_WANT');if(w){LS.removeItem('DASCAP_WANT');if(canView(w)&&w!==TAB)switchTab(w)}}catch(e){}afterCore(split);if(TAB==='kt'&&!silent&&KT)ktLoad(true);if(TAB==='kt'&&!KT)ktOpen();if(TAB==='home'&&!res.dash){if(DASH)renderHmToday();else loadDash()}if(res.dash&&!SLIDES&&canSlide())loadSlides();
   }catch(e){appReady();DASH_LOADING=false;if(BOOT_CHECK){BOOT_CHECK=false;renderUserChip()}const net=isNetErr(e);if(!net){$('syncInfo').textContent='Lỗi tải dữ liệu';showToast('Lỗi tải dữ liệu: '+errMsg(e))}
     if(!LOAD_RETRY){NET_N=net?Math.min(NET_N+1,6):0;LOAD_RETRY=1;setTimeout(()=>{LOAD_RETRY=0;loadData(true)},net?[3,5,8,15,30,60][NET_N-1]*1000:4000)}
     if(want===curDate()&&notReady(true))['lichBody','sptList','pcContent','gdList'].forEach(id=>{if($(id)&&$(id).querySelector('.ld-msg'))$(id).innerHTML='<div class="card empty">Chưa tải được dữ liệu – bấm Làm mới (⟳) để thử lại.</div>'})}
@@ -6311,6 +6490,552 @@ async function saveContact(del){
     if(!del){try{await ctPermSave(it.name)}catch(e){msg+=' · Chưa lưu được quyền: '+errMsg(e)}}
     showToast(msg);DB=null;loadDb()}catch(e){reopenErr(back,e)}
 }
+/* ██████████████████████████████████████████████████████████████████████████████
+   KHỐI JS-12 · KIỂM THUỐC & VẬT TƯ · kiểm theo đợt (hằng tuần / kiểm thêm), đối chiếu số tồn HIS, phiếu đã kiểm, quản lý
+   ██████████████████████████████████████████████████████████████████████████████ */
+/* Máy chủ: KHỐI S-14 (waKt…). Người kiểm chỉ ghi phiếu các phòng được giao; quản lý (ĐD trưởng, quản trị, vai trò "Quản lý")
+   thấy mọi phòng + mục Quản lý, tải file tồn kho HIS. Mỗi phòng 1 phiếu / đợt. Số đang nhập dở giữ trên máy (DASCAP_KT_DRAFT3). */
+let KT=null,KT_P=null,KT_SEG='check',KT_MSEG='asg',KT_ROOM='',KT_DATE='',KT_Q='',KT_TYPE='',KT_MORE=LS.getItem('DASCAP_KT_MORE')==='1',KT_NOTE='',KT_NOTEK='';
+let KT_IQ='',KT_ITYPE='',KT_IROOM='',KT_CUR=null,KT_RD={},KT_CF='',KT_HISP=null;
+let KT_DRAFT=(()=>{try{return JSON.parse(LS.getItem('DASCAP_KT_DRAFT3')||'{}')||{}}catch(e){return{}}})();
+const KT_F=['Tồn đếm','Ghi chú'],KT_DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+function ktMgr(){return !!(KT&&KT.me&&KT.me.mgr)}
+function ktN(v){return v===''||v==null?'':String(v).replace('.',',')}
+function ktNum(s){s=String(s==null?'':s).trim().replace(',','.');if(s==='')return '';return /^-?\d+(\.\d+)?$/.test(s)?+s:null}
+function ktR(n){return Math.round(n*1000)/1000}
+function ktSg(n){return (n>0?'+':'')+ktN(ktR(n))}
+function ktRoom(c){return (KT&&KT.rooms||[]).find(r=>r.code===c)}
+/* lịch phân công: phòng mổ được kiểm theo lịch ngày d (không tính phòng được giao) */
+function ktPcOf(d){const m=KT&&KT.me&&KT.me.pc;return m&&m[d]||[]}
+function ktByPc(c,d){const a=KT&&KT.me&&KT.me.asg||[];return !ktMgr()&&!a.includes('*')&&!a.includes(c)&&ktPcOf(d).includes(c)}
+/* phòng này sửa được trong đợt đang xem không */
+function ktCanEd(rd,c){return !!rd&&rd.open&&(ktMgr()||!rd.can||rd.can.includes(c))}
+function ktRName(c){const r=ktRoom(c);return r?r.name:c}
+function ktSort(a,b){return (a.t===b.t?0:a.t==='Thuốc'?-1:1)||a.n.localeCompare(b.n,'vi')}
+function ktItemsOf(code){return (KT.items||[]).filter(it=>code in it.r&&(it.a||ktMgr())).sort(ktSort)}
+function ktDd(d){return d?fmtVN(d).slice(0,5):''}
+function ktDKey(){return KT_ROOM+'|'+KT_DATE}
+function ktDraft(){return KT_DRAFT[ktDKey()]||(KT_DRAFT[ktDKey()]={})}
+function ktDraftSave(){try{const ks=Object.keys(KT_DRAFT).filter(k=>KT_DRAFT[k]&&Object.keys(KT_DRAFT[k]).length);
+  const keep={};ks.slice(-12).forEach(k=>keep[k]=KT_DRAFT[k]);KT_DRAFT=keep;LS.setItem('DASCAP_KT_DRAFT3',JSON.stringify(keep))}catch(e){}}
+
+/* ----- Tải dữ liệu ----- */
+function ktOpen(){if(!KT&&!KT_P)ktLoad();else if(KT)ktRender()}
+async function ktLoad(force){
+  if(KT_P&&!force)return KT_P;
+  if(!KT)$('ktBody').innerHTML='<div class="sk"></div><div class="sk"></div>';
+  KT_P=busy(async()=>{try{KT=await call('waKtGet',getToken());KT_RD={};
+      if(!KT_DATE||KT_DATE>KT.today||!ktRoundOf(KT_DATE))KT_DATE=ktDefDate();
+      const act=KT.rooms.filter(r=>r.active),pcT=ktPcOf(KT.today);if(!ktRoom(KT_ROOM))KT_ROOM=(act.find(r=>pcT.includes(r.code))||act[0]||KT.rooms[0]||{}).code||'';
+      if(KT_SEG==='mgr'&&!ktMgr())KT_SEG='check';ktRender()}
+    catch(e){if(!KT)$('ktBody').innerHTML=`<div class="card empty">${esc(errMsg(e))}</div>`;else showToast(errMsg(e))}
+    finally{KT_P=null}});return KT_P}
+function ktRender(){
+  if(!KT)return;const segs=[['check','Kiểm phòng'],['cmp','Đối chiếu HIS']];if(ktMgr())segs.push(['mgr','Quản lý']);
+  $('ktSeg').innerHTML=segs.map(([k,l])=>`<button class="seg ${KT_SEG===k?'active':''}" onclick="KT_SEG='${k}';ktRender()">${l}</button>`).join('');
+  if(!KT.rooms.length&&KT_SEG!=='mgr'){$('ktBody').innerHTML=`<div class="card empty">Chưa có phòng nào.${ktMgr()?' Vào Quản lý → Phòng để thêm.':''}</div>`;return}
+  if(KT_SEG==='hist')KT_SEG='check';if(KT_SEG==='check')ktRenderCheck();else if(KT_SEG==='cmp')ktRenderCmp();else ktRenderMgr();
+}
+
+/* ----- ĐỢT KIỂM ----- */
+function ktRoundOf(d){return (KT&&KT.rounds||[]).find(r=>r.d===d)}
+function ktDefDate(){return ((KT.rounds||[])[0]||{}).d||KT.today}
+function ktNextWeekly(){if(!KT||KT.dow<0)return '';const t=new Date(KT.today+'T00:00:00');let k=(KT.dow-t.getDay()+7)%7;if(!k)return KT.today;t.setDate(t.getDate()+k);
+  return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+/* Dữ liệu 1 đợt (phiếu các phòng, tổng toàn khoa, số HIS, lần trước) – tải khi cần, giữ tới lần tải lại */
+function ktRd(d){if(KT_RD[d]&&KT_RD[d]!=='…')return KT_RD[d];if(KT_RD[d]==='…')return undefined;KT_RD[d]='…';
+  call('waKtRound',d,getToken()).then(x=>{KT_RD[d]=x;if(KT_DATE===d&&['check','cmp'].includes(KT_SEG))ktRender()})
+    .catch(e=>{delete KT_RD[d];showToast(errMsg(e))});return undefined}
+/* Chọn đợt bằng danh sách thả xuống: đợt tuần này sửa được, tuần đã qua chỉ xem */
+function ktRoLock(d){return !!(KT&&KT.lock&&d<KT.lock)}
+function ktRoundLabel(r){const t=new Date(r.d+'T00:00:00'),wd=t.getDay()?'T'+(t.getDay()+1):'CN';
+  return `${ktDd(r.d)} (${wd}) · ${r.kind||'Đợt kiểm'}${r.his?' · có HIS':''}`}
+function ktRoundChips(fn){const L=(KT.rounds||[]).slice();if(!L.some(r=>r.d===KT_DATE))L.push({d:KT_DATE,kind:KT_DATE===KT.today?'Kiểm thêm':'',rooms:[]});
+  L.sort((a,b)=>a.d<b.d?1:-1);const cur=L.filter(r=>!ktRoLock(r.d)),old=L.filter(r=>ktRoLock(r.d));
+  const opt=r=>`<option value="${r.d}" ${r.d===KT_DATE?'selected':''}>${esc(ktRoundLabel(r))}</option>`;
+  const nx=ktNextWeekly(),them=KT_SEG==='check'&&!L.some(r=>r.d===KT.today);
+  return `<div class="kt-rounds"><label class="kt-rl" for="ktRSel">Đợt</label><select id="ktRSel" class="kt-rsel ${ktRoLock(KT_DATE)?'ro':''}" onchange="${fn}(this.value)">
+    ${cur.length?`<optgroup label="Tuần này – kiểm, sửa được">${cur.map(opt).join('')}</optgroup>`:''}${old.length?`<optgroup label="Tuần đã qua – chỉ xem">${old.map(opt).join('')}</optgroup>`:''}</select>
+    ${them?`<button class="kt-them" onclick="ktThem()" title="Kiểm ngay hôm nay, không cần chờ ngày kiểm hằng tuần">${ic('plus')}Kiểm thêm hôm nay</button>`:''}
+    ${nx&&nx>KT.today?`<span class="kt-rn">Đợt tới: ${KT_DOW[KT.dow].toLowerCase()} ${ktDd(nx)}</span>`:''}${KT.dow<0&&ktMgr()?`<button class="kt-rn kt-rlk" onclick="KT_SEG='mgr';KT_MSEG='dot';ktRender()">Đặt ngày kiểm hằng tuần</button>`:''}</div>`}
+function ktPickRound(d){KT_DATE=d;ktRender()}
+/* Kiểm thêm: mở đợt hôm nay cho phòng đang chọn – lưu phiếu là thành đợt, các phòng khác kiểm tiếp được */
+function ktThem(){KT_DATE=KT.today;KT_SEG='check';ktRender()}
+
+/* ----- KIỂM PHÒNG ----- */
+function ktRoomChips(sel,onclick,rd){
+  return `<div class="kt-rooms">${KT.rooms.filter(r=>r.active||ktMgr()).map(r=>{const p=rd&&rd.R&&rd.R[r.code];
+    const st=!rd?'':p?`✓ ${esc(p.h)} · ${esc(p.by)}`:'Chưa kiểm',pc=ktByPc(r.code,KT_DATE),ro=rd&&rd.open&&!ktCanEd(rd,r.code);
+    return `<button class="kt-room ${sel===r.code?'sel':''} ${p?'done':''} ${r.active?'':'off'} ${ro?'ro':''}" onclick="${onclick}('${r.code}')" ${pc?'title="Bạn có lịch phân công ở phòng này hôm đó"':ro?'title="Đợt này bạn chỉ xem phòng này"':''}><b>${esc(r.name)}${pc?'<i class="kt-pc">lịch</i>':''}${ro?' 🔒':''}</b>${st?`<small>${st}</small>`:''}</button>`}).join('')}</div>`}
+function ktPickRoom(c){KT_ROOM=c;ktRenderCheck()}
+function ktLt(id,rd){const l=rd&&rd.last&&rd.last[KT_ROOM];return l&&l.C&&id in l.C?+l.C[id]:''}
+/* nạp phiếu đã lưu của phòng trong đợt vào ô nhập (khi chưa có bản nháp) */
+function ktDraftInit(rd){const k=ktDKey(),p=rd&&rd.R&&rd.R[KT_ROOM];
+  if(!KT_DRAFT[k]||!Object.keys(KT_DRAFT[k]).length){const D={};if(p)(p.L||[]).forEach(x=>{D[x[0]]=[x[2]===''||x[2]==null?'':+x[2],x[3]||'']});KT_DRAFT[k]=D}
+  if(KT_NOTEK!==k){KT_NOTEK=k;KT_NOTE=p&&p.note||''}}
+/* ghi chú nhỏ dưới tên: tổng toàn khoa / HIS của đợt trước */
+function ktPrevNote(id,rd){const P=rd&&rd.P;if(!P)return '';const T=P.T&&P.T[id],H=P.H?P.H[id]:undefined;if(T===undefined&&H===undefined)return '';
+  const it=(KT.items||[]).find(x=>x.i===id),h=H!==undefined?H:(P.H&&it&&it.c?0:undefined),df=T!==undefined&&h!==undefined?ktR(T-h):'';
+  return `<span class="kt-pv">Đợt ${ktDd(P.d)}: toàn khoa ${T!==undefined?ktN(T):'–'}${h!==undefined?` · HIS ${ktN(h)}`:''}${df===''?'':df===0?' · khớp':` · <em class="${df<0?'t':'d'}">${df<0?'thiếu '+ktN(-df):'thừa '+ktN(df)}</em>`}</span>`}
+function ktState(it,a){a=a||[];const ton=a[0],has=typeof ton==='number',cs=it.r[KT_ROOM],dc=has&&cs!==''?ktR(ton-cs):'';return {has,dc,lcs:dc!==''&&dc!==0}}
+function ktBadge(it,a){const s=ktState(it,a);if(s.lcs)return `<span class="kt-bd c">${s.dc<0?'Thiếu cơ số '+ktN(-s.dc):'Vượt cơ số '+ktN(s.dc)}</span>`;return s.has?'<span class="kt-bd ok" title="Đã đếm">✓</span>':''}
+function ktRowHtml(it,rd){
+  const d=ktDraft()[it.i]||[],cs=it.r[KT_ROOM],lt=ktLt(it.i,rd),st=ktState(it,d);
+  const meta=[it.u,it.c,cs!==''?'CS '+ktN(cs):''].filter(Boolean).map(esc).join(' · ');
+  const inp=f=>`<input class="kt-in xc f${f}" aria-label="${KT_F[f]}" enterkeyhint="next" ${f?'':'inputmode="decimal"'} data-i="${it.i}" data-f="${f}" value="${esc(f?(d[1]||''):ktN(d[0]))}" placeholder="${f?'':(lt!==''?ktN(lt):'')}" oninput="ktSet(this)">`;
+  return `<div class="kt-row ${st.lcs?'lcs':''} ${st.has?'ok':''} ${it.a?'':'off'}" id="ktr-${it.i}" data-xr>
+    <div class="kt-n"><b>${esc(it.n)}</b><span class="kt-bw" id="ktb-${it.i}">${ktBadge(it,d)}</span><small>${meta}${it.a?'':' · ngừng dùng'}</small>${ktPrevNote(it.i,rd)}</div>
+    <div class="kt-ins"><span class="kt-dau" title="Lần trước"><b>${lt===''?'–':ktN(lt)}</b></span>${inp(0)}${lt!==''||cs!==''?`<button class="kt-eq" title="Tồn = ${lt!==''?'lần trước':'cơ số'}" onclick="ktEq('${it.i}')">=${lt!==''?'LT':'CS'}</button>`:'<span class="kt-eq na"></span>'}${KT_MORE?inp(1):''}</div></div>`}
+function ktColHead(g){return `<div class="kt-gh"><span class="kt-gn">${esc(g)}</span><span class="kt-ins kt-cols"><i>Lần trước</i><i>Tồn đếm</i><i class="e"><button class="kt-eqa" onclick="ktFillLt()" title="Điền tồn = lần trước cho các mục chưa nhập">=LT</button></i>${KT_MORE?'<i class="g">Ghi chú</i>':''}</span></div>`}
+function ktRenderCheck(){
+  const room=ktRoom(KT_ROOM),rd=ktRd(KT_DATE),r0=ktRoundOf(KT_DATE)||{kind:''};
+  let h=ktRoundChips('ktPickRound')+ktRoomChips(KT_ROOM,'ktPickRoom',rd);
+  if(!room){$('ktBody').innerHTML=h+'<div class="card empty">Chọn phòng để kiểm.</div>';return}
+  if(!rd){$('ktBody').innerHTML=h+'<div class="sk"></div><div class="sk"></div>';return}
+  if(!ktCanEd(rd,KT_ROOM)){$('ktBody').innerHTML=h+ktViewHtml(room,rd);return}
+  ktDraftInit(rd);const p=rd.R&&rd.R[KT_ROOM],l=rd.last&&rd.last[KT_ROOM];
+  h+=`${ktByPc(KT_ROOM,KT_DATE)?`<div class="kt-pcn">📅 Bạn có lịch phân công ở ${esc(room.name)} ngày ${ktDd(KT_DATE)} nên kiểm được phòng này trong đợt này.</div>`:''}${p?`<div class="kt-editing">✏️ ${esc(room.name)} đã có phiếu đợt ${ktDd(KT_DATE)} (${esc(p.h)} · ${esc(p.by)}). Sửa số rồi bấm Lưu để cập nhật.
+    <span class="kt-eda"><button class="mini" onclick="ktPrintRoom()">${ic('print')}In</button>${ktCanDel(p)?`<button class="mini kt-del" onclick="ktDel('${p.id}')">Xóa phiếu</button>`:''}</span></div>`:''}
+  <div class="kt-bar">
+    <div class="search-box"><span class="ic-s">${ic('search')}</span><input class="search" id="ktQ" placeholder="Tìm thuốc, vật tư…" value="${esc(KT_Q)}" oninput="KT_Q=this.value;ktRenderRows()"></div>
+    <div class="segmented">${[['','Tất cả'],['Thuốc','Thuốc'],['Vật tư','Vật tư']].map(([k,lb])=>`<button class="seg ${KT_TYPE===k?'active':''}" onclick="KT_TYPE='${k}';ktRenderCheck()">${lb}</button>`).join('')}</div>
+    <label class="kt-tg"><input type="checkbox" ${KT_MORE?'checked':''} onchange="KT_MORE=this.checked;LS.setItem('DASCAP_KT_MORE',KT_MORE?'1':'0');ktRenderRows()">Ghi chú</label>
+    <button class="mini" onclick="ktFillLt()" title="Điền tồn = lần trước cho các mục chưa nhập">Điền tồn = lần trước</button>
+  </div>
+  <div class="kt-src">Đợt <b>${ktDd(KT_DATE)}</b>${r0.kind?' · '+esc(r0.kind):''}. ${l?`<b>Lần trước</b> = số đếm phiếu ${ktDd(l.d)} của phòng (${esc(l.by)})`:'Phòng này chưa có phiếu trước'}<span class="kt-srcl">; dòng nhỏ dưới tên là tổng toàn khoa và số HIS của đợt trước. Đếm xong, tổng các phòng được so với HIS ở tab <b>Đối chiếu HIS</b>.</span><span class="kt-srcs">. Dòng nhỏ: tổng khoa / HIS đợt trước.</span></div>
+  <div id="ktRows" class="kt-list kt-xl"></div>
+  <div class="kt-foot"><input class="inp" id="ktNote" placeholder="Ghi chú phiếu (nếu có)" value="${esc(KT_NOTE)}" oninput="KT_NOTE=this.value">
+    <span id="ktCount"></span><button class="btn primary" onclick="ktSave()" ${rd.open?'':'disabled'}>${ic('check')}<span class="kt-sl">${p?'Cập nhật phiếu':'Lưu phiếu kiểm'}</span><span class="kt-ss">Lưu</span></button></div>`;
+  $('ktBody').innerHTML=h;ktRenderRows();
+}
+function ktRenderRows(){
+  const el=$('ktRows');if(!el)return;const rd=KT_RD[KT_DATE],q=stripVN(KT_Q).toLowerCase().trim();
+  const all=ktItemsOf(KT_ROOM),list=all.filter(it=>(!KT_TYPE||it.t===KT_TYPE)&&(!q||stripVN(it.n+' '+it.c).toLowerCase().includes(q)));
+  if(!all.length){el.innerHTML=`<div class="card empty">Phòng này chưa có thuốc / vật tư trong danh mục.${ktMgr()?' Vào Quản lý → Danh mục để thêm.':' Liên hệ điều dưỡng trưởng.'}</div>`;ktCount();return}
+  let h='',g='';list.forEach(it=>{if(it.t!==g){g=it.t;h+=ktColHead(g)}h+=ktRowHtml(it,rd)});
+  el.innerHTML=h||'<div class="card empty">Không có mục phù hợp.</div>';try{const tb=document.querySelector('.topbar');el.style.setProperty('--kth',(tb?tb.offsetHeight:0)+'px')}catch(e){}ktCount()}
+function ktRowUpd(id){const it=(KT.items||[]).find(x=>x.i===id),row=$('ktr-'+id);if(!it||!row)return;const a=ktDraft()[id],st=ktState(it,a);
+  row.classList.toggle('ok',st.has);row.classList.toggle('lcs',st.lcs);const b=$('ktb-'+id);if(b)b.innerHTML=ktBadge(it,a)}
+function ktSet(inp){const id=inp.dataset.i,f=+inp.dataset.f,D=ktDraft(),a=D[id]||['',''];
+  if(f===1)a[1]=inp.value.slice(0,200);else{const n=ktNum(inp.value);inp.classList.toggle('bad',n===null||(n!==''&&n<0));a[0]=n===null?inp.value:n}
+  if(a.every(x=>x===''||x==null))delete D[id];else D[id]=a;ktDraftSave();ktRowUpd(id);ktCount()}
+function ktEq(id){const it=KT.items.find(x=>x.i===id);if(!it)return;const rd=KT_RD[KT_DATE],D=ktDraft(),a=D[id]||['',''],lt=ktLt(id,rd);a[0]=lt!==''?lt:it.r[KT_ROOM];D[id]=a;ktDraftSave();
+  const row=$('ktr-'+id);if(row)row.outerHTML=ktRowHtml(it,rd);ktCount()}
+async function ktFillLt(){const rd=KT_RD[KT_DATE],D=ktDraft(),todo=ktItemsOf(KT_ROOM).filter(it=>{const a=D[it.i];return (!a||a[0]===''||a[0]==null)&&(ktLt(it.i,rd)!==''||it.r[KT_ROOM]!=='')});
+  if(!todo.length)return showToast('Không còn mục chưa nhập có số lần trước');
+  if(!await ask(`Điền tồn = lần trước cho ${todo.length} mục chưa nhập?`,{msg:'Chỉ dùng khi đã đếm và thấy không đổi. Mục chưa có số lần trước sẽ lấy cơ số. Mục nào khác vẫn sửa lại được.',title:`Điền tồn = lần trước (${todo.length} mục)`,danger:false}))return;
+  todo.forEach(it=>{const a=D[it.i]||['',''],lt=ktLt(it.i,rd);a[0]=lt!==''?lt:it.r[KT_ROOM];D[it.i]=a});ktDraftSave();ktRenderRows()}
+function ktCount(){const el=$('ktCount');if(!el)return;const items=ktItemsOf(KT_ROOM),D=ktDraft();let n=0,c=0;
+  items.forEach(it=>{const a=D[it.i];if(!a)return;const s=ktState(it,a);if(s.has)n++;if(s.lcs)c++});
+  el.innerHTML=`<span>Đã đếm <b>${n}/${items.length}</b></span>${c?`<span>${c} khác cơ số</span>`:''}`}
+async function ktSave(){
+  const room=ktRoom(KT_ROOM),rd=KT_RD[KT_DATE];if(!room||!rd||rd==='…')return;const D=ktDraft(),items=ktItemsOf(KT_ROOM);
+  const bad=items.find(it=>{const a=D[it.i];return a&&a[0]!==''&&a[0]!=null&&(typeof a[0]!=='number'||a[0]<0)});
+  if(bad)return showToast('Số lượng chưa đúng ở mục "'+bad.n+'"');
+  const lines=items.filter(it=>D[it.i]).map(it=>[it.i,D[it.i][0],D[it.i][1]||'']);if(!lines.length)return showToast('Chưa nhập số lượng mục nào');
+  const miss=items.filter(it=>!D[it.i]||typeof D[it.i][0]!=='number'),n=items.length-miss.length,p=rd.R&&rd.R[KT_ROOM];
+  const msg=`Đã đếm ${n}/${items.length} mục.`+(miss.length?`\n\nChưa đếm ${miss.length} mục:\n`+miss.slice(0,8).map(it=>'• '+it.n).join('\n')+(miss.length>8?`\n• … và ${miss.length-8} mục nữa`:'')+'\nMục chưa đếm sẽ thiếu trong tổng toàn khoa khi đối chiếu HIS.':'');
+  if(!await ask(msg,{title:`${p?'Cập nhật':'Lưu'} phiếu ${room.name} · đợt ${fmtVN(KT_DATE)}`,danger:false,ok:p?'Cập nhật':'Lưu phiếu'}))return;
+  showToast('Đang lưu…');const key=ktDKey();
+  try{const r=await call('waKtSaveCheck',{room:KT_ROOM,date:KT_DATE,note:KT_NOTE,lines},getToken());
+    delete KT_DRAFT[key];ktDraftSave();KT_NOTEK='';showToast(r.message+(r.lc?` · ${r.lc} mục khác cơ số`:''));await ktLoad(true)}
+  catch(e){showToast(errMsg(e)+' – chưa lưu, số đã nhập vẫn giữ')}}
+
+/* ----- ĐỐI CHIẾU HIS: tổng đếm các phòng (kể cả kho) so với SL tồn thực tế trên HIS ----- */
+function ktCmpRows(rd){const his=rd.his,q=stripVN(KT_Q).toLowerCase().trim(),act=KT.rooms.filter(r=>r.active);
+  return (KT.items||[]).filter(it=>it.a&&act.some(r=>r.code in it.r)).sort(ktSort).map(it=>{
+    const T=rd.T[it.i],M=rd.M[it.i]||[],H=his?(it.i in his.H?his.H[it.i]:(it.c?0:undefined)):undefined,nf=his&&!(it.i in his.H)&&!!it.c;
+    const df=H!==undefined?ktR((T||0)-H):'';const P=rd.P,pT=P&&P.T[it.i],pH=P&&P.H?(it.i in P.H?P.H[it.i]:(it.c?0:undefined)):undefined;
+    return {it,T,M,H,nf,df,lech:df!==''&&df!==0&&!M.length&&(T!==undefined||H>0),pT,pH,pd:pT!==undefined&&pH!==undefined?ktR(pT-pH):''}})
+    .filter(x=>(!KT_TYPE||x.it.t===KT_TYPE)&&(!q||stripVN(x.it.n+' '+x.it.c).toLowerCase().includes(q)))}
+function ktRenderCmp(){
+  const rd=ktRd(KT_DATE);let h=ktRoundChips('ktPickRound');
+  if(!rd){$('ktBody').innerHTML=h+'<div class="sk"></div><div class="sk"></div>';return}
+  const act=KT.rooms.filter(r=>r.active),his=rd.his,all=ktCmpRows(rd),done=act.filter(r=>rd.R[r.code]);
+  const L=all.filter(x=>KT_CF==='lech'?x.lech:KT_CF==='miss'?x.M.length:true),nl=all.filter(x=>x.lech),nt=nl.filter(x=>x.df<0).length,nm=all.filter(x=>x.M.length).length;
+  h+=`<div class="kt-his ${his?'on':''}">${his?`<span><b>Số HIS</b> đợt ${ktDd(KT_DATE)}: ${esc(his.file||'file HIS')} · ${his.n} dòng · tải ${esc(String(his.at).slice(11,16))} ${esc(ktDd(String(his.at).slice(0,10)))}${his.by?' · '+esc(his.by):''}${his.nx&&ktMgr()?` · <b class="kt-wl">${his.nx} dòng chưa có trong danh mục</b>`:''}</span>`:`<span>Chưa có số HIS cho đợt ${ktDd(KT_DATE)}.${ktMgr()?' Tải file tồn kho từ HIS (cột SL tồn thực tế (Sơ cấp)) để đối chiếu.':' Điều dưỡng trưởng sẽ tải số HIS để đối chiếu.'}</span>`}
+    ${ktMgr()?`<button class="btn ${his?'ghost':'primary'}" onclick="ktHisOpen('${KT_DATE}')">${ic('folder')}${his?'Tải lại file HIS':'Tải file HIS'}</button>`:''}</div>
+    <div class="kt-sumc"><span><b>${done.length}/${act.length}</b> phòng ${ktMgr()?'':'của bạn '}đã kiểm${done.length<act.length&&ktMgr()?` <small>(chưa: ${act.filter(r=>!rd.R[r.code]).map(r=>esc(r.name)).join(', ')})</small>`:''}</span>
+      ${his?`<span class="${nl.length?'w':''}"><b>${nl.length}</b> mục lệch HIS${nl.length?` <small>(${nt} thiếu, ${nl.length-nt} thừa)</small>`:''}</span>`:''}<span><b>${nm}</b> mục chưa đủ phòng đếm${nm&&his?' <small>(chưa tính lệch)</small>':''}</span></div>
+    <div class="kt-bar"><div class="search-box"><span class="ic-s">${ic('search')}</span><input class="search" placeholder="Tìm thuốc, vật tư…" value="${esc(KT_Q)}" oninput="KT_Q=this.value;clearTimeout(window.__ktq);window.__ktq=setTimeout(()=>{ktRenderCmp();const s=document.querySelector('#ktBody .search');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}},250)"></div>
+    <div class="segmented">${[['','Tất cả'],['lech','Lệch HIS'],['miss','Chưa đủ phòng']].map(([k,l])=>`<button class="seg ${KT_CF===k?'active':''}" onclick="KT_CF='${k}';ktRenderCmp()">${l}</button>`).join('')}</div>
+    <div class="segmented">${[['','Tất cả'],['Thuốc','Thuốc'],['Vật tư','Vật tư']].map(([k,l])=>`<button class="seg ${KT_TYPE===k?'active':''}" onclick="KT_TYPE='${k}';ktRenderCmp()">${l}</button>`).join('')}</div>
+    <span class="spacer"></span><button class="btn ghost" onclick="ktPrintCmp()">${ic('print')}In bảng</button></div>
+    <div class="msub">Tổng đếm = cộng số đếm mọi phòng có giữ mục (kể cả Kho khoa). Thừa/thiếu = tổng đếm − HIS, chỉ chốt khi mọi phòng giữ mục đã đếm (chưa đủ thì ghi “tạm”). Ô “–” là phòng có giữ nhưng chưa đếm; cột cuối là đợt trước${rd.P?' ('+ktDd(rd.P.d)+')':''}.</div>`;
+  if(!L.length)h+=`<div class="card empty">${all.length?'Không có mục phù hợp.':'Chưa có mục nào trong danh mục.'}</div>`;
+  else h+=`<div class="card kt-tw" data-noptr><table class="kt-t kt-cmp" id="ktCmpT"><thead><tr><th>Tên</th><th>ĐVT</th>${act.map(r=>`<th>${esc(r.name)}<small>${rd.R[r.code]?esc(rd.R[r.code].h):'chưa kiểm'}</small></th>`).join('')}<th>Tổng đếm</th><th>HIS</th><th>Thừa/thiếu</th><th>Đợt trước<small>tổng / HIS</small></th></tr></thead><tbody>
+    ${L.map(x=>{const cells=act.map(r=>{if(!(r.code in x.it.r))return '<td class="na"></td>';const p=rd.R[r.code],v=p&&p.C&&x.it.i in p.C?p.C[x.it.i]:'';return v===''?`<td class="mut">${x.M.includes(r.code)?'–':''}</td>`:`<td>${ktN(v)}</td>`}).join('');
+      const dfc=x.df===''?'':x.M.length?`<small title="Còn phòng chưa đếm, số chưa chốt">tạm ${ktSg(x.df)}</small>`:x.df===0?'<span class="kt-ok">khớp</span>':`<b class="${x.df<0?'t':'d'}">${x.df<0?'Thiếu '+ktN(-x.df):'Thừa '+ktN(x.df)}</b>`;
+      return `<tr class="${x.lech?'lech':''}"><td>${esc(x.it.n)}${x.it.c?`<small class="kt-cd">${esc(x.it.c)}</small>`:''}</td><td>${esc(x.it.u)}</td>${cells}<td><b>${x.T!==undefined?ktN(x.T):'–'}</b>${x.M.length&&x.T!==undefined?'<small title="Còn phòng chưa đếm">*</small>':''}</td>
+        <td>${x.H===undefined?(his?'<small>chưa có mã</small>':''):x.nf?'<small title="Không có trên file HIS">0</small>':ktN(x.H)}</td><td>${dfc}</td>
+        <td class="kt-pvc">${x.pT!==undefined||x.pH!==undefined?`${x.pT!==undefined?ktN(x.pT):'–'} / ${x.pH!==undefined?ktN(x.pH):'–'}${x.pd!==''&&x.pd!==0?` <em class="${x.pd<0?'t':'d'}">${ktSg(x.pd)}</em>`:''}`:''}</td></tr>`}).join('')}</tbody></table></div>`;
+  if(ktMgr()&&his&&his.X&&his.X.length){const X=his.X;
+    h+=`<div class="card kt-hx"><div class="kt-bar"><div style="flex:1"><b>${X.length} dòng HIS chưa có trong danh mục</b><div class="msub" style="margin:2px 0 0">Mã hàng hóa không khớp mục nào. Thêm vào danh mục (mặc định có ở Kho khoa) rồi sửa phòng, cơ số ở Quản lý → Danh mục; hoặc ghi mã HIS vào cột Mã hàng hóa của mục sẵn có.</div></div>
+      <button class="btn primary" onclick="ktHisAdd()">${ic('plus')}Thêm ${X.length} mục vào danh mục</button></div>
+      <div class="kt-tw" data-noptr><table class="kt-t"><thead><tr><th>Tên trên HIS</th><th>Mã hàng hóa</th><th>Loại</th><th>ĐVT</th><th>SL tồn HIS</th></tr></thead><tbody>${X.slice(0,300).map(r=>`<tr><td>${esc(r[3])}</td><td>${esc(r[0])}</td><td>${esc(r[4])}</td><td>${esc(r[2])}</td><td>${ktN(r[1])}</td></tr>`).join('')}</tbody></table></div>${X.length>300?`<div class="msub">… và ${X.length-300} dòng nữa</div>`:''}</div>`}
+  $('ktBody').innerHTML=h}
+/* In đối chiếu gọn: chỉ Tên, Tổng thực tế, HIS, Chênh lệch; xếp 3 cột bảng mỗi trang A4 ngang (theo bộ lọc đang chọn) */
+const KT_PL=50,KT_PL1=45,KT_PCH=38;  /* số dòng chữ mỗi cột bảng (trang đầu ít hơn vì có tiêu đề) · số ký tự tên mỗi dòng */
+function ktPrintCmp(){const rd=KT_RD[KT_DATE];if(!rd||rd==='…'||!rd.T)return;const his=rd.his,r0=ktRoundOf(KT_DATE)||{kind:rd.kind||''};
+  const L=ktCmpRows(rd).filter(x=>KT_CF==='lech'?x.lech:KT_CF==='miss'?x.M.length:true);if(!L.length)return showToast('Không có mục để in');
+  const nl=L.filter(x=>x.lech),nt=nl.filter(x=>x.df<0).length,tam=L.some(x=>x.M.length&&x.df!=='');
+  /* chia cột theo số dòng chữ (tên dài chiếm 2–3 dòng) để mỗi trang vừa khít */
+  const units=[];let g='';L.forEach((x,i)=>{if(x.it.t!==g&&!KT_TYPE){g=x.it.t;units.push({g,ln:1})}units.push({x,i,ln:Math.max(1,Math.ceil((x.it.n.length+(x.it.u||'').length+3)/KT_PCH))})});
+  const cols=[];let cur=[],used=0,cap=()=>cols.length<3?KT_PL1:KT_PL;
+  units.forEach(u=>{if(used+u.ln+(u.g?1:0)>cap()&&cur.length){cols.push(cur);cur=[];used=0}cur.push(u);used+=u.ln});if(cur.length)cols.push(cur);
+  const td=(x,i)=>{const T=x.T!==undefined?ktN(x.T):'–',H=x.H===undefined?'':ktN(x.H),D=x.df===''?'':(x.df===0?'0':ktSg(x.df))+(x.M.length?'*':'');
+    return `<tr class="${x.lech?'l':''}"><td class="n">${i+1}</td><td>${esc(x.it.n)}${x.it.u?` <i>${esc(x.it.u)}</i>`:''}</td><td class="v">${T}</td><td class="v">${H}</td><td class="v ${x.df!==''&&x.df<0?'t':x.df>0?'d':''}">${D}</td></tr>`};
+  const tbl=c=>`<table><thead><tr><th class="n">#</th><th>Tên thuốc / vật tư</th><th class="v">Thực tế</th><th class="v">HIS</th><th class="v">Chênh</th></tr></thead><tbody>${c.map(u=>u.g?`<tr class="g"><td colspan="5">${esc(u.g)}</td></tr>`:td(u.x,u.i)).join('')}</tbody></table>`;
+  const pages=[];for(let i=0;i<cols.length;i+=3)pages.push(cols.slice(i,i+3));
+  $('printArea').innerHTML=`<div class="ktp"><h2>ĐỐI CHIẾU TỒN THUỐC – VẬT TƯ VỚI HIS · ĐỢT ${fmtVN(KT_DATE)}${r0.kind?' ('+esc(r0.kind)+')':''}</h2>
+    <div class="ktp-s">${his?'Số HIS: '+esc(his.file||'')+' · ':'Chưa có số HIS · '}${L.length} mục${KT_CF==='lech'?' lệch':KT_CF==='miss'?' chưa đủ phòng':''}${KT_TYPE?' ('+esc(KT_TYPE.toLowerCase())+')':''}${his&&KT_CF!=='lech'?` · <b>${nl.length} mục lệch</b> (${nt} thiếu, ${nl.length-nt} thừa)`:''} · Chênh = thực tế − HIS${tam?' · * còn phòng chưa đếm, số tạm':''} · in ${fmtVN(KT.today)}</div>
+    ${pages.map((p,k)=>`<div class="ktp-pg${k?' br':''}">${[0,1,2].map(j=>`<div class="ktp-c">${p[j]?tbl(p[j]):''}</div>`).join('')}</div>`).join('')}</div>`;
+  document.body.classList.add('ktprint');const off=()=>{document.body.classList.remove('ktprint');window.removeEventListener('afterprint',off)};window.addEventListener('afterprint',off);
+  setTimeout(()=>{window.print();setTimeout(off,1500)},80)}
+async function ktHisAdd(){const rd=KT_RD[KT_DATE],X=rd&&rd.his&&rd.his.X||[];if(!X.length)return;
+  if(!await ask(`Thêm ${X.length} mục từ HIS vào danh mục?`,{msg:'Các mục mới được đánh dấu có ở Kho khoa (chưa đặt cơ số). Sau đó sửa phòng và cơ số ở Quản lý → Danh mục.',title:`Thêm ${X.length} mục vào danh mục`,danger:false,ok:'Thêm'}))return;
+  const kho=KT.rooms.find(r=>r.code==='KHO')||KT.rooms[0],cl=s=>String(s==null?'':s).replace(/[\t\n\r]+/g,' ').trim();
+  const txt='Loại\tMã hàng hóa\tTên\tĐVT\n'+X.map(r=>[r[4],r[0],r[3],r[2]].map(cl).join('\t')).join('\n');
+  try{const r=await busy(()=>call('waKtImport',txt,'Vật tư',kho?[kho.code]:[],getToken()));showToast(r.message);await ktLoad(true)}catch(e){showToast(errMsg(e))}}
+
+/* ----- TẢI FILE HIS: đọc .xlsx (giải nén ngay trên máy), .csv, hoặc dán bảng ----- */
+async function ktInflate(u8){const ds=new DecompressionStream('deflate-raw'),wr=ds.writable.getWriter();wr.write(u8).catch(()=>{});wr.close().catch(()=>{});
+  const rd=ds.readable.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length}
+  const out=new Uint8Array(n);let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length});return out}
+async function ktUnzip(buf){const u=new Uint8Array(buf),dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('File không phải dạng .xlsx. Trong Excel chọn Lưu thành .xlsx, hoặc chép bảng và dán vào ô bên dưới.');
+  const cnt=dv.getUint16(e+10,true),files={},td=new TextDecoder();let p=dv.getUint32(e+16,true);
+  for(let k=0;k<cnt&&p+46<=u.length;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    files[td.decode(u.subarray(p+46,p+46+nl))]={m:dv.getUint16(p+10,true),cs:dv.getUint32(p+20,true),lo:dv.getUint32(p+42,true)};p+=46+nl+xl+cl}
+  return {files,get:async n=>{const f=files[n];if(!f)return null;const st=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),raw=u.subarray(st,st+f.cs);
+    if(f.m!==0&&f.m!==8)throw new Error('File nén kiểu chưa hỗ trợ.');if(f.m===8&&typeof DecompressionStream==='undefined')throw new Error('Trình duyệt này chưa đọc được .xlsx. Hãy cập nhật trình duyệt, hoặc chép bảng trong Excel và dán vào ô bên dưới.');
+    return td.decode(f.m===0?raw:await ktInflate(raw))}}}
+function ktXmlTxt(s){return String(s).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+  .replace(/&#x([0-9a-f]+);/gi,(m,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n)).replace(/&amp;/g,'&')}
+async function ktXlsxRows(buf){const z=await ktUnzip(buf);let path='xl/worksheets/sheet1.xml';
+  try{const wb=await z.get('xl/workbook.xml'),rl=await z.get('xl/_rels/workbook.xml.rels'),m=wb&&wb.match(/<sheet\b[^>]*\br:id="([^"]+)"/);
+    if(m&&rl){const rel=(rl.match(/<Relationship\b[^>]*>/g)||[]).find(x=>x.includes('Id="'+m[1]+'"')),t=rel&&rel.match(/Target="([^"]+)"/);
+      if(t){const tg=t[1].replace(/^\.?\//,'');path=tg.startsWith('xl/')?tg:'xl/'+tg}}}catch(e){}
+  const ss=[],sx=await z.get('xl/sharedStrings.xml');if(sx)(sx.match(/<si\b[\s\S]*?<\/si>/g)||[]).forEach(si=>ss.push(ktXmlTxt((si.match(/<t\b[^>]*>[\s\S]*?<\/t>/g)||[]).join(''))));
+  const sh=await z.get(path)||await z.get('xl/worksheets/sheet1.xml');if(!sh)throw new Error('Không thấy trang tính trong file.');
+  return (sh.match(/<row\b[^>]*?(?:\/>|>[\s\S]*?<\/row>)/g)||[]).map(r=>{const out=[];
+    (r.match(/<c\b[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g)||[]).forEach(c=>{const ref=(c.match(/\br="([A-Z]+)\d+"/)||[])[1],t=(c.match(/\bt="(\w+)"/)||[])[1];let v='';
+      if(t==='inlineStr')v=ktXmlTxt((c.match(/<is>[\s\S]*?<\/is>/)||[''])[0]);else{const m=c.match(/<v>([\s\S]*?)<\/v>/);v=m?ktXmlTxt(m[1]):'';if(t==='s')v=ss[+v]||''}
+      let ci=out.length;if(ref){ci=0;for(const ch of ref)ci=ci*26+ch.charCodeAt(0)-64;ci--}out[ci]=v});
+    return Array.from(out,x=>x==null?'':x)})}
+function ktCsvRows(t){t=String(t).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');const head=t.split('\n').slice(0,30).join('\n'),cnt=c=>head.split(c).length,sep=cnt('\t')>30?'\t':(cnt(';')>cnt(',')?';':',');
+  const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"'&&f==='')q=true;else if(ch===sep){row.push(f);f=''}else if(ch==='\n'){row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+/* Tìm dòng tiêu đề (Mã hàng hóa + SL tồn thực tế (Sơ cấp)) → [[mã, tên, ĐVT, SL, kho]] */
+function ktHisParse(rows){const K=s=>stripVN(String(s==null?'':s)).toLowerCase().replace(/[^a-z0-9]+/g,'');
+  for(let i=0;i<Math.min(rows.length,40);i++){const k=(rows[i]||[]).map(K),fi=f=>k.findIndex(f);
+    const code=fi(x=>/^ma(hanghoa|hang|thuoc|vattu)?$/.test(x));let qty=fi(x=>x==='sltonthuctesocap');if(qty<0)qty=fi(x=>/tonthucte/.test(x)&&!/thucap/.test(x));
+    if(code<0||qty<0)continue;
+    const name=fi(x=>/^ten(hanghoa|thuoc|vattu)?$/.test(x)),unit=(i=>i<0?fi(x=>x==='dvt'||x==='donvitinh'):i)(fi(x=>x==='dvtsocap')),kho=fi(x=>x==='kho');
+    const out=[];let bad=0;rows.slice(i+1).forEach(r=>{r=r||[];const c=String(r[code]||'').trim(),nm=name>-1?String(r[name]||'').trim():'';if(!c&&!nm)return;
+      const q=ktNum(String(r[qty]==null?'':r[qty]).replace(/\s/g,''));if(q===null||q===''){bad++;return}
+      out.push([c,nm,unit>-1?String(r[unit]||'').trim():'',q,kho>-1?String(r[kho]||'').trim():''])});
+    return {rows:out,bad,head:rows[i][qty]}}
+  return {rows:[],err:'Không thấy dòng tiêu đề có cột “Mã hàng hóa” và “SL tồn thực tế (Sơ cấp)”.'}}
+function ktHisMatch(rows){const byC={},byN={},K=s=>stripVN(String(s||'')).toLowerCase().replace(/[^a-z0-9]+/g,''),H={};let x=0;
+  (KT.items||[]).forEach(it=>{const cs=String(it.c||'').toUpperCase().split(/[;,\/\s]+/).filter(Boolean);cs.forEach(c=>{if(!byC[c])byC[c]=it.i});if(!cs.length)byN[K(it.n)]=it.i});
+  rows.forEach(r=>{const id=byC[String(r[0]).toUpperCase()]||byN[K(r[1])];if(id)H[id]=1;else x++});return {match:Object.keys(H).length,nx:x}}
+function ktHisOpen(d){KT_HISP=null;const L=(KT.rounds||[]).slice();if(!L.some(r=>r.d===KT.today))L.unshift({d:KT.today,kind:'Hôm nay'});d=d||KT_DATE;
+  $('ktMBody').innerHTML=ktMHead('Tải số tồn từ HIS','Xuất file tồn kho trên HIS (Excel), chọn file ở đây. Lấy cột “SL tồn thực tế (Sơ cấp)” làm số đối chiếu.')+`
+    <div class="g2"><div class="f"><label>Đợt kiểm</label><select id="kth_d">${L.map(r=>`<option value="${r.d}" ${r.d===d?'selected':''}>${fmtVN(r.d)} · ${esc(r.kind||'')}${r.his?' · đã có HIS (sẽ thay)':''}</option>`).join('')}</select></div>
+      <div class="f"><label>File tồn kho (.xlsx, .csv)</label><input type="file" id="kth_f" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" onchange="ktHisFile(this)"></div></div>
+    <details class="kt-paste"><summary>Hoặc chép bảng trong Excel rồi dán vào đây</summary><textarea id="kth_t" placeholder="Chép cả dòng tiêu đề (Mã hàng hóa … SL tồn thực tế (Sơ cấp) …) rồi dán" oninput="ktHisText(this.value)"></textarea></details>
+    <div id="kth_p" class="kt-hp msub">Chưa chọn file.</div>
+    <div class="kt-mb"><span class="spacer"></span><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary" id="kth_ok" onclick="ktHisSave()" disabled>Lưu số HIS</button></div>`;
+  openEl('modalKt')}
+function ktHisShow(res,name){KT_HISP=res.rows&&res.rows.length?{rows:res.rows,file:name}:null;const el=$('kth_p');if(!el)return;$('kth_ok').disabled=!KT_HISP;
+  if(!KT_HISP){el.innerHTML=`<b class="kt-wl">${esc(res.err||'Không đọc được dòng số liệu nào.')}</b>`;return}
+  const m=ktHisMatch(res.rows),tot=res.rows.reduce((a,r)=>a+r[3],0);
+  el.innerHTML=`<b>${esc(name||'Bảng đã dán')}</b>: ${res.rows.length} dòng (cột “${esc(res.head)}”)${res.bad?`, bỏ qua ${res.bad} dòng không có số`:''}.<br>Khớp danh mục: <b>${m.match}</b> mục · chưa có trong danh mục: <b>${m.nx}</b> dòng${m.nx?' (thêm được ở tab Đối chiếu sau khi lưu)':''} · tổng SL ${ktN(ktR(tot))}.`}
+async function ktHisFile(inp){const f=inp.files&&inp.files[0];if(!f)return;$('kth_p').textContent='Đang đọc '+f.name+'…';
+  try{const buf=await f.arrayBuffer();let rows;
+    if(/\.(csv|txt)$/i.test(f.name))rows=ktCsvRows(new TextDecoder().decode(buf));
+    else if(/\.xls$/i.test(f.name))throw new Error('File .xls (Excel cũ) chưa đọc được. Trong Excel chọn Lưu thành .xlsx, hoặc chép bảng và dán vào ô bên dưới.');
+    else rows=await ktXlsxRows(buf);
+    ktHisShow(ktHisParse(rows),f.name)}catch(e){ktHisShow({err:errMsg(e)},f.name)}}
+function ktHisText(t){if(!t.trim()){ktHisShow({err:'Chưa có dữ liệu.'});return}ktHisShow(ktHisParse(t.replace(/\r/g,'').split('\n').map(l=>l.split('\t'))),'Bảng đã dán')}
+async function ktHisSave(){if(!KT_HISP)return;const d=$('kth_d').value,P=KT_HISP;const back=closeKeep();
+  try{const r=await busy(()=>call('waKtSaveHis',{date:d,file:P.file,rows:P.rows},getToken()));showToast(r.message);KT_DATE=d;KT_SEG='cmp';KT_HISP=null;await ktLoad(true)}catch(e){reopenErr(back,e)}}
+
+/* ----- PHIẾU CỦA PHÒNG TRONG ĐỢT (xem / in / xóa) – thay cho tab Phiếu đã kiểm ----- */
+function ktCanDel(p){return !!p&&(ktMgr()||(String(p.email||'').toLowerCase()===String(KT.me.email||'').toLowerCase()&&String(p.at||'').slice(0,10)===KT.today))}
+function ktViewRows(p,rd){const byId={};KT.items.forEach(x=>byId[x.i]=x);
+  return (p.L||[]).map(x=>({x,it:byId[x[0]]||{i:x[0],n:x[0],u:'',t:'',c:''}})).sort((a,b)=>ktSort({t:a.it.t,n:a.it.n},{t:b.it.t,n:b.it.n}))}
+function ktViewTable(p,rd){const lt=id=>ktLt(id,rd);
+  return `<table class="kt-t kt-vt"><thead><tr><th>Tên</th><th>ĐVT</th><th>Cơ số</th><th>Lần trước</th><th>Tồn đếm</th><th>So cơ số</th><th>Ghi chú</th></tr></thead><tbody>
+    ${ktViewRows(p,rd).map(({x,it})=>{const ok=v=>v!==''&&v!=null,dc=ok(x[2])&&ok(x[1])?ktR(x[2]-x[1]):'';
+      return `<tr class="${dc?'lcs':''}"><td>${esc(it.n)}</td><td>${esc(it.u)}</td><td>${ktN(x[1])}</td><td>${ktN(lt(x[0]))}</td><td><b>${ktN(x[2])}</b></td><td>${dc!==''&&dc!==0?'<small>'+ktSg(dc)+'</small>':''}</td><td>${esc(x[3]||'')}</td></tr>`}).join('')}</tbody></table>`}
+function ktViewHtml(room,rd){const p=rd.R&&rd.R[KT_ROOM];
+  const pd=Object.keys(KT.me&&KT.me.pc||{}).filter(d=>ktPcOf(d).includes(KT_ROOM)).map(ktDd);
+  const head=rd.open?`<div class="kt-editing kt-ro">🔒 Đợt ${ktDd(KT_DATE)} bạn chỉ xem ${esc(room.name)}.${pd.length?` Bạn có lịch phân công ở phòng này ngày ${pd.join(', ')}, nên chỉ kiểm được trong đợt của ngày đó.`:''}</div>`
+    :`<div class="kt-editing kt-ro">🔒 Đợt ${ktDd(KT_DATE)} thuộc tuần đã qua, chỉ xem, không sửa.${ktMgr()?' Số tổng toàn khoa và HIS của đợt này ở tab <b>Đối chiếu HIS</b>.':''}</div>`;
+  if(!p)return head+`<div class="card empty">${esc(room.name)} không có phiếu trong đợt ${ktDd(KT_DATE)}.</div>`;
+  return head+`<div class="card kt-vw"><div class="kt-vh"><div><b>${esc(room.name)} · đợt ${fmtVN(KT_DATE)}</b><div class="msub">Người kiểm: ${esc(p.by)} · lưu ${esc(p.h)} · ${p.n} mục${p.lc?` · ${p.lc} khác cơ số`:''}${p.note?' · Ghi chú: '+esc(p.note):''}</div></div>
+    <button class="btn ghost" onclick="ktPrintRoom()">${ic('print')}In phiếu</button></div><div class="kt-tw" data-noptr>${ktViewTable(p,rd)}</div></div>`}
+function ktPrintRoom(){const rd=KT_RD[KT_DATE],p=rd&&rd!=='…'&&rd.R&&rd.R[KT_ROOM];if(!p)return showToast('Phòng chưa có phiếu trong đợt này');
+  $('printArea').innerHTML=`<h2>PHIẾU KIỂM THUỐC – VẬT TƯ · ${esc(ktRName(KT_ROOM))} · ĐỢT ${fmtVN(KT_DATE)}</h2><div style="font-size:10px;margin-bottom:6px">Người kiểm: ${esc(p.by)} · lưu ${esc(p.h)}${p.note?' · Ghi chú: '+esc(p.note):''}</div>${ktViewTable(p,rd)}`;
+  setTimeout(()=>window.print(),80)}
+async function ktDel(id){if(!await ask('Xóa phiếu kiểm này?',{msg:'Phiếu đã xóa không lấy lại được. Phòng sẽ hiện "Chưa kiểm" trong đợt này.'}))return;
+  try{const r=await busy(()=>call('waKtDelCheck',id,getToken()));delete KT_DRAFT[ktDKey()];ktDraftSave();KT_NOTEK='';showToast(r.message);await ktLoad(true)}catch(e){showToast(errMsg(e))}}
+
+/* ----- QUẢN LÝ (điều dưỡng trưởng) ----- */
+function ktRenderMgr(){
+  if(!ktMgr()){KT_SEG='check';return ktRender()}
+  let h=`<div class="segmented kt-ms">${[['dot','Đợt kiểm'],['asg','Người kiểm'],['room','Phòng'],['item','Danh mục']].map(([k,l])=>`<button class="seg ${KT_MSEG===k?'active':''}" onclick="KT_MSEG='${k}';ktRenderMgr()">${l}</button>`).join('')}</div>`;
+  const tip='Bấm vào ô để sửa như Excel: mũi tên, Enter, Tab để chuyển ô; dán được cả khối ô từ Excel. Ô vàng là ô đã sửa, bấm <b>Lưu thay đổi</b> để ghi.';
+  if(KT_MSEG==='dot'){
+    const R=KT.rounds||[],nx=ktNextWeekly();
+    h+=`<div class="card kt-dw"><div class="f"><label>Ngày kiểm hằng tuần</label><select id="ktd_dow" onchange="ktDowSave(this.value)"><option value="-1" ${KT.dow<0?'selected':''}>Chưa đặt (mỗi ngày là 1 đợt)</option>${KT_DOW.map((l,i)=>`<option value="${i}" ${KT.dow===i?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="msub" style="margin:0">${KT.dow<0?'Đặt 1 ngày cố định để cả khoa cùng kiểm vào ngày đó mỗi tuần.':`Cả khoa kiểm vào <b>${KT_DOW[KT.dow].toLowerCase()}</b> hằng tuần${nx===KT.today?', hôm nay là ngày kiểm':nx?', đợt tới '+fmtVN(nx):''}. Người kiểm chỉ ghi phiếu cho đợt mới nhất đã tới; quản lý sửa được mọi đợt.`}</div></div>
+    <div class="kt-bar"><div class="msub" style="margin:0;flex:1">Người kiểm tự bấm <b>Kiểm thêm</b> ở màn hình Kiểm phòng để kiểm hôm nay. Ở đây tạo đợt cho ngày khác trong tuần này hoặc kèm ghi chú (VD: bàn giao). Đợt của tuần đã qua chỉ xem, không sửa.</div>
+      <label class="kt-date">Ngày<input type="date" id="ktd_d" value="${KT.today}" min="${KT.lock||''}" max="${KT.today}"></label><input class="inp" id="ktd_n" placeholder="Ghi chú đợt" style="max-width:200px">
+      <button class="btn primary" onclick="ktDotAdd()">${ic('plus')}Thêm đợt</button></div>
+    ${R.length?`<div class="card kt-tw" data-noptr><table class="kt-t"><thead><tr><th>Đợt</th><th>Loại</th><th>Phòng đã kiểm</th><th>Số HIS</th><th></th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${fmtVN(r.d)}</b></td><td>${esc(r.kind)}${r.note?'<small> · '+esc(r.note)+'</small>':''}</td>
+      <td>${(r.rooms||[]).length}/${KT.rooms.filter(x=>x.active).length}</td><td>${r.his?'✓ '+esc(r.his.file||'')+` <small>(${r.his.n} dòng)</small>`:'<small>chưa có</small>'}</td>
+      <td class="kt-ac"><button class="mini" onclick="ktHisOpen('${r.d}')">${r.his?'Tải lại HIS':'Tải HIS'}</button><button class="mini" onclick="KT_DATE='${r.d}';KT_SEG='cmp';ktRender()">Đối chiếu</button>${r.his||r.kind==='Kiểm thêm'?`<button class="mini kt-del" onclick="ktDotDel('${r.d}',${r.his?1:0})">${r.kind==='Kiểm thêm'?'Xóa đợt':'Xóa số HIS'}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty">Chưa có đợt kiểm nào.</div>'}`}
+  else if(KT_MSEG==='asg'){
+    const A=KT.asg||[],S=ktGS('ag'),keys=A.map(ktAgKey).concat(S.n);
+    h+=`<div class="kt-bar"><div class="msub" style="margin:0;flex:1">Điều dưỡng trưởng (theo chức vụ trong danh bạ) và quản trị luôn có toàn quyền. Người được giao chỉ thấy phòng có dấu ✓; cột <b>Quản lý</b> ✓ thì làm được mọi việc như điều dưỡng trưởng.</div>
+      <button class="btn primary" onclick="ktGAdd('ag')">${ic('plus')}Thêm người</button></div>
+      <datalist id="dl_ktStaffG">${(KT.staff||[]).map(s=>`<option value="${esc(s.name)}" label="${esc([s.role||s.group,s.email].filter(Boolean).join(' · '))}">`).join('')}</datalist>
+      <div class="msub">${tip} Bấm ô phòng để bật / tắt ✓.</div>
+      ${keys.length?ktGTable('ag',keys):'<div class="card empty">Chưa giao ai kiểm. Bấm “Thêm người” để thêm một dòng.</div>'}`}
+  else if(KT_MSEG==='room'){
+    const S=ktGS('rg'),keys=KT.rooms.map(r=>r.code).concat(S.n);
+    h+=`<div class="kt-bar"><div class="msub" style="margin:0;flex:1">Phòng bỏ ✓ ở cột Đang dùng sẽ ẩn với người kiểm, dữ liệu cũ vẫn giữ. Mã phòng không đổi được sau khi tạo.</div><button class="btn primary" onclick="ktGAdd('rg')">${ic('plus')}Thêm phòng</button></div>
+      <div class="msub">${tip}</div>${ktGTable('rg',keys)}`}
+  else{
+    const q=stripVN(KT_IQ).toLowerCase().trim(),all=(KT.items||[]).slice().sort(ktSort),S=ktGS('ig');
+    const L=all.filter(it=>(!KT_ITYPE||it.t===KT_ITYPE)&&(!KT_IROOM||(KT_IROOM==='-'?!Object.keys(it.r).length:KT_IROOM in it.r))&&(!q||stripVN(it.n+' '+it.c).toLowerCase().includes(q)));
+    const keys=L.map(it=>'i:'+it.i).concat(S.n);
+    h+=`<div class="kt-bar"><div class="search-box"><span class="ic-s">${ic('search')}</span><input class="search" id="ktIQ" placeholder="Tìm trong danh mục…" value="${esc(KT_IQ)}" oninput="KT_IQ=this.value;clearTimeout(window.__ktq);window.__ktq=setTimeout(()=>{ktRenderMgr();const s=$('ktIQ');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}},250)"></div>
+      <div class="segmented">${[['','Tất cả'],['Thuốc','Thuốc'],['Vật tư','Vật tư']].map(([k,l])=>`<button class="seg ${KT_ITYPE===k?'active':''}" onclick="KT_ITYPE='${k}';ktRenderMgr()">${l}</button>`).join('')}</div>
+      <select class="mini" onchange="KT_IROOM=this.value;ktRenderMgr()"><option value="">Mọi phòng</option>${KT.rooms.map(r=>`<option value="${r.code}" ${KT_IROOM===r.code?'selected':''}>${esc(r.name)}</option>`).join('')}<option value="-" ${KT_IROOM==='-'?'selected':''}>Chưa gắn phòng</option></select>
+      <span class="spacer"></span><button class="btn ghost" onclick="ktImportOpen()">Nhập nhanh từ Excel</button><button class="btn primary" onclick="ktGAdd('ig')">${ic('plus')}Thêm dòng</button></div>
+      <datalist id="dl_ktType"><option value="Thuốc"><option value="Vật tư"></datalist>
+      <div class="msub">${L.length}/${all.length} mục · ${tip} Ô phòng: số = cơ số, <b>x</b> = có giữ chưa đặt cơ số, để trống = phòng không giữ.</div>
+      ${keys.length?ktGTable('ig',keys):'<div class="card empty">Chưa có mục nào. Bấm “Nhập nhanh từ Excel” để dán danh sách thuốc, vật tư, hoặc “Thêm dòng”.</div>'}`}
+  if(KT_MSEG!=='dot')h+=`<div class="kt-gbar hidden" id="ktGBar"></div>`;
+  $('ktBody').innerHTML=h;if(KT_MSEG!=='dot')ktGBar(ktGCur())}
+async function ktDowSave(v){v=+v;if(!await ask(v<0?'Bỏ ngày kiểm hằng tuần?':`Đặt ngày kiểm hằng tuần là ${KT_DOW[v].toLowerCase()}?`,{danger:false,msg:'Phiếu đã lưu không thay đổi.'})){ktRenderMgr();return}
+  try{const r=await busy(()=>call('waKtSaveRound',{dow:v},getToken()));showToast(r.message);await ktLoad(true)}catch(e){showToast(errMsg(e));ktRenderMgr()}}
+async function ktDotAdd(){const d=$('ktd_d').value,n=$('ktd_n').value.trim();if(!d)return showToast('Chọn ngày');if(d>KT.today)return showToast('Không tạo đợt cho ngày chưa tới');if(ktRoLock(d))return showToast('Ngày thuộc tuần đã qua, chỉ xem, không mở đợt kiểm được');
+  try{const r=await busy(()=>call('waKtSaveRound',{date:d,kind:'Kiểm thêm',note:n},getToken()));showToast(r.message);KT_DATE=d;await ktLoad(true)}catch(e){showToast(errMsg(e))}}
+async function ktDotDel(d,his){const r0=ktRoundOf(d)||{};if(!await ask(r0.kind==='Kiểm thêm'?`Xóa đợt kiểm thêm ${fmtVN(d)}?`:`Xóa số HIS đã tải cho đợt ${fmtVN(d)}?`,{msg:(his?'Số HIS của đợt này sẽ bị xóa. ':'')+'Phiếu kiểm của các phòng vẫn giữ.'}))return;
+  try{const r=await busy(()=>call('waKtSaveRound',{date:d,del:true},getToken()));showToast(r.message);KT_RD={};await ktLoad(true)}catch(e){showToast(errMsg(e))}}
+function ktRoomGrid(sel,withCs){/* sel: {mã: cơ số|''} hoặc mảng mã */
+  return `<div class="kt-rg">${KT.rooms.map(r=>{const on=Array.isArray(sel)?sel.includes(r.code)||sel.includes('*'):r.code in sel;const cs=!Array.isArray(sel)&&on?ktN(sel[r.code]):'';
+    return `<label class="kt-rc ${on?'on':''}"><input type="checkbox" data-room="${r.code}" ${on?'checked':''} onchange="this.parentElement.classList.toggle('on',this.checked)"><span>${esc(r.name)}${r.active?'':' (ngừng)'}</span>${withCs?`<input class="kt-cs" data-cs="${r.code}" inputmode="decimal" placeholder="cơ số" value="${esc(cs)}" oninput="if(this.value.trim()){const c=this.parentElement.querySelector('[data-room]');c.checked=true;this.parentElement.classList.add('on')}">`:''}</label>`}).join('')}</div>`}
+function ktMHead(t,sub){return `<div class="qk-h"><div><h3>${t}</h3>${sub?`<div class="msub">${sub}</div>`:''}</div><button class="xbtn" onclick="closeAll()">&times;</button></div>`}
+/* Giao kiểm */
+function ktAsgOpen(i){const a=i>-1?KT.asg[i]:null;KT_CUR={asg:a};
+  $('ktMBody').innerHTML=ktMHead(a?'Sửa phân công kiểm':'Giao kiểm thuốc, vật tư','Chọn người trong danh bạ khoa và các phòng người đó được kiểm.')+`
+    <datalist id="dl_ktStaff">${(KT.staff||[]).map(s=>`<option value="${esc(s.name)}" label="${esc([s.role||s.group,s.email].filter(Boolean).join(' · '))}">`).join('')}</datalist>
+    <div class="f"><label>Họ tên *</label><input id="kta_name" list="dl_ktStaff" value="${esc(a?a.name:'')}" oninput="ktAsgPick()" placeholder="Gõ để tìm trong danh bạ"></div>
+    <div class="f"><label>Email đăng nhập</label><input id="kta_email" type="email" value="${esc(a?a.email:'')}" placeholder="Tự điền theo danh bạ"></div>
+    <div class="f"><label>Vai trò</label><select id="kta_role"><option ${!a||a.role==='Kiểm'?'selected':''}>Kiểm</option><option ${a&&a.role==='Quản lý'?'selected':''}>Quản lý</option></select></div>
+    <div class="f"><label>Phòng được kiểm *</label><label class="kt-all"><input type="checkbox" id="kta_all" ${a&&a.rooms[0]==='*'?'checked':''}> Tất cả phòng</label>${ktRoomGrid(a?a.rooms:[],false)}</div>
+    <div class="f"><label>Ghi chú</label><input id="kta_note" value="${esc(a?a.note:'')}"></div>
+    <div class="kt-mb">${a?`<button class="btn ghost kt-del" onclick="ktAsgDel()">Bỏ phân công</button>`:''}<span class="spacer"></span><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary" onclick="ktAsgSave()">Lưu</button></div>`;
+  openEl('modalKt')}
+function ktAsgPick(){const n=$('kta_name').value.trim().toLowerCase(),s=(KT.staff||[]).find(x=>x.name.toLowerCase()===n);if(s&&s.email)$('kta_email').value=s.email}
+async function ktAsgSave(){const a=KT_CUR&&KT_CUR.asg;
+  const rooms=$('kta_all').checked?['*']:[...$('ktMBody').querySelectorAll('[data-room]:checked')].map(x=>x.dataset.room);
+  const it={name:$('kta_name').value.trim(),email:$('kta_email').value.trim(),role:$('kta_role').value,rooms,note:$('kta_note').value.trim(),isNew:!a,oldEmail:a?a.email:'',oldName:a?a.name:''};
+  if(!it.name&&!it.email)return showToast('Chọn người được giao');if(!rooms.length&&it.role!=='Quản lý')return showToast('Chọn ít nhất 1 phòng');
+  if(!it.email&&!await ask('Chưa có email – chỉ khớp theo đúng họ tên trong danh bạ. Vẫn lưu?',{danger:false}))return;
+  const back=closeKeep();try{const r=await call('waKtSaveAsg',it,getToken());showToast(r.message);await ktLoad(true)}catch(e){reopenErr(back,e)}}
+async function ktAsgDel(){const a=KT_CUR&&KT_CUR.asg;if(!a)return;if(!await ask('Bỏ phân công kiểm của '+(a.name||a.email)+'?'))return;
+  const back=closeKeep();try{const r=await call('waKtDelAsg',a.email,a.name,getToken());showToast(r.message);await ktLoad(true)}catch(e){reopenErr(back,e)}}
+/* Phòng */
+function ktRoomOpen(code){const r=code?ktRoom(code):null;KT_CUR={room:r};
+  $('ktMBody').innerHTML=ktMHead(r?'Sửa phòng '+esc(r.name):'Thêm phòng / nơi kiểm',r?'Mã phòng không đổi được (dùng để nối dữ liệu).':'VD: PM7, Tủ cấp cứu, Kho vật tư…')+`
+    <div class="g2"><div class="f"><label>Tên phòng *</label><input id="ktr_name" value="${esc(r?r.name:'')}"></div><div class="f"><label>Mã phòng${r?'':' (để trống = tự tạo)'}</label><input id="ktr_code" value="${esc(r?r.code:'')}" ${r?'disabled':''} maxlength="10" placeholder="VD: PM7"></div></div>
+    <div class="g2"><div class="f"><label>Thứ tự</label><input id="ktr_order" inputmode="numeric" value="${r?r.order:KT.rooms.length+1}"></div><div class="f"><label>Trạng thái</label><select id="ktr_act"><option value="1" ${!r||r.active?'selected':''}>Đang dùng</option><option value="0" ${r&&!r.active?'selected':''}>Tạm ngừng</option></select></div></div>
+    <div class="f"><label>Ghi chú</label><input id="ktr_note" value="${esc(r?r.note:'')}"></div>
+    <div class="kt-mb"><span class="spacer"></span><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary" onclick="ktRoomSave()">Lưu</button></div>`;
+  openEl('modalKt')}
+async function ktRoomSave(){const r=KT_CUR&&KT_CUR.room;const it={isNew:!r,code:r?r.code:$('ktr_code').value.trim(),name:$('ktr_name').value.trim(),order:+$('ktr_order').value||0,active:$('ktr_act').value==='1',note:$('ktr_note').value.trim()};
+  if(!it.name)return showToast('Nhập tên phòng');const back=closeKeep();
+  try{const x=await call('waKtSaveRoom',it,getToken());showToast(x.message);await ktLoad(true)}catch(e){reopenErr(back,e)}}
+/* Danh mục */
+function ktItemOpen(id){const it=id?KT.items.find(x=>x.i===id):null;KT_CUR={item:it};
+  $('ktMBody').innerHTML=ktMHead(it?'Sửa: '+esc(it.n):'Thêm thuốc / vật tư','Đánh dấu phòng có giữ mục này; điền cơ số nếu phòng có cơ số cố định.')+`
+    <div class="g2"><div class="f"><label>Loại</label><select id="kti_type"><option ${!it||it.t==='Thuốc'?'selected':''}>Thuốc</option><option ${it&&it.t==='Vật tư'?'selected':''}>Vật tư</option></select></div><div class="f"><label>Mã hàng hóa</label><input id="kti_code" value="${esc(it?it.c:'')}"></div></div>
+    <div class="f"><label>Tên *</label><input id="kti_name" value="${esc(it?it.n:'')}" placeholder="VD: Atropin sulfat 0,25mg/1ml"></div>
+    <div class="g2"><div class="f"><label>ĐVT</label><input id="kti_unit" value="${esc(it?it.u:'')}" placeholder="Ống, Lọ, Bộ…"></div><div class="f"><label>Trạng thái</label><select id="kti_act"><option value="1" ${!it||it.a?'selected':''}>Đang dùng</option><option value="0" ${it&&!it.a?'selected':''}>Ngừng dùng</option></select></div></div>
+    <div class="f"><label>Phòng giữ mục này · cơ số</label>${ktRoomGrid(it?it.r:{},true)}</div>
+    <div class="f"><label>Ghi chú</label><input id="kti_note" value="${esc(it?it.g:'')}"></div>
+    <div class="kt-mb"><span class="spacer"></span><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary" onclick="ktItemSave()">Lưu</button></div>`;
+  openEl('modalKt')}
+async function ktItemSave(){const it=KT_CUR&&KT_CUR.item,r={};let bad='';
+  $('ktMBody').querySelectorAll('[data-room]').forEach(c=>{const code=c.dataset.room,cs=$('ktMBody').querySelector(`[data-cs="${code}"]`).value.trim();
+    if(!c.checked){r[code]=null;return}const n=ktNum(cs);if(n===null||(n!==''&&n<0))bad=ktRName(code);r[code]=n});
+  if(bad)return showToast('Cơ số chưa đúng ở '+bad);
+  const x={id:it?it.i:'',type:$('kti_type').value,code:$('kti_code').value.trim(),name:$('kti_name').value.trim(),unit:$('kti_unit').value.trim(),active:$('kti_act').value==='1',note:$('kti_note').value.trim(),r};
+  if(!x.name)return showToast('Nhập tên thuốc / vật tư');const back=closeKeep();
+  try{const y=await call('waKtSaveItem',x,getToken());showToast(y.message);await ktLoad(true)}catch(e){reopenErr(back,e)}}
+function ktImportOpen(){KT_CUR={imp:1};
+  $('ktMBody').innerHTML=ktMHead('Nhập nhanh danh mục từ Excel','Chọn các ô trong Excel (kèm dòng tiêu đề) → Sao chép → dán vào ô dưới.')+`
+    <div class="msub">Cột nhận được: <b>Loại</b>, <b>Mã hàng hóa</b>, <b>Tên</b> (hoặc Tên thuốc), <b>ĐVT</b>, <b>Ghi chú</b> và các cột mang tên phòng (${KT.rooms.map(r=>esc(r.name)).join(', ')}): ô có số = cơ số, “x” = có giữ, trống = không đổi. Không có dòng tiêu đề thì hiểu là Mã hàng hóa | Tên | ĐVT. Mục đã có (trùng mã, hoặc trùng tên + ĐVT) sẽ được cập nhật, không nhân đôi.</div>
+    <div class="g2"><div class="f"><label>Loại mặc định</label><select id="ktm_type"><option>Thuốc</option><option>Vật tư</option></select></div><div></div></div>
+    <div class="f"><label>Gắn thêm vào phòng (cho mọi dòng)</label>${ktRoomGrid([],false)}</div>
+    <div class="f"><textarea id="ktm_txt" style="height:180px;font-family:ui-monospace,monospace;font-size:12px" placeholder="Mã hàng hóa&#9;Tên thuốc&#9;ĐVT&#9;PM1&#9;HSTC&#10;ATR26049&#9;Atropin sulfat&#9;Ống&#9;x&#9;20"></textarea></div>
+    <div class="kt-mb"><span class="spacer"></span><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary" onclick="ktImport()">Nhập</button></div>`;
+  openEl('modalKt')}
+async function ktImport(){const txt=$('ktm_txt').value;if(!txt.trim())return showToast('Chưa dán dữ liệu');
+  const rooms=[...$('ktMBody').querySelectorAll('[data-room]:checked')].map(x=>x.dataset.room);const back=closeKeep();
+  try{const r=await call('waKtImport',txt,$('ktm_type').value,rooms,getToken());showToast(r.message);KT_MSEG='item';await ktLoad(true)}catch(e){reopenErr(back,e)}}
+
+/* ----- BẢNG SỬA NHƯ EXCEL -----
+ * Khung .kt-xl, mỗi dòng [data-xr], mỗi ô nhập .xc (ô ✓ bật/tắt: .xc.xk).
+ * Bấm ô: chọn sẵn cả ô, gõ là thay. Mũi tên / Enter / Tab chuyển ô; F2 hoặc bấm lần nữa để sửa giữa chữ; Esc trả lại số cũ.
+ * Dán khối ô từ Excel (Tab giữa cột, xuống dòng giữa hàng) → điền từ ô đang chọn sang phải và xuống dưới. */
+const KT_XK=/^(x|v|co|yes|true|1|✓|✔)$/i;
+function ktXlRows(box){return [...box.querySelectorAll('[data-xr]')].filter(r=>r.querySelector('.xc'))}
+function ktXlCells(r){return [...r.querySelectorAll('.xc')]}
+function ktXlPos(inp){const box=inp.closest('.kt-xl'),row=inp.closest('[data-xr]');if(!box||!row)return null;const rows=ktXlRows(box);return {box,rows,ri:rows.indexOf(row),ci:ktXlCells(row).indexOf(inp)}}
+function ktXlGo(inp,dr,dc,wrap){const p=ktXlPos(inp);if(!p||p.ri<0)return false;let ri=p.ri+dr,ci=p.ci+dc;
+  if(dc){const n=ktXlCells(p.rows[p.ri]).length;if(ci<0||ci>=n){if(!wrap)return false;ri+=ci<0?-1:1;if(ri<0||ri>=p.rows.length)return false;ci=ci<0?ktXlCells(p.rows[ri]).length-1:0}}
+  if(ri<0||ri>=p.rows.length)return false;const cs=ktXlCells(p.rows[ri]),t=cs[Math.min(ci,cs.length-1)];if(!t)return false;t.focus();return true}
+function ktXlSet(inp,v){v=v==null?'':String(v);
+  if(inp.classList.contains('xk'))v=KT_XK.test(stripVN(v.trim()))?'✓':'';else if(inp.readOnly)return false;
+  if(inp.value===v)return false;inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));return true}
+function ktXlPaste(t,lines){let p=ktXlPos(t);if(!p||p.ri<0)return 0;
+  const need=p.ri+lines.length-p.rows.length;if(need>0&&p.box.dataset.g){ktGGrow(p.box.dataset.g,need);p=ktXlPos(t)}
+  let n=0,out=0;lines.forEach((cells,i)=>{const row=p.rows[p.ri+i];if(!row){out+=cells.length;return}const cs=ktXlCells(row);
+    cells.forEach((v,j)=>{const c=cs[p.ci+j];if(!c){out++;return}if(ktXlSet(c,v.trim()))n++})});
+  showToast(`Đã dán ${lines.length} dòng × ${Math.max(...lines.map(l=>l.length))} cột`+(out?` (${out} ô ngoài bảng bị bỏ qua)`:''));return n}
+document.addEventListener('focusin',e=>{const t=e.target;if(!t.classList||!t.classList.contains('xc')||!t.closest('.kt-xl'))return;
+  t.dataset.ov=t.value;t.dataset.fr='1';if(!t.classList.contains('xk'))setTimeout(()=>{if(document.activeElement===t)try{t.select()}catch(x){}},0);
+  try{t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}});
+document.addEventListener('mousedown',e=>{const t=e.target;if(t.classList&&t.classList.contains('xc')&&document.activeElement===t)t.dataset.fr='0'});
+document.addEventListener('dblclick',e=>{const t=e.target;if(t.classList&&t.classList.contains('xc'))t.dataset.fr='0'});
+document.addEventListener('click',e=>{const t=e.target;if(t.classList&&t.classList.contains('xk')&&t.closest('.kt-xl'))ktXlSet(t,t.value?'':'✓')});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.classList||!t.classList.contains('xc')||!t.closest('.kt-xl'))return;
+  if(e.isComposing||e.key==='Process'||e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key,xk=t.classList.contains('xk'),fr=t.dataset.fr!=='0',L=t.value.length,s=t.selectionStart,en=t.selectionEnd;let mv=null,wrap=false;
+  if(k==='ArrowUp'||k==='ArrowDown'){if(!fr&&t.getAttribute('list'))return;mv=[k==='ArrowUp'?-1:1,0]}
+  else if(k==='Enter')mv=[e.shiftKey?-1:1,0];
+  else if(k==='Tab'){mv=[0,e.shiftKey?-1:1];wrap=true}
+  else if(k==='ArrowLeft'&&(xk||fr||(s===0&&en===0)))mv=[0,-1];
+  else if(k==='ArrowRight'&&(xk||fr||(s===L&&en===L)))mv=[0,1];
+  else if(k==='F2'){e.preventDefault();t.dataset.fr='0';try{t.setSelectionRange(L,L)}catch(x){}return}
+  else if(k==='Escape'){if(t.dataset.ov!==undefined&&t.value!==t.dataset.ov){e.preventDefault();e.stopImmediatePropagation();ktXlSet(t,t.dataset.ov);t.dataset.fr='1';try{t.select()}catch(x){}}return}
+  else if(xk&&(k===' '||k==='x'||k==='X'||k==='v'||k==='V')){e.preventDefault();ktXlSet(t,k===' '&&t.value?'':'✓');return}
+  else if(xk&&(k==='Delete'||k==='Backspace')){e.preventDefault();ktXlSet(t,'');return}
+  if(!mv)return;
+  if(ktXlGo(t,mv[0],mv[1],wrap))e.preventDefault();else if(k!=='Tab')e.preventDefault()},true);
+document.addEventListener('paste',e=>{const t=e.target;if(!t.classList||!t.classList.contains('xc')||!t.closest('.kt-xl'))return;
+  const cd=e.clipboardData||window.clipboardData;if(!cd)return;let tx=cd.getData('text/plain')||cd.getData('text')||'';tx=tx.replace(/\r/g,'').replace(/\n+$/,'');
+  const multi=/[\t\n]/.test(tx);if(!multi&&t.dataset.fr==='0'&&!t.classList.contains('xk'))return;
+  e.preventDefault();if(!multi){ktXlSet(t,tx.trim());return}ktXlPaste(t,tx.split('\n').map(l=>l.split('\t')))});
+
+/* ----- Bảng quản lý: Người kiểm (ag) · Phòng (rg) · Danh mục (ig) -----
+ * KT_GE[g] = {e:{khóaDòng:{cột:giá trị đã sửa}}, n:[khóa dòng mới], d:{khóa mới: giá trị mặc định}, seq}
+ * Thay đổi giữ trong máy đến khi bấm Lưu thay đổi; lọc / tìm không làm mất. */
+let KT_GE={};
+function ktGS(g){return KT_GE[g]||(KT_GE[g]={e:{},n:[],d:{},seq:0})}
+function ktGCur(){return {asg:'ag',room:'rg',item:'ig'}[KT_MSEG]||'ig'}
+function ktAgKey(a){return a.email?'e:'+a.email:'n:'+a.name}
+function ktGCols(g){const R=KT.rooms;
+  if(g==='ig')return [{k:'n',l:'Tên',nm:1},{k:'t',l:'Loại',w:72,list:'dl_ktType'},{k:'c',l:'Mã hàng hóa',w:104},{k:'u',l:'ĐVT',w:58}]
+    .concat(R.map(r=>({k:'r_'+r.code,l:r.name,w:58,num:1,t:'Cơ số ở '+r.name+': số = cơ số, x = có giữ, trống = không giữ'})),[{k:'a',l:'Dùng',w:48,xk:1,t:'Đang dùng'},{k:'g',l:'Ghi chú',w:170}]);
+  if(g==='ag')return [{k:'n',l:'Họ tên',nm:1,list:'dl_ktStaffG'},{k:'e',l:'Email đăng nhập',w:200},{k:'q',l:'Quản lý',w:62,xk:1,t:'Làm mọi việc như điều dưỡng trưởng'},{k:'all',l:'Tất cả',w:56,xk:1,t:'Tất cả phòng'}]
+    .concat(R.map(r=>({k:'r_'+r.code,l:r.name,w:58,xk:1})),[{k:'g',l:'Ghi chú',w:170}]);
+  return [{k:'o',l:'Thứ tự',w:62,num:1},{k:'n',l:'Tên phòng',nm:1},{k:'c',l:'Mã',w:96,ro:1,t:'Chữ không dấu và số, tối đa 10 ký tự; để trống = tự tạo theo tên'},{k:'a',l:'Đang dùng',w:84,xk:1},{k:'g',l:'Ghi chú',w:240}]}
+function ktGSrc(g,k){if(k[0]==='+')return null;if(g==='ig')return (KT.items||[]).find(x=>'i:'+x.i===k)||null;if(g==='ag')return (KT.asg||[]).find(a=>ktAgKey(a)===k)||null;return ktRoom(k)||null}
+function ktGDef(g){const o={},R=KT.rooms;
+  if(g==='ig'){Object.assign(o,{n:'',t:KT_ITYPE||'Thuốc',c:'',u:'',a:'✓',g:''});R.forEach(r=>o['r_'+r.code]=KT_IROOM===r.code?'x':'')}
+  else if(g==='ag'){Object.assign(o,{n:'',e:'',q:'',all:'',g:''});R.forEach(r=>o['r_'+r.code]='')}
+  else Object.assign(o,{o:String(KT.rooms.length+ktGS('rg').n.length),n:'',c:'',a:'✓',g:''});return o}
+function ktGOrig(g,k){if(k[0]==='+')return ktGS(g).d[k]||ktGDef(g);const x=ktGSrc(g,k),R=KT.rooms,o={};if(!x)return ktGDef(g);
+  if(g==='ig'){Object.assign(o,{n:x.n,t:x.t,c:x.c||'',u:x.u||'',a:x.a?'✓':'',g:x.g||''});R.forEach(r=>o['r_'+r.code]=r.code in x.r?(x.r[r.code]===''?'x':ktN(x.r[r.code])):'');return o}
+  if(g==='ag'){const rs=x.rooms||[];Object.assign(o,{n:x.name||'',e:x.email||'',q:x.role==='Quản lý'?'✓':'',all:rs[0]==='*'?'✓':'',g:x.note||''});R.forEach(r=>o['r_'+r.code]=rs.includes(r.code)?'✓':'');return o}
+  return {o:String(x.order),n:x.name,c:x.code,a:x.active?'✓':'',g:x.note||''}}
+function ktGVal(g,k){return Object.assign({},ktGOrig(g,k),ktGS(g).e[k]||{})}
+function ktGType(v){const s=stripVN(v).toLowerCase().replace(/\s+/g,' ').trim();return !s||/^(t|thuoc)$/.test(s)?'Thuốc':/^(v|vt|vat ?tu)$/.test(s)?'Vật tư':null}
+function ktGOk(g,c,v){v=String(v==null?'':v).trim();
+  if(g==='ig'){if(c==='t')return !!ktGType(v);if(c.startsWith('r_')){if(v===''||/^x$/i.test(v))return true;const n=ktNum(v);return n!==null&&n>=0}}
+  if(g==='ag'&&c==='e')return v===''||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  if(g==='rg'){if(c==='o'){const n=ktNum(v);return n!==null&&(n===''||n>=0)}if(c==='c')return v===''||/^[A-Za-z0-9]{1,10}$/.test(v)}
+  return true}
+function ktGTable(g,keys){const cols=ktGCols(g),nmW=(window.innerWidth||1000)<720?150:220,sum=34+cols.reduce((a,c)=>a+(c.w||nmW),0);
+  return `<div class="card kt-gw"><table class="kt-g kt-xl" data-g="${g}" style="width:max(${sum}px,100%)"><colgroup><col style="width:34px">${cols.map(c=>c.nm?'<col>':`<col style="width:${c.w}px">`).join('')}</colgroup>
+    <thead><tr><th class="kt-gx"></th>${cols.map(c=>`<th class="${c.nm?'nm':''}${c.xk||c.num?' cn':''}" ${c.t?`title="${esc(c.t)}"`:''}>${esc(c.l)}</th>`).join('')}</tr></thead>
+    <tbody>${keys.map(k=>ktGTr(g,k,cols)).join('')}</tbody></table></div>`}
+function ktGTr(g,k,cols){cols=cols||ktGCols(g);const o=ktGOrig(g,k),E=ktGS(g).e[k]||{},nw=k[0]==='+',x=ktGSrc(g,k),off=x&&(g==='ig'?!x.a:g==='rg'?!x.active:false);
+  return `<tr data-xr data-k="${esc(k)}" class="${nw?'nw':''}${off?' off':''}"><td class="kt-gx">${nw?'<button class="kt-gm" title="Bỏ dòng mới" onclick="ktGDrop(this)">×</button>':'<button class="kt-gm" title="Mở chi tiết" onclick="ktGOpen(this)">⋯</button>'}</td>${cols.map(c=>{
+    const v=c.k in E?E[c.k]:o[c.k],ro=c.ro&&!nw;
+    return `<td class="${c.nm?'nm':''}${c.xk||c.num?' cn':''}${c.k in E?' ch':''}${ktGOk(g,c.k,v)?'':' bad'}${ro?' ro':''}"><input class="xc${c.xk?' xk':''}" data-c="${c.k}" value="${esc(v==null?'':v)}" aria-label="${esc(c.l)}" enterkeyhint="next" autocomplete="off"${c.xk||ro?' readonly':''}${c.list?` list="${c.list}"`:''}${c.num?' inputmode="decimal"':''}></td>`}).join('')}</tr>`}
+function ktGTb(g){return document.querySelector(`.kt-g[data-g="${g}"]`)}
+function ktGRowEl(g,k){const tb=ktGTb(g);return tb?[...tb.querySelectorAll('tr[data-xr]')].find(r=>r.dataset.k===k):null}
+function ktGNew(g){const S=ktGS(g),k='+'+(++S.seq);S.d[k]=ktGDef(g);S.n.push(k);S.e[k]={};return k}
+function ktGAdd(g){const k=ktGNew(g),tb=ktGTb(g);if(tb)tb.tBodies[0].insertAdjacentHTML('beforeend',ktGTr(g,k));else ktRenderMgr();
+  const tr=ktGRowEl(g,k),f=tr&&tr.querySelector('[data-c="n"]');if(f)f.focus()}
+function ktGGrow(g,n){const tb=ktGTb(g);if(!tb)return;for(let i=0;i<n&&i<500;i++)tb.tBodies[0].insertAdjacentHTML('beforeend',ktGTr(g,ktGNew(g)))}
+function ktGDrop(b){const tr=b.closest('tr'),g=tr.closest('.kt-g').dataset.g,k=tr.dataset.k,S=ktGS(g);S.n=S.n.filter(z=>z!==k);delete S.e[k];delete S.d[k];tr.remove();ktGBar(g)}
+function ktGOpen(b){const tr=b.closest('tr'),g=tr.closest('.kt-g').dataset.g,k=tr.dataset.k;
+  if(g==='ig')ktItemOpen(k.slice(2));else if(g==='ag')ktAsgOpen((KT.asg||[]).findIndex(a=>ktAgKey(a)===k));else ktRoomOpen(k)}
+function ktGIn(t){const tb=t.closest('.kt-g');if(!tb)return;const g=tb.dataset.g,tr=t.closest('tr'),k=tr.dataset.k,c=t.dataset.c,S=ktGS(g),o=ktGOrig(g,k);
+  const E=S.e[k]||(S.e[k]={});if(t.value===String(o[c]==null?'':o[c]))delete E[c];else E[c]=t.value;
+  if(!Object.keys(E).length&&k[0]!=='+')delete S.e[k];
+  t.parentElement.classList.toggle('ch',c in E);t.parentElement.classList.toggle('bad',!ktGOk(g,c,t.value));
+  if(g==='ag'&&c==='n'){const s=(KT.staff||[]).find(x=>x.name.toLowerCase()===t.value.trim().toLowerCase()),em=tr.querySelector('[data-c="e"]');if(s&&s.email&&em&&!em.value.trim())ktXlSet(em,s.email)}
+  ktGBar(g)}
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('xc')&&t.closest('.kt-g'))ktGIn(t)});
+function ktGDirty(g){const S=ktGS(g);return Object.keys(S.e).filter(k=>Object.keys(S.e[k]).length)}
+function ktGBar(g){const el=$('ktGBar');if(!el)return;const n=ktGDirty(g).length,tb=ktGTb(g),bad=tb?tb.querySelectorAll('td.bad').length:0;
+  el.classList.toggle('hidden',!n);el.innerHTML=n?`<span><b>${n}</b> dòng đã sửa${bad?` · <b class="kt-wl">${bad} ô chưa đúng</b>`:''}</span><span class="spacer"></span><button class="btn ghost" onclick="ktGUndo('${g}')">Bỏ thay đổi</button><button class="btn primary" onclick="ktGSave('${g}')">${ic('check')}Lưu thay đổi</button>`:''}
+async function ktGUndo(g){if(!await ask('Bỏ mọi thay đổi chưa lưu trong bảng này?',{msg:'Các ô đã sửa sẽ trở lại như cũ.'}))return;KT_GE[g]=null;ktRenderMgr()}
+function ktGFocus(g,k,c){let tr=ktGRowEl(g,k);if(!tr&&g==='ig'){KT_IQ='';KT_ITYPE='';KT_IROOM='';ktRenderMgr();tr=ktGRowEl(g,k)}
+  const f=tr&&(c&&tr.querySelector(`[data-c="${c}"]`)||tr.querySelector('td.bad .xc')||tr.querySelector('.xc'));if(f)f.focus()}
+async function ktGSave(g){const S=ktGS(g),ks=ktGDirty(g),R=KT.rooms;if(!ks.length)return;
+  const err=(k,m,c)=>{ktGFocus(g,k,c);showToast(m);return false};
+  if(g==='ig'){const list=[];
+    for(const k of ks){const v=ktGVal(g,k),x=ktGSrc(g,k),type=ktGType(v.t),r={};let bad='';const nm=String(v.n).trim();
+      if(!nm)return err(k,'Có dòng chưa có tên thuốc / vật tư','n');
+      if(!type)return err(k,nm+': cột Loại chỉ nhận Thuốc hoặc Vật tư','t');
+      R.forEach(rm=>{const s=String(v['r_'+rm.code]).trim();if(s==='')r[rm.code]=null;else if(/^x$/i.test(s))r[rm.code]='';else{const n=ktNum(s);if(n===null||n===''||n<0)bad=bad||rm.code;else r[rm.code]=n}});
+      if(bad)return err(k,`${nm}: cơ số ở ${ktRName(bad)} chưa đúng`,'r_'+bad);
+      list.push({id:x?x.i:'',type,code:String(v.c).trim(),name:nm,unit:String(v.u).trim(),active:!!v.a,note:String(v.g).trim(),r})}
+    try{const y=await busy(()=>call('waKtSaveItems',list,getToken()));showToast(y.message);KT_GE.ig=null;await ktLoad(true)}catch(e){showToast(errMsg(e))}
+    return true}
+  const rows=[];
+  for(const k of ks){const v=ktGVal(g,k),x=ktGSrc(g,k),nm=String(v.n).trim();
+    if(g==='ag'){const em=String(v.e).trim(),role=v.q?'Quản lý':'Kiểm',rooms=v.all?['*']:R.filter(r=>v['r_'+r.code]).map(r=>r.code);
+      if(!nm&&!em)return err(k,'Có dòng chưa có họ tên','n');
+      if(!ktGOk('ag','e',em))return err(k,(nm||em)+': email chưa đúng','e');
+      if(!rooms.length&&role!=='Quản lý')return err(k,(nm||em)+': chưa chọn phòng nào');
+      rows.push([k,'waKtSaveAsg',{name:nm,email:em,role,rooms,note:String(v.g).trim(),isNew:!x,oldEmail:x?x.email:'',oldName:x?x.name:''}])}
+    else{if(!nm)return err(k,'Có phòng chưa có tên','n');if(!ktGOk('rg','o',v.o))return err(k,nm+': thứ tự phải là số','o');if(!ktGOk('rg','c',v.c))return err(k,nm+': mã phòng chỉ gồm chữ không dấu và số','c');
+      rows.push([k,'waKtSaveRoom',{isNew:!x,code:x?x.code:String(v.c).trim(),name:nm,order:+ktNum(v.o)||0,active:!!v.a,note:String(v.g).trim()}])}}
+  const noMail=g==='ag'?rows.filter(r=>!r[2].email).length:0;
+  if(noMail&&!await ask(`${noMail} người chưa có email – chỉ khớp theo đúng họ tên trong danh bạ. Vẫn lưu?`,{danger:false}))return false;
+  let n=0;try{await busy(async()=>{for(const [k,fn,arg] of rows){await call(fn,arg,getToken());delete S.e[k];S.n=S.n.filter(z=>z!==k);delete S.d[k];n++}});
+    showToast(g==='ag'?`Đã lưu ${n} dòng phân công`:`Đã lưu ${n} phòng`)}
+  catch(e){showToast((n?`Đã lưu ${n} dòng. `:'')+errMsg(e))}
+  await ktLoad(true);return true}
+
+/* ----- Phân công hôm nay của tôi: bấm nút tên ở góc trên → hiện vị trí trong lịch phân công hôm nay (không có lịch thì không hiện gì) ----- */
+let MYPC=null;
+function myPcFill(){const el=$('acctPc');if(!el)return;const L=MYPC&&APP.user&&MYPC.u===APP.user.email&&MYPC.list||[];
+  el.classList.toggle('hidden',!L.length);el.innerHTML=L.length?`<span>📍 Phân công hôm nay</span><b>${L.map(x=>esc(x.z)+(x.r?` <small>· ${esc(x.r)}</small>`:'')).join('<br>')}</b>`:''}
+function myPcShow(){let el=$('acctPc');
+  if(!el){const h=document.querySelector('#modalAcct .acct-h');if(!h)return;el=document.createElement('div');el.id='acctPc';el.className='acct-pc hidden';h.after(el)}
+  myPcFill();if(GUEST||!APP.user||APP.user.needWho)return;
+  if(MYPC&&MYPC.u===APP.user.email&&Date.now()-MYPC.at<3e5)return;
+  const u=APP.user.email;call('waMyPc',getToken()).then(r=>{MYPC={u,at:Date.now(),d:r.d,list:r.list||[]};myPcFill()}).catch(()=>{})}
+(function(){if(typeof openAcct!=='function')return;const _o=openAcct;openAcct=function(){const x=_o.apply(this,arguments);try{myPcShow()}catch(e){}return x}})();
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('#syncInfo .email');if(t&&!GUEST)openAcct()});
 </script>
 </body>
 </html>
