@@ -2698,11 +2698,10 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 </div>
 <div class="modal" id="modalAcct">
   <div class="acct-h"><div class="acct-av" id="acctAv"></div><div><b id="acctName"></b><div class="msub" id="acctEmail" style="margin:0"></div></div><button class="xbtn" onclick="closeAll()">&times;</button></div>
-  <div class="msub" style="margin:0 0 6px;font-weight:700;color:var(--sub)">Quyền của bạn trong app</div>
-  <div class="acct-perm" id="acctPerm"></div>
+  <div class="acct-perm hidden" id="acctPerm"></div>
   <button class="btn primary block hidden" id="btnWho" style="margin-top:12px" onclick="closeAll();whoAsk(true)">👋 Chọn tên của bạn trong danh bạ</button>
   <button class="btn ghost block" style="margin-top:12px" onclick="qrApproveType()">💻 Đăng nhập web bằng mã</button>
-  <div class="msub" id="acctSpeed" style="margin:10px 0 0;font-size:11.5px;text-align:center"></div>
+  <div class="msub hidden" id="acctSpeed"></div>
   <div class="g2" style="margin-top:8px"><button class="btn ghost block hidden" id="btnPermAdmin" onclick="closeAll();openPermAdmin()">🔐 Phân quyền</button><button class="btn ghost block" style="color:var(--red)" onclick="doLogout()">Đăng xuất</button></div>
 </div>
 <div class="drawer" id="drawerPerm">
@@ -3538,7 +3537,6 @@ async function whoSave(){const c=WHO.pick;if(!c)return;const b=$('whoOk');b.disa
   try{const r=await call('waSetWho',c.row,c.name,getToken());closeAll();showToast(r.message||'Đã lưu');DCACHE_CLEAR();FORCE_NEXT=true;DASH_AT=0;loadData()}
   catch(e){showToast(errMsg(e))}finally{b.disabled=false;b.textContent='Lưu'}}
 function openAcct(){if(GUEST)return requireLogin();try{$('acctSpeed').textContent=speedText()}catch(e){}const u=APP.user||{};$('acctAv').textContent=initials(u.name||u.email||'?');$('acctName').textContent=u.name||'';$('acctEmail').textContent=(u.email||'')+(u.isAdmin?' · Quản trị':'');
-  $('acctPerm').classList.toggle('hidden',!APP.user);
   $('acctPerm').innerHTML=!APP.user?'':Object.keys(PERM_LBL).map(k=>{const p=(APP.perms||{})[k]||'Ẩn';return `<div><span>${PERM_LBL[k]}</span><b class="pv ${p==='Sửa'?'e':p==='Xem'?'v':'h'}">${p==='Sửa'?'Được sửa':p==='Xem'?'Chỉ xem':'Ẩn'}</b></div>`}).join('');
   $('btnPermAdmin').classList.toggle('hidden',!(u.isAdmin));$('btnWho').classList.toggle('hidden',!u.needWho);openEl('modalAcct')}
 let PERM=null,PERM_Q='';
@@ -4281,7 +4279,8 @@ async function submitCase(){
   SPT_F.forEach(k=>p[k]=v('f_'+k));
   if(p.ngayMo!==curDate()&&p.row&&!await ask('Dời ca sang ngày '+fmtVN(p.ngayMo)+'?'))return;
   const back=closeKeep();
-  try{const r=await call('waSaveCase',curDate(),p,getToken());showToast(r.message);loadData(true)}catch(e){reopenErr(back,e)}
+  /* form đóng ngay; trong lúc máy chủ lưu: thanh "đang tải…" dưới chữ DASCAP chạy (busy) → lưu xong hiện thông báo + danh sách cập nhật */
+  try{const r=await busy(()=>call('waSaveCase',curDate(),p,getToken()));showToast(r.message);SHOW_LOAD=true;loadData(true)}catch(e){reopenErr(back,e)}
 }
 
 /* ██████████████████████████████████████████████████████████████████████████████
@@ -5501,7 +5500,7 @@ function renderHome(){
   const bdCard=bToday.length?`<div class="bdc on"><div class="bdi">🎂</div><div class="bdt"><small>Chúc mừng sinh nhật</small><b>${bToday.map(b=>esc(b.name)).join(', ')}</b><span>Chúc ${bToday.length>1?'các anh chị':'anh/chị'} một tuổi mới thật nhiều sức khỏe và niềm vui! 🎉</span></div></div>`
     :'';
   $('homeBody').innerHTML=`${banners}
-    ${GUEST?'':`<div class="hd"><div><div class="hd-k"><span class="k-bv">Bệnh viện ĐH Y Dược (ĐHQGHN) · cơ sở Linh Đàm</span><span class="k-full">Khoa Gây mê hồi sức tích cực ngoại khoa &amp; Quản lí đau</span><span class="k-short">Khoa GMHSTC Ngoại khoa &amp; Quản lí đau</span></div><div class="hd-g">${BOOT_CHECK&&!APP.user?'<span class="hd-chk"><i class="uspin"></i>Đang vào DASCAP…</span>':APP.user?greet()+', '+esc(APP.user.name||APP.user.email)+` <button class="hd-perm" onclick="openAcct()">Quyền của bạn ›</button>`:GUEST?greet()+`<br><button class="hd-login" onclick="requireLogin()">🔒 Đăng nhập để xem các mục khác</button><br><div class="hm-qr"><div class="qrw" data-qr="1"></div></div>`:'&nbsp;'}</div></div>
+    ${GUEST?'':`<div class="hd"><div><div class="hd-k"><span class="k-bv">Bệnh viện ĐH Y Dược (ĐHQGHN) · cơ sở Linh Đàm</span><span class="k-full">Khoa Gây mê hồi sức tích cực ngoại khoa &amp; Quản lí đau</span><span class="k-short">Khoa GMHSTC Ngoại khoa &amp; Quản lí đau</span></div><div class="hd-g">${BOOT_CHECK&&!APP.user?'<span class="hd-chk"><i class="uspin"></i>Đang vào DASCAP…</span>':APP.user?greet()+', '+esc(APP.user.name||APP.user.email)+``:GUEST?greet()+`<br><button class="hd-login" onclick="requireLogin()">🔒 Đăng nhập để xem các mục khác</button><br><div class="hm-qr"><div class="qrw" data-qr="1"></div></div>`:'&nbsp;'}</div></div>
       ${bd}<div class="hd-dt"><b id="heroClock">${nowHM()}</b><span>${wd}, ${fmtVN(today)}</span></div></div>`}
     <div class="kps">
       ${kpi('mint','Ca mổ hôm nay',d&&d.countToday,d?`${d.doneToday} xong · ${d.inToday} đang mổ${d.ccToday?' · '+d.ccToday+' cấp cứu':''}`:'',`goDate('${today}','${!ready||canView('spt')?'spt':'lich'}')`)}
