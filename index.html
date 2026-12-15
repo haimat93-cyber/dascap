@@ -2679,6 +2679,7 @@ em.t,b.t{color:#b91c1c}em.d,b.d{color:#1d4ed8}
   #printArea .ktp td.t{color:#b91c1c}#printArea .ktp td.d{color:#1d4ed8}
   #printArea .ktp tr.g td{background:#eee;font-weight:700;font-size:8px;text-transform:uppercase}
 }
+.kt-chk{display:flex;gap:6px;align-items:baseline;font-size:13px;margin:6px 0 2px;cursor:pointer}.kt-chk input{margin:0;accent-color:#0f766e}.kt-chk .msub{margin:0}
 </style>
 </head>
 <body>
@@ -6670,7 +6671,7 @@ function ktRenderCmp(){
         <td>${x.H===undefined?(his?'<small>chưa có mã</small>':''):x.nf?'<small title="Không có trên file HIS">0</small>':ktN(x.H)}</td><td>${dfc}</td>
         <td class="kt-pvc">${x.pT!==undefined||x.pH!==undefined?`${x.pT!==undefined?ktN(x.pT):'–'} / ${x.pH!==undefined?ktN(x.pH):'–'}${x.pd!==''&&x.pd!==0?` <em class="${x.pd<0?'t':'d'}">${ktSg(x.pd)}</em>`:''}`:''}</td></tr>`}).join('')}</tbody></table></div>`;
   if(ktMgr()&&his&&his.X&&his.X.length){const X=his.X;
-    h+=`<div class="card kt-hx"><div class="kt-bar"><div style="flex:1"><b>${X.length} dòng HIS chưa có trong danh mục</b><div class="msub" style="margin:2px 0 0">Mã hàng hóa không khớp mục nào. Thêm vào danh mục (mặc định có ở Kho khoa) rồi sửa phòng, cơ số ở Quản lý → Danh mục; hoặc ghi mã HIS vào cột Mã hàng hóa của mục sẵn có.</div></div>
+    h+=`<div class="card kt-hx"><div class="kt-bar"><div style="flex:1"><b>${X.length} dòng HIS chưa có trong danh mục</b><div class="msub" style="margin:2px 0 0">Tên và mã hàng hóa không khớp mục nào. Tải lại file HIS (để chọn “Lấy danh mục kiểm theo file này”) hoặc thêm vào danh mục (mặc định có ở Kho khoa) rồi sửa phòng, cơ số ở Quản lý → Danh mục; hoặc ghi mã HIS vào cột Mã hàng hóa của mục sẵn có.</div></div>
       <button class="btn primary" onclick="ktHisAdd()">${ic('plus')}Thêm ${X.length} mục vào danh mục</button></div>
       <div class="kt-tw" data-noptr><table class="kt-t"><thead><tr><th>Tên trên HIS</th><th>Mã hàng hóa</th><th>Loại</th><th>ĐVT</th><th>SL tồn HIS</th></tr></thead><tbody>${X.slice(0,300).map(r=>`<tr><td>${esc(r[3])}</td><td>${esc(r[0])}</td><td>${esc(r[4])}</td><td>${esc(r[2])}</td><td>${ktN(r[1])}</td></tr>`).join('')}</tbody></table></div>${X.length>300?`<div class="msub">… và ${X.length-300} dòng nữa</div>`:''}</div>`}
   $('ktBody').innerHTML=h}
@@ -6740,21 +6741,30 @@ function ktHisParse(rows){const K=s=>stripVN(String(s==null?'':s)).toLowerCase()
       out.push([c,nm,unit>-1?String(r[unit]||'').trim():'',q,kho>-1?String(r[kho]||'').trim():''])});
     return {rows:out,bad,head:rows[i][qty]}}
   return {rows:[],err:'Không thấy dòng tiêu đề có cột “Mã hàng hóa” và “SL tồn thực tế (Sơ cấp)”.'}}
-function ktHisMatch(rows){const byC={},byN={},K=s=>stripVN(String(s||'')).toLowerCase().replace(/[^a-z0-9]+/g,''),H={};let x=0;
-  (KT.items||[]).forEach(it=>{const cs=String(it.c||'').toUpperCase().split(/[;,\/\s]+/).filter(Boolean);cs.forEach(c=>{if(!byC[c])byC[c]=it.i});if(!cs.length)byN[K(it.n)]=it.i});
-  rows.forEach(r=>{const id=byC[String(r[0]).toUpperCase()]||byN[K(r[1])];if(id)H[id]=1;else x++});return {match:Object.keys(H).length,nx:x}}
+/* Khớp như máy chủ (waKtHisSync_): tên trước (tên là chính), mã sau; một mục chỉ nhận các dòng cùng tên. Trả số mục khớp, số mục mới, các mục đang dùng không có trên HIS */
+function ktHisMatch(rows){const byC={},byN={},K=s=>stripVN(String(s||'')).toLowerCase().replace(/[^a-z0-9]+/g,''),H={},cl={},nw={},rest=[];let x=0;
+  [...(KT.items||[])].sort((a,b)=>(b.a?1:0)-(a.a?1:0)).forEach(it=>{String(it.c||'').toUpperCase().split(/[;,\/\s]+/).filter(Boolean).forEach(c=>{if(!byC[c])byC[c]=it.i});const k=K(it.n);if(k&&!byN[k])byN[k]=it.i});
+  rows.forEach(r=>{const k=K(r[1]),id=k&&byN[k];if(id){H[id]=1;if(!cl[id])cl[id]=k}else rest.push(r)});
+  rest.forEach(r=>{const k=K(r[1]),id=byC[String(r[0]).toUpperCase()];if(id&&(!cl[id]||cl[id]===k)){cl[id]=k;H[id]=1}else{x++;if(k)nw[k]=1}});
+  const off=(KT.items||[]).filter(it=>it.a&&!H[it.i]);
+  return {match:Object.keys(H).length,nx:x,add:Object.keys(nw).length,off}}
+/* Loại theo cột Kho: "Tủ trực Vật tư…" = Vật tư, còn lại (Tủ trực thuốc, Kho Hóa chất Gây mê…) = Thuốc */
+function ktKhoType(k){return /vat ?tu/.test(stripVN(String(k||'')).toLowerCase())?'Vật tư':'Thuốc'}
 function ktHisOpen(d){KT_HISP=null;const L=(KT.rounds||[]).slice();if(!L.some(r=>r.d===KT.today))L.unshift({d:KT.today,kind:'Hôm nay'});d=d||KT_DATE;
   $('ktMBody').innerHTML=ktMHead('Tải số tồn từ HIS','Xuất file tồn kho trên HIS (Excel), chọn file ở đây. Lấy cột “SL tồn thực tế (Sơ cấp)” làm số đối chiếu.')+`
     <div class="g2"><div class="f"><label>Đợt kiểm</label><select id="kth_d">${L.map(r=>`<option value="${r.d}" ${r.d===d?'selected':''}>${fmtVN(r.d)} · ${esc(r.kind||'')}${r.his?' · đã có HIS (sẽ thay)':''}</option>`).join('')}</select></div>
       <div class="f"><label>File tồn kho (.xlsx, .csv)</label><input type="file" id="kth_f" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" onchange="ktHisFile(this)"></div></div>
     <details class="kt-paste"><summary>Hoặc chép bảng trong Excel rồi dán vào đây</summary><textarea id="kth_t" placeholder="Chép cả dòng tiêu đề (Mã hàng hóa … SL tồn thực tế (Sơ cấp) …) rồi dán" oninput="ktHisText(this.value)"></textarea></details>
+    <label class="kt-chk"><input type="checkbox" id="kth_sync" checked onchange="KT_HISP&&ktHisShow(KT_HISP.res,KT_HISP.file)"> Lấy danh mục kiểm theo file này <span class="msub">(tên là chính, mã là phụ; cột Kho chia thuốc / vật tư)</span></label>
     <div id="kth_p" class="kt-hp msub">Chưa chọn file.</div>
     <div class="kt-mb"><span class="spacer"></span><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary" id="kth_ok" onclick="ktHisSave()" disabled>Lưu số HIS</button></div>`;
   openEl('modalKt')}
-function ktHisShow(res,name){KT_HISP=res.rows&&res.rows.length?{rows:res.rows,file:name}:null;const el=$('kth_p');if(!el)return;$('kth_ok').disabled=!KT_HISP;
+function ktHisShow(res,name){KT_HISP=res.rows&&res.rows.length?{rows:res.rows,file:name,res}:null;const el=$('kth_p');if(!el)return;$('kth_ok').disabled=!KT_HISP;
   if(!KT_HISP){el.innerHTML=`<b class="kt-wl">${esc(res.err||'Không đọc được dòng số liệu nào.')}</b>`;return}
-  const m=ktHisMatch(res.rows),tot=res.rows.reduce((a,r)=>a+r[3],0);
-  el.innerHTML=`<b>${esc(name||'Bảng đã dán')}</b>: ${res.rows.length} dòng (cột “${esc(res.head)}”)${res.bad?`, bỏ qua ${res.bad} dòng không có số`:''}.<br>Khớp danh mục: <b>${m.match}</b> mục · chưa có trong danh mục: <b>${m.nx}</b> dòng${m.nx?' (thêm được ở tab Đối chiếu sau khi lưu)':''} · tổng SL ${ktN(ktR(tot))}.`}
+  const m=ktHisMatch(res.rows),tot=res.rows.reduce((a,r)=>a+r[3],0),nv=res.rows.filter(r=>ktKhoType(r[4])==='Vật tư').length,sy=!$('kth_sync')||$('kth_sync').checked;
+  el.innerHTML=`<b>${esc(name||'Bảng đã dán')}</b>: ${res.rows.length} dòng (cột “${esc(res.head)}”)${res.bad?`, bỏ qua ${res.bad} dòng không có số`:''} · ${res.rows.length-nv} thuốc, ${nv} vật tư · tổng SL ${ktN(ktR(tot))}.<br>`+
+    (sy?`Danh mục kiểm sau khi lưu: khớp <b>${m.match}</b> mục, thêm <b>${m.add}</b> mục mới (đánh dấu ở Kho khoa)${m.off.length?`, <b class="kt-wl">${m.off.length} mục không có trên HIS chuyển ngừng dùng</b> <span title="${esc(m.off.slice(0,40).map(x=>x.n).join(', '))}">(${esc(m.off.slice(0,3).map(x=>x.n).join(', '))}${m.off.length>3?'…':''})</span>`:''}.`
+      :`Khớp danh mục: <b>${m.match}</b> mục · chưa có trong danh mục: <b>${m.nx}</b> dòng${m.nx?' (thêm được ở tab Đối chiếu sau khi lưu)':''}.`)}
 async function ktHisFile(inp){const f=inp.files&&inp.files[0];if(!f)return;$('kth_p').textContent='Đang đọc '+f.name+'…';
   try{const buf=await f.arrayBuffer();let rows;
     if(/\.(csv|txt)$/i.test(f.name))rows=ktCsvRows(new TextDecoder().decode(buf));
@@ -6762,8 +6772,8 @@ async function ktHisFile(inp){const f=inp.files&&inp.files[0];if(!f)return;$('kt
     else rows=await ktXlsxRows(buf);
     ktHisShow(ktHisParse(rows),f.name)}catch(e){ktHisShow({err:errMsg(e)},f.name)}}
 function ktHisText(t){if(!t.trim()){ktHisShow({err:'Chưa có dữ liệu.'});return}ktHisShow(ktHisParse(t.replace(/\r/g,'').split('\n').map(l=>l.split('\t'))),'Bảng đã dán')}
-async function ktHisSave(){if(!KT_HISP)return;const d=$('kth_d').value,P=KT_HISP;const back=closeKeep();
-  try{const r=await busy(()=>call('waKtSaveHis',{date:d,file:P.file,rows:P.rows},getToken()));showToast(r.message);KT_DATE=d;KT_SEG='cmp';KT_HISP=null;await ktLoad(true)}catch(e){reopenErr(back,e)}}
+async function ktHisSave(){if(!KT_HISP)return;const d=$('kth_d').value,P=KT_HISP,sy=!$('kth_sync')||$('kth_sync').checked;const back=closeKeep();
+  try{const r=await busy(()=>call('waKtSaveHis',{date:d,file:P.file,rows:P.rows,sync:sy},getToken()));showToast(r.message);KT_DATE=d;KT_SEG='cmp';KT_HISP=null;await ktLoad(true)}catch(e){reopenErr(back,e)}}
 
 /* ----- PHIẾU CỦA PHÒNG TRONG ĐỢT (xem / in / xóa) – thay cho tab Phiếu đã kiểm ----- */
 function ktCanDel(p){return !!p&&(ktMgr()||(String(p.email||'').toLowerCase()===String(KT.me.email||'').toLowerCase()&&String(p.at||'').slice(0,10)===KT.today))}
