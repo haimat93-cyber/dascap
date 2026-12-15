@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gây mê BN béo phì</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#13212b; --ink2:#43586a; --muted:#6f8292; --line:#dde5ea; --paper:#f5f8f9;
+  --scrub:#1f6f66; --scrub-d:#15524b; --scrub-soft:#e1f0ee;
+  --c-tbw:#13212b; --c-abw:#6a55d0; --c-lbw:#2a7bbf; --c-ibw:#2c9a73; --c-pbw:#cf8a00;
+  --s-ind:#ffe14d; --s-opi:#7ccbec; --s-nmb:#f2645c; --s-la:#b7babd;
+  --ok:#2c9a73; --mid:#e0a015; --hi:#d64541;
+  --num:"Barlow Semi Condensed","Be Vietnam Pro",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);
+  font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #8fd3ca;outline-offset:2px}
+a{color:var(--scrub)}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.side{background:var(--ink);color:#dbe6ec;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;gap:10px;align-items:center}
+.brand svg{flex:0 0 auto}
+.brand b{display:block;font-size:16px;line-height:1.25;color:#fff}
+.brand span{font-size:12px;color:#93a9b7}
+.steps{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.steps button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:#b8cad5;padding:9px 10px;border-radius:10px;cursor:pointer;text-align:left;font-size:14px}
+.steps button:hover{background:#1a2f3d}
+.steps button .n{width:24px;height:24px;border-radius:50%;border:1.5px solid #4d6576;display:grid;place-items:center;font-family:var(--num);font-weight:600;font-size:13px;flex:0 0 auto}
+.steps button.active{background:#1f3646;color:#fff}
+.steps button.active .n{background:var(--scrub);border-color:var(--scrub);color:#fff}
+.steps button .done{margin-left:auto;font-family:var(--num);font-size:13px;color:#7fcfbf}
+.side .warn{margin-top:auto;font-size:12px;color:#9fb4c1;border-top:1px solid #2a4252;padding-top:12px}
+.main{min-width:0}
+.ptbar{position:sticky;top:0;z-index:20;background:rgba(245,248,249,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ptbar .in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.chip.bmi{background:var(--ink);border-color:var(--ink);color:#c9d7df}
+.chip.bmi b{color:#fff}
+.chip.empty{border-style:dashed;color:var(--muted)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.content{max-width:980px;margin:0 auto;padding:18px 20px 110px}
+section{display:none}
+section.active{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:.4}to{opacity:1}}
+.shead{display:flex;align-items:baseline;gap:12px;margin:4px 0 14px}
+.shead .n{font-family:var(--num);font-size:42px;font-weight:700;color:var(--scrub);line-height:1}
+.shead h1{font-size:22px;line-height:1.25;margin:0;font-weight:700}
+.shead p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.panel h2{font-size:16px;margin:0 0 4px}
+.panel .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.src{font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.note{font-size:12.5px;color:var(--ink2)}
+.callout{border-left:4px solid var(--scrub);background:var(--scrub-soft);border-radius:0 12px 12px 0;padding:10px 12px;font-size:13.5px;color:#123f3a;margin:10px 0}
+.callout.warn{border-color:var(--mid);background:#fff5df;color:#5a3d00}
+.callout.hi{border-color:var(--hi);background:#fdecea;color:#7a1d1a}
+.next{display:flex;justify-content:flex-end;margin-top:8px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:600;font-size:14.5px;cursor:pointer;background:var(--scrub);color:#fff;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--scrub-d)}
+.btn.line{background:#fff;color:var(--scrub);border:1.5px solid #b9dcd7}
+.btn.line:hover{background:var(--scrub-soft)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+/* ---------- patient form ---------- */
+.form{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:10px}
+.fld label{display:block;font-size:12.5px;color:var(--ink2);font-weight:500;margin-bottom:5px}
+.fld input{width:100%;font-size:22px;font-family:var(--num);font-weight:600;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fbfdfd}
+.fld input::placeholder{color:#c2ccd3;font-weight:500}
+.fld input:focus{border-color:var(--scrub);outline:none;box-shadow:0 0 0 3px #cfe9e5}
+.fld .u{font-size:12px;color:var(--muted);font-weight:400}
+.sex{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fbfdfd}
+.sex label{margin:0;text-align:center;padding:11px 0;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink2);position:relative}
+.sex input{position:absolute;opacity:0;pointer-events:none}
+.sex label.on{background:var(--scrub);color:#fff}
+#inputMsg .callout{margin-bottom:0}
+
+/* ---------- BMI scale ---------- */
+.bmiwrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:center}
+.bmibig{font-family:var(--num);font-size:68px;font-weight:700;line-height:.9}
+.bmibig small{font-size:16px;font-weight:500;color:var(--muted);margin-left:4px}
+.bmicls{font-size:14px;font-weight:600;margin-top:8px;line-height:1.4}
+.scale{position:relative;padding-top:4px}
+.scale .row{display:flex;height:24px;border-radius:6px;overflow:hidden;margin:3px 0 6px}
+.scale .row div{height:100%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;color:rgba(0,0,0,.62);white-space:nowrap;overflow:hidden}
+.scale .lab{font-size:11.5px;color:var(--muted)}
+.scale .mk{position:absolute;top:-2px;bottom:16px;width:0;border-left:2.5px solid var(--ink);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.scale .mk::before{content:"";position:absolute;top:-4px;left:-7.5px;border:6px solid transparent;border-top-color:var(--ink)}
+.ticks{position:relative;height:14px;font-size:10.5px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+
+/* ---------- weight bars ---------- */
+.wbars{display:flex;flex-direction:column;gap:12px}
+.wb{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;column-gap:12px;align-items:center}
+.wb .nm b{display:block;font-size:14px}
+.wb .nm span{font-size:12px;color:var(--muted)}
+.wb .track{height:26px;background:#eef3f5;border-radius:7px;position:relative;overflow:hidden}
+.wb .fill{height:100%;border-radius:7px;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wb .fill.hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px)}
+.wb .val{font-family:var(--num);font-size:24px;font-weight:700;text-align:right;line-height:1}
+.wb .val small{font-size:13px;font-weight:500;color:var(--muted)}
+.wb .use{grid-column:2/4;font-size:12px;color:var(--ink2);margin-top:3px}
+.formula{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* ---------- syringe-label dose cards ---------- */
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 0 12px}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2)}
+.sw i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink2)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.doses{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.grp-h{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--ink2);margin:10px 0 -2px;display:flex;align-items:center;gap:10px}
+.grp-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.lbl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.lbl .top{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,.08)}
+.lbl .top b{font-family:var(--num);font-size:19px;font-weight:700;line-height:1.15;color:#111}
+.lbl.ind .top{background:var(--s-ind)}
+.lbl.opi .top{background:var(--s-opi)}
+.lbl.nmb .top{background:var(--s-nmb)}
+.lbl.rev .top{background:repeating-linear-gradient(135deg,var(--s-nmb) 0 10px,#fff 10px 17px)}
+.lbl.rev .top b{background:#fff;padding:0 6px;border-radius:4px}
+.lbl.la .top{background:var(--s-la)}
+.lbl.abx .top,.lbl.ana .top{background:#fff;border-bottom:3px solid var(--ink)}
+.lbl.emg{border:2px solid var(--hi)}
+.lbl.emg .top{background:#fff;border-bottom:3px solid var(--hi)}
+.lbl.emg .top b{color:var(--hi)}
+.sc{font-size:11.5px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sc.LBW{background:var(--c-lbw)}.sc.ABW{background:var(--c-abw)}.sc.TBW{background:var(--c-tbw)}.sc.FIX{background:#7d8b96}
+.lbl .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dose{font-family:var(--num);font-weight:700;font-size:31px;line-height:1.05;color:var(--ink)}
+.dose small{font-size:15px;font-weight:500;color:var(--muted)}
+.dose .multi{display:grid;gap:3px;font-size:21px}
+.dose .multi span{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dose .multi em{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+.dose .multi .red{color:var(--hi)}
+.dose .wt,.lbl .wt{font-family:"Be Vietnam Pro",sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
+.lbl .ref{font-size:12.5px;color:var(--ink2)}
+.lbl details{font-size:12.5px;color:var(--ink2);margin-top:auto;padding-top:2px}
+.lbl summary{cursor:pointer;color:var(--scrub);font-weight:600;font-size:12.5px;list-style:none}
+.lbl summary::-webkit-details-marker{display:none}
+.lbl summary::before{content:"+ "}
+.lbl details[open] summary::before{content:"− "}
+.lbl details p{margin:4px 0 0}
+table.vte{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:520px}
+table.vte th,table.vte td{padding:9px 8px;border-bottom:1px solid #edf1f3;text-align:left}
+table.vte th{font-size:12px;color:var(--muted);font-weight:600}
+table.vte .hl{background:var(--scrub-soft);font-weight:700;color:#0f4741}
+.scroll-x{overflow-x:auto}
+
+/* ---------- ventilation ---------- */
+.vt{position:relative;margin:18px 0 6px}
+.vt .axis{height:46px;background:#eef3f5;border-radius:10px;position:relative;overflow:hidden}
+.vt .safe{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#bfe6dc,#9fd9ca);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.vt .bad{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#f7c9c6 0 8px,#fbe3e1 8px 16px);border-right:3px solid var(--hi)}
+.vt .m7{position:absolute;top:0;bottom:0;border-left:3px solid var(--scrub-d)}
+.vt .labels{position:relative;height:40px;font-size:12px;margin-top:5px}
+.vt .labels span{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.2}
+.vt .labels b{font-family:var(--num);font-size:18px;display:block}
+.vstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.vs{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.vs .k{font-size:12px;color:var(--muted)}
+.vs .v{font-family:var(--num);font-size:29px;font-weight:700;line-height:1.1}
+.vs .v small{font-size:14px;color:var(--muted);font-weight:500}
+.vs.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.vs.dark .k{color:#a9bdc9}
+.vs.red .v{color:var(--hi)}
+ul.facts{list-style:none;margin:10px 0 0;padding:0}
+ul.facts li{padding:9px 0 9px 22px;border-top:1px solid #edf1f3;position:relative;font-size:14px}
+ul.facts li::before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--scrub)}
+
+/* ---------- STOP-Bang / OS-MRS ---------- */
+.sbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 11px;cursor:pointer;background:#fff;min-height:100px;transition:background .15s,border-color .15s}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile .L{font-family:var(--num);font-size:32px;font-weight:700;line-height:1;color:#c3ced6;transition:color .15s}
+.tile .d{font-size:12.5px;color:var(--ink2);margin-top:4px;display:block;line-height:1.35}
+.tile .auto{position:absolute;top:8px;right:9px;font-size:10.5px;color:var(--muted);background:#f0f4f6;border-radius:999px;padding:0 6px}
+.tile.on{background:#fff4f3;border-color:var(--hi)}
+.tile.on .L{color:var(--hi)}
+.tile.focus{outline:3px solid #8fd3ca;outline-offset:2px}
+.meter{margin-top:16px}
+.meter .bar{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.meter .bar div{height:16px;border-radius:4px;background:#e9eef1;transition:background .2s}
+.meter .nums{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;font-size:11px;color:var(--muted);text-align:center;margin-top:3px}
+.meter .zones{display:grid;grid-template-columns:3fr 2fr 4fr;gap:3px;font-size:11.5px;margin-top:3px;color:var(--ink2);text-align:center}
+.meter .zones span{border-top:2px solid}
+.meter .zones span:nth-child(1){border-color:var(--ok)}
+.meter .zones span:nth-child(2){border-color:var(--mid)}
+.meter .zones span:nth-child(3){border-color:var(--hi)}
+.result{display:flex;align-items:center;gap:14px;margin:14px 0 8px}
+.result .score{font-family:var(--num);font-size:48px;font-weight:700;line-height:1}
+.result .score small{font-size:18px;color:var(--muted)}
+.result .txt{font-size:14.5px;font-weight:600}
+.osgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.osgrid .tile{min-height:88px}
+.osgrid .tile .d{font-size:13px;margin-top:16px;font-weight:600;color:var(--ink)}
+.osgrid .tile .x{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.classes div{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;opacity:.5;transition:all .2s}
+.classes div b{font-family:var(--num);font-size:28px;display:block;line-height:1}
+.classes div span{font-size:12px;color:var(--ink2)}
+.classes div.on{opacity:1;color:#fff}
+.classes .a.on{background:var(--ok);border-color:var(--ok)}
+.classes .b.on{background:var(--mid);border-color:var(--mid)}
+.classes .c.on{background:var(--hi);border-color:var(--hi)}
+.classes div.on span{color:#fff}
+
+/* ---------- checklist ---------- */
+.ramp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center}
+.ramp svg{width:100%;height:auto;display:block}
+.phase-h{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
+.phase:first-child .phase-h{margin-top:0}
+.phase-h b{font-size:15px}
+.phase-h .pg{flex:1;height:6px;background:#eef3f5;border-radius:999px;overflow:hidden}
+.phase-h .pg i{display:block;height:100%;width:0;background:var(--scrub);transition:width .3s}
+.phase-h .ct{font-family:var(--num);font-size:15px;color:var(--muted);min-width:34px;text-align:right}
+.chk{list-style:none;margin:0;padding:0}
+.chk li label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #edf1f3;cursor:pointer;font-size:14px}
+.chk li:last-child label{border-bottom:0}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid #b8c7d0;border-radius:7px;flex:0 0 auto;margin:0;display:grid;place-items:center;background:#fff;cursor:pointer}
+.chk input:checked{background:var(--scrub);border-color:var(--scrub)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked + span{color:var(--muted)}
+ol.refs{padding-left:22px;margin:0}
+ol.refs li{margin-bottom:9px;font-size:13.5px}
+ol.refs a{word-break:break-all}
+
+
+.steps .subs{display:flex;flex-direction:column;margin:2px 0 6px 34px}
+.steps .subs button{font-size:12.5px;padding:4px 8px;color:#8fa6b4;border-radius:8px}
+.steps .subs button:hover{color:#fff}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding-bottom:2px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:0 0 auto;border:1.5px solid #b9dcd7;background:#fff;color:var(--scrub-d);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.subnav button:hover{background:var(--scrub-soft)}
+h2.blk{font-size:19px;margin:26px 0 2px;scroll-margin-top:70px;display:flex;align-items:center;gap:10px}
+h2.blk::after{content:"";flex:1;height:2px;background:var(--line)}
+p.blkp{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+p.blkp:empty{display:none}
+/* ---------- phone ---------- */
+.bnav,.mtop{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+#toast.show{opacity:1}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 14px}
+  .mtop b{font-size:16px;display:block}
+  .mtop span{font-size:12px;color:#9fb4c1}
+  .mtop button{background:#1f3646;border:0;color:#cfe0e8;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;flex:0 0 auto}
+  .ptbar .in{padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ptbar .in::-webkit-scrollbar{display:none}
+  .content{padding:14px 12px 100px}
+  .form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form .sexf{grid-column:1/-1}
+  .bmiwrap{grid-template-columns:1fr;gap:12px}
+  .bmibig{font-size:56px}
+  .wb{grid-template-columns:44px minmax(0,1fr) 74px;column-gap:8px}
+  .wb .nm span{display:none}
+  .wb .val{font-size:21px}
+  .wb .use{grid-column:1/4}
+  .vstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sbgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .osgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .osgrid .tile:last-child{grid-column:1/-1}
+  .ramp{grid-template-columns:1fr}
+  .shead .n{font-size:36px}
+  .shead h1{font-size:19px}
+  .panel{padding:14px;border-radius:14px}
+  .doses{grid-template-columns:1fr}
+  #toast{bottom:84px}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);
+    padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);padding:4px 0;cursor:pointer}
+  .bnav button svg{width:22px;height:22px}
+  .bnav button.active{color:var(--scrub);font-weight:600}
+}
+/* trong khung DASCAP: chừa chỗ nút đóng ✕ */
+.embed .ptbar .in{padding-right:58px}
+.embed .mtop{padding-right:58px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .side,.bnav,.ptbar,.btns,.next,.filters,#toast,.mtop{display:none!important}
+  .app{display:block}
+  section{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .doses{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ---------- v2.2: calmer layout ---------- */
+body{background:#eef2f4}
+.ptbar{background:rgba(238,242,244,.94)}
+.panel{border:0;border-radius:16px;padding:18px 20px}
+.panel h2{font-size:15.5px}
+h2.blk{display:none}
+p.blkp{font-size:14px;color:var(--ink2);margin:4px 2px 14px;max-width:68ch}
+.pane{display:none}
+.pane.on{display:block}
+.subnav{display:flex;gap:4px;background:#dfe7eb;border-radius:14px;padding:4px;margin:0 0 6px;overflow-x:auto;scrollbar-width:none}
+.subnav button{flex:1 0 auto;border:0;background:none;color:var(--ink2);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.subnav button:hover{background:rgba(255,255,255,.5)}
+.subnav button.on{background:#fff;color:var(--scrub-d)}
+.steps .subs button.on{color:#fff;background:#1f3646}
+.shead{margin:2px 0 12px}
+.shead .n{font-size:34px}
+.shead p{display:none}
+.scale .row{height:10px;margin:2px 0 4px}
+.scale .row div{font-size:0}
+.scale .lab{font-size:11px}
+.scale .mk{bottom:12px}
+.wb .use{color:var(--muted)}
+.lbl{border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.lbl.emg{box-shadow:inset 0 0 0 2px var(--hi);border:0}
+.lbl .per{font-size:13px;color:var(--ink2);line-height:1.4}
+.lbl .per b{font-weight:600;color:var(--ink)}
+.lbl .per span{color:var(--muted)}
+.lbl details p{margin:6px 0 0;color:var(--ink2)}
+.grp-h{font-size:13px;color:var(--muted);font-weight:600}
+.next{margin-top:16px}
+.next .btn{width:100%;justify-content:center;padding:14px}
+@media (min-width:861px){.next .btn{width:auto}}
+.ptbar .in{gap:5px}
+@media (max-width:860px){
+  .panel{padding:14px;border-radius:14px}
+  .shead{display:none}
+  .chip{font-size:12.5px;padding:2px 9px}
+}
+@media print{.pane{display:block!important}h2.blk{display:block}.subnav{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1f6f66"/><path d="M7 24h20M10 24l3.5-8h7l3.5 8M17 10v6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="8.5" r="2" fill="#fff"/></svg>
+      <div><b>Gây mê bệnh nhân béo phì</b><span>Khoa Gây mê 1</span></div>
+    </div>
+    <ul class="steps" id="steps">
+      <li><button data-t="truoc" class="active"><span class="n">1</span>Trước mổ<span class="done" data-c="truoc"></span></button>
+        <div class="subs"><button data-sub="s-bn">Bệnh nhân, cân nặng</button><button data-sub="s-osa">OSA và nguy cơ</button><button data-sub="s-cb">Chuẩn bị</button></div></li>
+      <li><button data-t="trong"><span class="n">2</span>Trong mổ<span class="done" data-c="trong"></span></button>
+        <div class="subs"><button data-sub="s-km">Tư thế, khởi mê</button><button data-sub="s-thuoc">Liều thuốc</button><button data-sub="s-tk">Thở máy</button><button data-sub="s-dt">Duy trì, rút ống</button></div></li>
+      <li><button data-t="hau"><span class="n">3</span>Sau mổ<span class="done" data-c="hau"></span></button>
+        <div class="subs"><button data-sub="s-ntd">Nơi theo dõi</button><button data-sub="s-cs">Chăm sóc</button><button data-sub="s-vte">Dự phòng huyết khối</button></div></li>
+      <li><button data-t="nguon"><span class="n">i</span>Nguồn tham khảo</button></li>
+    </ul>
+    <div class="warn">Công cụ tham khảo, chỉ cho người lớn. Liều là liều khởi đầu, phải chuẩn độ. Cần Hội đồng chuyên môn khoa duyệt trước khi dùng chính thức.</div>
+  </aside>
+
+  <div class="main">
+    <div class="mtop"><div><b>Gây mê BN béo phì</b><span>Công cụ tham khảo, chỉ cho người lớn</span></div></div>
+    <div class="ptbar"><div class="in" id="ptbar"></div></div>
+    <div class="content">
+
+<!-- ================= 1. TRƯỚC MỔ ================= -->
+<section id="truoc" class="active">
+  <div class="shead"><span class="n">1</span><div><h1>Trước mổ</h1><p>Nhập thông tin bệnh nhân, đánh giá OSA và nguy cơ, chuẩn bị dụng cụ.</p></div></div>
+  <div class="subnav" role="tablist"><button data-sub="s-bn" class="on">Bệnh nhân, cân nặng</button><button data-sub="s-osa">OSA và nguy cơ</button><button data-sub="s-cb">Chuẩn bị</button></div>
+  <div class="pane on" id="s-bn" data-s="s-bn">
+  <h2 class="blk">Bệnh nhân và các loại cân nặng</h2>
+  <p class="blkp">Nhập 4 chỉ số. Liều thuốc, thở máy và điểm nguy cơ tự tính theo.</p>
+  <div class="panel">
+    <div class="form">
+      <div class="fld sexf"><label>Giới</label>
+        <div class="sex"><label class="on"><input type="radio" name="sex" value="M" checked>Nam</label><label><input type="radio" name="sex" value="F">Nữ</label></div>
+      </div>
+      <div class="fld"><label for="age">Tuổi <span class="u">năm</span></label><input id="age" type="number" inputmode="numeric" min="18" max="110" placeholder="45"></div>
+      <div class="fld"><label for="ht">Chiều cao <span class="u">cm</span></label><input id="ht" type="number" inputmode="decimal" min="120" max="230" placeholder="165"></div>
+      <div class="fld"><label for="wt">Cân nặng thực <span class="u">kg</span></label><input id="wt" type="number" inputmode="decimal" min="30" max="350" placeholder="110"></div>
+      <div class="fld"><label for="neck">Chu vi cổ <span class="u">cm, nếu có</span></label><input id="neck" type="number" inputmode="decimal" min="20" max="80" placeholder="42"></div>
+    </div>
+    <div id="inputMsg"></div>
+  </div>
+
+  <div class="panel">
+    <div class="bmiwrap">
+      <div><div class="bmibig" id="bmiNum">–<small>kg/m²</small></div><div class="bmicls" id="bmiClass">Chưa có dữ liệu</div></div>
+      <div class="scale">
+        <div class="lab">Phân loại châu Á – Thái Bình Dương <span class="src">[11]</span></div>
+        <div class="row">
+          <div style="flex:3.5;background:#d9e6ee">Thiếu</div><div style="flex:4.5;background:#bfe6dc">Bình thường</div><div style="flex:2;background:#f6e3a6"></div><div style="flex:5;background:#f5c18f">Béo phì I</div><div style="flex:30;background:#ee9b8f">Béo phì II (≥ 30)</div>
+        </div>
+        <div class="lab">Phân loại WHO <span class="src">[12]</span></div>
+        <div class="row">
+          <div style="flex:3.5;background:#d9e6ee">Thiếu</div><div style="flex:6.5;background:#bfe6dc">Bình thường</div><div style="flex:5;background:#f6e3a6">Thừa cân</div><div style="flex:5;background:#f5c18f">Độ I</div><div style="flex:5;background:#f0ad8e">Độ II</div><div style="flex:20;background:#e28579">Độ III (≥ 40)</div>
+        </div>
+        <div class="ticks"><span style="left:7.8%">18,5</span><span style="left:17.8%">23</span><span style="left:22.2%">25</span><span style="left:33.3%">30</span><span style="left:44.4%">35</span><span style="left:55.6%">40</span><span style="left:77.8%">50</span></div>
+        <div class="mk" id="bmiMk" style="left:0;display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Năm loại cân nặng và việc dùng mỗi loại</h2>
+    <p class="sub">Độ dài thanh so với cân nặng thực. Liều từng thuốc xem ở phần Trong mổ.</p>
+    <div class="wbars" id="weights"></div>
+    <div id="tciWarn"></div>
+    <div class="formula">IBW = chiều cao (cm) − 100 ở nam, − 105 ở nữ. LBW theo Janmahasatian. ABW = IBW + 0,4 × (TBW − IBW) <span class="src">[1,2]</span>. PBW theo ARDSNet, dùng cho thể tích khí lưu thông <span class="src">[3]</span>.</div>
+  </div>
+  <div class="btns">
+    <button class="btn" id="copyBtn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11V3a1 1 0 0 1 1-1h7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Sao chép tóm tắt</button>
+    <button class="btn line" id="printBtn">In hoặc lưu PDF</button>
+    <button class="btn line" id="resetBtn">Nhập bệnh nhân mới</button>
+  </div>
+  </div>
+  <div class="pane" id="s-osa" data-s="s-osa">
+  <h2 class="blk">Ngưng thở khi ngủ và nguy cơ phẫu thuật</h2>
+  <p class="blkp">Chạm vào ô để bật hoặc tắt. Ô có nhãn “tự điền” lấy từ thông tin bệnh nhân ở trên và vẫn sửa tay được.</p>
+  <div class="panel">
+    <h2>STOP-Bang: sàng lọc ngưng thở khi ngủ (OSA)</h2>
+    <div class="sbgrid">
+      <label class="tile"><input type="checkbox" id="sb_s"><span class="L">S</span><span class="d">Ngáy to, to hơn tiếng nói, nghe qua cửa đóng</span></label>
+      <label class="tile"><input type="checkbox" id="sb_t"><span class="L">T</span><span class="d">Hay mệt, buồn ngủ ban ngày</span></label>
+      <label class="tile"><input type="checkbox" id="sb_o"><span class="L">O</span><span class="d">Có người thấy ngừng thở, sặc hoặc thở hổn hển khi ngủ</span></label>
+      <label class="tile"><input type="checkbox" id="sb_p"><span class="L">P</span><span class="d">Tăng huyết áp đang điều trị</span></label>
+      <label class="tile"><input type="checkbox" id="sb_b"><span class="auto">tự điền</span><span class="L">B</span><span class="d">BMI &gt; 35 kg/m²</span></label>
+      <label class="tile"><input type="checkbox" id="sb_a"><span class="auto">tự điền</span><span class="L">A</span><span class="d">Tuổi &gt; 50</span></label>
+      <label class="tile"><input type="checkbox" id="sb_n"><span class="auto">tự điền</span><span class="L">N</span><span class="d">Chu vi cổ &gt; 40 cm</span></label>
+      <label class="tile"><input type="checkbox" id="sb_g"><span class="auto">tự điền</span><span class="L">G</span><span class="d">Nam giới</span></label>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div class="bar" id="sbBar"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="nums"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="zones"><span>thấp</span><span>trung bình</span><span>cao</span></div>
+    </div>
+    <div class="result"><div class="score" id="sbScore">0/8</div><div class="txt" id="sbRisk"></div></div>
+    <p class="note">Phân tầng theo Chung 2016: 0–2 nguy cơ thấp; 5–8 nguy cơ cao; 3–4 trung bình, chuyển thành cao nếu ≥ 2 điểm STOP kèm nam giới, BMI &gt; 35 hoặc cổ &gt; 40 cm <span class="src">[6]</span>. AAGBI: điểm ≥ 5 nên chuyển khám giấc ngủ nếu còn thời gian; bệnh nhân đang dùng CPAP mang máy theo khi nhập viện <span class="src">[1]</span>. Ngưỡng BMI 35 được xây dựng trên quần thể phương Tây.</p>
+  </div>
+  <div class="panel">
+    <h2>OS-MRS: nguy cơ tử vong phẫu thuật béo phì</h2>
+    <div class="osgrid">
+      <label class="tile"><input type="checkbox" id="os_bmi"><span class="auto">tự điền</span><span class="d">BMI &gt; 50 kg/m²</span></label>
+      <label class="tile"><input type="checkbox" id="os_m"><span class="auto">tự điền</span><span class="d">Nam</span></label>
+      <label class="tile"><input type="checkbox" id="os_age"><span class="auto">tự điền</span><span class="d">Tuổi &gt; 45</span></label>
+      <label class="tile"><input type="checkbox" id="os_htn"><span class="d">Tăng huyết áp</span></label>
+      <label class="tile"><input type="checkbox" id="os_pe"><span class="d">Yếu tố nguy cơ tắc mạch phổi</span><span class="x">Tiền sử huyết khối tĩnh mạch, lưới lọc tĩnh mạch chủ, giảm thông khí (rối loạn thở khi ngủ), tăng áp động mạch phổi</span></label>
+    </div>
+    <div class="result"><div class="score" id="osScore">0/5</div><div class="txt" id="osRisk"></div></div>
+    <div class="classes">
+      <div class="a" id="osA"><b>A</b><span>0–1 điểm<br>tử vong 0,2–0,3%</span></div>
+      <div class="b" id="osB"><b>B</b><span>2–3 điểm<br>tử vong 1,1–1,5%</span></div>
+      <div class="c" id="osC"><b>C</b><span>4–5 điểm<br>tử vong 2,4–3,0%</span></div>
+    </div>
+    <p class="note">Đã kiểm định cho phẫu thuật nối tắt dạ dày; có thể áp dụng cho phẫu thuật khác. Điểm &gt; 3: bàn với bác sĩ chính; 4–5: do bác sĩ gây mê có kinh nghiệm thực hiện và theo dõi sát sau mổ <span class="src">[1]</span>.</p>
+  </div>
+  </div>
+  <div class="pane" id="s-cb" data-s="s-cb">
+  <h2 class="blk">Chuẩn bị trước mổ</h2>
+  <p class="blkp">Đánh dấu chỉ để nhắc việc trên máy này; không lưu lại. Theo AAGBI 2015 <span class="src">[1]</span>.</p>
+  <div class="panel">
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Trước mổ</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Ghi chiều cao, cân nặng, BMI lên lịch mổ; báo trong team brief (bàn mổ chịu tải, dụng cụ, thêm thời gian và nhân lực).</span></label></li>
+        <li><label><input type="checkbox"><span>Ghi LBW và ABW vào hồ sơ để tính liều.</span></label></li>
+        <li><label><input type="checkbox"><span>Sàng lọc OSA (STOP-Bang); bệnh nhân có CPAP: mang máy theo.</span></label></li>
+        <li><label><input type="checkbox"><span>Khám đường thở: dự báo đặt NKQ khó giống người không béo phì; chu vi cổ lớn là dấu hiệu thêm. Bóp bóng qua mask khó hơn; cạo hoặc tỉa râu nếu kịp.</span></label></li>
+        <li><label><input type="checkbox"><span>Dụng cụ: gối hoặc đệm ramping, đệm gel tì đè, băng đo huyết áp cỡ lớn, dụng cụ đường thở khó, máy theo dõi giãn cơ, theo dõi độ mê, máy siêu âm, kim tê tủy sống và ngoài màng cứng dài.</span></label></li>
+        <li><label><input type="checkbox"><span>Ưu tiên gây tê vùng khi được, nhưng vẫn bắt buộc có kế hoạch đường thở; an thần tối thiểu.</span></label></li>
+        <li><label><input type="checkbox"><span>Mặc định coi mọi bệnh nhân béo phì có rối loạn thở khi ngủ: ưu tiên thuốc tác dụng ngắn, theo dõi độ mê và độ giãn cơ, nâng đầu suốt thời gian hồi tỉnh.</span></label></li>
+        <li><label><input type="checkbox"><span>Có vòng thắt dạ dày (gastric band): tăng nguy cơ hít sặc kể cả khi nhịn đủ, đặt NKQ cho mọi trường hợp; không xả vòng thường quy, bàn với nhóm phẫu thuật.</span></label></li>
+        <li><label><input type="checkbox"><span>Lập kế hoạch nơi theo dõi sau mổ (xem phần Sau mổ).</span></label></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <div class="next" data-next></div>
+</section>
+
+<!-- ================= 2. TRONG MỔ ================= -->
+<section id="trong">
+  <div class="shead"><span class="n">2</span><div><h1>Trong mổ</h1><p>Tư thế, khởi mê, liều thuốc, thở máy, duy trì và rút ống.</p></div></div>
+  <div class="subnav" role="tablist"><button data-sub="s-km" class="on">Tư thế, khởi mê</button><button data-sub="s-thuoc">Liều thuốc</button><button data-sub="s-tk">Thở máy</button><button data-sub="s-dt">Duy trì, rút ống</button></div>
+  <div class="pane on" id="s-km" data-s="s-km">
+  <h2 class="blk">Tư thế và khởi mê</h2>
+  <p class="blkp">Theo AAGBI 2015 <span class="src">[1]</span>.</p>
+  <div class="panel ramp" style="margin-bottom:10px">
+    <svg viewBox="0 0 420 210" role="img" aria-label="Tư thế ramping: kê đầu vai để bình tai ngang mức xương ức">
+      <rect x="16" y="170" width="388" height="12" rx="4" fill="#c9d4db"/>
+      <rect x="50" y="182" width="10" height="22" fill="#c9d4db"/><rect x="360" y="182" width="10" height="22" fill="#c9d4db"/>
+      <path d="M26 170 L26 150 C 80 136, 150 124, 210 120 L 232 120 L 232 170 Z" fill="#bfe6dc"/>
+      <path d="M26 150 C 80 136, 150 124, 210 120 L 232 120" fill="none" stroke="#2c9a73" stroke-width="2"/>
+      <path d="M150 128 C 200 92, 300 100, 400 140 L 400 170 L 150 170 Z" fill="#ecd3bb"/>
+      <path d="M150 128 C 200 92, 300 100, 400 140" fill="none" stroke="#b9906d" stroke-width="2"/>
+      <path d="M126 118 C 136 124, 146 127, 158 128" stroke="#ecd3bb" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <ellipse cx="100" cy="104" rx="30" ry="25" fill="#ecd3bb" stroke="#b9906d" stroke-width="2"/>
+      <path d="M72 96 C 74 84, 90 78, 104 80" fill="none" stroke="#5c4433" stroke-width="5" stroke-linecap="round"/>
+      <line x1="40" y1="108" x2="250" y2="108" stroke="#d64541" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <circle cx="108" cy="108" r="6" fill="#13212b"/>
+      <circle cx="172" cy="108" r="6" fill="#13212b"/>
+      <text x="90" y="70" font-family="Be Vietnam Pro, sans-serif" font-size="13" fill="#13212b">bình tai</text>
+      <text x="150" y="92" font-family="Be Vietnam Pro, sans-serif" font-size="13" fill="#13212b">xương ức</text>
+      <text x="256" y="112" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="600" fill="#d64541">cùng mức ngang</text>
+      <text x="36" y="164" font-family="Be Vietnam Pro, sans-serif" font-size="12" fill="#15524b">gối hoặc đệm ramping</text>
+    </svg>
+    <div>
+      <h2>Tư thế ramping khi khởi mê</h2>
+      <p class="note" style="font-size:14px;margin:6px 0 0">Kê đầu và vai để <b>bình tai (tragus) ngang mức xương ức</b>, hai tay rời khỏi ngực. Đây là <b>tư thế mặc định</b> khi khởi mê bệnh nhân béo phì; tiền oxy cũng làm ở tư thế này <span class="src">[1]</span>.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Khởi mê</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Khởi mê ngay trên bàn mổ, để bệnh nhân tự nằm vào tư thế.</span></label></li>
+        <li><label><input type="checkbox"><span>Đặt 2 đường truyền tĩnh mạch ngoại vi ngay trong phòng mổ; siêu âm có thể giúp tìm tĩnh mạch.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Tư thế ramping</b>: bình tai ngang mức xương ức, hai tay rời khỏi ngực.</span></label></li>
+        <li><label><input type="checkbox"><span>Tiền oxy ở tư thế ramping; thêm PEEP giúp tiền oxy tốt hơn.</span></label></li>
+        <li><label><input type="checkbox"><span>Rút ngắn thời gian từ khởi mê đến đặt ống; xử trí đặt ống khó theo hướng dẫn Difficult Airway Society.</span></label></li>
+        <li><label><input type="checkbox"><span>Ưu tiên rocuronium; succinylcholine gây rung cơ, tăng tiêu thụ oxy, rút ngắn thời gian ngừng thở an toàn.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Tính sẵn liều sugammadex cấp cứu</b> (nhãn Sugammadex bên dưới) và để sẵn để pha.</span></label></li>
+        <li><label><input type="checkbox"><span>Bắt đầu duy trì mê ngay sau khởi mê (nguy cơ thức tỉnh trong mổ, NAP5). Nếu chậm, cho thêm thuốc khởi mê.</span></label></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <div class="pane" id="s-thuoc" data-s="s-thuoc">
+  <h2 class="blk">Liều thuốc theo đúng loại cân nặng</h2>
+  <p class="blkp">AAGBI 2015: phần lớn thuốc mê nên tính liều khởi đầu theo <b>LBW</b> hoặc <b>ABW</b> rồi chuẩn độ, không tính theo cân nặng thực <span class="src">[1]</span>. Liều tham khảo trên mỗi nhãn lấy từ tờ HDSD và nguồn đã dẫn.</p>
+  <div id="drugNeed" class="callout warn">Nhập giới, tuổi, chiều cao và cân nặng ở phần Trước mổ để tính liều.</div>
+  <div class="filters" id="filters"></div>
+  <div class="doses" id="drugTable"></div>
+  </div>
+  <div class="pane" id="s-tk" data-s="s-tk">
+  <h2 class="blk">Thở máy</h2>
+  <p class="blkp">Thể tích khí lưu thông tính theo cân nặng dự đoán (PBW), không theo cân nặng thực.</p>
+  <div class="panel">
+    <h2>Thể tích khí lưu thông</h2>
+    <p class="sub">Vùng xanh là 6–8 mL/kg PBW, vạch đậm là 7 mL/kg <span class="src">[4,5]</span>. Vùng gạch đỏ là mức sẽ đặt nếu tính nhầm 7 mL/kg theo cân nặng thực.</p>
+    <div id="vtViz"></div>
+    <div class="vstats" id="ventStats"></div>
+  </div>
+  <div class="panel">
+    <h2>Gợi ý cài đặt</h2>
+    <ul class="facts">
+      <li>Tính thể tích khí lưu thông theo <b>cân nặng dự đoán (PBW)</b>. Khởi đầu <b>6–8 mL/kg PBW</b> và <b>PEEP 5 cmH₂O</b>, sau đó cá thể hoá PEEP <span class="src">[4]</span>.</li>
+      <li>Nghiệm pháp huy động phế nang: dùng áp lực thấp nhất và thời gian ngắn nhất (hoặc ít nhịp nhất) còn hiệu quả <span class="src">[4]</span>.</li>
+      <li>PROBESE (2013 bệnh nhân, BMI ≥ 35, Vt 7 mL/kg PBW): PEEP 12 kèm huy động phế nang <b>không giảm</b> biến chứng phổi sau mổ so với PEEP 4, nhưng ít giảm oxy máu trong mổ hơn (5,0% so với 13,6%) <span class="src">[5]</span>.</li>
+      <li>Không có mode thở nào vượt trội; thở kiểm soát áp lực thường đạt Vt lớn hơn với cùng áp lực đỉnh. Thêm PEEP và huy động phế nang giúp giảm xẹp phổi <span class="src">[1]</span>.</li>
+      <li>Mổ nội soi ổ bụng: gập nhẹ thân (tư thế hơi ngồi) giúp tăng biên độ bụng và giảm áp lực đường thở <span class="src">[1]</span>.</li>
+      <li>Chọn cỡ ống nội khí quản theo IBW <span class="src">[1]</span>.</li>
+    </ul>
+  </div>
+  </div>
+  <div class="pane" id="s-dt" data-s="s-dt">
+  <h2 class="blk">Duy trì, thoát mê và rút ống</h2>
+  <p class="blkp">Theo AAGBI 2015 trừ khi ghi nguồn khác <span class="src">[1]</span>.</p>
+  <div class="panel">
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Duy trì</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>TCI propofol: Marsh không cho nhập &gt; 150 kg; Schnider không cho BMI &gt; 35 (nữ) hoặc &gt; 42 (nam). Khi TIVA kèm giãn cơ: theo dõi độ mê.</span></label></li>
+        <li><label><input type="checkbox"><span>Thuốc mê hô hấp ít tan trong mỡ (desflurane, sevoflurane) khởi phát và hồi phục nhanh hơn isoflurane.</span></label></li>
+        <li><label><input type="checkbox"><span>Giảm đau đa mô thức, tối đa gây tê tại chỗ và gây tê vùng, tiết kiệm opioid.</span></label></li>
+        <li><label><input type="checkbox"><span>Đệm các điểm tì đè.</span></label></li>
+      </ul>
+    </div>
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Thoát mê và rút ống</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Hoá giải giãn cơ theo máy kích thích thần kinh; xác nhận TOF ratio ≥ 0,9 bằng theo dõi định lượng trước khi rút ống <span class="src">[1,14]</span>.</span></label></li>
+        <li><label><input type="checkbox"><span>Có sẵn kế hoạch rút ống theo hướng dẫn rút ống của Difficult Airway Society (NAP4, NAP5 ghi nhận nhiều sự cố khi rút ống ở người béo phì).</span></label></li>
+        <li><label><input type="checkbox"><span>Rút ống khi bệnh nhân tỉnh hẳn, có phản xạ đường thở, thở đủ sâu, ở <b>tư thế ngồi</b>.</span></label></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <div class="next" data-next></div>
+</section>
+
+<!-- ================= 3. SAU MỔ ================= -->
+<section id="hau">
+  <div class="shead"><span class="n">3</span><div><h1>Sau mổ</h1><p>Nơi theo dõi, chăm sóc hô hấp và giảm đau, dự phòng huyết khối.</p></div></div>
+  <div class="subnav" role="tablist"><button data-sub="s-ntd" class="on">Nơi theo dõi</button><button data-sub="s-cs">Chăm sóc</button><button data-sub="s-vte">Dự phòng huyết khối</button></div>
+  <div class="pane on" id="s-ntd" data-s="s-ntd">
+  <h2 class="blk">Nơi theo dõi sau mổ</h2>
+  <p class="blkp">Dựa trên bệnh kèm theo và điểm OS-MRS ở phần Trước mổ.</p>
+  <div class="panel">
+    <h2>Khi nào cân nhắc hồi sức tích cực hoặc HDU sau mổ</h2>
+    <p class="sub">Béo phì đơn thuần không phải chỉ định. Cân nhắc khi có <span class="src">[1]</span>:</p>
+    <ul class="facts">
+      <li>Bệnh kèm theo nặng</li>
+      <li>Nguy cơ cao (OS-MRS 4–5, khả năng gắng sức kém)</li>
+      <li>Loại phẫu thuật</li>
+      <li>OSA chưa điều trị và cần opioid đường tiêm sau mổ</li>
+      <li>Điều kiện tại khoa (nhân lực, kỹ năng điều dưỡng)</li>
+    </ul>
+  </div>
+  </div>
+  <div class="pane" id="s-cs" data-s="s-cs">
+  <h2 class="blk">Chăm sóc sau mổ</h2>
+  <p class="blkp">Theo AAGBI 2015 <span class="src">[1]</span>.</p>
+  <div class="panel">
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Hô hấp</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Tư thế ngồi hoặc nâng đầu 45°; theo dõi đầy đủ ở phòng hồi tỉnh.</span></label></li>
+        <li><label><input type="checkbox"><span>Thở oxy để giữ SpO₂ như trước mổ, đến khi bệnh nhân tự đi lại; theo dõi SpO₂ đến khi vận động được.</span></label></li>
+        <li><label><input type="checkbox"><span>Bệnh nhân đang dùng CPAP tại nhà: dùng lại ở phòng hồi tỉnh hoặc khi về khoa; có thể cho oxy qua máy CPAP.</span></label></li>
+        <li><label><input type="checkbox"><span>Chỉ chuyển về khoa khi: đủ tiêu chuẩn thường quy, nhịp thở bình thường và không có cơn thở yếu hoặc ngừng thở trong ít nhất 1 giờ, SpO₂ về mức trước mổ (có hoặc không thở oxy).</span></label></li>
+      </ul>
+    </div>
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Giảm đau</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>PCA opioid cần cân nhắc kỹ; bệnh nhân nghi OSA hoặc OSA điều trị chưa tốt mà cần PCA thì theo dõi ở mức HDU.</span></label></li>
+        <li><label><input type="checkbox"><span>Tê tủy sống kèm opioid giúp giảm nhu cầu opioid sau mổ; truyền ngoài màng cứng có thể làm chậm vận động.</span></label></li>
+        <li><label><input type="checkbox"><span>Cần opioid tác dụng dài mà OSA chưa ổn định với CPAP: theo dõi ở mức HDU.</span></label></li>
+        <li><label><input type="checkbox"><span>Tránh tiêm bắp vì dược động học khó lường.</span></label></li>
+      </ul>
+    </div>
+    <div class="phase" data-phase>
+      <div class="phase-h"><b>Theo dõi biến chứng</b><span class="pg"><i></i></span><span class="ct"></span></div>
+      <ul class="chk">
+        <li><label><input type="checkbox"><span>Dự phòng huyết khối (bảng liều bên dưới) và vận động sớm. Vớ áp lực nếu dùng phải đúng cỡ.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Nhịp nhanh sau mổ</b> có thể là dấu hiệu duy nhất của biến chứng; không bỏ qua. Nhịp nhanh, đau bụng mới hoặc sốt không rõ nguyên nhân: làm khí máu và lactat (nghĩ nhiễm khuẩn ổ bụng).</span></label></li>
+        <li><label><input type="checkbox"><span>Đau sâu vùng mông: nghĩ tiêu cơ vân, định lượng CK sớm.</span></label></li>
+        <li><label><input type="checkbox"><span>Sau nối tắt dạ dày: nhu cầu insulin giảm nhanh ngay sau mổ; dùng lại thuốc đái tháo đường thận trọng, theo dõi đường máu thường xuyên.</span></label></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <div class="pane" id="s-vte" data-s="s-vte">
+  <h2 class="blk">Dự phòng huyết khối</h2>
+  <p class="blkp"></p>
+  <div class="panel" style="margin-top:16px">
+    <h2>Dự phòng huyết khối (LMWH) theo cân nặng thực</h2>
+    <p class="sub">Bảng 6 của AAGBI 2015 (theo HAT Committee 2010) <span class="src">[1]</span>. Cột tô màu là nhóm cân nặng của bệnh nhân hiện tại. Đối chiếu chức năng thận và phác đồ của bệnh viện.</p>
+    <div class="scroll-x"><table class="vte" id="vteTable">
+      <thead><tr><th></th><th>&lt; 50 kg</th><th>50–100 kg</th><th>100–150 kg</th><th>&gt; 150 kg</th></tr></thead>
+      <tbody>
+        <tr><td><b>Enoxaparin</b></td><td>20 mg × 1/ngày</td><td>40 mg × 1/ngày</td><td>40 mg × 2/ngày</td><td>60 mg × 2/ngày</td></tr>
+        <tr><td><b>Dalteparin</b></td><td>2500 UI × 1/ngày</td><td>5000 UI × 1/ngày</td><td>5000 UI × 2/ngày</td><td>7500 UI × 2/ngày</td></tr>
+        <tr><td><b>Tinzaparin</b></td><td>3500 UI × 1/ngày</td><td>4500 UI × 1/ngày</td><td>4500 UI × 2/ngày</td><td>6750 UI × 2/ngày</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div>
+  <div class="next" data-next></div>
+</section>
+
+<!-- ================= NGUỒN ================= -->
+<section id="nguon">
+  <div class="shead"><span class="n">i</span><div><h1>Nguồn tham khảo</h1><p>Số trong ngoặc vuông ở mỗi mục là số thứ tự trong danh sách này.</p></div></div>
+  <div class="callout warn"><b>Công cụ tham khảo.</b> Mọi con số lấy từ hướng dẫn và tờ HDSD ở mục Nguồn, là liều khởi đầu và phải chuẩn độ theo đáp ứng. Bác sĩ gây mê chịu trách nhiệm quyết định cuối cùng. Cần Hội đồng chuyên môn khoa duyệt trước khi dùng chính thức. Chỉ dùng cho người lớn (≥ 18 tuổi).</div>
+  <div class="panel">
+    <ol class="refs">
+      <li>Nightingale CE, Margarson MP, Shearer E, et al. Peri-operative management of the obese surgical patient 2015 (AAGBI &amp; SOBA). <i>Anaesthesia</i> 2015;70:859–876. <a href="https://doi.org/10.1111/anae.13101" target="_blank">doi:10.1111/anae.13101</a></li>
+      <li>Janmahasatian S, Duffull SB, Ash S, et al. Quantification of lean bodyweight. <i>Clin Pharmacokinet</i> 2005;44:1051–1065 (công thức LBW, dẫn theo [1]).</li>
+      <li>ARDS Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and ARDS. <i>N Engl J Med</i> 2000;342:1301–1308 (công thức PBW). <a href="https://doi.org/10.1056/NEJM200005043421801" target="_blank">doi:10.1056/NEJM200005043421801</a></li>
+      <li>Young CC, Harris EM, Vacchiano C, et al. Lung-protective ventilation for the surgical patient: international expert panel-based consensus recommendations. <i>Br J Anaesth</i> 2019;123:898–913. <a href="https://doi.org/10.1016/j.bja.2019.08.017" target="_blank">doi:10.1016/j.bja.2019.08.017</a></li>
+      <li>PROBESE Collaborative Group (Bluth T, et al.). Effect of intraoperative high PEEP with recruitment maneuvers vs low PEEP on postoperative pulmonary complications in obese patients. <i>JAMA</i> 2019;321:2292–2305. <a href="https://doi.org/10.1001/jama.2019.7505" target="_blank">doi:10.1001/jama.2019.7505</a></li>
+      <li>Chung F, Abdullah HR, Liao P. STOP-Bang questionnaire: a practical approach to screen for obstructive sleep apnea. <i>Chest</i> 2016;149:631–638. <a href="https://doi.org/10.1378/chest.15-0903" target="_blank">doi:10.1378/chest.15-0903</a></li>
+      <li>Lemmens HJ, Brodsky JB. The dose of succinylcholine in morbid obesity. <i>Anesth Analg</i> 2006;102:438–442. <a href="https://doi.org/10.1213/01.ane.0000194876.00551.0e" target="_blank">doi:10.1213/01.ane.0000194876.00551.0e</a></li>
+      <li>BRIDION (sugammadex) – US Prescribing Information, Merck, 2022 (mục 2.1–2.2: liều theo cân nặng thực).</li>
+      <li>Bratzler DW, Dellinger EP, Olsen KM, et al. Clinical practice guidelines for antimicrobial prophylaxis in surgery (ASHP/IDSA/SIS/SHEA). <i>Am J Health-Syst Pharm</i> 2013;70:195–283. <a href="https://doi.org/10.2146/ajhp120568" target="_blank">doi:10.2146/ajhp120568</a></li>
+      <li>El-Boghdadly K, Pawa A, Chin KJ. Local anesthetic systemic toxicity: current perspectives. <i>Local Reg Anesth</i> 2018;11:35–44 (Bảng 1 liều tối đa; nhũ dịch lipid). <a href="https://doi.org/10.2147/LRA.S154512" target="_blank">doi:10.2147/LRA.S154512</a></li>
+      <li>WHO Western Pacific Region, IASO, IOTF. The Asia-Pacific perspective: redefining obesity and its treatment. 2000 (phân loại BMI châu Á – Thái Bình Dương).</li>
+      <li>WHO. Obesity: preventing and managing the global epidemic. WHO Technical Report Series 894, 2000 (phân loại BMI quốc tế).</li>
+      <li>Tờ hướng dẫn sử dụng (FDA label) của: propofol (Diprivan, bản 2022: bảng liều người lớn dùng mốc 65 tuổi), rocuronium (mục 2.6: người béo phì tính theo cân nặng thực), atracurium, vecuronium, neostigmine (Bloxiverz), paracetamol tiêm tĩnh mạch (Ofirmev), fentanyl citrate.</li>
+      <li>Thilen SR, Weigel WA, Todd MM, et al. 2023 ASA practice guidelines for monitoring and antagonism of neuromuscular blockade. <i>Anesthesiology</i> 2023;138:13–41. <a href="https://doi.org/10.1097/ALN.0000000000004379" target="_blank">doi:10.1097/ALN.0000000000004379</a></li>
+    </ol>
+    <p class="note" style="margin-top:12px">Phiên bản 2.3, 15/12/2026 (đã soát lại nội dung với tài liệu gốc). Mọi phép tính chạy trên máy của bạn; ứng dụng không lưu thông tin bệnh nhân. Màu nhãn thuốc mô phỏng quy ước nhãn bơm tiêm gây mê, chỉ để dễ nhận biết.</p>
+  </div>
+</section>
+
+    </div>
+  </div>
+</div>
+
+<nav class="bnav" id="bnav" aria-label="Các phần">
+  <button data-t="truoc" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/></svg>Trước mổ</button>
+  <button data-t="trong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Trong mổ</button>
+  <button data-t="hau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Sau mổ</button>
+  <button data-t="nguon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>Nguồn</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var S = {};
+
+  /* ---------- helpers ---------- */
+  function num(id){ var v = ($(id).value || '').toString().replace(',', '.').trim(); return v === '' ? NaN : parseFloat(v); }
+  function fmt(x, d){
+    if (!isFinite(x)) return '–';
+    if (d === undefined) d = x < 10 ? 1 : 0;
+    return x.toLocaleString('vi-VN', {minimumFractionDigits:0, maximumFractionDigits:d});
+  }
+  function range(lo, hi, unit, d){
+    if (Math.abs(lo - hi) < 1e-9) return fmt(lo, d) + '<small> ' + unit + '</small>';
+    return fmt(lo, d) + '–' + fmt(hi, d) + '<small> ' + unit + '</small>';
+  }
+  function src(s){ return ' <span class="src">[' + s + ']</span>'; }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 1800); }
+  var SCN = {LBW:'LBW', ABW:'ABW', TBW:'Cân nặng thực', FIX:'Liều cố định'};
+
+  /* ---------- navigation ---------- */
+  var PHASES = ['truoc','trong','hau'], PNAME = {truoc:'Trước mổ', trong:'Trong mổ', hau:'Sau mổ'};
+  function subLabel(id){ var b = document.querySelector('.subnav button[data-sub="' + id + '"]'); return b ? b.textContent : ''; }
+  function allSubs(){ var a = []; PHASES.forEach(function(p){ $(p).querySelectorAll('.pane').forEach(function(x){ a.push(x.id); }); }); return a; }
+  function activate(sec, id){
+    var subs = sec.querySelectorAll('.pane'); if (!subs.length) return;
+    if (!id || !$(id) || $(id).closest('section') !== sec){ var on = sec.querySelector('.pane.on'); id = on ? on.id : subs[0].id; }
+    subs.forEach(function(x){ x.classList.toggle('on', x.id === id); });
+    document.querySelectorAll('button[data-sub]').forEach(function(b){ b.classList.toggle('on', b.dataset.sub === id); });
+    var list = allSubs(), k = list.indexOf(id), nx = sec.querySelector('[data-next]');
+    if (k < list.length - 1){
+      var nid = list[k+1], np = $(nid).closest('section').id;
+      nx.innerHTML = '<button class="btn" data-nextsub="' + nid + '">Tiếp: ' + (np !== sec.id ? PNAME[np] + ', ' : '') + subLabel(nid).toLowerCase() + '</button>';
+    } else nx.innerHTML = '<button class="btn line" data-go="nguon">Xem nguồn tham khảo</button>';
+  }
+  function go(t, sub){
+    document.querySelectorAll('#steps button[data-t], #bnav button').forEach(function(x){ x.classList.toggle('active', x.dataset.t === t); });
+    document.querySelectorAll('.content section').forEach(function(s){ s.classList.toggle('active', s.id === t); });
+    activate($(t), sub);
+    try { window.scrollTo(0, 0); } catch(e){}
+  }
+  function showSub(id){ var sec = $(id).closest('section'); if (!sec.classList.contains('active')) go(sec.id, id); else { activate(sec, id); try { window.scrollTo(0, 0); } catch(e){} } }
+  document.addEventListener('click', function(e){
+    var sb = e.target.closest('button[data-sub],button[data-nextsub]');
+    if (sb){ showSub(sb.dataset.sub || sb.dataset.nextsub); return; }
+    var b = e.target.closest('button[data-t],button[data-go]'); if (!b) return;
+    go(b.dataset.t || b.dataset.go);
+  });
+
+  /* ---------- sex toggle ---------- */
+  function segUI(){ document.querySelectorAll('.sex label').forEach(function(l){ l.classList.toggle('on', l.querySelector('input').checked); }); }
+  document.querySelectorAll('input[name=sex]').forEach(function(r){ r.addEventListener('change', function(){ segUI(); compute(); }); });
+
+  /* ---------- core calculation ---------- */
+  function compute(){
+    var male = document.querySelector('input[name=sex]:checked').value === 'M';
+    var age = num('age'), h = num('ht'), w = num('wt'), neck = num('neck');
+    S = {male:male, age:age, h:h, w:w, neck:neck, ok:false};
+    var msgs = [];
+    if (isFinite(age) && age < 18) msgs.push('<div class="callout hi">Các công thức trong ứng dụng chỉ dành cho người lớn (≥ 18 tuổi).</div>');
+    if (isFinite(h) && (h < 120 || h > 230)) msgs.push('<div class="callout warn">Kiểm tra lại chiều cao (nhập theo cm).</div>');
+    if (isFinite(w) && (w < 30 || w > 350)) msgs.push('<div class="callout warn">Kiểm tra lại cân nặng (nhập theo kg).</div>');
+    $('inputMsg').innerHTML = msgs.join('');
+    if (isFinite(h) && isFinite(w) && h >= 120 && h <= 230 && w >= 30 && w <= 350){
+      var m = h / 100, bmi = w / (m * m);
+      var ibw = h - (male ? 100 : 105);                                                     // AAGBI 2015, Table 1
+      var lbw = male ? (9270 * w) / (6680 + 216 * bmi) : (9270 * w) / (8780 + 244 * bmi);   // Janmahasatian
+      var abw = w > ibw ? ibw + 0.4 * (w - ibw) : w;                                         // AAGBI 2015
+      var pbw = (male ? 50 : 45.5) + 0.91 * (h - 152.4);                                      // ARDSNet
+      S.bmi = bmi; S.ibw = ibw; S.lbw = Math.min(lbw, w); S.abw = abw; S.pbw = pbw; S.ok = true;
+    }
+    render();
+  }
+
+  function bmiClasses(b){
+    var who = b < 18.5 ? 'Thiếu cân' : b < 25 ? 'Bình thường' : b < 30 ? 'Thừa cân' : b < 35 ? 'Béo phì độ I' : b < 40 ? 'Béo phì độ II' : 'Béo phì độ III';
+    var asia = b < 18.5 ? 'Thiếu cân' : b < 23 ? 'Bình thường' : b < 25 ? 'Thừa cân (nguy cơ)' : b < 30 ? 'Béo phì độ I' : 'Béo phì độ II';
+    return {who:who, asia:asia};
+  }
+
+  function render(){ renderBar(); renderBMI(); renderWeights(); renderDrugs(); renderVent(); autoScores(); renderVTE(); }
+
+  function renderBar(){
+    var c = [];
+    c.push('<span class="chip"><b>' + (S.male ? 'Nam' : 'Nữ') + '</b></span>');
+    c.push(isFinite(S.age) ? '<span class="chip"><b>' + S.age + '</b> tuổi</span>' : '<span class="chip empty">tuổi</span>');
+    c.push(isFinite(S.h) ? '<span class="chip"><b>' + fmt(S.h,0) + '</b> cm</span>' : '<span class="chip empty">chiều cao</span>');
+    c.push(isFinite(S.w) ? '<span class="chip"><b>' + fmt(S.w,1) + '</b> kg</span>' : '<span class="chip empty">cân nặng</span>');
+    if (S.ok) c.push('<span class="chip bmi">BMI <b>' + fmt(S.bmi,1) + '</b></span>' +
+      '<span class="chip"><i style="background:var(--c-lbw)"></i>LBW <b>' + fmt(S.lbw,1) + '</b></span>' +
+      '<span class="chip"><i style="background:var(--c-abw)"></i>ABW <b>' + fmt(S.abw,1) + '</b></span>' +
+      '<span class="chip"><i style="background:var(--c-pbw)"></i>PBW <b>' + fmt(S.pbw,1) + '</b></span>');
+    $('ptbar').innerHTML = c.join('');
+  }
+
+  function renderBMI(){
+    var mk = $('bmiMk');
+    if (!S.ok){ $('bmiNum').innerHTML = '–<small>kg/m²</small>'; $('bmiClass').textContent = 'Chưa có dữ liệu'; mk.style.display = 'none'; return; }
+    var c = bmiClasses(S.bmi);
+    $('bmiNum').innerHTML = fmt(S.bmi,1) + '<small>kg/m²</small>';
+    $('bmiClass').innerHTML = 'WHO: ' + c.who + '<br><span style="color:var(--ink2);font-weight:500">Châu Á – TBD: ' + c.asia + '</span>';
+    var pct = Math.max(0, Math.min(100, (S.bmi - 15) / 45 * 100));   // thang 15–60 kg/m²
+    mk.style.display = ''; mk.style.left = pct + '%';
+  }
+
+  function renderWeights(){
+    if (!S.ok){ $('weights').innerHTML = '<div class="callout warn" style="margin:0">Nhập chiều cao và cân nặng để xem biểu đồ.</div>'; $('tciWarn').innerHTML = ''; return; }
+    var over = (S.w / S.ibw - 1) * 100;
+    var items = [
+      ['TBW', 'Cân nặng thực', S.w, '--c-tbw', 'Succinylcholine, sugammadex, cefazolin, LMWH' + (over > 0 ? '. Vượt IBW ' + fmt(over,0) + '%' : '')],
+      ['ABW', 'Cân nặng hiệu chỉnh', S.abw, '--c-abw', 'Propofol truyền, kháng sinh, neostigmine'],
+      ['LBW', 'Cân nặng nạc', S.lbw, '--c-lbw', 'Propofol khởi mê, opioid, giãn cơ, thuốc tê'],
+      ['IBW', 'Cân nặng lý tưởng', S.ibw, '--c-ibw', 'Chọn cỡ ống nội khí quản'],
+      ['PBW', 'Cân nặng dự đoán', S.pbw, '--c-pbw', 'Thể tích khí lưu thông']
+    ];
+    $('weights').innerHTML = items.map(function(x){
+      return '<div class="wb"><div class="nm"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>' +
+        '<div class="track"><div class="fill' + (x[0] === 'TBW' ? ' hatch' : '') + '" data-w="' + Math.max(2, Math.min(100, x[2] / S.w * 100)).toFixed(1) + '" style="background-color:var(' + x[3] + ')"></div></div>' +
+        '<div class="val">' + fmt(x[2],1) + '<small> kg</small></div><div class="use">' + x[4] + '</div></div>';
+    }).join('');
+    var raf = window.requestAnimationFrame || function(f){ return setTimeout(f, 16); };
+    raf(function(){ raf(function(){
+      document.querySelectorAll('#weights .fill').forEach(function(f){ f.style.width = f.dataset.w + '%'; });
+    }); });
+    var tw = [];
+    if (S.w > 150) tw.push('Cân nặng > 150 kg: bơm TCI mô hình Marsh không nhận.');
+    if ((!S.male && S.bmi > 35) || (S.male && S.bmi > 42)) tw.push('BMI vượt giới hạn của mô hình Schnider (' + (S.male ? '> 42 ở nam' : '> 35 ở nữ') + ').');
+    $('tciWarn').innerHTML = tw.length ? '<div class="callout warn">' + tw.join(' ') + ' Nếu TIVA kèm giãn cơ: nên theo dõi độ mê.' + src(1) + '</div>' : '';
+  }
+
+  /* ---------- drug labels ---------- */
+  var filter = 'all';
+  function drugRows(){
+    var L = S.lbw, A = S.abw, T = S.w, age = S.age;
+    var old = isFinite(age) && age >= 65;
+    var genWt = T > 1.2 * S.ibw ? A : T;
+    var rows = [], grp = '';
+    function g(t, key){ grp = key; rows.push({grp:t, key:key}); }
+    function r(cls, name, sc, ref, calc, note){ rows.push({key:grp, cls:cls, name:name, sc:sc, ref:ref, calc:calc, note:note || ''}); }
+
+    g('Khởi mê và duy trì', 'me');
+    if (old) r('ind', 'Propofol khởi mê', 'LBW', '1–1,5 mg/kg (cao tuổi, suy kiệt, ASA III–IV; bảng liều ghi mốc 65 tuổi)' + src(13), range(1*L, 1.5*L, 'mg'), 'Chuẩn độ. Cho duy trì ngay sau khởi mê.' + src(1));
+    else r('ind', 'Propofol khởi mê', 'LBW', '2–2,5 mg/kg (người lớn khoẻ < 65 tuổi); 1–1,5 mg/kg nếu suy kiệt hoặc ASA III–IV' + src(13), range(2*L, 2.5*L, 'mg'), 'Chuẩn độ. Cho duy trì ngay sau khởi mê (nguy cơ thức tỉnh trong mổ).' + src(1));
+    if (old) r('ind', 'Propofol truyền duy trì', 'ABW', '50–100 mcg/kg/phút (cao tuổi, suy kiệt, ASA III–IV)' + src(13), range(0.05*A*60, 0.1*A*60, 'mg/giờ'), 'Chỉnh theo độ mê; TCI có giới hạn cân nặng và BMI.' + src(1));
+    else r('ind', 'Propofol truyền duy trì', 'ABW', '100–200 mcg/kg/phút (người lớn khoẻ < 65 tuổi); 50–100 mcg/kg/phút nếu suy kiệt hoặc ASA III–IV' + src(13), range(0.1*A*60, 0.2*A*60, 'mg/giờ'), 'Chỉnh theo độ mê; TCI có giới hạn cân nặng và BMI.' + src(1));
+    r('opi', 'Fentanyl', 'LBW', 'Liều thấp 2 mcg/kg (tờ HDSD), chuẩn độ' + src(13), '≤ ' + fmt(2*L, 0) + '<small> mcg</small>', 'Opioid: dùng LBW đến khi bệnh nhân tỉnh và chuẩn độ được.' + src(1));
+    r('opi', 'Morphin', 'LBW', 'Chuẩn độ theo đáp ứng', '<small>chuẩn độ</small>', 'Thận trọng ở bệnh nhân nghi OSA.' + src(1));
+
+    g('Giãn cơ', 'gc');
+    r('nmb', 'Rocuronium đặt NKQ', 'LBW', '0,6 mg/kg' + src(13), range(0.6*L, 0.6*L, 'mg'), 'AAGBI: liều theo cân nặng thực không rút ngắn thời gian khởi phát nhưng kéo dài tác dụng rõ, nên dùng LBW [1]. Lưu ý: tờ HDSD rocuronium của Mỹ ghi liều 0,6 mg/kg ở người béo phì tính theo cân nặng thực [13]. Khoa cần thống nhất chọn một cách.');
+    r('nmb', 'Rocuronium khởi mê nhanh', 'LBW', '0,6–1,2 mg/kg' + src(13), range(0.6*L, 1.2*L, 'mg'), '');
+    r('nmb', 'Atracurium', 'LBW', '0,4–0,5 mg/kg' + src(13), range(0.4*L, 0.5*L, 'mg'), '');
+    r('nmb', 'Vecuronium', 'LBW', '0,08–0,1 mg/kg' + src(13), range(0.08*L, 0.1*L, 'mg'), '');
+    r('nmb', 'Succinylcholine', 'TBW', '1 mg/kg' + src(7), range(1*T, 1*T, 'mg'), 'Dùng cân nặng thực do hoạt tính cholinesterase huyết tương tăng. Rung cơ rút ngắn thời gian ngừng thở an toàn; không phải lựa chọn ưu tiên.' + src(1));
+
+    g('Hoá giải giãn cơ', 'hg');
+    r('rev', 'Sugammadex', 'TBW', '2 mg/kg khi xuất hiện T2; 4 mg/kg khi PTC 1–2; 16 mg/kg hoá giải ngay (khoảng 3 phút) sau rocuronium 1,2 mg/kg' + src(8),
+      '<div class="multi"><span>' + fmt(2*T,0) + ' mg<em>2 mg/kg</em></span><span>' + fmt(4*T,0) + ' mg<em>4 mg/kg</em></span><span class="red">' + fmt(16*T,0) + ' mg<em>16 mg/kg cấp cứu</em></span></div>',
+      'Tờ HDSD: tính theo <b>cân nặng thực</b>. AAGBI 2015 xếp vào nhóm ABW và ghi “xem tờ HDSD”. Tính sẵn liều cấp cứu.' + src('1,8'));
+    var nLo = Math.min(0.03*A, 5), nHi = Math.min(0.07*A, 5);
+    r('rev', 'Neostigmine', 'ABW', '0,03–0,07 mg/kg, tối đa 5 mg' + src('1,13'), range(nLo, nHi, 'mg', 1) + (0.07*A > 5 ? '<div class="wt">đã chặn ở 5 mg</div>' : ''), 'Kèm thuốc kháng cholinergic. Theo máy kích thích thần kinh.' + src(1));
+
+    g('Giảm đau', 'gd');
+    var pc = L >= 50 ? 1000 : 15 * L;
+    r('ana', 'Paracetamol tĩnh mạch', 'LBW', '≥ 50 kg: 1 g mỗi 6 giờ (tối đa 4 g/ngày); < 50 kg: 15 mg/kg (tối đa 75 mg/kg/ngày)' + src('1,13'), fmt(pc, 0) + '<small> mg/lần</small>', '');
+
+    g('Thuốc tê: liều tối đa tính theo LBW', 'te');
+    [['Bupivacain', 2, 175, 3, 225], ['Levobupivacain', 2, 200, 3, 225], ['Lidocain', 5, 350, 7, 500], ['Ropivacain', 3, 200, 3, 250]].forEach(function(x){
+      var plain = Math.min(x[1]*L, x[2]), epi = Math.min(x[3]*L, x[4]);
+      r('la', x[0], 'LBW', 'Không adrenalin: ' + x[1] + ' mg/kg (tối đa ' + x[2] + ' mg); có adrenalin: ' + x[3] + ' mg/kg (tối đa ' + x[4] + ' mg)' + src(10),
+        '<div class="multi"><span>≤ ' + fmt(plain,0) + ' mg<em>không adrenalin</em></span><span>≤ ' + fmt(epi,0) + ' mg<em>có adrenalin</em></span></div>',
+        'AAGBI và ASRA: tính liều thuốc tê theo LBW. Tê tủy sống và ngoài màng cứng: dùng liều chuẩn. Liều tối đa khác nhau giữa các tài liệu; dùng liều thấp nhất đạt hiệu quả. Người cao tuổi: cân nhắc giảm 10–20%.' + src('1,10'));
+    });
+
+    g('Kháng sinh dự phòng', 'ks');
+    r('abx', 'Cefazolin', 'FIX', '2 g; 3 g nếu cân nặng thực ≥ 120 kg. Nhắc lại mỗi 4 giờ' + src(9), (T >= 120 ? '3' : '2') + '<small> g</small>', 'Tiêm trong vòng 60 phút trước rạch da.' + src(9));
+    r('abx', 'Clindamycin', 'FIX', '900 mg, khi dị ứng beta-lactam' + src(9), '900<small> mg</small>', '');
+    r('abx', 'Gentamicin', T > 1.2*S.ibw ? 'ABW' : 'TBW', '5 mg/kg, liều đơn; nếu cân nặng thực > 120% IBW thì tính theo ABW' + src(9), fmt(5*genWt, 0) + '<small> mg</small>', '');
+
+    g('Cấp cứu ngộ độc thuốc tê (LAST): nhũ dịch lipid 20%', 'cc');
+    var bolus = L < 70 ? 1.5 * L : 100;
+    var inf = L < 70 ? range(0.25*L, 0.25*L, 'mL/phút') : '200–250<small> mL trong 15–20 phút</small>';
+    r('emg', 'Lipid 20% bolus', 'LBW', '100 mL trong 2–3 phút (1,5 mL/kg nếu LBW < 70 kg)' + src(10), fmt(bolus, 0) + '<small> mL</small>', 'Chưa ổn định tuần hoàn: bolus lại tối đa 2 lần, hoặc tăng tốc độ truyền lên 0,5 mL/kg/phút.' + src(10));
+    r('emg', 'Lipid 20% truyền', 'LBW', '200–250 mL trong 15–20 phút (0,25 mL/kg/phút nếu LBW < 70 kg); tối đa 12 mL/kg' + src(10), inf + '<div class="wt">tối đa ' + fmt(12*L,0) + ' mL (12 mL/kg × LBW)</div>', 'Nguồn không ghi rõ loại cân nặng cho mức tối đa 12 mL/kg; ứng dụng tính theo LBW để an toàn.');
+    return rows;
+  }
+
+  var FNAME = {me:'Thuốc mê, opioid', gc:'Giãn cơ', hg:'Hoá giải', gd:'Giảm đau', te:'Thuốc tê', ks:'Kháng sinh', cc:'Cấp cứu LAST'};
+  function buildFilters(rows){
+    $('filters').innerHTML = '<button data-f="all" class="' + (filter === 'all' ? 'on' : '') + '">Tất cả</button>' +
+      rows.filter(function(x){ return x.grp; }).map(function(x){ return '<button data-f="' + x.key + '" class="' + (filter === x.key ? 'on' : '') + '">' + FNAME[x.key] + '</button>'; }).join('');
+  }
+  $('filters').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; renderDrugs();
+  });
+
+  function perOf(n){
+    var L = S.lbw, old = isFinite(S.age) && S.age >= 65;
+    var M = {
+      'Propofol khởi mê': old ? '1–1,5 mg/kg' : '2–2,5 mg/kg', 'Propofol truyền duy trì': old ? '50–100 mcg/kg/phút' : '100–200 mcg/kg/phút',
+      'Fentanyl':'2 mcg/kg', 'Morphin':'chuẩn độ',
+      'Rocuronium đặt NKQ':'0,6 mg/kg', 'Rocuronium khởi mê nhanh':'0,6–1,2 mg/kg', 'Atracurium':'0,4–0,5 mg/kg', 'Vecuronium':'0,08–0,1 mg/kg', 'Succinylcholine':'1 mg/kg',
+      'Sugammadex':'2, 4 hoặc 16 mg/kg', 'Neostigmine':'0,03–0,07 mg/kg, tối đa 5 mg',
+      'Paracetamol tĩnh mạch': L >= 50 ? '1 g' : '15 mg/kg',
+      'Bupivacain':'2 mg/kg, có adrenalin 3 mg/kg', 'Levobupivacain':'2 mg/kg, có adrenalin 3 mg/kg', 'Lidocain':'5 mg/kg, có adrenalin 7 mg/kg', 'Ropivacain':'3 mg/kg',
+      'Cefazolin': S.w >= 120 ? '3 g (cân nặng ≥ 120 kg)' : '2 g', 'Clindamycin':'900 mg', 'Gentamicin':'5 mg/kg',
+      'Lipid 20% bolus': L < 70 ? '1,5 mL/kg' : '100 mL', 'Lipid 20% truyền': L < 70 ? '0,25 mL/kg/phút' : '200–250 mL trong 15–20 phút'
+    };
+    return M[n] || '';
+  }
+
+  function renderDrugs(){
+    if (!S.ok){ $('drugNeed').style.display = ''; $('drugTable').innerHTML = ''; $('filters').innerHTML = ''; return; }
+    $('drugNeed').style.display = 'none';
+    var wtOf = {LBW:S.lbw, ABW:S.abw, TBW:S.w};
+    var rows = drugRows(); buildFilters(rows);
+    $('drugTable').innerHTML = rows.filter(function(x){ return filter === 'all' || x.key === filter; }).map(function(x){
+      if (x.grp) return filter === 'all' ? '<div class="grp-h">' + x.grp + '</div>' : '';
+      var per = perOf(x.name), kg = wtOf[x.sc];
+      var perKg = !per || per.indexOf('/kg') >= 0;
+      var basis = (per ? '<b>' + per + '</b> ' : '') + (kg && perKg ? '<span>theo ' + SCN[x.sc] + ' ' + fmt(kg,1) + ' kg</span>' : (kg ? '' : '<span>liều cố định</span>'));
+      return '<article class="lbl ' + x.cls + '"><div class="top"><b class="name">' + x.name + '</b><span class="sc ' + x.sc + '">' + SCN[x.sc] + '</span></div>' +
+        '<div class="body"><div class="dose">' + x.calc + '</div><div class="per">' + basis + '</div>' +
+        '<details><summary>Liều tham khảo và nguồn</summary><p>' + x.ref + '</p>' + (x.note ? '<p>' + x.note + '</p>' : '') + '</details></div></article>';
+    }).join('');
+  }
+
+  /* ---------- ventilation ---------- */
+  function renderVent(){
+    if (!S.ok){ $('vtViz').innerHTML = '<div class="callout warn">Nhập giới, chiều cao và cân nặng ở phần Trước mổ.</div>'; $('ventStats').innerHTML = ''; return; }
+    var p = S.pbw, v6 = 6*p, v7 = 7*p, v8 = 8*p, bad = 7*S.w;
+    var max = Math.max(bad, v8) * 1.06;
+    function pc(v){ return (v / max * 100).toFixed(2) + '%'; }
+    var badLab = bad > v8 * 1.25
+      ? '<span style="left:' + pc(bad) + ';color:var(--hi);transform:translateX(-100%);text-align:right"><b>' + fmt(bad,0) + '</b>nhầm theo TBW</span>' : '';
+    $('vtViz').innerHTML = '<div class="vt"><div class="axis">' +
+      '<div class="bad" style="left:0;width:' + pc(bad) + '"></div>' +
+      '<div class="safe" style="left:' + pc(v6) + ';width:calc(' + pc(v8) + ' - ' + pc(v6) + ')"></div>' +
+      '<div class="m7" style="left:' + pc(v7) + '"></div></div>' +
+      '<div class="labels"><span style="left:' + pc(v6) + ';transform:translateX(-100%);text-align:right"><b>' + fmt(v6,0) + '</b>6 mL/kg</span>' +
+      '<span style="left:' + pc(v8) + ';transform:none;text-align:left"><b>' + fmt(v8,0) + '</b>8 mL/kg</span>' + badLab + '</div></div>';
+    $('ventStats').innerHTML =
+      '<div class="vs dark"><div class="k">PBW</div><div class="v">' + fmt(p,1) + '<small> kg</small></div><div class="k">' + (S.male ? 'nam: 50 + 0,91 × (cao − 152,4)' : 'nữ: 45,5 + 0,91 × (cao − 152,4)') + '</div></div>' +
+      '<div class="vs"><div class="k">Vt 6 / 7 / 8 mL/kg</div><div class="v">' + fmt(v6,0) + ' / ' + fmt(v7,0) + ' / ' + fmt(v8,0) + '<small> mL</small></div><div class="k">7 mL/kg là mức dùng trong PROBESE</div></div>' +
+      '<div class="vs"><div class="k">PEEP khởi đầu</div><div class="v">5<small> cmH₂O</small></div><div class="k">sau đó cá thể hoá</div></div>' +
+      '<div class="vs red"><div class="k">Nếu tính nhầm theo TBW</div><div class="v">' + fmt(bad,0) + '<small> mL</small></div><div class="k">ở 7 mL/kg, quá lớn</div></div>';
+  }
+
+  function renderVTE(){
+    var col = -1;
+    if (S.ok) col = S.w < 50 ? 1 : S.w <= 100 ? 2 : S.w <= 150 ? 3 : 4;
+    document.querySelectorAll('#vteTable tr').forEach(function(tr){
+      Array.prototype.forEach.call(tr.children, function(td, i){ td.classList.toggle('hl', i === col); });
+    });
+  }
+
+  /* ---------- scores ---------- */
+  var autoSet = {};
+  function tileUI(){ document.querySelectorAll('.tile').forEach(function(t){ t.classList.toggle('on', t.querySelector('input').checked); }); }
+  document.querySelectorAll('.tile input').forEach(function(i){
+    i.addEventListener('focus', function(){ i.parentNode.classList.add('focus'); });
+    i.addEventListener('blur', function(){ i.parentNode.classList.remove('focus'); });
+  });
+  function setAuto(id, val){ if (autoSet[id] === 'manual') return; $(id).checked = !!val; autoSet[id] = 'auto'; }
+  ['sb_b','sb_a','sb_n','sb_g','os_bmi','os_m','os_age'].forEach(function(id){ $(id).addEventListener('change', function(){ autoSet[id] = 'manual'; scores(); }); });
+  ['sb_s','sb_t','sb_o','os_pe'].forEach(function(id){ $(id).addEventListener('change', scores); });
+  $('sb_p').addEventListener('change', function(){ if (autoSet.os_htn !== 'manual') $('os_htn').checked = $('sb_p').checked; scores(); });
+  $('os_htn').addEventListener('change', function(){ autoSet.os_htn = 'manual'; scores(); });
+
+  function autoScores(){
+    setAuto('sb_g', S.male); setAuto('os_m', S.male);
+    setAuto('sb_b', S.ok && S.bmi > 35); setAuto('os_bmi', S.ok && S.bmi > 50);
+    setAuto('sb_a', isFinite(S.age) && S.age > 50); setAuto('os_age', isFinite(S.age) && S.age > 45);
+    setAuto('sb_n', isFinite(S.neck) && S.neck > 40);
+    scores();
+  }
+
+  function scores(){
+    tileUI();
+    var stop = ['sb_s','sb_t','sb_o','sb_p'].filter(function(id){ return $(id).checked; }).length;
+    var bang = ['sb_b','sb_a','sb_n','sb_g'].filter(function(id){ return $(id).checked; }).length;
+    var sb = stop + bang, risk, col;
+    if (sb >= 5){ risk = 'Nguy cơ cao OSA trung bình – nặng'; col = 'var(--hi)'; }
+    else if (sb >= 3){
+      if (stop >= 2 && ($('sb_g').checked || $('sb_b').checked || $('sb_n').checked)){ risk = 'Nguy cơ cao (≥ 2 điểm STOP kèm nam, BMI > 35 hoặc cổ > 40 cm)'; col = 'var(--hi)'; }
+      else { risk = 'Nguy cơ trung bình'; col = 'var(--mid)'; }
+    } else { risk = 'Nguy cơ thấp'; col = 'var(--ok)'; }
+    $('sbScore').textContent = sb + '/8'; $('sbScore').style.color = col;
+    $('sbRisk').textContent = risk; $('sbRisk').style.color = col;
+    var zc = ['var(--ok)','var(--ok)','var(--ok)','var(--mid)','var(--mid)','var(--hi)','var(--hi)','var(--hi)','var(--hi)'];
+    Array.prototype.forEach.call($('sbBar').children, function(d, i){ d.style.background = (i <= sb) ? zc[i] : '#e9eef1'; });
+    S.sb = sb; S.sbRisk = risk;
+
+    var os = ['os_bmi','os_m','os_age','os_htn','os_pe'].filter(function(id){ return $(id).checked; }).length;
+    var oc = os <= 1 ? ['A','0,2–0,3%','var(--ok)'] : os <= 3 ? ['B','1,1–1,5%','var(--mid)'] : ['C','2,4–3,0%','var(--hi)'];
+    $('osScore').textContent = os + '/5'; $('osScore').style.color = oc[2];
+    $('osRisk').textContent = 'Nhóm ' + oc[0] + ', tử vong ước tính ' + oc[1]; $('osRisk').style.color = oc[2];
+    ['A','B','C'].forEach(function(k){ $('os' + k).classList.toggle('on', k === oc[0]); });
+    S.os = os; S.osClass = oc[0];
+  }
+
+  /* ---------- checklist progress ---------- */
+  function phases(){
+    document.querySelectorAll('[data-phase]').forEach(function(p){
+      var all = p.querySelectorAll('input').length, on = p.querySelectorAll('input:checked').length;
+      p.querySelector('.pg i').style.width = (all ? on / all * 100 : 0) + '%';
+      p.querySelector('.ct').textContent = on + '/' + all;
+    });
+    ['truoc','trong','hau'].forEach(function(id){
+      var all = $(id).querySelectorAll('.chk input').length, on = $(id).querySelectorAll('.chk input:checked').length;
+      var el = document.querySelector('.done[data-c="' + id + '"]'); if (el) el.textContent = on ? on + '/' + all : '';
+    });
+  }
+  document.querySelectorAll('.chk input').forEach(function(c){ c.addEventListener('change', phases); });
+
+  /* ---------- summary / copy ---------- */
+  function summary(){
+    if (!S.ok) return '';
+    var L = S.lbw, A = S.abw, T = S.w, c = bmiClasses(S.bmi);
+    return [
+      'GÂY MÊ BN BÉO PHÌ – tóm tắt (công cụ tham khảo)',
+      (S.male ? 'Nam' : 'Nữ') + (isFinite(S.age) ? ', ' + S.age + ' tuổi' : '') + ', cao ' + fmt(S.h,0) + ' cm, nặng ' + fmt(T,1) + ' kg',
+      'BMI ' + fmt(S.bmi,1) + ' (WHO: ' + c.who + '; châu Á: ' + c.asia + ')',
+      'IBW ' + fmt(S.ibw,1) + ' kg; LBW ' + fmt(L,1) + ' kg; ABW ' + fmt(A,1) + ' kg; PBW ' + fmt(S.pbw,1) + ' kg',
+      'Vt 6–8 mL/kg PBW: ' + fmt(6*S.pbw,0) + '–' + fmt(8*S.pbw,0) + ' mL; PEEP khởi đầu 5 cmH2O',
+      'Rocuronium 0,6 mg/kg LBW: ' + fmt(0.6*L,0) + ' mg; 1,2 mg/kg LBW: ' + fmt(1.2*L,0) + ' mg',
+      'Succinylcholine 1 mg/kg TBW: ' + fmt(T,0) + ' mg',
+      'Sugammadex (TBW) 2/4/16 mg/kg: ' + fmt(2*T,0) + ' / ' + fmt(4*T,0) + ' / ' + fmt(16*T,0) + ' mg',
+      'Neostigmine (ABW, tối đa 5 mg): ' + fmt(Math.min(0.03*A,5),1) + '–' + fmt(Math.min(0.07*A,5),1) + ' mg',
+      'Cefazolin: ' + (T >= 120 ? '3 g' : '2 g') + ', nhắc lại mỗi 4 giờ',
+      'Ropivacain tối đa (LBW): ' + fmt(Math.min(3*L,200),0) + ' mg không adr / ' + fmt(Math.min(3*L,250),0) + ' mg có adr',
+      'STOP-Bang ' + S.sb + '/8 – ' + S.sbRisk,
+      'OS-MRS ' + S.os + '/5 – nhóm ' + S.osClass
+    ].join('\n');
+  }
+  $('copyBtn').addEventListener('click', function(){
+    var t = summary();
+    if (!t){ toast('Chưa đủ dữ liệu'); return; }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Đã sao chép tóm tắt'); } catch(e){ toast('Không sao chép được'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toast('Đã sao chép tóm tắt'); }, fallback);
+    else fallback();
+  });
+  $('printBtn').addEventListener('click', function(){ window.print(); });
+  $('resetBtn').addEventListener('click', function(){
+    ['age','ht','wt','neck'].forEach(function(id){ $(id).value = ''; });
+    document.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = false; });
+    autoSet = {}; filter = 'all'; compute(); phases(); toast('Đã xoá dữ liệu');
+  });
+
+  ['age','ht','wt','neck'].forEach(function(id){ $(id).addEventListener('input', compute); });
+  try{ if (window.self !== window.top) document.body.classList.add('embed'); }catch(e){ document.body.classList.add('embed'); }
+  segUI(); compute(); phases(); go('truoc');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siêu âm trong hồi sức</title>
+<style>
+#sahs{--t:#0f766e;--td:#085041;--tl:#E6F4F1;--tx:#1F2A2E;--mu:#5B6B70;--bd:#E3EAEC;--bg:#F3F7F8;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);
+  max-width:1180px;margin:0 auto;padding:0 0 20px;font-size:14px;-webkit-tap-highlight-color:transparent}
+#sahs *{box-sizing:border-box}
+#sahs button{font-family:inherit;color:inherit}
+#sahs .ic{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sahs .box{background:#fff;border:1px solid var(--bd);border-radius:16px;box-shadow:0 1px 2px rgba(16,40,48,.04),0 6px 18px rgba(16,40,48,.05)}
+/* thanh điều hướng dính đầu trang */
+#sahs .nav{position:sticky;top:0;z-index:20;background:rgba(243,247,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 8px 8px;margin-bottom:6px}
+#sahs .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
+#sahs .tabs::-webkit-scrollbar,#sahs .vl::-webkit-scrollbar,#sahs .st::-webkit-scrollbar{display:none}
+#sahs .tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:1px solid transparent;background:none;padding:7px 12px;font-size:13.5px;color:var(--mu);cursor:pointer;white-space:nowrap;border-radius:999px;transition:background .15s,color .15s}
+#sahs .tab:hover{background:#E9F0F1;color:var(--td)}
+#sahs .tab.on{background:var(--t);color:#fff;font-weight:600;box-shadow:0 3px 10px rgba(15,118,110,.28)}
+#sahs .vl{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+#sahs .lbl{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.3px;padding:0 2px}
+#sahs .sep{flex:0 0 1px;height:20px;background:#D2DCDF;margin:0 4px}
+#sahs .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+#sahs .chip:hover{border-color:#A9D3CB}
+#sahs .chip .ic{width:16px;height:16px;color:var(--t)}
+#sahs .vl .chip.on{background:var(--tl);border-color:var(--t);color:var(--td);font-weight:650}
+/* thẻ nội dung */
+#sahs .card{padding:14px;margin:0 8px;animation:sahs-in .2s ease}
+@keyframes sahs-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#sahs .ch{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+#sahs .ct{flex:1;min-width:0}
+#sahs .kick{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--t);text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+#sahs .kick .ic{width:14px;height:14px}
+#sahs .card h3{margin:0;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.1px}
+#sahs .sub{color:var(--mu);font-size:13px;margin-top:4px;line-height:1.45}
+#sahs .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+#sahs .tags span{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--td);background:#F1F6F6;border-radius:7px;padding:3px 8px}
+#sahs .tags .ic{width:14px;height:14px}
+#sahs .mini{flex:0 0 54px;border:1px solid var(--bd);border-radius:10px;background:linear-gradient(#F7FAFB,#EDF3F5);padding:2px}
+#sahs .mini.big{flex-basis:78px}
+#sahs .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+#sahs .st{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto}
+#sahs .st .chip{font-size:12.5px;padding:5px 11px}
+#sahs .st .chip.on{background:var(--t);border-color:var(--t);color:#fff;font-weight:600}
+#sahs .mode{display:flex;background:#EEF3F4;border-radius:10px;padding:3px;gap:2px;flex:0 0 auto}
+#sahs .mode button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:6px 11px;font-size:12.5px;color:var(--mu);cursor:pointer;border-radius:8px}
+#sahs .mode button .ic{width:15px;height:15px}
+#sahs .mode button.on{background:#fff;color:var(--td);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#sahs .mode b{font-size:10.5px;background:var(--t);color:#fff;border-radius:8px;padding:0 5px;font-weight:600;margin-left:2px}
+#sahs .us{background:#000;border-radius:12px;overflow:hidden}
+#sahs svg{width:100%;height:auto;display:block}
+#sahs .cols>div+div{margin-top:12px}
+#sahs .gal{display:grid;grid-template-columns:1fr;gap:10px}
+#sahs .ph{background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+#sahs .real{background:#000;min-height:150px;display:flex;align-items:center;justify-content:center;color:#B4B2A9;font-size:13px;text-align:center}
+#sahs .real img{width:100%;height:auto;display:block;cursor:zoom-in}
+#sahs .real video{width:100%;height:auto;display:block}
+#sahs .real iframe{width:100%;aspect-ratio:4/3;border:0;display:block}
+#sahs .real .msg{padding:24px 16px;line-height:1.5}
+#sahs .src{font-size:12.5px;color:#3D4A4E;padding:8px 10px;line-height:1.45}
+#sahs .lgs{display:flex;flex-wrap:wrap;gap:5px 6px;margin:10px 0 0}
+#sahs .lg{font-size:12.5px;border-radius:999px;padding:3px 9px 3px 3px;background:#F1F5F6;border:1px solid transparent;cursor:pointer;transition:opacity .12s,background .12s;user-select:none}
+#sahs .lg i{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--td);color:#fff;font-style:normal;font-size:11px;text-align:center;line-height:18px;margin-right:5px}
+#sahs .lgs.has .lg:not(.sel){opacity:.4}
+#sahs .lg.sel{background:#FAEEDA;border-color:#EBC98A;color:#633806;font-weight:600}
+#sahs .lg.sel i{background:#BA7517}
+#sahs .info{display:flex;flex-direction:column;gap:8px}
+#sahs .sign{display:flex;gap:10px;background:linear-gradient(135deg,#E6F4F1,#F1F9F7);border:1px solid #CBE7E0;color:var(--td);border-radius:12px;padding:11px 12px;font-size:13.5px;line-height:1.5}
+#sahs .sign .ic{margin-top:1px;color:var(--t)}
+#sahs .sign b{display:block;font-size:13px;margin-bottom:2px}
+#sahs .tl{border:1px solid var(--bd);border-radius:12px;background:#fff;overflow:hidden}
+#sahs .tl summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:650;font-size:13.5px;color:var(--td)}
+#sahs .tl summary::-webkit-details-marker{display:none}
+#sahs .tl summary .ic{width:17px;height:17px;color:var(--t)}
+#sahs .tl summary span{flex:1}
+#sahs .cv{width:8px;height:8px;border-right:2px solid #8AA3A8;border-bottom:2px solid #8AA3A8;transform:rotate(45deg);transition:transform .15s;margin-right:3px}
+#sahs .tl[open] .cv{transform:rotate(-135deg)}
+#sahs .tl>div{padding:0 12px 11px 37px;font-size:13.5px;line-height:1.55;color:#2E3A3E}
+#sahs .probe{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;color:var(--mu);padding:2px 4px;line-height:1.45}
+#sahs .probe .ic{width:15px;height:15px;margin-top:1px}
+#sahs .sh3{display:flex;align-items:center;gap:10px;margin:14px 0 8px}
+#sahs .sh3 span{background:var(--tl);color:var(--td);font-weight:700;font-size:12.5px;padding:4px 12px;border-radius:8px}
+#sahs .sh3:after{content:"";flex:1;height:1px;background:var(--bd)}
+#sahs .steps{display:grid;grid-template-columns:1fr;gap:8px}
+#sahs .step{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;cursor:pointer;font-size:13.5px;line-height:1.4;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
+#sahs .step:hover{border-color:#A9D3CB;box-shadow:0 3px 12px rgba(15,118,110,.1);transform:translateY(-1px)}
+#sahs .step i{flex:0 0 26px;height:26px;border-radius:13px;background:var(--td);color:#fff;font-style:normal;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#sahs .step span{flex:1;font-weight:600}
+#sahs .step em{font-style:normal;color:var(--mu);font-size:12.5px;display:block;font-weight:400;margin-top:1px}
+#sahs .step>.ic{color:var(--t)}
+#sahs .concl{display:grid;grid-template-columns:1fr;gap:8px}
+#sahs .cc{border:1px solid var(--bd);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.45;color:#3D4A4E;background:#fff}
+#sahs .cc b{display:flex;align-items:center;gap:6px;color:var(--td);margin-top:5px;font-size:13.5px}
+#sahs .cc b .ic{width:15px;height:15px;color:var(--t)}
+#sahs .back{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--tl);color:var(--td);font-size:13px;font-weight:600;padding:5px 10px 5px 6px;border-radius:8px;margin:0 0 10px;cursor:pointer}
+#sahs .back .ic{width:16px;height:16px}
+#sahs .shp,#sahs .ln{transition:stroke .12s,stroke-width .12s}
+#sahs .shp.sel{stroke:#EF9F27;stroke-width:2.5}
+#sahs .ln.sel{stroke:#EF9F27}
+#sahs .bd{cursor:pointer;transition:opacity .12s}
+#sahs svg.has .bd:not(.sel){opacity:.25}
+#sahs .bd.sel circle{fill:#BA7517}
+#sahs .slide{animation:sahs-sl .7s linear infinite}
+@keyframes sahs-sl{to{stroke-dashoffset:-10}}
+#sahs .lb{position:fixed;inset:0;z-index:9999;background:rgba(8,20,24,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+#sahs .lb.on{display:flex}
+#sahs .lb img{max-width:100%;max-height:82vh;border-radius:8px;background:#000}
+#sahs .lb p{color:#E8EFF0;font-size:13px;line-height:1.45;max-width:760px;text-align:center;margin:10px 0 0}
+#sahs .lb button{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:19px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:520px){
+  #sahs{font-size:13.5px}
+  #sahs .tab{padding:6px 10px;font-size:13px}
+  #sahs .tab .ic{width:16px;height:16px}
+  #sahs .chip{font-size:12.5px;padding:5px 10px}
+  #sahs .card{padding:12px;margin:0 6px}
+  #sahs .card h3{font-size:15.5px}
+  #sahs .mini{flex-basis:46px}
+  #sahs .mini.big{flex-basis:64px}
+  #sahs .bar{flex-direction:column;align-items:stretch}
+  #sahs .mode{align-self:flex-start}
+}
+@media (min-width:760px){
+  #sahs .nav{padding:8px 12px 10px}
+  #sahs .vl{flex-wrap:wrap;overflow:visible}
+  #sahs .card{padding:18px 20px;margin:0 12px}
+  #sahs .mini{flex-basis:50px}
+  #sahs .mini.big{flex-basis:70px}
+  #sahs .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  #sahs .cols>div+div{margin-top:0}
+  #sahs .gal{grid-template-columns:1fr 1fr}
+  #sahs .steps{grid-template-columns:1fr 1fr}
+  #sahs .concl{grid-template-columns:1fr 1fr}
+  #sahs .st{flex-wrap:wrap;overflow:visible}
+}
+/* ===== Bản gọn: phẳng, ít viền ===== */
+#sahs{background:#fff}
+#sahs .nav{background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd);margin-bottom:0}
+#sahs .tab.on{box-shadow:none}
+#sahs .vl .chip{border-color:transparent;background:#F2F6F7}
+#sahs .vl .chip.on{background:var(--tl);border-color:transparent;color:var(--td)}
+#sahs .lbl{color:#93A3A7}
+#sahs .box.card{border:0;box-shadow:none;border-radius:0;margin:0;padding:14px 12px}
+#sahs .card h3{font-size:18px}
+#sahs .ch{margin-bottom:12px}
+#sahs .st .chip{border-color:#D8E3E5}
+#sahs .st .chip.on{background:var(--td);border-color:var(--td)}
+#sahs .us{border-radius:10px}
+#sahs .lgs{gap:4px 14px;margin-top:10px}
+#sahs .lg{background:none;padding:2px 0;border:0;color:#3D4A4E}
+#sahs .lg i{min-width:16px;height:16px;line-height:16px;font-size:10px;background:var(--t);margin-right:5px}
+#sahs .lg.sel{background:none;color:#8A4B0A}
+#sahs .info{gap:0}
+#sahs .sign{background:var(--tl);border:0;margin-bottom:6px}
+#sahs .tls{border-top:1px solid var(--bd)}
+#sahs .tl{border:0;border-bottom:1px solid var(--bd);border-radius:0}
+#sahs .tl summary{padding:11px 2px}
+#sahs .tl>div{padding:0 2px 12px 27px}
+#sahs .tb{display:flex;gap:12px;align-items:flex-start}
+#sahs .tb .mini{flex:0 0 44px;border:0;background:#F4F8F9;border-radius:8px;padding:2px}
+#sahs .tb>div:last-child{flex:1}
+#sahs .mini.big{border:0;background:#F4F8F9}
+#sahs .steps{gap:0;border-top:1px solid var(--bd)}
+#sahs .step{border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:11px 4px}
+#sahs .step:hover{transform:none;box-shadow:none;background:#F7FAFA}
+#sahs .step i{background:var(--tl);color:var(--td)}
+#sahs .sh3{margin:18px 0 4px}
+#sahs .sh3 span{background:none;padding:0;color:var(--t);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+#sahs .sh3:after{display:none}
+#sahs .concl{gap:0;border-top:1px solid var(--bd)}
+#sahs .cc{border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:10px 4px;background:none}
+@media (min-width:760px){
+  #sahs .box.card{padding:18px 16px}
+  #sahs .steps,#sahs .concl{column-gap:24px}
+  #sahs .tb .mini{flex-basis:52px}
+}
+#sahs .th{display:flex;align-items:center;gap:8px;padding:11px 2px 4px;font-weight:650;font-size:13.5px;color:var(--td)}
+#sahs .th .ic{width:17px;height:17px;color:var(--t)}
+#sahs .tl>.tb{padding:0 2px 12px 27px;font-size:13.5px;line-height:1.55;color:#2E3A3E}
+</style>
+</head>
+<body>
+
+<div id="sahs">
+  <div class="nav">
+    <div class="tabs" id="sahs-tabs"></div>
+    <div class="vl" id="sahs-vl"></div>
+  </div>
+  <div class="box card" id="sahs-card"></div>
+  <div class="lb" id="sahs-lb"><button type="button" aria-label="Đóng">×</button><img alt=""><p></p></div>
+</div>
+
+<script>
+(function () {
+  /* =====================================================================
+     SIÊU ÂM TRONG HỒI SỨC (POCUS) – dữ liệu + bộ vẽ
+     ===================================================================== */
+
+  /* Màu thang xám siêu âm */
+  var C = { fluid: '#050505', tis: '#3e3e3e', tis2: '#2c2c2c', fat: '#323232', muscle: '#464646', myo: '#7c7c7c',
+    liver: '#666', spleen: '#6e6e6e', kidney: '#555', sinus: '#b2b2b2', bright: '#ececec', bone: '#dadada',
+    clot: '#575757', lung: '#565656', cons: '#6b6b6b', lungc: '#5e5e5e', cart: '#242424', nerve: '#8e8e8e',
+    thy: '#7a7a7a', food: '#9c9c9c', rfat: '#7a7a7a', sheath: '#1e1e1e', eso: '#3a3a3a', tendon: '#8a8a8a' };
+
+  var V = {
+    /* ============================== TIM ============================== */
+    plax: { name: 'PLAX', full: 'Cạnh ức trục dọc (PLAX)', probe: 'phased', depth: 16,
+      pos: { x: 92, y: 82, r: -55 },
+      p: 'Đầu dò tim (phased array) 1–5 MHz, sâu 14–16 cm.',
+      w: 'Liên sườn 3–4 sát bờ trái xương ức, dấu đầu dò hướng vai phải. Nằm ngửa hoặc nghiêng trái.',
+      see: 'Đường ra thất phải ở trên cùng, vách liên thất, thất trái, van hai lá – nhĩ trái, gốc ĐMC. ĐMC ngực xuống cắt ngang phía sau nhĩ trái.',
+      m: 'Đường ra thất phải, gốc ĐMC, nhĩ trái gần bằng nhau (~3 cm). Lá trước van hai lá cách vách (EPSS) > 7 mm gợi ý EF giảm.',
+      tip: 'Dịch màng ngoài tim nằm TRƯỚC ĐMC ngực xuống, dịch màng phổi trái nằm SAU.',
+      sh: [
+        { k: 'poly', f: 'tis', p: [[-9, 0], [9, 0], [9, 1.7], [-9, 1.7]] },
+        { id: 'heart', k: 'poly', c: 1, f: 'myo', p: [[-7, 2.1], [-1, 1.9], [3, 2.1], [6.4, 4], [6.2, 9.5], [2, 9.9], [-3, 9.4], [-7, 8.8]] },
+        { k: 'el', f: 'fluid', x: -0.4, y: 3.0, rx: 3.1, ry: 0.8, n: 'Đường ra thất phải' },
+        { id: 'ivs', k: 'poly', f: 'myo', p: [[-7, 3.9], [1.7, 3.95], [1.7, 4.8], [-7, 4.95]], n: 'Vách liên thất', a: [-3.4, 4.4] },
+        { id: 'lv', k: 'poly', c: 1, f: 'fluid', p: [[-7, 5.0], [-2, 4.95], [1.6, 5.0], [1.85, 7.8], [-2, 8.3], [-7, 7.9]], n: 'Thất trái', a: [-2.6, 6.5] },
+        { id: 'pw', k: 'poly', f: 'myo', p: [[-7, 8.0], [1.8, 7.95], [2.0, 8.85], [-7, 9.2]], n: 'Thành sau thất trái', a: [-3.6, 8.6] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[1.9, 4.5], [6.6, 4.2], [6.6, 6.0], [2.2, 6.1]], n: 'Gốc ĐMC', a: [4.2, 5.1] },
+        { k: 'el', f: 'fluid', x: 4.0, y: 8.0, rx: 2.0, ry: 1.3, n: 'Nhĩ trái' },
+        { id: 'mv1', k: 'ln', f: 'bright', w: 2.2, p: [[1.8, 5.9], [0.5, 7.0]], g: 'mv', n: 'Van hai lá', a: [0.9, 6.7] },
+        { k: 'ln', f: 'bright', w: 2.2, p: [[1.95, 7.9], [1.0, 7.5]], g: 'mv' },
+        { k: 'ln', f: 'bright', w: 2, p: [[2.4, 4.7], [3.0, 5.2]], g: 'av', n: 'Van ĐMC', a: [2.8, 5.0] },
+        { k: 'ln', f: 'bright', w: 2, p: [[2.4, 5.95], [3.0, 5.35]], g: 'av' },
+        { id: 'peri', k: 'ln', c: 1, f: 'bright', w: 3, p: [[-7, 9.6], [0, 10.0], [3, 10.0], [6.5, 9.9]], n: 'Màng ngoài tim', a: [-4.5, 9.75] },
+        { k: 'el', f: 'fluid', wl: 1, x: 2.3, y: 10.95, rx: 0.75, ry: 0.75, n: 'ĐMC ngực xuống' }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/PLAX_Mmode.jpg', src: 'Mặt cắt cạnh ức trục dọc (PLAX) đo thất trái trên M-mode', n: 'Bình thường', sign: 'Thất trái co bóp đều, thành dày lên thì tâm thu; lá trước van hai lá chạm gần vách khi mở.' },
+        { n: 'Tràn dịch màng ngoài tim',
+          mod: { peri: { p: [[-7, 11.3], [-2, 11.0], [1.2, 10.25], [3, 10.0], [6.5, 9.9]] } },
+          add: [{ at: 'peri', k: 'poly', c: 1, f: 'fluid', p: [[-7, 9.25], [1.95, 8.95], [1.5, 9.9], [-2, 10.85], [-7, 11.15]], n: 'Dịch màng ngoài tim', a: [-3.5, 10.1] }],
+          sign: 'Dải đen giữa thành sau thất trái và màng ngoài tim, dừng lại phía trước ĐMC ngực xuống.' },
+        { n: 'Thất trái giãn, co kém',
+          mod: { lv: { p: [[-7, 4.85], [-2, 4.8], [1.6, 4.9], [1.95, 8.9], [-2, 9.4], [-7, 9.0]] },
+            pw: { p: [[-7, 9.05], [1.9, 8.95], [2.05, 9.5], [-7, 9.7]] },
+            ivs: { p: [[-7, 4.15], [1.7, 4.15], [1.7, 4.75], [-7, 4.8]] },
+            mv1: { p: [[1.8, 6.4], [1.0, 7.2]] } },
+          sign: 'Thất trái to, thành mỏng, ít dày lên thì tâm thu; van hai lá mở xa vách (EPSS tăng).' }
+      ] },
+
+    psax: { name: 'PSAX', full: 'Cạnh ức trục ngắn – mức cơ nhú (PSAX)', probe: 'phased', depth: 14,
+      pos: { x: 92, y: 82, r: 35 },
+      p: 'Đầu dò tim, sâu 12–14 cm.',
+      w: 'Từ PLAX xoay đầu dò 90° theo chiều kim đồng hồ (dấu hướng vai trái), nghiêng đến mức cơ nhú.',
+      see: 'Thất trái tròn như chiếc nhẫn với 2 cơ nhú, thất phải hình lưỡi liềm ôm phía trước – trái màn hình.',
+      m: 'Đánh giá co bóp từng vùng và toàn bộ (dày thành, thu nhỏ buồng). Thất trái tròn đều là bình thường.',
+      tip: 'Mặt cắt tốt để thấy vách liên thất bị đẩy dẹt (dấu D) và buồng thất nhỏ do thiếu dịch.',
+      sh: [
+        { k: 'poly', f: 'tis', p: [[-9, 0], [9, 0], [9, 1.6], [-9, 1.6]] },
+        { id: 'heart', k: 'poly', c: 1, f: 'myo', p: [[-5.3, 4.2], [-2.6, 2.4], [1, 2.2], [3.9, 4.2], [4.1, 9.5], [1, 10.3], [-2.5, 9.8], [-4.8, 8]] },
+        { id: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[-4.4, 4.7], [-2.5, 3.1], [0, 2.8], [1.9, 3.3], [0.5, 3.9], [-1.6, 4.3], [-2.8, 5.6], [-3.3, 7.4], [-4.2, 6.6]], n: 'Thất phải', a: [-2.6, 4.0] },
+        { id: 'ring', k: 'el', f: 'myo', x: 0.5, y: 7, rx: 3.0, ry: 2.95, n: 'Cơ thất trái', a: [3.0, 7.6] },
+        { id: 'lv', k: 'el', f: 'fluid', x: 0.5, y: 7, rx: 2.05, ry: 2.0, n: 'Buồng thất trái', a: [0.5, 6.2] },
+        { id: 'pm1', k: 'el', f: 'myo', x: -0.5, y: 8.2, rx: 0.48, ry: 0.36, g: 'pm', n: 'Cơ nhú' },
+        { id: 'pm2', k: 'el', f: 'myo', x: 1.6, y: 8.25, rx: 0.48, ry: 0.36, g: 'pm' },
+        { id: 'peri', k: 'ln', c: 1, f: 'bright', w: 3, p: [[-4.4, 10.1], [0.5, 10.7], [4.2, 10.0]], n: 'Màng ngoài tim' }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Heart_normal_short_axis_echo_(CardioNetworks_ECHOpedia).png', src: 'Mặt cắt cạnh ức trục ngắn (PSAX) bình thường', n: 'Bình thường', sign: 'Thất trái tròn, thu nhỏ đều mọi vùng thì tâm thu; thất phải nhỏ hơn nhiều so với thất trái.' },
+        { n: 'Quá tải thất phải (dấu D)',
+          mod: { rv: { p: [[-5.6, 4.0], [-3, 2.3], [0, 2.0], [2.7, 2.8], [2.3, 4.0], [0, 4.25], [-1.4, 5.0], [-1.8, 6.8], [-2.0, 8.8], [-4.8, 8.2]] },
+            heart: { p: [[-6.2, 4.0], [-3, 1.8], [1, 1.6], [4.0, 4.0], [4.1, 9.5], [1, 10.3], [-2.5, 9.9], [-5.4, 8.6]] },
+            ring: { k: 'poly', c: 1, p: [[-1.3, 4.4], [1.4, 4.0], [3.5, 5.6], [3.6, 8.4], [1.4, 10.0], [-1.0, 9.7], [-1.4, 7.0]], a: [3.1, 7.6] },
+            lv: { k: 'poly', c: 1, p: [[-0.6, 5.3], [1.3, 5.0], [2.6, 6.2], [2.7, 8.0], [1.2, 9.0], [-0.4, 8.6], [-0.7, 7.0]], a: [1.1, 6.2] },
+            pm1: { x: 0.2, y: 8.1 }, pm2: { x: 1.8, y: 7.9 } },
+          sign: 'Thất phải giãn, vách liên thất bị đẩy dẹt về phía thất trái → thất trái hình chữ D. Dẹt thì tâm thu: quá tải áp lực (thuyên tắc phổi, tăng áp phổi); chỉ thì tâm trương: quá tải thể tích.' },
+        { n: 'Thiếu dịch (cơ nhú chạm nhau)',
+          mod: { lv: { rx: 1.05, ry: 1.0 }, ring: { rx: 2.6, ry: 2.55 }, pm1: { x: 0.1, y: 7.4 }, pm2: { x: 0.95, y: 7.45 } },
+          sign: 'Buồng thất trái rất nhỏ, cuối tâm thu 2 cơ nhú chạm nhau ("kissing papillary"), tim tăng động.' }
+      ] },
+
+    a4c: { name: 'Mỏm 4 buồng', full: 'Mỏm tim 4 buồng (A4C)', probe: 'phased', depth: 16,
+      pos: { x: 106, y: 96, r: 10 },
+      p: 'Đầu dò tim, sâu 15–18 cm.',
+      w: 'Tại mỏm tim (thường dưới núm vú trái, đường nách trước), dấu đầu dò hướng sang trái người bệnh (3 giờ). Nghiêng trái giúp thấy rõ hơn.',
+      see: 'Thất trái bên phải màn hình, thất phải bên trái; 2 nhĩ ở phía dưới; van hai lá và ba lá.',
+      m: 'Tỉ lệ đường kính đáy thất phải/thất trái bình thường < 0,6; > 1 là thất phải giãn nhiều. TAPSE (M-mode vòng van ba lá) < 17 mm gợi ý giảm chức năng thất phải.',
+      tip: 'Dấu McConnell: thành tự do thất phải giảm động nhưng mỏm còn co – gợi ý thuyên tắc phổi cấp.',
+      sh: [
+        { id: 'heart', k: 'poly', c: 1, f: 'myo', p: [[0.3, 1.2], [4.0, 4.5], [5.6, 9.5], [5.6, 14.5], [0, 15.2], [-5.4, 14.5], [-5.0, 9.5], [-3.4, 4.8]] },
+        { id: 'lv', k: 'poly', c: 1, f: 'fluid', p: [[0.75, 2.4], [2.6, 4.2], [3.9, 7.0], [4.3, 9.8], [0.85, 9.9], [0.65, 6.0]], n: 'Thất trái', a: [2.4, 6.6] },
+        { id: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[-0.05, 3.6], [-0.25, 6.5], [-0.4, 9.8], [-3.6, 9.8], [-3.0, 6.8], [-1.5, 4.5]], n: 'Thất phải', a: [-1.6, 7.4] },
+        { k: 'poly', f: 'myo', p: [[0.2, 3.2], [0.65, 3.4], [0.85, 9.95], [-0.35, 9.95], [-0.1, 6]], n: 'Vách liên thất', a: [0.3, 5.0] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[1.0, 10.6], [4.3, 10.6], [4.6, 13.0], [2.6, 14.4], [1.1, 13.6]], n: 'Nhĩ trái', a: [2.8, 12.4] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[-0.5, 10.6], [-3.8, 10.6], [-4.4, 13.0], [-2.4, 14.4], [-0.7, 13.6]], n: 'Nhĩ phải', a: [-2.4, 12.4] },
+        { k: 'ln', f: 'bright', w: 2, p: [[1.0, 10.25], [2.0, 9.6]], g: 'mv', n: 'Van hai lá', a: [1.5, 9.9] },
+        { k: 'ln', f: 'bright', w: 2, p: [[4.2, 10.25], [3.3, 9.6]], g: 'mv' },
+        { k: 'ln', f: 'bright', w: 2, p: [[-0.5, 10.0], [-1.4, 9.5]], g: 'tv', n: 'Van ba lá', a: [-1.0, 9.7] },
+        { k: 'ln', f: 'bright', w: 2, p: [[-3.6, 10.1], [-2.8, 9.5]], g: 'tv' },
+        { id: 'peri', k: 'ln', c: 1, f: 'bright', w: 3, p: [[-5.6, 9], [-5.8, 14.7], [0, 15.6], [5.9, 14.7], [5.8, 9]], n: 'Màng ngoài tim', a: [0, 15.5] }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apikal4D.gif', src: 'Mặt cắt mỏm tim 4 buồng (A4C) bình thường (ảnh động)', n: 'Bình thường', sign: 'Thất phải nhỏ hơn thất trái (khoảng 2/3), mỏm tim do thất trái tạo nên.' },
+        { n: 'Thất phải giãn',
+          mod: { rv: { p: [[-0.05, 3.0], [-0.25, 6.5], [-0.4, 9.8], [-5.0, 9.8], [-4.6, 6.0], [-2.4, 3.2]] },
+            heart: { p: [[-0.6, 1.4], [4.0, 4.5], [5.6, 9.5], [5.6, 14.5], [0, 15.2], [-6.2, 14.5], [-6.0, 9.5], [-4.2, 3.8]] },
+            lv: { p: [[0.95, 3.4], [2.4, 4.8], [3.4, 7.0], [3.8, 9.8], [0.9, 9.9], [0.8, 6.0]] },
+            peri: { p: [[-6.4, 9], [-6.6, 14.7], [0, 15.6], [5.9, 14.7], [5.8, 9]] } },
+          sign: 'Thất phải ≥ thất trái, mỏm tim do thất phải chiếm, vách lệch sang trái. Giãn cấp + thành mỏng gợi ý thuyên tắc phổi; thành dày gợi ý tăng áp phổi mạn.' },
+        { n: 'Tràn dịch màng ngoài tim',
+          mod: { peri: { p: [[-6.6, 9], [-6.8, 15.4], [0, 16.6], [6.9, 15.4], [6.8, 9]] } },
+          add: [{ at: 'lv', k: 'poly', c: 1, f: 'fluid', p: [[-5.5, 9], [-5.5, 14.6], [0, 15.3], [5.7, 14.6], [5.8, 9], [6.7, 9], [6.8, 15.3], [0, 16.5], [-6.7, 15.3], [-6.6, 9]], n: 'Dịch màng ngoài tim', a: [-6.1, 13.2] }],
+          sign: 'Dải đen bao quanh tim, rõ nhất ở phía sau nhĩ – thất. Nhĩ phải xẹp thì tâm thu kéo dài > 1/3 chu chuyển gợi ý ép tim.' }
+      ] },
+
+    subc: { name: 'Dưới sườn', full: 'Dưới sườn 4 buồng (subcostal)', probe: 'phased', depth: 18,
+      pos: { x: 86, y: 111, r: -15 },
+      p: 'Đầu dò tim hoặc convex, sâu 16–20 cm.',
+      w: 'Ngay dưới mũi ức, đầu dò gần như nằm ngang, hướng chùm tia lên vai trái; dấu đầu dò sang trái người bệnh. Co gối giúp chùng cơ bụng.',
+      see: 'Gan ở trên cùng làm cửa sổ, thất phải sát gan, rồi đến thất trái; nhĩ ở bên trái màn hình.',
+      m: 'Đo bề dày lớp dịch cuối tâm trương: < 1 cm ít, 1–2 cm vừa, > 2 cm nhiều.',
+      tip: 'Mặt cắt dùng được khi ngừng tuần hoàn (kiểm tra mạch ngắn < 10 giây), thở máy, khí phế thũng – khi cửa sổ cạnh ức kém.',
+      sh: [
+        { id: 'liver', k: 'poly', c: 1, f: 'liver', p: [[-8, 0.5], [3, 0.5], [7, 2], [5, 5.3], [0, 5.9], [-8, 6.5]], n: 'Gan', a: [-1.5, 3.0] },
+        { id: 'heart', k: 'poly', c: 1, f: 'myo', p: [[-8, 7.6], [-3, 6.7], [3, 6.3], [8.5, 7.1], [9, 13], [3, 14.6], [-4, 14.8], [-8, 13]] },
+        { id: 'peri', k: 'ln', c: 1, f: 'bright', w: 3, p: [[-8, 7.0], [-3, 6.2], [3, 5.9], [8.5, 6.6]], n: 'Màng ngoài tim', a: [-4.6, 6.4] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[-6, 7.7], [-0.6, 7.3], [-0.4, 9.6], [-4, 10.2], [-6.4, 9.3]], n: 'Nhĩ phải', a: [-3.4, 8.6] },
+        { id: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[0.1, 7.3], [5, 6.95], [7.6, 7.6], [4.5, 8.4], [0.2, 8.6]], n: 'Thất phải', a: [3.4, 7.7] },
+        { k: 'poly', f: 'myo', p: [[0.3, 8.8], [7.4, 8.0], [7.4, 8.9], [0.3, 9.6]], n: 'Vách liên thất', a: [5.6, 8.55] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[0.4, 9.9], [7.4, 9.2], [7.8, 11.2], [3, 12.2], [0.5, 11.8]], n: 'Thất trái', a: [3.8, 10.6] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[-5.4, 10.9], [-0.4, 10.5], [-0.2, 12.3], [-3.6, 12.8], [-5.6, 12.0]], n: 'Nhĩ trái', a: [-2.8, 11.7] }
+      ],
+      st: [
+        { n: 'Bình thường', sign: 'Màng ngoài tim áp sát thành thất phải, không có khoang đen giữa gan và tim.' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hemorragic_effusion.jpg', src: 'Tràn dịch màng ngoài tim lượng nhiều', n: 'Tràn dịch màng ngoài tim',
+          mod: { peri: { p: [[-8, 5.9], [-3, 5.0], [3, 4.6], [8.5, 5.4]] }, liver: { p: [[-8, 0.5], [3, 0.5], [7, 1.6], [5, 4.1], [0, 4.5], [-8, 5.4]] } },
+          add: [{ at: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[-8, 6.0], [-3, 5.1], [3, 4.7], [8.5, 5.5], [8.5, 7.2], [3, 6.5], [-3, 6.8], [-8, 7.8]], n: 'Dịch màng ngoài tim', a: [-2, 5.9] }],
+          sign: 'Dải đen giữa màng ngoài tim (sát gan) và thành thất phải; thất phải vẫn tròn thì tâm trương.' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pericardial_effusion_with_tamponade_%28cropped%29.gif', src: 'Tràn dịch màng ngoài tim gây ép tim cấp (ảnh động)', n: 'Ép tim',
+          mod: { peri: { p: [[-8, 5.9], [-3, 5.0], [3, 4.6], [8.5, 5.4]] }, liver: { p: [[-8, 0.5], [3, 0.5], [7, 1.6], [5, 4.1], [0, 4.5], [-8, 5.4]] },
+            rv: { p: [[0.1, 7.9], [5, 7.7], [7.6, 7.95], [4.5, 8.25], [0.2, 8.4]] } },
+          add: [{ at: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[-8, 6.0], [-3, 5.1], [3, 4.7], [8.5, 5.5], [8.5, 7.8], [3, 7.4], [-3, 7.4], [-8, 8.0]], n: 'Dịch màng ngoài tim', a: [-2, 6.1] }],
+          sign: 'Có dịch + thành tự do thất phải lõm vào/xẹp thì tâm trương, nhĩ phải xẹp thì tâm thu, TMC dưới căng không xẹp. Chẩn đoán ép tim là chẩn đoán lâm sàng – huyết động.' }
+      ] },
+
+    ivc: { name: 'TMC dưới', full: 'Tĩnh mạch chủ dưới (IVC) – trục dọc dưới sườn', probe: 'phased', depth: 14,
+      pos: { x: 77, y: 112, r: 90 },
+      p: 'Đầu dò tim hoặc convex, sâu 12–16 cm.',
+      w: 'Từ dưới sườn 4 buồng xoay đầu dò 90° (dấu hướng đầu), hơi lệch phải đường giữa. Thấy TMC dưới đổ vào nhĩ phải, có tĩnh mạch gan đổ vào.',
+      see: 'Ống đen nằm ngang trong gan, đổ vào nhĩ phải ở bên phải màn hình.',
+      m: 'Đo đường kính cách chỗ đổ vào nhĩ phải ~2 cm (hoặc ngay sau chỗ TM gan đổ vào). Tự thở: < 2,1 cm và xẹp > 50% → áp lực nhĩ phải ~3 mmHg; > 2,1 cm và xẹp < 50% → ~15 mmHg (ASE). Thở máy (không tự thở): chỉ số giãn > 12–18% gợi ý đáp ứng dịch.',
+      tip: 'Phân biệt với ĐMC bụng (thành dày, đập, nằm lệch trái, không đổ vào nhĩ). Nghiêng đầu dò có thể cắt xéo làm đo nhỏ giả – kiểm tra thêm ở mặt cắt ngang.',
+      sh: [
+        { k: 'poly', c: 1, f: 'liver', p: [[-8, 0.5], [6, 0.5], [7.5, 4], [7, 11], [-8, 11.5]], n: 'Gan', a: [-3.5, 3.2] },
+        { k: 'poly', f: 'fluid', p: [[-1.7, 3.0], [2.3, 6.3], [2.05, 6.9], [-2.0, 3.5]], n: 'Tĩnh mạch gan', a: [0.0, 4.75] },
+        { id: 'ivc', k: 'poly', c: 1, f: 'fluid', p: [[-9, 6.6], [-3, 6.55], [2.5, 6.45], [3.7, 6.1], [3.7, 8.7], [2.5, 8.45], [-3, 8.4], [-9, 8.45]], n: 'TMC dưới', a: [-3.6, 7.5] },
+        { k: 'poly', c: 1, f: 'fluid', p: [[3.4, 5.1], [6.5, 4.7], [7.8, 7.0], [6.5, 9.5], [3.4, 9.1]], n: 'Nhĩ phải', a: [5.6, 7.1] },
+        { k: 'ln', c: 1, f: 'bright', w: 3, p: [[3.0, 1.5], [3.3, 4.0], [3.4, 5.4]], g: 'dia', n: 'Cơ hoành', a: [3.2, 3.0] },
+        { k: 'ln', c: 1, f: 'bright', w: 3, p: [[3.4, 9.4], [3.6, 11], [3.4, 13]], g: 'dia' },
+        { id: 'm', k: 'meas', p: [[0.9, 6.5], [0.9, 8.42]], n: 'Chỗ đo (~2 cm trước nhĩ phải)', a: [0.9, 9.2] }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Inferior_vena_cava_ultrasound.gif', src: 'Tĩnh mạch chủ dưới biến thiên theo nhịp thở (ảnh động)', n: 'Bình thường', mm: { t: 'ivc', d1: 1.8, d2: 1.1 }, sign: 'Đường kính ~1,5–2 cm, xẹp khoảng một nửa khi hít vào (tự thở).' },
+        { n: 'Xẹp – thể tích thấp',
+          mod: { ivc: { p: [[-9, 7.15], [-3, 7.15], [2.5, 7.1], [3.7, 6.9], [3.7, 7.9], [2.5, 7.75], [-3, 7.75], [-9, 7.8]] }, m: { p: [[0.9, 7.12], [0.9, 7.76]] } },
+          mm: { t: 'ivc', d1: 0.8, d2: 0.15 },
+          sign: 'TMC dưới nhỏ (< 1 cm), xẹp gần hoàn toàn khi hít vào → áp lực nhĩ phải thấp; kết hợp lâm sàng (mất máu, mất nước, nhiễm khuẩn).' },
+        { n: 'Căng – áp lực cao',
+          mod: { ivc: { p: [[-9, 6.1], [-3, 6.05], [2.5, 5.95], [3.7, 5.6], [3.7, 9.2], [2.5, 8.95], [-3, 8.9], [-9, 8.95]] }, m: { p: [[0.9, 6.0], [0.9, 8.92]] } },
+          mm: { t: 'ivc', d1: 2.6, d2: 2.5 },
+          sign: 'TMC dưới > 2,1 cm, gần như không đổi theo nhịp thở → áp lực nhĩ phải cao: ép tim, suy tim phải/thuyên tắc phổi, tràn khí áp lực, quá tải dịch.' }
+      ] },
+
+    /* ============================= PHỔI ============================= */
+    lung: { name: 'Phổi trước (BLUE)', full: 'Phổi – điểm BLUE trên / dưới', probe: 'linear', pw: 4.5, depth: 6,
+      pos: { x: 64, y: 82, r: 90 },
+      p: 'Đầu dò thẳng (linear) 5–13 MHz, sâu 5–6 cm; hoặc convex/tim, tắt bộ lọc làm mịn hình.',
+      w: 'Đặt dọc, vuông góc xương sườn. Điểm BLUE trên: dưới xương đòn ~2 khoát ngón tay, đường giữa đòn; điểm BLUE dưới: vú – đường nách trước. Làm 2 bên.',
+      see: 'Dấu hiệu con dơi: 2 xương sườn có bóng cản, giữa là đường màng phổi sáng, phía dưới là các đường A song song.',
+      m: 'Đường B: ≥ 3 đường/1 khoang liên sườn là bệnh lý. Tràn khí: mất trượt + không có đường B + (điểm phổi để khẳng định).',
+      tip: 'Nằm ngửa: khí tụ ở phía trước, nên tìm tràn khí ở điểm BLUE trên – dưới trước. Trượt màng phổi mất cũng gặp khi đặt NKQ một bên, dính màng phổi, ngừng thở.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.6], [-3, 0.6]], n: 'Mô dưới da', a: [-1.6, 0.3] },
+        { k: 'poly', f: 'muscle', p: [[-3, 0.6], [3, 0.6], [3, 1.3], [-3, 1.3]], n: 'Cơ liên sườn', a: [0.4, 0.95] },
+        { k: 'poly', f: 'lung', p: [[-3, 1.75], [3, 1.75], [3, 7], [-3, 7]] },
+        { id: 'al', k: 'al', ys: [3.5, 5.25], n: 'Đường A', a: [0.3, 3.5] },
+        { id: 'pl', k: 'ln', f: 'bright', w: 3.4, p: [[-1.7, 1.75], [1.7, 1.75]], n: 'Đường màng phổi', a: [-0.4, 1.75], cls: 'slide', d: '7 3' },
+        { k: 'el', f: 'bone', sh: 1, x: -1.75, y: 1.5, rx: 0.6, ry: 0.32, g: 'rib', n: 'Xương sườn', a: [-1.75, 1.45] },
+        { k: 'el', f: 'bone', sh: 1, x: 1.75, y: 1.5, rx: 0.6, ry: 0.32, g: 'rib' }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sea_shore_sign_on_a_lung_ultrasound.jpg?width=900', src: 'Dấu hiệu bờ biển (seashore sign) trên M-mode siêu âm phổi', n: 'Bình thường', mm: { t: 'sea' }, sign: 'Màng phổi trượt (lấp lánh qua lại theo nhịp thở), có đường A. M-mode: dấu "bờ biển" (sóng ở trên, cát ở dưới).' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/B_lines_on_a_lung_ultrasound_of_a_patient_with_fibrosis.jpg?width=900', src: 'Các đường B (B-lines) trong hội chứng mô kẽ', n: 'Hội chứng kẽ (đường B)', hide: ['al'], mm: { t: 'sea' },
+          add: [{ k: 'bl', xs: [-0.9, 0.05, 0.95], y0: 1.75, n: 'Đường B', a: [0.05, 3.4] }],
+          sign: 'Tia sáng dọc xuất phát từ màng phổi, chạy hết chiều sâu, xoá đường A, di động theo nhịp thở. Lan toả 2 bên → phù phổi (hồ sơ B); khu trú → viêm phổi, đụng dập, ARDS.' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Barcode-Zeichen.jpg', src: 'Dấu hiệu mã vạch (barcode sign) trên M-mode trong tràn khí màng phổi', n: 'Tràn khí màng phổi', mod: { pl: { cls: '', d: '' } }, mm: { t: 'bar' },
+          sign: 'Mất trượt màng phổi, không có đường B, chỉ còn đường A. M-mode: dấu "mã vạch" (tầng đình). Điểm phổi (chỗ chuyển tiếp trượt/không trượt) khẳng định chẩn đoán.' },
+        { n: 'Đông đặc sát màng phổi', mod: { al: { ys: [5.25] } }, mm: { t: 'sea' },
+          add: [{ k: 'poly', c: 1, f: 'cons', p: [[-1.4, 1.8], [1.3, 1.8], [1.0, 2.8], [0.5, 3.4], [0.0, 2.9], [-0.6, 3.6], [-1.1, 2.7]], n: 'Đông đặc (dấu xé vụn)', a: [0, 2.4] },
+            { k: 'bl', xs: [0.5, -0.6], y0: 3.4, n: 'Đường B từ bờ sâu', a: [-0.6, 4.6] }],
+          sign: 'Vùng giảm âm giống mô sát màng phổi, bờ sâu nham nhở (dấu xé vụn – shred sign), có thể kèm đường B phía dưới.' }
+      ] },
+
+    plaps: { name: 'PLAPS', full: 'Điểm PLAPS – sau bên, trên cơ hoành', probe: 'convex', depth: 14,
+      pos: { x: 45, y: 106, r: 90, b: 1 },
+      p: 'Convex 2–5 MHz (hoặc đầu dò tim), sâu 12–16 cm.',
+      w: 'Đường nách sau, ngang mức điểm BLUE dưới, đầu dò dọc, hướng ra sau càng nhiều càng tốt (BN nằm ngửa). Phía đầu ở bên trái màn hình.',
+      see: 'Cơ hoành sáng cong; dưới cơ hoành là gan (phải) hoặc lách (trái); trên cơ hoành phổi đầy khí che khuất.',
+      m: 'Ước lượng dịch: khoảng cách lớn nhất giữa phổi và cơ hoành/thành ngực. Dịch có vách, lợn cợn → mủ, máu.',
+      tip: 'Dấu cột sống: thấy thân đốt sống kéo dài lên trên cơ hoành = có dịch (hoặc đông đặc). Bình thường cột sống "biến mất" ở trên cơ hoành.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.4], [-9, 1.4]] },
+        { id: 'lung', k: 'poly', c: 1, f: 'lung', p: [[-10, 1.5], [7, 1.5], [6.3, 3.4], [3, 5.4], [-1, 8.9], [-6, 13.4], [-10, 14.6]], n: 'Phổi (khí – dấu rèm)', a: [-2.6, 4.4] },
+        { k: 'ln', f: 'bright', w: 2.6, p: [[-4, 1.55], [4, 1.55]] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-6.5, 14.3], [-1, 9.5], [3, 6.0], [7.5, 3.8], [11, 4], [11, 18], [-6.5, 18]], n: 'Gan', a: [3.6, 9.6] },
+        { k: 'ln', c: 1, f: 'bright', w: 4, p: [[-7, 14.0], [-1, 9.2], [3, 5.7], [7.5, 3.5]], n: 'Cơ hoành', a: [1.0, 7.5] },
+        { id: 'sp', k: 'poly', f: 'bone', sh: 1, p: [[0, 12.9], [7, 12.9], [7, 13.4], [0, 13.4]], g: 'spine', n: 'Cột sống', a: [4.0, 13.1] }
+      ],
+      st: [
+        { n: 'Bình thường', sign: 'Phía trên cơ hoành là phổi đầy khí di động theo nhịp thở (dấu rèm), che khuất cột sống.' },
+        { img: 'video:https://commons.wikimedia.org/wiki/Special:FilePath/LungandEffusion.ogv', src: 'Tràn dịch màng phổi và nhu mô phổi xẹp di động (clip)', n: 'Tràn dịch màng phổi',
+          mod: { sp: { p: [[-7, 12.9], [7, 12.9], [7, 13.4], [-7, 13.4]] }, lung: { p: [[-10, 1.5], [7, 1.5], [6, 2.2], [1, 2.6], [-4, 3.6], [-10, 6]] } },
+          add: [{ at: 'sp', k: 'poly', c: 1, f: 'fluid', p: [[7.5, 3.4], [3, 5.6], [-1, 9.1], [-6.5, 13.9], [-10, 15], [-10, 6.2], [-4, 3.8], [1, 2.8], [6, 2.4]], n: 'Dịch màng phổi', a: [-2.2, 8.4] },
+            { at: 'sp', k: 'poly', c: 1, f: 'lungc', p: [[-10, 5.6], [-6, 4.4], [-3.6, 4.6], [-5.4, 6.2], [-10, 8.0]], n: 'Phổi xẹp nổi trong dịch', a: [-6.6, 5.6] }],
+          sign: 'Vùng đen trên cơ hoành, cột sống kéo dài lên trên cơ hoành (dấu cột sống), phổi xẹp di động trong dịch. Dịch có vách/lợn cợn gợi ý mủ, máu.' },
+        { n: 'Đông đặc phổi',
+          mod: { sp: { p: [[-5, 12.9], [7, 12.9], [7, 13.4], [-5, 13.4]] } },
+          add: [{ at: 'sp', k: 'poly', c: 1, f: 'cons', p: [[-10, 1.6], [4, 1.6], [5.5, 3.8], [3, 5.5], [-1, 8.9], [-5.5, 12.9], [-10, 12]], n: 'Phổi đông đặc (gan hoá)', a: [-4.4, 6.6] },
+            { at: 'sp', k: 'ln', f: 'bright', w: 2, p: [[-4.4, 3.4], [-2.6, 4.6]], g: 'abg', n: 'Khí phế quản đồ', a: [-3.5, 4.0] },
+            { at: 'sp', k: 'ln', f: 'bright', w: 2, p: [[-1.8, 2.8], [0.2, 4.0]], g: 'abg' },
+            { at: 'sp', k: 'ln', f: 'bright', w: 2, p: [[-6, 8.6], [-4.4, 9.4]], g: 'abg' }],
+          sign: 'Nhu mô phổi giống gan, có chấm/vệt sáng khí phế quản đồ. Khí di động theo nhịp thở → viêm phổi; khí tĩnh → xẹp phổi do tắc.' }
+      ] },
+
+    diaph: { name: 'Cơ hoành', full: 'Cơ hoành – di động (M-mode) dưới sườn phải', probe: 'convex', depth: 16,
+      pos: { x: 62, y: 112, r: -30 },
+      p: 'Convex 2–5 MHz; đo bề dày dùng đầu dò thẳng ở vùng áp (liên sườn 8–10 đường nách giữa).',
+      w: 'Dưới bờ sườn phải đường giữa đòn – nách trước, chùm tia hướng lên vòm hoành (qua cửa sổ gan). Bên trái qua cửa sổ lách (khó hơn).',
+      see: 'Gan ở trên, vòm hoành là đường cong sáng ở sâu. Đặt đường M-mode vuông góc vòm hoành.',
+      m: 'Biên độ di động khi thở yên: thường ~1–2,5 cm (nữ thấp hơn nam); < 1 cm → yếu; di động ngược chiều khi hít mạnh (sniff) → liệt. Phân suất dày (TF) = (dày hít vào − dày thở ra)/dày thở ra; < 20–30% gợi ý nguy cơ cai máy thất bại.',
+      tip: 'Kiểm tra liệt cơ hoành cùng bên sau tê đám rối cánh tay đường liên cơ bậc thang/trên đòn, và sau phẫu thuật tim, ngực, bụng trên.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.3], [-9, 1.3]] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-10, 1.4], [10, 1.4], [10, 13.5], [6, 12.6], [2, 10.6], [-2, 10.8], [-6, 13.0], [-10, 14]], n: 'Gan', a: [-1.5, 5.5] },
+        { k: 'el', f: 'fluid', x: 2.2, y: 6.2, rx: 0.5, ry: 0.42, n: 'TM gan', a: [2.2, 6.2] },
+        { k: 'poly', f: 'lung', p: [[-10, 14.2], [-6, 13.4], [-2, 11.2], [2, 11.0], [6, 13.0], [10, 13.8], [10, 20], [-10, 20]], n: 'Phổi sau cơ hoành (ảnh gương)', a: [0, 14.6] },
+        { k: 'ln', c: 1, f: 'bright', w: 4, p: [[-8, 13.8], [-4, 11.6], [0, 10.7], [4, 11.6], [8, 13.6]], n: 'Vòm cơ hoành', a: [-3.4, 11.7] },
+        { k: 'meas', p: [[0, 1.5], [0, 15.4]], n: 'Đường M-mode', a: [0, 3.0] }
+      ],
+      st: [
+        { n: 'Bình thường', mm: { t: 'dia', a: 1.8 }, sign: 'M-mode: sóng đi lên khi hít vào (cơ hoành tiến về đầu dò), biên độ ~1–2,5 cm khi thở yên.' },
+        { n: 'Yếu / liệt', mm: { t: 'dia', a: -0.6 },
+          sign: 'Biên độ < 1 cm (yếu) hoặc di động ngược chiều – đi xa đầu dò khi hít vào/sniff (liệt). So sánh với bên đối diện.' }
+      ] },
+
+    /* ============================= BỤNG ============================= */
+    ruq: { name: 'Gan – thận (RUQ)', full: 'Hạ sườn phải – khoang Morison (eFAST)', probe: 'convex', depth: 16,
+      pos: { x: 46, y: 118, r: 90 },
+      p: 'Convex 2–5 MHz, sâu 14–18 cm.',
+      w: 'Đường nách giữa, liên sườn 8–11 bên phải, đầu dò dọc (dấu hướng đầu), có thể xoay nhẹ theo khe liên sườn. Phía đầu ở bên trái màn hình.',
+      see: 'Gan, thận phải, khe gan – thận (Morison); quét lên cơ hoành và xuống cực dưới gan.',
+      m: 'Ở người lớn nằm ngửa, thấy dịch khi khoảng ≥ 200–400 mL dịch ổ bụng. Cực dưới gan là vị trí nhạy nhất.',
+      tip: 'Quét hết từ cơ hoành (tìm dịch màng phổi phải – dấu cột sống) đến cực dưới thận. Âm tính không loại trừ chảy máu: nhắc lại khi lâm sàng thay đổi.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.5], [-9, 1.5]] },
+        { k: 'poly', f: 'lung', p: [[-12, 1.6], [-4.5, 1.6], [-6, 6], [-7, 12], [-12, 12]] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-4.4, 1.6], [7, 1.6], [7.5, 6.3], [4, 8.3], [1, 8.9], [-2, 9.7], [-4.6, 11.6], [-6.6, 11.5], [-6.0, 6]], n: 'Gan', a: [0, 4.6] },
+        { k: 'ln', c: 1, f: 'bright', w: 3, p: [[-4.5, 1.6], [-6, 6], [-6.8, 11.4]], n: 'Cơ hoành', a: [-5.9, 6] },
+        { id: 'kid', k: 'el', f: 'kidney', x: 2.4, y: 11.4, rx: 3.6, ry: 1.9, rot: -14, n: 'Thận phải', a: [4.6, 11.4] },
+        { id: 'sin', k: 'el', f: 'sinus', x: 2.4, y: 11.4, rx: 2.2, ry: 0.75, rot: -14 },
+        { id: 'mor', k: 'ln', c: 1, f: '#9a9a9a', w: 1.6, p: [[-2.2, 10.0], [1, 9.2], [4, 8.6], [7, 8.0]], n: 'Khoang Morison', a: [1.2, 9.2] }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/MorisonNoText.png?width=900', src: 'Khoang Morison bình thường (không có dịch tự do)', n: 'Âm tính', sign: 'Gan và thận áp sát nhau, chỉ có đường sáng mảnh giữa hai tạng.' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Morison003.jpg?width=900', src: 'Dịch tự do trong khoang Morison', n: 'Dương tính – dịch tự do',
+          mod: { kid: { y: 12.2 }, sin: { y: 12.2 }, mor: { f: 'fluid', w: 0.1, n: '' } },
+          add: [{ k: 'poly', c: 1, f: 'fluid', p: [[-2.6, 9.9], [1, 9.1], [4, 8.5], [7.4, 7.9], [7.4, 9.0], [4, 9.8], [1, 10.5], [-2.6, 11.3]], n: 'Dịch tự do', a: [1.2, 9.9] }],
+          sign: 'Dải đen giữa gan và thận phải (khoang Morison), thường thấy rõ nhất ở cực dưới gan. Chấn thương + huyết động không ổn định → hội chẩn phẫu thuật.' }
+      ] },
+
+    luq: { name: 'Lách – thận (LUQ)', full: 'Hạ sườn trái – quanh lách (eFAST)', probe: 'convex', depth: 14,
+      pos: { x: 115, y: 112, r: 90, b: 1 },
+      p: 'Convex 2–5 MHz, sâu 12–16 cm.',
+      w: 'Đường nách sau (cao và ra sau hơn bên phải), liên sườn 6–9 trái; tay người làm chạm giường ("knuckles to the bed").',
+      see: 'Lách, cơ hoành, thận trái; vùng dưới cơ hoành quanh lách.',
+      m: '',
+      tip: 'Bên trái dịch hay đọng dưới cơ hoành quanh lách trước, rồi mới xuống khe lách – thận: phải nhìn cả vùng trên lách.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.4], [-9, 1.4]] },
+        { k: 'poly', f: 'lung', p: [[-12, 1.5], [-4, 1.5], [-5, 6], [-6, 12], [-12, 12]] },
+        { id: 'dia', k: 'ln', c: 1, f: 'bright', w: 3, p: [[-4, 1.5], [-5, 5], [-5.8, 10]], n: 'Cơ hoành', a: [-4.9, 4.4] },
+        { id: 'spl', k: 'poly', c: 1, f: 'spleen', p: [[-4.2, 1.6], [2.4, 1.6], [3.6, 4.4], [1.4, 6.8], [-2, 7.8], [-4.8, 8.4], [-5.0, 5]], n: 'Lách', a: [-1.4, 4.4] },
+        { k: 'el', f: 'kidney', x: 2.6, y: 10.2, rx: 3.3, ry: 1.75, rot: -12, n: 'Thận trái', a: [4.3, 10.0] },
+        { k: 'el', f: 'sinus', x: 2.6, y: 10.2, rx: 2.0, ry: 0.65, rot: -12 },
+        { k: 'ln', c: 1, f: '#9a9a9a', w: 1.6, p: [[-3, 8.2], [0, 7.6], [3, 7.9]], n: 'Khe lách – thận', a: [0, 7.7] }
+      ],
+      st: [
+        { n: 'Âm tính', sign: 'Lách áp sát cơ hoành và thận, không có dải đen.' },
+        { n: 'Dương tính – dịch tự do',
+          add: [{ at: 'spl', k: 'poly', c: 1, f: 'fluid', p: [[-4.0, 1.6], [-5.0, 5], [-5.6, 9.2], [-4.4, 9.0], [-4.0, 5.2], [-3.2, 1.6]], n: 'Dịch dưới cơ hoành', a: [-4.4, 5.4] },
+            { k: 'poly', c: 1, f: 'fluid', p: [[-3.4, 8.0], [0, 7.4], [3.4, 7.7], [3.4, 8.4], [0, 8.3], [-3.4, 8.9]], n: 'Dịch khe lách – thận', a: [0, 7.95] }],
+          sign: 'Dải đen giữa lách và cơ hoành (hay gặp nhất) và/hoặc giữa lách và thận.' }
+      ] },
+
+    pel: { name: 'Trên mu', full: 'Trên xương mu – túi cùng (eFAST)', probe: 'convex', depth: 14,
+      pos: { x: 80, y: 152, r: 0 },
+      p: 'Convex 2–5 MHz, sâu 12–16 cm.',
+      w: 'Ngay trên xương mu, cắt ngang (dấu sang phải BN) rồi cắt dọc; nghiêng chùm tia xuống tiểu khung. Làm khi bàng quang còn đầy (trước khi đặt sonde tiểu nếu có thể).',
+      see: 'Bàng quang đen ở giữa, phía sau là tử cung (nữ) hoặc trực tràng – túi tinh (nam).',
+      m: 'Thể tích bàng quang: xem mục "Thể tích bàng quang" (Bụng – eFAST, nhóm Thận – tiết niệu – mật).',
+      tip: 'Tăng âm phía sau bàng quang có thể che dịch: giảm gain vùng xa. Phân biệt dịch tự do (góc nhọn, ôm tạng) với túi tinh/ruột có dịch.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.6], [-9, 1.6]], n: 'Thành bụng', a: [-2.4, 0.9] },
+        { k: 'poly', f: '#4c4c4c', p: [[-4, 7.8], [4, 7.8], [6, 14], [-6, 14]] },
+        { k: 'poly', c: 1, f: 'fluid', wl: 1, p: [[-3.6, 2.4], [3.6, 2.4], [4.3, 5], [3.5, 7.9], [-3.5, 7.9], [-4.3, 5]], n: 'Bàng quang', a: [0, 5.0] },
+        { id: 'ut', k: 'el', f: 'tis', x: 0, y: 10.3, rx: 3.1, ry: 1.5, n: 'Tử cung / trực tràng', a: [0, 10.3] }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasound_of_trabeculated_urinary_bladder.jpg?width=900', src: 'Mặt cắt trên xương mu qua bàng quang (thành bàng quang có bè), không có dịch túi cùng', n: 'Âm tính', sign: 'Không có vùng đen sau bàng quang.' },
+        { n: 'Dương tính – dịch tự do', mod: { ut: { y: 10.9 } },
+          add: [{ k: 'poly', c: 1, f: 'fluid', p: [[-5, 8.4], [0, 8.6], [5, 8.3], [5.4, 9.2], [2.6, 9.4], [0, 9.6], [-2.6, 9.6], [-5.4, 9.4]], n: 'Dịch túi cùng', a: [0, 8.95] }],
+          sign: 'Dải đen góc nhọn phía sau bàng quang (túi cùng Douglas ở nữ, túi cùng bàng quang – trực tràng ở nam).' }
+      ] },
+
+    gast: { name: 'Dạ dày (hang vị)', full: 'Hang vị dạ dày – đánh giá dạ dày trước gây mê', probe: 'convex', depth: 12,
+      pos: { x: 84, y: 115, r: 90 },
+      p: 'Convex 2–5 MHz, sâu 10–12 cm.',
+      w: 'Thượng vị, cắt dọc cạnh phải đường giữa; mốc: thuỳ trái gan ở trên, ĐMC hoặc TMC dưới ở sâu. Khám nằm ngửa rồi nghiêng phải.',
+      see: 'Hang vị nằm dưới thuỳ trái gan: rỗng thì dẹt, nhiều lớp như hình bia; có dịch thì tròn, đen.',
+      m: 'Đo diện tích cắt ngang (CSA) tư thế nghiêng phải, giữa 2 nhu động. Thể tích (mL) ≈ 27,0 + 14,6 × CSA (cm²) − 1,28 × tuổi (Perlas). > 1,5 mL/kg → nguy cơ hít sặc.',
+      tip: 'Thang Perlas: 0 = rỗng cả 2 tư thế; 1 = chỉ thấy dịch khi nghiêng phải (thường thể tích nhỏ); 2 = thấy dịch cả khi nằm ngửa.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.3], [-9, 1.3]], n: 'Thành bụng', a: [-2.4, 0.7] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-9, 1.4], [0.6, 1.4], [0.2, 3.0], [-2, 5.4], [-9, 6.3]], n: 'Gan (thuỳ trái)', a: [-3.4, 3.4] },
+        { id: 'ant', k: 'el', f: 'tis2', x: 1.8, y: 3.6, rx: 1.05, ry: 0.72, n: 'Hang vị (rỗng – hình bia)', a: [1.8, 3.0] },
+        { id: 'muc', k: 'el', f: 'nerve', x: 1.8, y: 3.6, rx: 0.55, ry: 0.28 },
+        { k: 'poly', c: 1, f: 'tis', p: [[-7, 7.0], [3, 6.4], [7, 6.9], [7, 7.8], [-7, 8.2]], n: 'Tuỵ', a: [-1.5, 7.3] },
+        { k: 'poly', c: 1, f: 'fluid', wl: 1, p: [[-9, 9.5], [9, 9.2], [9, 10.9], [-9, 11.2]], n: 'ĐMC bụng', a: [-2, 10.25] }
+      ],
+      st: [
+        { n: 'Rỗng (Perlas 0)', sign: 'Hang vị dẹt, thành nhiều lớp (hình bia/mắt bò), không có dịch cả khi nằm ngửa và nghiêng phải.' },
+        { n: 'Có dịch (Perlas 1–2)', hide: ['muc'],
+          mod: { ant: { rx: 2.0, ry: 1.55, y: 4.0, n: 'Thành hang vị', a: [3.8, 4.0] } },
+          add: [{ k: 'el', f: 'fluid', x: 1.8, y: 4.0, rx: 1.75, ry: 1.3, n: 'Dịch trong dạ dày', a: [1.8, 4.0] }],
+          sign: 'Hang vị tròn, căng, chứa dịch đen (dịch trong) – có thể lợn cợn nếu dịch đặc. Đo CSA ở tư thế nghiêng phải để tính thể tích.' },
+        { n: 'Thức ăn đặc', hide: ['muc'],
+          mod: { ant: { rx: 2.1, ry: 1.6, y: 4.0, n: 'Thành hang vị', a: [3.9, 4.0] } },
+          add: [{ k: 'el', f: 'food', sh: 1, x: 1.8, y: 4.0, rx: 1.85, ry: 1.35, n: 'Thức ăn đặc (kính mờ)', a: [1.8, 4.0] }],
+          sign: 'Mới ăn: hình "kính mờ" sáng che khuất thành sau hang vị; sau một thời gian: tăng âm không đều. Coi như dạ dày đầy.' }
+      ] },
+
+    aorta: { name: 'ĐMC bụng', full: 'Động mạch chủ bụng – cắt ngang', probe: 'convex', depth: 14,
+      pos: { x: 80, y: 124, r: 0 },
+      p: 'Convex 2–5 MHz, sâu 12–16 cm.',
+      w: 'Đường giữa thượng vị, cắt ngang, quét từ mũi ức xuống chỗ chia ĐM chậu (ngang rốn); ấn đầu dò từ từ để đẩy hơi ruột.',
+      see: 'Thân đốt sống sáng có bóng cản ở sâu; ĐMC tròn, thành dày nằm trước – lệch trái cột sống; TMC dưới dẹt bên phải.',
+      m: 'Đo ngoài – ngoài, mặt cắt vuông góc trục mạch. > 3 cm = phình; > 5 cm + sốc → nghi phình vỡ.',
+      tip: 'Máu tụ sau phúc mạc do vỡ phình thường khó thấy trên siêu âm: phình + sốc là đủ để báo động.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.4], [-9, 1.4]], n: 'Thành bụng', a: [-2.2, 0.7] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-9, 1.5], [-1, 1.5], [-2, 4.5], [-9, 5.6]], n: 'Gan', a: [-4.4, 3.0] },
+        { k: 'poly', f: '#474747', p: [[-1, 1.5], [9, 1.5], [9, 6], [-2, 5.2]], n: 'Ruột – mạc treo', a: [2.8, 3.6] },
+        { k: 'el', f: 'fluid', x: -1.9, y: 8.3, rx: 1.25, ry: 0.65, n: 'TMC dưới', a: [-1.9, 8.3] },
+        { id: 'ao', k: 'el', f: 'fluid', wl: 1, x: 1.2, y: 8.4, rx: 0.95, ry: 0.95, n: 'ĐMC bụng', a: [1.2, 8.4] },
+        { k: 'el', f: 'bone', sh: 1, x: 0.1, y: 10.6, rx: 2.0, ry: 0.55, n: 'Thân đốt sống', a: [0.1, 10.5] }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/US_normal_abdominal_aorta.JPG?width=900', src: 'Động mạch chủ bụng bình thường trên mặt cắt ngang', n: 'Bình thường', sign: 'ĐMC tròn đều, đường kính < 3 cm, thành mỏng sáng.' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ultrasonography_of_abdominal_aortic_aneurysm_with_mural_thrombus.jpg?width=900', src: 'Phình động mạch chủ bụng kèm huyết khối bám thành', n: 'Phình ĐMC', mod: { ao: { x: 1.5, y: 7.4, rx: 2.4, ry: 2.3, a: [1.9, 6.7] } },
+          add: [{ k: 'poly', c: 1, f: 'clot', p: [[-0.85, 7.0], [-0.2, 5.6], [1.2, 5.15], [0.4, 6.3], [0.0, 7.6], [0.2, 9.0], [-0.4, 8.9]], n: 'Huyết khối thành', a: [-0.2, 7.2] }],
+          sign: 'ĐMC > 3 cm, thường có huyết khối bám thành (vùng xám trong lòng). Đo đường kính ngoài – ngoài, không đo lòng còn lưu thông.' }
+      ] },
+
+    /* =========================== MẠCH MÁU =========================== */
+    ijv: { name: 'TM cảnh trong', full: 'Tĩnh mạch cảnh trong – cắt ngang (đặt catheter)', probe: 'linear', pw: 4, depth: 4,
+      pos: { x: 72, y: 50, r: 0 },
+      p: 'Đầu dò thẳng 7–13 MHz, sâu 3–4 cm.',
+      w: 'Cổ bên phải, đỉnh tam giác 2 bó cơ ức đòn chũm, cắt ngang (dấu sang phải BN = trái màn hình). Đầu thấp, quay nhẹ sang trái.',
+      see: 'TM cảnh trong to, thành mỏng, hình bầu dục, nằm ngoài và nông hơn ĐM cảnh chung tròn, thành dày.',
+      m: 'Đo đường kính và độ sâu thành trước TM trước khi chọn kim/góc chọc.',
+      tip: 'Kiểm tra dây dẫn nằm trong TM (cắt dọc) trước khi nong. Trendelenburg/Valsalva làm TM to ra. Tránh chọc xuyên ra sau vào ĐM.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.35], [-3, 0.35]] },
+        { k: 'poly', c: 1, f: 'muscle', p: [[-2.6, 0.35], [1.0, 0.3], [1.7, 0.7], [0.6, 1.0], [-2.6, 1.1]], n: 'Cơ ức đòn chũm', a: [-1.6, 0.7] },
+        { k: 'poly', c: 1, f: 'thy', p: [[1.35, 1.1], [2.5, 0.9], [2.5, 2.5], [1.4, 2.3]], n: 'Tuyến giáp', a: [1.95, 1.6] },
+        { k: 'poly', f: 'muscle', p: [[-2.6, 2.6], [2.6, 2.7], [2.6, 3.0], [-2.6, 3.0]], n: 'Cơ dài cổ / cơ bậc thang', a: [-1.6, 2.8] },
+        { id: 'v', k: 'el', f: 'fluid', x: -0.3, y: 1.55, rx: 0.78, ry: 0.52, n: 'TM cảnh trong', a: [-0.3, 1.55] },
+        { k: 'el', f: 'fluid', wl: 1, x: 0.65, y: 1.95, rx: 0.42, ry: 0.42, n: 'ĐM cảnh chung', a: [0.65, 1.95] },
+        { k: 'el', f: 'bone', sh: 1, x: 0.3, y: 3.35, rx: 0.9, ry: 0.15, n: 'Mỏm ngang đốt sống', a: [0.3, 3.3] }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/SD-Sono001-Nummern_copy.png?width=900', src: 'Giải phẫu siêu âm cắt ngang vùng cổ: TM cảnh trong (6), ĐM cảnh chung (1, 5), khí quản (3), tuyến giáp (2, 4)', n: 'Không ép', sign: 'TM to, bầu dục, thay đổi theo nhịp thở; ĐM tròn, đập, thành dày.' },
+        { n: 'Ép đầu dò', mod: { v: { ry: 0.07, y: 1.6 } }, sign: 'Ép nhẹ: TM xẹp hoàn toàn, ĐM vẫn tròn – cách phân biệt nhanh trước khi chọc.' },
+        { n: 'Huyết khối',
+          add: [{ k: 'el', f: 'clot', x: -0.35, y: 1.6, rx: 0.5, ry: 0.33, n: 'Huyết khối', a: [-0.35, 1.6] }],
+          sign: 'Lòng TM có cấu trúc tăng âm, TM không xẹp khi ép → chọn vị trí khác.' }
+      ] },
+
+    cfv: { name: 'TM đùi (DVT)', full: 'Tĩnh mạch đùi chung – siêu âm ép (DVT)', probe: 'linear', pw: 4, depth: 4,
+      pos: { x: 66, y: 165, r: 0 },
+      p: 'Đầu dò thẳng 5–10 MHz, sâu 3–5 cm.',
+      w: 'Nếp bẹn, cắt ngang; quét từ dây chằng bẹn qua chỗ TM hiển lớn đổ vào đến chỗ chia TM đùi sâu – nông. Ép mỗi 1–2 cm.',
+      see: 'ĐM đùi chung ở ngoài (trái màn hình), TM đùi chung ở trong; TM hiển lớn đổ vào phía trước – trong.',
+      m: 'Chỉ cần ép: TM xẹp hoàn toàn (thành trước chạm thành sau) = không có huyết khối tại đó. Không cần Doppler.',
+      tip: 'Siêu âm ép 2 vùng (đùi chung + khoeo) có giá trị cao để tìm DVT gần. Ép đủ mạnh đến khi ĐM bắt đầu biến dạng.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.8], [-3, 0.8]], n: 'Mỡ dưới da', a: [-1.6, 0.4] },
+        { k: 'poly', c: 1, f: 'muscle', p: [[-2.6, 2.4], [-0.5, 2.6], [2.6, 2.2], [2.6, 4.2], [-2.6, 4.2]], n: 'Cơ thắt lưng chậu – lược', a: [-1.2, 3.2] },
+        { k: 'poly', f: 'nerve', p: [[-2.1, 1.3], [-1.5, 1.15], [-1.4, 1.7], [-2.0, 1.75]], n: 'TK đùi', a: [-1.75, 1.45] },
+        { k: 'el', f: 'fluid', wl: 1, x: -0.8, y: 1.55, rx: 0.46, ry: 0.46, n: 'ĐM đùi chung', a: [-0.8, 1.55] },
+        { id: 'v', k: 'el', f: 'fluid', x: 0.45, y: 1.75, rx: 0.68, ry: 0.52, n: 'TM đùi chung', a: [0.45, 1.75] },
+        { id: 'gsv', k: 'el', f: 'fluid', x: 1.4, y: 1.05, rx: 0.32, ry: 0.22, n: 'TM hiển lớn', a: [1.4, 1.05] }
+      ],
+      st: [
+        { n: 'Không ép', sign: 'TM đùi chung to hơn ĐM, thành mỏng, lòng đen.' },
+        { n: 'Ép – bình thường', mod: { v: { ry: 0.06, y: 1.95 }, gsv: { ry: 0.04, y: 1.15 } }, sign: 'TM xẹp hoàn toàn khi ép, ĐM giữ tròn → không có DVT tại vị trí này.' },
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Deep_vein_thrombosis_distally_to_the_great_saphenous_vein%2C_labeled.jpg?width=900', src: 'Huyết khối tĩnh mạch đùi chung trên siêu âm Doppler', n: 'Huyết khối (DVT)', mod: { v: { rx: 0.75, ry: 0.6 } },
+          add: [{ k: 'el', f: 'clot', x: 0.45, y: 1.78, rx: 0.6, ry: 0.45, n: 'Huyết khối', a: [0.45, 1.78] }],
+          sign: 'TM không xẹp khi ép (dù ĐM đã biến dạng), có thể thấy cục máu trong lòng. Huyết khối mới: giảm âm, TM giãn; cũ: tăng âm, TM co nhỏ.' }
+      ] },
+
+    pop: { name: 'TM khoeo (DVT)', full: 'Tĩnh mạch khoeo – siêu âm ép (DVT)', probe: 'linear', pw: 4, depth: 4,
+      pos: { x: 63, y: 232, r: 0, b: 1 },
+      p: 'Đầu dò thẳng 5–10 MHz, sâu 3–5 cm.',
+      w: 'Hõm khoeo, gối gập nhẹ (hoặc BN nằm nghiêng), cắt ngang; quét từ trên nếp khoeo xuống chỗ chia ba.',
+      see: 'TM khoeo nằm NÔNG hơn ĐM khoeo (trên ĐM trên màn hình); TK chày nông nhất.',
+      m: 'Ép: TM xẹp hoàn toàn = bình thường.',
+      tip: 'Đè quá nhẹ là nguyên nhân hay gặp của dương tính giả; TM khoeo dễ xẹp khi gối duỗi căng – để gối gập nhẹ.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.6], [-3, 0.6]] },
+        { k: 'poly', f: '#3a3a3a', p: [[-3, 0.6], [3, 0.6], [3, 3], [-3, 3]], n: 'Mỡ hõm khoeo', a: [-1.6, 2.4] },
+        { k: 'el', f: 'nerve', x: -0.15, y: 0.95, rx: 0.3, ry: 0.22, n: 'TK chày', a: [-0.15, 0.95] },
+        { id: 'v', k: 'el', f: 'fluid', x: 0.1, y: 1.62, rx: 0.5, ry: 0.4, n: 'TM khoeo', a: [0.1, 1.62] },
+        { k: 'el', f: 'fluid', wl: 1, x: 0.2, y: 2.4, rx: 0.38, ry: 0.38, n: 'ĐM khoeo', a: [0.2, 2.4] },
+        { k: 'el', f: 'bone', sh: 1, x: -1.2, y: 3.4, rx: 1.0, ry: 0.22, g: 'cd', n: 'Lồi cầu xương đùi', a: [-1.2, 3.35] },
+        { k: 'el', f: 'bone', sh: 1, x: 1.6, y: 3.4, rx: 0.9, ry: 0.22, g: 'cd' }
+      ],
+      st: [
+        { n: 'Không ép', sign: 'TM nằm trên ĐM, lòng đen.' },
+        { n: 'Ép – bình thường', mod: { v: { ry: 0.05, y: 1.9 } }, sign: 'TM xẹp hoàn toàn khi ép.' },
+        { n: 'Huyết khối (DVT)', add: [{ k: 'el', f: 'clot', x: 0.1, y: 1.65, rx: 0.42, ry: 0.32, n: 'Huyết khối', a: [0.1, 1.65] }],
+          sign: 'TM không xẹp khi ép, có cục máu trong lòng.' }
+      ] },
+
+    rad: { name: 'ĐM quay', full: 'Động mạch quay – cắt ngang (đặt catheter)', probe: 'linear', pw: 3, depth: 2,
+      pos: { x: 31, y: 158, r: 0 },
+      p: 'Đầu dò thẳng tần số cao (10–15 MHz), sâu 1,5–2 cm.',
+      w: 'Mặt trước cổ tay, cách nếp cổ tay 1–2 cm phía ngón cái, cắt ngang; cổ tay ngửa duỗi nhẹ.',
+      see: 'ĐM quay tròn, đập, có 2 TM tuỳ hành hai bên; xương quay sáng có bóng cản ở sâu.',
+      m: 'ĐM thường nằm nông 2–4 mm, đường kính 2–3 mm.',
+      tip: 'Kỹ thuật ngoài mặt phẳng: theo dõi đầu kim (chấm sáng) đi dần xuống bằng cách trượt đầu dò; hoặc chọc trong mặt phẳng ở mặt cắt dọc.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-2, 0], [2, 0], [2, 0.15], [-2, 0.15]] },
+        { k: 'poly', f: 'muscle', p: [[-2, 0.62], [2, 0.6], [2, 0.95], [-2, 0.98]], n: 'Cơ sấp vuông', a: [-0.9, 0.78] },
+        { k: 'el', f: 'tendon', x: 0.95, y: 0.32, rx: 0.3, ry: 0.13, n: 'Gân gấp cổ tay quay', a: [0.95, 0.32] },
+        { id: 'tv1', k: 'el', f: 'fluid', x: -0.27, y: 0.33, rx: 0.08, ry: 0.06, g: 'tv', n: 'TM tuỳ hành', a: [-0.27, 0.33] },
+        { id: 'tv2', k: 'el', f: 'fluid', x: 0.27, y: 0.34, rx: 0.08, ry: 0.06, g: 'tv' },
+        { k: 'el', f: 'fluid', wl: 1, x: 0, y: 0.35, rx: 0.14, ry: 0.14, n: 'ĐM quay', a: [0, 0.35] },
+        { k: 'el', f: 'bone', sh: 1, x: 0.1, y: 1.12, rx: 1.4, ry: 0.12, n: 'Xương quay', a: [0.1, 1.1] }
+      ],
+      st: [
+        { n: 'Không ép', sign: 'ĐM tròn, đập; 2 TM tuỳ hành nhỏ hai bên.' },
+        { n: 'Ép nhẹ', hide: ['tv1', 'tv2'], sign: 'TM tuỳ hành xẹp, ĐM vẫn tròn và đập.' }
+      ] },
+
+    /* ====================== ĐẦU – CỔ – ĐƯỜNG THỞ ====================== */
+    onsd: { name: 'Bao TK thị (ONSD)', full: 'Đường kính bao thần kinh thị (ONSD)', probe: 'linear', pw: 4, depth: 5,
+      pos: { x: 74, y: 22, r: 0 },
+      p: 'Đầu dò thẳng 7–13 MHz, chế độ mắt/small parts (MI, TI thấp), sâu 4–5 cm.',
+      w: 'Mắt nhắm, phủ nhiều gel lên mi, không ấn lên nhãn cầu. Cắt ngang rồi cắt dọc, chùm tia qua đĩa thị.',
+      see: 'Nhãn cầu đen tròn, phía sau là bao TK thị – dải giảm âm hình ống trong mỡ hậu nhãn cầu sáng.',
+      m: 'Đo 3 mm sau nhãn cầu, trung bình 2 mặt cắt × 2 mắt. Bình thường thường < 5 mm; ngưỡng gợi ý tăng áp lực nội sọ ở người lớn thường ~5,7–6 mm (khác nhau giữa các nghiên cứu).',
+      tip: 'Chống chỉ định khi chấn thương nhãn cầu hở. Là dấu hiệu sàng lọc, theo dõi xu hướng – không thay thế đo áp lực nội sọ.',
+      sh: [
+        { k: 'poly', f: 'tis', p: [[-3, 0], [3, 0], [3, 0.25], [-3, 0.25]], n: 'Mi mắt', a: [-1.4, 0.12] },
+        { k: 'poly', c: 1, f: 'rfat', p: [[-2.2, 1.8], [2.2, 1.8], [2.4, 5.2], [-2.4, 5.2]], n: 'Mỡ hậu nhãn cầu', a: [-1.5, 3.6] },
+        { id: 'sh', k: 'poly', f: 'sheath', p: [[-0.24, 2.3], [0.24, 2.3], [0.28, 5.2], [-0.28, 5.2]], n: 'Bao thần kinh thị', a: [0, 4.0] },
+        { k: 'el', f: 'fluid', wl: 1, x: 0, y: 1.35, rx: 1.15, ry: 1.1, n: 'Nhãn cầu (dịch kính)', a: [0, 1.5] },
+        { k: 'el', f: 'lens', wl: 1, x: 0, y: 0.55, rx: 0.42, ry: 0.17, n: 'Thể thuỷ tinh', a: [0, 0.55] },
+        { k: 'meas', p: [[0.62, 2.45], [0.62, 2.75]], n: '3 mm sau nhãn cầu', a: [0.9, 2.6] },
+        { id: 'w', k: 'meas', p: [[-0.24, 2.75], [0.24, 2.75]], n: 'ONSD', a: [0, 2.75] }
+      ],
+      st: [
+        { n: 'Bình thường', sign: 'Bao TK thị hẹp, thẳng, < 5 mm ở vị trí 3 mm sau nhãn cầu.' },
+        { n: 'Tăng áp lực nội sọ',
+          mod: { sh: { p: [[-0.34, 2.3], [0.34, 2.3], [0.32, 5.2], [-0.32, 5.2]] }, w: { p: [[-0.34, 2.75], [0.34, 2.75]] } },
+          sign: 'Bao TK thị giãn (thường > 5,7–6 mm), có thể thấy dấu "crescent" (dịch giữa TK và bao). Đánh giá cùng lâm sàng, CT, theo dõi xu hướng.' }
+      ] },
+
+    crico: { name: 'Màng nhẫn giáp', full: 'Màng nhẫn giáp – cắt dọc giữa', probe: 'linear', pw: 4, depth: 3,
+      pos: { x: 80, y: 47, r: 90 },
+      p: 'Đầu dò thẳng 7–13 MHz, sâu 2–3 cm.',
+      w: 'Đường giữa cổ, cắt dọc (dấu hướng đầu = trái màn hình), trượt từ hõm ức lên đến sụn giáp.',
+      see: '"Chuỗi ngọc": các vòng sụn khí quản giảm âm nằm trên đường sáng khí – niêm mạc; sụn nhẫn to hơn; phía trên là màng nhẫn giáp rồi sụn giáp.',
+      m: 'Đánh dấu da tại màng nhẫn giáp (vị trí và độ sâu) trước khởi mê.',
+      tip: 'Nên làm trước khởi mê ở BN dự kiến đặt NKQ khó (béo phì, cổ ngắn, mốc khó sờ) để sẵn sàng mở màng nhẫn giáp cấp cứu.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.3], [-3, 0.3]] },
+        { k: 'poly', f: 'muscle', p: [[-3, 0.3], [3, 0.3], [3, 0.55], [-3, 0.55]], n: 'Cơ dưới móng', a: [1.4, 0.42] },
+        { k: 'poly', c: 1, f: 'cart', p: [[-2.2, 0.6], [-0.85, 0.6], [-0.65, 1.15], [-2.2, 1.25]], n: 'Sụn giáp', a: [-1.5, 0.9] },
+        { k: 'el', f: 'cart', x: 0.55, y: 0.9, rx: 0.38, ry: 0.28, n: 'Sụn nhẫn', a: [0.55, 0.9] },
+        { k: 'el', f: 'cart', x: 1.3, y: 0.95, rx: 0.22, ry: 0.17, g: 'tr', n: 'Vòng sụn khí quản', a: [1.3, 0.95] },
+        { k: 'el', f: 'cart', x: 1.85, y: 0.97, rx: 0.22, ry: 0.17, g: 'tr' },
+        { k: 'ln', f: 'bright', w: 2.6, p: [[-0.65, 0.92], [0.17, 0.95]], n: 'Màng nhẫn giáp', a: [-0.25, 0.93] },
+        { k: 'al', ys: [2.0, 2.75], g: 'rev', n: 'Nhiễu lặp do khí', a: [-1.3, 2.0] },
+        { k: 'ln', f: 'bright', w: 2.4, p: [[-2.2, 1.3], [2.2, 1.2]], n: 'Mặt phân cách khí – niêm mạc', a: [1.6, 1.21] }
+      ],
+      st: [{ n: 'Bình thường', sign: 'Màng nhẫn giáp là đường sáng nằm giữa sụn giáp (phía đầu) và sụn nhẫn (phía chân).' }] },
+
+    ett: { name: 'Xác nhận NKQ', full: 'Xác nhận vị trí ống NKQ – cắt ngang trên hõm ức', probe: 'linear', pw: 4, depth: 4,
+      pos: { x: 80, y: 57, r: 0 },
+      p: 'Đầu dò thẳng 7–13 MHz, sâu 3–4 cm.',
+      w: 'Ngay trên hõm ức, cắt ngang; quan sát trong lúc luồn ống (thời gian thực). Thực quản thường ở bên TRÁI khí quản (phải màn hình).',
+      see: 'Khí quản: cung sáng khí – niêm mạc với nhiễu phía sau; thực quản: cấu trúc tròn nhiều lớp cạnh khí quản.',
+      m: '',
+      tip: 'Siêu âm bổ sung, không thay thế EtCO₂. Sau đặt ống, kiểm tra trượt màng phổi 2 bên để phát hiện đặt NKQ một bên.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.3], [-3, 0.3]] },
+        { k: 'poly', f: 'muscle', p: [[-3, 0.3], [3, 0.3], [3, 0.6], [-3, 0.6]], n: 'Cơ dưới móng', a: [-1.6, 0.45] },
+        { k: 'poly', c: 1, f: 'cart', p: [[-0.95, 1.45], [-0.6, 0.85], [0, 0.65], [0.6, 0.85], [0.95, 1.45], [0.75, 1.5], [0.45, 1.05], [0, 0.92], [-0.45, 1.05], [-0.75, 1.5]], n: 'Sụn khí quản', a: [-0.55, 0.95] },
+        { k: 'ln', c: 1, f: 'bright', w: 3, sh: 1, p: [[-0.72, 1.5], [-0.42, 1.08], [0, 0.95], [0.42, 1.08], [0.72, 1.5]], n: 'Khí quản (khí – niêm mạc)', a: [0, 0.98] },
+        { id: 'eso', k: 'el', f: 'eso', wl: 1, x: 1.2, y: 1.65, rx: 0.36, ry: 0.3, n: 'Thực quản', a: [1.2, 1.65] },
+        { k: 'el', f: 'fluid', wl: 1, x: -1.85, y: 1.55, rx: 0.36, ry: 0.36, g: 'cca', n: 'ĐM cảnh chung', a: [-1.85, 1.55] },
+        { k: 'el', f: 'fluid', wl: 1, x: 2.0, y: 1.6, rx: 0.34, ry: 0.34, g: 'cca' }
+      ],
+      st: [
+        { img: 'https://commons.wikimedia.org/wiki/Special:FilePath/SD-Sono001-Nummern_copy.png?width=900', src: 'Giải phẫu siêu âm cắt ngang vùng cổ trước khí quản (3) và ĐM cảnh chung (1, 5)', n: 'Ống vào khí quản', sign: 'Chỉ có một đường sáng khí – niêm mạc (khí quản); lúc luồn ống thấy rung/nhiễu "bão tuyết" ở khí quản, thực quản không thay đổi.' },
+        { n: 'Ống vào thực quản',
+          add: [{ k: 'ln', c: 1, f: 'bright', w: 3, sh: 1, p: [[0.9, 1.72], [1.2, 1.5], [1.5, 1.72]], n: 'Ống NKQ trong thực quản', a: [1.2, 1.52] }],
+          sign: 'Dấu "đường đôi" (double tract): xuất hiện thêm một cung sáng có bóng cản ở thực quản cạnh khí quản → ống vào thực quản, rút ra đặt lại.' }
+      ] },
+
+    /* ======================= THẬN – TIẾT NIỆU – MẬT ======================= */
+    blad: { name: 'Thể tích bàng quang', full: 'Bàng quang – ước tính thể tích (bí tiểu, trước đặt sonde)', probe: 'convex', depth: 14,
+      pos: { x: 80, y: 150, r: 0 },
+      p: 'Convex hoặc đầu dò tim, sâu 12–16 cm.',
+      w: 'Ngay trên xương mu: cắt ngang đo chiều rộng và chiều cao (trước – sau), xoay 90° cắt dọc đo chiều dài.',
+      see: 'Bàng quang đen, thành sáng mảnh; phía sau có tăng âm. Có sonde Foley: thấy bóng chèn tròn sáng trong lòng.',
+      m: 'Thể tích ≈ 0,75 × rộng × dài × cao (công thức có tương quan tốt nhất với thể tích thông tiểu). Các nghiên cứu khác dùng công thức elip (≈ 0,52 × D × R × C). Máy tự tính mỗi hãng khác nhau – nên đối chiếu bằng tay vài lần. Ngưỡng xử trí theo phác đồ khoa.',
+      tip: 'Kiểm tra trước khi đặt sonde/chọc hút trên xương mu để tránh "chọc khô". Bàng quang quá căng có thể gây ứ nước thận 2 bên – đo lại thận sau khi tháo bàng quang.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.5], [-9, 1.5]], n: 'Thành bụng', a: [-2.4, 0.8] },
+        { k: 'poly', f: '#4c4c4c', p: [[-4.6, 8.6], [4.6, 8.6], [6.5, 14], [-6.5, 14]] },
+        { id: 'bq', k: 'poly', c: 1, f: 'fluid', wl: 1, p: [[-4.2, 2.3], [4.2, 2.3], [5.0, 5.2], [4.1, 8.6], [-4.1, 8.6], [-5.0, 5.2]], n: 'Bàng quang', a: [-2.2, 4.0] },
+        { id: 'mw', k: 'meas', p: [[-4.9, 5.4], [4.9, 5.4]], n: 'Rộng (cắt ngang)', a: [2.6, 5.4] },
+        { id: 'mh', k: 'meas', p: [[0.6, 2.35], [0.6, 8.55]], n: 'Cao (trước – sau)', a: [0.6, 7.4] }
+      ],
+      st: [
+        { n: 'Cắt ngang – rộng × cao', sign: 'Đo chiều rộng lớn nhất và chiều cao trước – sau trên mặt cắt ngang.' },
+        { n: 'Cắt dọc – dài', hide: ['mw', 'mh'],
+          mod: { bq: { p: [[-5.2, 3.0], [3.8, 2.4], [5.4, 4.6], [4.2, 8.4], [-3.0, 8.8], [-5.6, 6.4]] } },
+          add: [{ k: 'meas', p: [[-5.5, 5.6], [5.3, 5.2]], n: 'Dài (đầu – chân)', a: [2.4, 5.3] }],
+          sign: 'Xoay đầu dò 90° (dấu hướng đầu), đo chiều dài lớn nhất.' },
+        { n: 'Có sonde Foley', hide: ['mw', 'mh'],
+          mod: { bq: { p: [[-2.4, 5.6], [2.4, 5.6], [2.8, 6.8], [2.2, 8.4], [-2.2, 8.4], [-2.8, 6.8]] } },
+          add: [{ k: 'el', f: 'fluid', wl: 1, x: 0, y: 7.6, rx: 0.75, ry: 0.6, n: 'Bóng chèn sonde Foley', a: [0, 7.6] }],
+          sign: 'Bàng quang đã xẹp bớt, thấy bóng chèn của sonde – sonde nằm đúng trong bàng quang.' }
+      ] },
+
+    hydro: { name: 'Thận ứ nước', full: 'Thận – tìm ứ nước (trục dọc)', probe: 'convex', depth: 14,
+      pos: { x: 46, y: 126, r: 90, b: 1 },
+      p: 'Convex 2–5 MHz, sâu 12–16 cm.',
+      w: 'Thận phải: đường nách giữa – sau qua cửa sổ gan; thận trái: cao và ra sau hơn qua cửa sổ lách. Cắt dọc rồi cắt ngang, so 2 bên.',
+      see: 'Vỏ thận xám, xoang thận ở giữa sáng (bình thường xẹp). Ứ nước: vùng đen ở xoang, các đài thận giãn thông với bể thận.',
+      m: 'Độ ứ nước (Grainger & Allison): I – tù nhẹ vòm đài; II – vòm đài tù, giãn nhưng còn thấy bóng nhú; III – đài thận tròn, mất nhú; IV – đài thận phình rất to (mỏng nhu mô khi ứ nước lâu).',
+      tip: 'Tháp thận (giảm âm, ngay dưới vỏ, không nối nhau) dễ nhầm với ứ nước; nang thận không thông với bể thận. Bàng quang căng, thai: ứ nước giả – đo lại sau tháo bàng quang. Mất nước nặng: âm tính giả. Ứ nước 2 bên gợi ý tắc nghẽn đường ra bàng quang.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.4], [-9, 1.4]] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-10, 1.5], [10, 1.5], [10, 4.2], [4, 4.4], [0, 4.6], [-5, 5.0], [-10, 6.5]], n: 'Gan', a: [-2.5, 2.8] },
+        { id: 'kid', k: 'el', f: 'kidney', x: 0.4, y: 7.4, rx: 4.6, ry: 2.2, rot: -8, n: 'Nhu mô thận', a: [-3.2, 7.9] },
+        { id: 'sin', k: 'el', f: 'sinus', x: 0.4, y: 7.4, rx: 2.8, ry: 0.85, rot: -8, n: 'Xoang thận', a: [1.6, 7.2] }
+      ],
+      st: [
+        { n: 'Bình thường', sign: 'Xoang thận sáng, xẹp; không thấy vùng đen trong xoang.' },
+        { n: 'Ứ nước vừa',
+          add: [{ k: 'el', f: 'fluid', x: 0.6, y: 7.45, rx: 1.3, ry: 0.5, rot: -8, g: 'pel', n: 'Bể thận giãn', a: [0.6, 7.45] },
+            { k: 'el', f: 'fluid', x: -1.4, y: 7.0, rx: 0.55, ry: 0.35, g: 'cal', n: 'Đài thận giãn', a: [-1.4, 7.0] },
+            { k: 'el', f: 'fluid', x: 2.4, y: 7.0, rx: 0.5, ry: 0.32, g: 'cal' },
+            { k: 'el', f: 'fluid', x: -0.6, y: 8.1, rx: 0.45, ry: 0.3, g: 'cal' }],
+          sign: 'Vùng đen ở xoang thận, các đài thận giãn tròn còn thông với bể thận; nhu mô còn dày.' },
+        { n: 'Ứ nước nặng', hide: ['sin'],
+          add: [{ k: 'el', f: 'fluid', x: 0.6, y: 7.45, rx: 2.4, ry: 1.05, rot: -8, g: 'pel', n: 'Bể thận giãn to', a: [0.6, 7.45] },
+            { k: 'el', f: 'fluid', x: -2.4, y: 6.9, rx: 0.9, ry: 0.65, g: 'cal', n: 'Đài thận phình', a: [-2.4, 6.9] },
+            { k: 'el', f: 'fluid', x: 3.3, y: 6.8, rx: 0.85, ry: 0.6, g: 'cal' },
+            { k: 'el', f: 'fluid', x: -1.0, y: 8.5, rx: 0.8, ry: 0.55, g: 'cal' },
+            { k: 'el', f: 'fluid', x: 2.0, y: 8.3, rx: 0.8, ry: 0.55, g: 'cal' }],
+          sign: 'Bể thận và đài thận phình to, nhu mô mỏng (tắc nghẽn kéo dài).' }
+      ] },
+
+    gb: { name: 'Túi mật', full: 'Túi mật – sỏi, viêm (kể cả viêm không do sỏi ở BN hồi sức)', probe: 'convex', depth: 12,
+      pos: { x: 62, y: 114, r: 60 },
+      p: 'Convex 2–5 MHz, sâu 10–14 cm.',
+      w: 'Dưới bờ sườn phải đường giữa đòn, cắt dọc và cắt ngang; có thể liên sườn hoặc nghiêng trái. Mốc: cổ túi mật nối với TM cửa qua khe thuỳ chính.',
+      see: 'Túi mật đen, thành sáng mảnh; TM cửa ở sâu. Ống mật chủ nằm TRƯỚC TM cửa.',
+      m: 'Đo thành TRƯỚC túi mật (thành sau bị tăng âm phía sau làm sai): > 3 mm là dày. Hai câu hỏi có giá trị nhất: có sỏi không? có dấu Murphy trên siêu âm không?',
+      tip: 'Thành dày không đặc hiệu: sau ăn, suy thận, suy tim, giảm albumin, cổ trướng… Cổ trướng còn gây "dịch quanh túi mật" giả. Ở BN hồi sức nằm lâu, nuôi tĩnh mạch: nghĩ tới viêm túi mật không do sỏi, cần hội chẩn.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.3], [-9, 1.3]] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-10, 1.4], [10, 1.4], [10, 14], [-10, 14]], n: 'Gan', a: [-3.6, 2.6] },
+        { id: 'gbw', k: 'el', f: '#9a9a9a', x: 0.4, y: 5.0, rx: 2.75, ry: 1.25, rot: -10 },
+        { id: 'gbl', k: 'el', f: 'fluid', x: 0.4, y: 5.0, rx: 2.6, ry: 1.1, rot: -10, n: 'Túi mật', a: [-0.8, 5.0] },
+        { k: 'el', f: 'fluid', x: 1.8, y: 8.2, rx: 0.9, ry: 0.5, n: 'TM cửa', a: [1.8, 8.2] },
+        { k: 'el', f: 'fluid', wl: 1, x: 1.6, y: 7.35, rx: 0.32, ry: 0.18, n: 'Ống mật chủ', a: [0.9, 7.3] }
+      ],
+      st: [
+        { n: 'Bình thường', sign: 'Túi mật đen hoàn toàn, thành mỏng < 3 mm, không có sỏi, không có dịch quanh túi mật.' },
+        { n: 'Sỏi túi mật',
+          add: [{ k: 'el', f: 'bone', sh: 1, x: 1.8, y: 5.55, rx: 0.42, ry: 0.28, g: 'stone', n: 'Sỏi – có bóng cản', a: [1.8, 5.5] },
+            { k: 'el', f: 'bone', sh: 1, x: 1.0, y: 5.75, rx: 0.32, ry: 0.22, g: 'stone' }],
+          sign: 'Cấu trúc sáng, có bóng cản, di động theo tư thế (sỏi kẹt cổ túi mật thì không di động).' },
+        { n: 'Viêm túi mật',
+          mod: { gbw: { rx: 2.95, ry: 1.45, n: 'Thành dày > 3 mm', a: [2.7, 4.2] } },
+          add: [{ at: 'gbw', k: 'poly', c: 1, f: 'fluid', p: [[-2.8, 6.2], [0, 6.9], [3, 6.0], [3.3, 6.4], [0, 7.3], [-3.0, 6.6]], n: 'Dịch quanh túi mật', a: [0, 6.95] },
+            { k: 'poly', c: 1, f: '#4a4a4a', p: [[-1.6, 5.7], [0.4, 5.9], [2.4, 5.4], [2.2, 5.9], [0.4, 6.1], [-1.6, 6.0]], n: 'Bùn mật', a: [0.4, 5.9] }],
+          sign: 'Thành dày, dịch quanh túi mật, ± bùn mật; ấn đầu dò đúng đáy túi mật gây đau nhất (Murphy trên siêu âm). Có sỏi + Murphy: giá trị dự đoán dương cao.' }
+      ] },
+
+    /* ============================== THỦ THUẬT ============================== */
+    cvc: { name: 'Kiểm tra catheter TMTT', full: 'Kiểm tra catheter TM trung tâm sau đặt – test nước muối lắc', probe: 'phased', depth: 18,
+      pos: { x: 86, y: 111, r: -15 },
+      p: 'Đầu dò tim, mặt cắt dưới sườn (hoặc mỏm) thấy rõ nhĩ phải.',
+      w: 'Sau khi rút máu và bơm thông các nòng: bơm nhanh 5 mL nước muối lắc (9 mL NaCl 0,9% + 1 mL khí, trộn qua khoá 3 chạc) vào nòng xa, quan sát nhĩ phải; có thể bơm thêm 5 mL (tối đa 10 mL).',
+      see: 'Vi bọt sáng đi vào nhĩ phải. Đánh giá thời gian xuất hiện và kiểu dòng.',
+      m: 'Đạt: nhiều bọt, dòng thẳng đi từ TMC trên vào nhĩ phải trong vòng 2 giây. Không đạt: không có bọt; ít bọt hoặc xuất hiện > 2 giây; bọt xoáy hỗn loạn trong nhĩ/thất phải hoặc thấy đầu catheter trong nhĩ phải.',
+      tip: 'Kết hợp: kiểm tra dây dẫn nằm trong TM (cắt dọc) khi đặt, và trượt màng phổi cùng bên sau đặt để loại trừ tràn khí. Test bọt xác nhận catheter nằm trong lòng mạch nhưng không thay thế hoàn toàn X-quang khi nghi lạc chỗ.',
+      sh: [],
+      st: [
+        { n: 'Đúng vị trí', add: [{ k: 'dots', pts: [[-6.35, 7.86], [-5.9, 7.95], [-5.55, 8.1], [-4.96, 8.32], [-4.57, 8.18], [-4.19, 8.27], [-3.85, 8.28], [-3.42, 8.64], [-2.87, 8.67], [-2.46, 8.52], [-2.14, 8.75], [-1.63, 8.9], [-1.81, 8.23], [-2.74, 9.11], [-3.08, 8.37], [-3.19, 8.23], [-1.62, 9.4], [-2.94, 8.55], [-1.71, 8.96], [-1.8, 9.37], [-3.07, 8.72], [-2.76, 8.75]], n: 'Vi bọt vào nhĩ phải < 2 giây', a: [-5.2, 8.1] }],
+          sign: 'Nhiều vi bọt, dòng thẳng đi vào nhĩ phải trong vòng 2 giây → đầu catheter đúng vị trí (TMC trên).' },
+        { n: 'Đầu catheter trong nhĩ phải', add: [{ k: 'dots', pts: [[-4.83, 8.44], [-1.7, 7.89], [-5.38, 9.12], [-4.25, 8.92], [-3.34, 8.52], [-0.81, 8.21], [-3.62, 8.23], [-2.56, 8.38], [-3.89, 9.37], [-4.06, 8.97], [-1.26, 8.01], [-5.3, 8.28], [-1.93, 9.09], [-4.46, 8.5], [-4.75, 8.76], [-5.39, 9.26], [-1.3, 9.8], [-2.07, 9.82], [-5.51, 8.41], [-0.96, 9.43], [-3.63, 9.78], [-2.62, 9.52], [-4.19, 8.2], [-3.47, 8.09], [-3.77, 9.82], [-4.01, 7.82], [0.86, 7.39], [5.22, 7.6], [2.31, 7.31], [6.39, 7.67], [1.83, 7.27], [0.93, 7.39], [4.59, 7.36], [0.84, 7.74], [2.07, 8.3], [1.32, 7.78], [5.17, 7.65], [6.43, 7.73], [2.03, 7.65], [0.82, 7.66]], n: 'Bọt xoáy hỗn loạn', a: [-3.0, 9.0] },
+            { k: 'ln', f: 'bright', w: 2.6, p: [[-7.5, 7.9], [-4.6, 8.3], [-3.2, 8.7]], n: 'Đầu catheter', a: [-4.6, 8.3] }],
+          sign: 'Bọt xoáy hỗn loạn ngay trong nhĩ/thất phải, hoặc thấy trực tiếp đầu catheter trong nhĩ phải → catheter vào quá sâu, rút bớt.' },
+        { n: 'Ít bọt / > 2 giây', add: [{ k: 'dots', pts: [[-5.4, 8.4], [-3.9, 9.1], [-2.6, 8.6]], n: 'Ít bọt, đến muộn', a: [-3.9, 9.1] }],
+          sign: 'Ít bọt hoặc xuất hiện sau > 2 giây → nghi lạc chỗ trong TM khác (TM cổ, TM cánh tay đầu) hoặc đầu catheter còn xa nhĩ phải.' },
+        { n: 'Không có bọt', sign: 'Không thấy bọt → nghi catheter ngoài lòng mạch: không dùng, kiểm tra lại (X-quang, hút máu, khí máu).' }
+      ] },
+
+    pace: { name: 'Máy tạo nhịp tạm thời', full: 'Dây tạo nhịp tạm thời qua TM – vị trí và dẫn nhịp', probe: 'phased', depth: 18,
+      pos: { x: 86, y: 111, r: -15 },
+      p: 'Đầu dò tim, mặt cắt dưới sườn hoặc mỏm 4 buồng.',
+      w: 'Quan sát trong lúc luồn dây và sau khi đặt; dùng cả với tạo nhịp qua da (chỉ để xem có co bóp sau xung).',
+      see: 'Dây điện cực là đường sáng mảnh đi từ nhĩ phải qua van ba lá vào thất phải, đầu dây tì vào thành/mỏm thất phải.',
+      m: 'Dẫn nhịp: mỗi gai tạo nhịp trên monitor kèm một nhát co bóp thất trên siêu âm (đối chiếu mạch bẹn/mạch quay).',
+      tip: 'Sau đặt luôn kiểm tra dịch màng ngoài tim – thủng thất phải gây tràn máu màng ngoài tim, ép tim. Gai tạo nhịp trên monitor không có nghĩa là đã dẫn.',
+      sh: [],
+      st: [
+        { n: 'Đúng vị trí – có dẫn', add: [{ k: 'ln', c: 1, f: 'bright', w: 2.6, p: [[-7.5, 8.7], [-3.5, 8.55], [0, 8.0], [3.5, 7.55], [7.1, 7.45]], n: 'Dây điện cực', a: [-3.5, 8.55] }],
+          sign: 'Dây đi qua van ba lá, đầu dây tì sát mỏm thất phải; thất co bóp sau mỗi xung tạo nhịp.' },
+        { n: 'Dây nằm ở nhĩ phải', add: [{ k: 'ln', c: 1, f: 'bright', w: 2.6, p: [[-7.5, 8.7], [-4.5, 8.9], [-2.2, 8.4], [-1.6, 9.2]], n: 'Đầu dây cuộn trong nhĩ phải', a: [-4.5, 8.9] }],
+          sign: 'Đầu dây chưa qua van ba lá → không dẫn hoặc dẫn không ổn định: luồn lại.' },
+        { n: 'Thủng – tràn máu MNT',
+          mod: { peri: { p: [[-8, 5.9], [-3, 5.0], [3, 4.6], [8.5, 5.4]] }, liver: { p: [[-8, 0.5], [3, 0.5], [7, 1.6], [5, 4.1], [0, 4.5], [-8, 5.4]] } },
+          add: [{ at: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[-8, 6.0], [-3, 5.1], [3, 4.7], [8.5, 5.5], [8.5, 7.2], [3, 6.5], [-3, 6.8], [-8, 7.8]], n: 'Tràn máu màng ngoài tim', a: [-2, 5.9] },
+            { k: 'ln', c: 1, f: 'bright', w: 2.6, p: [[-7.5, 8.7], [-3.5, 8.55], [0, 8.0], [4, 7.0], [6.6, 6.2]], n: 'Đầu dây xuyên thành thất', a: [5.2, 6.6] }],
+          sign: 'Dịch màng ngoài tim mới xuất hiện sau đặt dây, đầu dây vượt ra ngoài thành thất → nghi thủng thất phải, đánh giá ép tim ngay.' }
+      ] },
+
+    thora: { name: 'Chọc dịch màng phổi', full: 'Chọc dịch màng phổi có siêu âm hướng dẫn', probe: 'convex', depth: 12,
+      pos: { x: 46, y: 104, r: 90, b: 1 },
+      p: 'Convex 2,5–5 MHz; bút đánh dấu.',
+      w: 'BN ngồi thẳng nếu được. Quét từ đường nách trước đến cạnh sống, từ bờ trên đến bờ dưới vùng dịch. Chọn cửa sổ thấy dịch suốt chu kỳ thở, ghi nhớ góc đầu dò, đo độ sâu, đánh dấu da.',
+      see: 'Dịch đen giữa lá thành và lá tạng, phổi xẹp di động trong dịch; cơ hoành và gan/lách phải được nhận diện rõ.',
+      m: 'Đo độ sâu da → lá thành màng phổi (định độ sâu kim) và bề dày lớp dịch. Nhiều tác giả khuyên lớp dịch ≥ 10 mm tại điểm chọc.',
+      tip: 'Phổi hoặc cơ hoành lấn vào cửa sổ trong chu kỳ thở = chống chỉ định tuyệt đối tại vị trí đó. Giữ nguyên tư thế BN từ lúc siêu âm đến lúc chọc, đi kim đúng góc đầu dò. Không tìm được cửa sổ an toàn → cân nhắc dừng.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.8], [-9, 1.8]], n: 'Thành ngực', a: [-2.6, 0.9] },
+        { id: 'eff', k: 'poly', c: 1, f: 'fluid', p: [[-9, 1.95], [9, 1.95], [9, 7.2], [4, 6.6], [0, 7.6], [-4, 8.6], [-9, 9]], n: 'Dịch màng phổi', a: [-1.2, 4.2] },
+        { id: 'lung', k: 'poly', c: 1, f: 'lungc', p: [[-9, 6.2], [-5, 5.6], [-2.5, 6.2], [-4, 7.4], [-9, 8.2]], n: 'Phổi xẹp', a: [-5.2, 6.6] },
+        { k: 'poly', c: 1, f: 'liver', p: [[-9, 12], [0, 8.3], [4, 7.1], [9, 7.7], [9, 16], [-9, 16]], n: 'Gan', a: [3, 10] },
+        { k: 'ln', c: 1, f: 'bright', w: 4, p: [[-9, 11.6], [-4, 9.0], [0, 7.9], [4, 6.8], [9, 7.4]], n: 'Cơ hoành', a: [-3.2, 8.7] },
+        { k: 'ln', f: 'bright', w: 2.6, p: [[-9, 1.9], [9, 1.9]], n: 'Lá thành màng phổi', a: [2.4, 1.9] },
+        { id: 'm1', k: 'meas', p: [[-1.3, 0.05], [-1.3, 1.88]], n: 'Da → màng phổi', a: [-1.3, 1.0] },
+        { id: 'm2', k: 'meas', p: [[1.3, 1.97], [1.3, 6.7]], n: 'Bề dày lớp dịch', a: [1.3, 5.6] },
+        { k: 'ndl', p: [[0, 0], [0, 3.4]], n: 'Hướng kim (đúng góc đầu dò)', a: [0, 2.6] }
+      ],
+      st: [
+        { n: 'Cửa sổ an toàn', sign: 'Lớp dịch dày, thấy dịch suốt chu kỳ thở; nhận diện rõ cơ hoành, gan – đánh dấu da và độ sâu.' },
+        { n: 'Không an toàn',
+          mod: { eff: { p: [[-9, 1.95], [9, 1.95], [9, 2.55], [-9, 2.75]], a: [-2.6, 2.3] },
+            lung: { f: 'lung', p: [[-9, 2.6], [9, 2.4], [9, 7], [-9, 8.4]], n: 'Phổi lấn vào cửa sổ khi hít vào', a: [-1.6, 4.4] },
+            m2: { p: [[1.3, 1.97], [1.3, 2.45]], a: [2.2, 2.2] } },
+          sign: 'Lớp dịch mỏng, phổi (hoặc cơ hoành) lấn vào cửa sổ khi thở → không chọc tại vị trí này, tìm vị trí khác.' }
+      ] },
+
+    para: { name: 'Chọc dịch ổ bụng', full: 'Chọc dịch ổ bụng có siêu âm hướng dẫn', probe: 'convex', depth: 12,
+      pos: { x: 101, y: 145, r: 0 },
+      p: 'Convex 2,5–5 MHz; đầu dò thẳng + Doppler màu để tìm mạch thượng vị dưới.',
+      w: 'Tư thế như khi chọc (nằm nghiêng hoặc nửa ngồi). Quét như FAST cả 4 góc phần tư, ghi nhận vị trí ruột, mạc treo, bàng quang. Chọn vị trí nhiều dịch, không có ruột/bàng quang/mạch máu; đo độ sâu, đánh dấu.',
+      see: 'Dịch đen, quai ruột "nổi" trong dịch, có thể có dải sợi. Mạch thượng vị dưới nằm trong thành bụng trước – bên.',
+      m: 'Đo da → phúc mạc bằng thước đo trên máy. Sau chọc tháo lượng lớn có thể siêu âm lại để đánh giá còn dịch.',
+      tip: 'Không chỉ có hố chậu trái: bất kỳ vị trí nào có dịch, không có ruột, bàng quang hay mạch máu. Quai ruột di động nhiều – theo dõi điểm chọc khoảng 1 phút trước khi chọc; không đổi tư thế BN.',
+      sh: [
+        { k: 'poly', f: 'muscle', p: [[-9, -1], [9, -1], [9, 1.5], [-9, 1.5]], n: 'Thành bụng', a: [2.2, 0.7] },
+        { k: 'el', f: 'fluid', wl: 1, x: -2.3, y: 0.95, rx: 0.28, ry: 0.22, g: 'epi', n: 'ĐM – TM thượng vị dưới', a: [-2.3, 0.95] },
+        { k: 'el', f: 'fluid', x: -1.7, y: 1.0, rx: 0.22, ry: 0.18, g: 'epi' },
+        { k: 'ln', f: 'bright', w: 2, p: [[-9, 1.55], [9, 1.55]], n: 'Phúc mạc thành', a: [3.4, 1.55] },
+        { k: 'poly', f: 'fluid', p: [[-9, 1.62], [9, 1.62], [9, 16], [-9, 16]], n: 'Dịch cổ trướng', a: [0.9, 3.4] },
+        { id: 'b1', k: 'el', f: '#5a5a5a', wl: 1, x: 3.2, y: 6.2, rx: 1.6, ry: 1.0, g: 'bowel', n: 'Quai ruột nổi trong dịch', a: [3.2, 6.2] },
+        { k: 'el', f: '#5a5a5a', wl: 1, x: -2.8, y: 8.0, rx: 1.5, ry: 0.95, g: 'bowel' },
+        { k: 'el', f: '#5a5a5a', wl: 1, x: 0.6, y: 10.0, rx: 1.8, ry: 1.0, g: 'bowel' },
+        { k: 'meas', p: [[1.1, 0.05], [1.1, 1.55]], n: 'Da → phúc mạc', a: [1.1, 0.8] },
+        { k: 'ndl', p: [[-0.3, 0], [-0.3, 3.8]], n: 'Hướng kim', a: [-0.3, 3.0] }
+      ],
+      st: [
+        { n: 'Cửa sổ an toàn', sign: 'Nhiều dịch ngay dưới điểm chọc, quai ruột nằm xa, không có mạch máu trên đường kim.' },
+        { n: 'Quai ruột sát thành bụng', mod: { b1: { x: -0.2, y: 2.7, rx: 2.0, ry: 0.95 } },
+          sign: 'Quai ruột nằm ngay dưới thành bụng trên đường kim → đổi vị trí khác, theo dõi ~1 phút cho chắc trước khi chọc.' }
+      ] },
+
+    peric: { name: 'Chọc dịch màng ngoài tim', full: 'Chọc dịch màng ngoài tim có siêu âm hướng dẫn', probe: 'phased', depth: 18,
+      pos: { x: 84, y: 108, r: -15 },
+      p: 'Đầu dò tim; dưới mũi ức, cạnh ức hoặc mỏm.',
+      w: 'Chọn đường vào ngắn nhất tới chỗ dịch dày nhất, không có tạng xen giữa. Đo độ sâu tới khoang dịch. Đường dưới mũi ức chọc mù thường xuyên qua gan.',
+      see: 'Dịch đen bao quanh tim, gan ở trên (đường dưới sườn).',
+      m: 'Dùng thước độ sâu trên màn hình để biết cần đưa kim sâu bao nhiêu. Xác nhận kim trong khoang màng ngoài tim: thấy đầu kim, hoặc bơm nước muối lắc thấy bọt trong khoang dịch.',
+      tip: 'Đường cạnh ức ngắn hơn nhưng có nguy cơ tổn thương động mạch vành – chọn theo kinh nghiệm người làm và người bệnh. Siêu âm giúp tránh rách tim, tràn khí màng phổi, tràn khí màng ngoài tim, rách gan.',
+      sh: [],
+      st: [
+        { n: 'Đường kim dưới mũi ức', add: [{ k: 'ndl', p: [[-6.6, 0.6], [-2.6, 5.8]], n: 'Hướng kim tới chỗ dịch dày nhất', a: [-5.0, 2.7] }],
+          sign: 'Lớp dịch dày ở phía trước thất phải; đường kim đi tới khoang dịch, tránh thành thất.' },
+        { n: 'Xác nhận bằng nước muối lắc', add: [{ k: 'dots', pts: [[-3.02, 6.45], [3.97, 5.9], [-5.62, 5.56], [-3.09, 5.49], [-3.22, 6.42], [-4.3, 5.27], [5.14, 5.99], [5.89, 5.76], [4.81, 6.12], [3.49, 6.24], [-0.07, 5.33], [-3.47, 6.42], [4.8, 6.49], [-1.96, 6.12], [3.59, 6.1], [3.78, 5.94], [1.86, 6.16], [-2.78, 6.49]], n: 'Bọt trong khoang màng ngoài tim', a: [-2.4, 5.9] }],
+          sign: 'Bơm nước muối lắc qua kim thấy bọt xuất hiện trong khoang dịch (không phải trong buồng tim) → kim đúng vị trí.' }
+      ] },
+
+    lp: { name: 'Cột sống thắt lưng', full: 'Cột sống thắt lưng – trước gây tê tuỷ sống, ngoài màng cứng, chọc dò', probe: 'convex', depth: 9,
+      pos: { x: 80, y: 148, r: 90, b: 1 },
+      p: 'Đầu dò thẳng 5–10 MHz (người gầy) hoặc convex 2–5 MHz (người béo, cần thấy sâu); bút đánh dấu.',
+      w: 'BN ở đúng tư thế sẽ chọc (ngồi hoặc nằm nghiêng). Cắt dọc giữa: đưa khe gai sống vào giữa đầu dò, đánh dấu ngang; cắt ngang: đưa mỏm gai vào giữa, đánh dấu dọc → điểm chọc là giao điểm "chữ thập".',
+      see: 'Mỏm gai là các vòng cung sáng có bóng cản; giữa hai mỏm gai là khe liên gai. Ở một số người thấy được dây chằng vàng – màng cứng.',
+      m: 'Đo độ sâu da → khe liên gai (hoặc dây chằng vàng nếu thấy) để chọn kim đủ dài, nhất là người béo.',
+      tip: 'Sau khi đánh dấu, phần chọc không dùng siêu âm theo thời gian thực: giữ nguyên tư thế BN và đi kim đúng hướng chùm tia lúc đánh dấu. Ở sản phụ khó sờ mốc, hướng dẫn siêu âm giảm số lần chọc và đau.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-9, -1], [9, -1], [9, 1.4], [-9, 1.4]], n: 'Mô dưới da', a: [-0.6, 0.7] },
+        { id: 'ssl', k: 'ln', f: '#9a9a9a', w: 2, p: [[-9, 1.45], [9, 1.45]], n: 'Dây chằng trên gai', a: [2.0, 1.45] },
+        { id: 'isl', k: 'poly', f: '#4f4f4f', p: [[-2.5, 1.6], [2.5, 1.6], [2.5, 5.2], [-2.5, 5.2]], n: 'Khe – dây chằng liên gai', a: [0, 3.4] },
+        { id: 'pc', k: 'ln', f: 'bright', w: 2.6, p: [[-2.1, 5.3], [2.1, 5.3]], n: 'Dây chằng vàng – màng cứng', a: [-1.2, 5.3] },
+        { id: 'csf', k: 'poly', f: 'fluid', p: [[-2.1, 5.45], [2.1, 5.45], [2.1, 6.9], [-2.1, 6.9]], n: 'Khoang dưới nhện', a: [0, 6.2] },
+        { id: 'ac', k: 'ln', f: 'bright', w: 2.6, p: [[-2.4, 7.05], [2.4, 7.05]], n: 'Phức hợp trước (thân đốt sống)', a: [1.2, 7.05] },
+        { id: 'sp1', k: 'el', f: 'bone', sh: 1, x: -3.6, y: 1.95, rx: 1.1, ry: 0.38, g: 'sp', n: 'Mỏm gai', a: [-3.4, 1.9] },
+        { id: 'sp2', k: 'el', f: 'bone', sh: 1, x: 3.6, y: 1.95, rx: 1.1, ry: 0.38, g: 'sp' },
+        { id: 'm', k: 'meas', p: [[0.9, 0.05], [0.9, 5.25]], n: 'Độ sâu da → dây chằng vàng', a: [0.9, 4.4] },
+        { id: 'nd', k: 'ndl', p: [[0, 0], [0, 5.0]], n: 'Điểm chọc: giữa khe gai', a: [0, 2.4] }
+      ],
+      st: [
+        { n: 'Cắt dọc giữa', sign: 'Hai mỏm gai sáng có bóng cản, khe liên gai ở giữa đầu dò → đánh dấu đường ngang tại giữa đầu dò.' },
+        { n: 'Cắt ngang', hide: ['ssl', 'isl', 'pc', 'csf', 'ac', 'sp1', 'sp2', 'm', 'nd'],
+          add: [{ k: 'poly', c: 1, f: 'muscle', p: [[-9, 1.5], [-0.6, 1.5], [-0.8, 4.6], [-9, 5.4]], g: 'esm', n: 'Khối cơ cạnh sống', a: [-3.4, 3.0] },
+            { k: 'poly', c: 1, f: 'muscle', p: [[0.6, 1.5], [9, 1.5], [9, 5.4], [0.8, 4.6]], g: 'esm' },
+            { k: 'el', f: 'bone', sh: 1, x: 0, y: 1.85, rx: 0.6, ry: 0.32, n: 'Mỏm gai (đường giữa)', a: [0, 1.8] }],
+          sign: 'Mỏm gai là cung sáng nhỏ ở giữa, bóng cản thẳng xuống, hai bên là khối cơ cạnh sống → đánh dấu đường dọc giữa.' }
+      ] },
+
+    pdt: { name: 'Trước mở khí quản', full: 'Trước mở khí quản qua da – tìm mạch máu trước khí quản', probe: 'linear', pw: 4, depth: 3,
+      pos: { x: 80, y: 55, r: 90 },
+      p: 'Đầu dò thẳng 7–13 MHz, có Doppler màu.',
+      w: 'Đường giữa cổ, cắt dọc rồi cắt ngang từ sụn nhẫn xuống hõm ức; đếm vòng sụn khí quản, tìm eo tuyến giáp và mạch máu trước khí quản.',
+      see: 'Sụn nhẫn, các vòng sụn khí quản giảm âm trên đường sáng khí – niêm mạc; eo tuyến giáp thường nằm trước vòng sụn 2–3.',
+      m: 'Đo độ sâu da → thành trước khí quản; xác định khe sụn định chọc.',
+      tip: 'Siêu âm sàng lọc trước mở khí quản qua da giúp phát hiện mạch máu trước khí quản có nguy cơ chảy máu.',
+      sh: [
+        { k: 'poly', f: 'fat', p: [[-3, 0], [3, 0], [3, 0.25], [-3, 0.25]] },
+        { k: 'poly', f: 'muscle', p: [[-3, 0.25], [3, 0.25], [3, 0.5], [-3, 0.5]], n: 'Cơ dưới móng', a: [-1.4, 0.37] },
+        { k: 'el', f: 'cart', x: -1.4, y: 0.95, rx: 0.42, ry: 0.3, n: 'Sụn nhẫn', a: [-1.4, 0.95] },
+        { k: 'el', f: 'cart', x: -0.55, y: 1.0, rx: 0.22, ry: 0.17, g: 'tr', n: 'Vòng sụn khí quản', a: [-0.55, 1.0] },
+        { k: 'el', f: 'cart', x: 0.1, y: 1.0, rx: 0.22, ry: 0.17, g: 'tr' },
+        { k: 'el', f: 'cart', x: 0.75, y: 1.0, rx: 0.22, ry: 0.17, g: 'tr' },
+        { k: 'el', f: 'cart', x: 1.4, y: 1.0, rx: 0.22, ry: 0.17, g: 'tr' },
+        { k: 'poly', c: 1, f: 'thy', p: [[-0.4, 0.55], [1.2, 0.55], [1.3, 0.78], [-0.5, 0.8]], n: 'Eo tuyến giáp', a: [0.4, 0.67] },
+        { k: 'al', ys: [2.05, 2.8], g: 'rev', n: 'Nhiễu lặp do khí', a: [-1.4, 2.05] },
+        { k: 'ln', f: 'bright', w: 2.4, p: [[-2.2, 1.25], [2.2, 1.22]], n: 'Mặt phân cách khí – niêm mạc', a: [1.8, 1.22] }
+      ],
+      st: [
+        { n: 'Không có mạch trước khí quản', sign: 'Không thấy mạch máu trên đường chọc dự kiến (kiểm tra thêm bằng Doppler màu).' },
+        { n: 'Có mạch trước khí quản',
+          add: [{ k: 'el', f: 'fluid', wl: 1, x: 0.4, y: 0.42, rx: 0.3, ry: 0.13, n: 'Mạch máu trước khí quản', a: [0.4, 0.42] }],
+          sign: 'Mạch máu nằm trên đường chọc (TM cảnh trước, TM/ĐM giáp…) → chọn khe sụn khác hoặc cân nhắc mở khí quản phẫu thuật.' }
+      ] }
+
+  };
+  /* Các mặt cắt thủ thuật dùng lại hình dưới sườn 4 buồng */
+  V.cvc.sh = V.subc.sh;
+  V.pace.sh = V.subc.sh;
+  V.peric.sh = V.subc.sh;
+  V.peric.st.forEach(function (st) {
+    st.mod = { peri: { p: [[-8, 4.9], [-3, 4.0], [3, 3.6], [8.5, 4.4]] }, liver: { p: [[-8, 0.5], [3, 0.5], [7, 1.2], [5, 3.2], [0, 3.5], [-8, 4.4]] } };
+    st.add = [{ at: 'rv', k: 'poly', c: 1, f: 'fluid', p: [[-8, 5.0], [-3, 4.1], [3, 3.7], [8.5, 4.5], [8.5, 7.2], [3, 6.5], [-3, 6.8], [-8, 7.8]], n: 'Dịch màng ngoài tim', a: [1.8, 5.2] }].concat(st.add || []);
+  });
+
+
+  /* TÊN HÌNH MINH HỌA (TIẾNG VIỆT CHUẨN Y KHOA) */
+  var BOOKIMG = {
+    "plax": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang69_Hinh3.10_figure_3_10_normal.jpg", "src": "Mặt cắt cạnh ức trục dọc (PLAX) bình thường không tràn dịch màng ngoài tim, thấy động mạch chủ ngực xuống (*)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang75_Hinh3.18_figure_3_18_normal.jpg", "src": "Các hình ảnh mặt cắt cạnh ức trục dọc (PLAX) bình thường"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang56_Hinh4A_fig_4_plax.jpg", "src": "Mặt cắt cạnh ức trục dọc (PLAX)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang77_Hinh3.21_figure_3_21_black.jpg", "src": "Tràn dịch màng ngoài tim trên mặt cắt cạnh ức trục dọc: (A) Dải trống âm (*) tách màng ngoài tim khỏi cơ tim; (B) Dịch màng ngoài tim có hồi âm lợn cợn dạng máu đông hoặc mủ"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang46_Hinh2.38_figure_2_38_fluid.jpg", "src": "Tràn dịch màng ngoài tim (*) ở cả phía trước và phía sau kèm dấu hiệu đè lõm thành thất phải gợi ý ép tim"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang82_Hinh3.26_figure_3_26_three.jpg", "src": "Đánh giá chức năng co bóp toàn bộ thất trái trên mặt cắt cạnh ức trục dọc: thu nhỏ buồng tim, dày lên của cơ tim và độ mở lá trước van hai lá"}
+      ]
+    ],
+    "psax": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang76_Hinh3.19_figure_3_19_normal.jpg", "src": "Các hình ảnh mặt cắt cạnh ức trục ngắn (PSAX) bình thường"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang58_Hinh7A_fig_7a_psax_mid.jpg", "src": "Mặt cắt cạnh ức trục ngắn (PSAX) ngang mức cơ nhú (mũi tên: hai cơ nhú)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang86_Hinh3.30_figure_3_30_parasternal.jpg", "src": "Mặt cắt cạnh ức trục ngắn ở bệnh nhân tăng áp lực thất phải: vách liên thất bị đẩy dẹt (*) làm thất trái biến dạng thành hình chữ D"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang257_Hinh14.3_figure_14_3_high.jpg", "src": "Tăng áp lực tim phải làm dẹt vách liên thất (*) giữa thất phải (RV) giãn và thất trái (LV)"}
+      ],
+      []
+    ],
+    "a4c": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang76_Hinh3.20_figure_3_20_normal.jpg", "src": "Mặt cắt mỏm tim 4 buồng (A4C) bình thường: đường kính thất phải nhỏ hơn thất trái"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang59_Hinh11A_fig_11_a4c.jpg", "src": "Mặt cắt mỏm tim 4 buồng (A4C)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang257_Hinh14.2_figure_14_2_dilatation.jpg", "src": "Giãn thất phải (RV) so với thất trái (LV) trên mặt cắt mỏm 4 buồng (A) và mặt cắt dưới sườn (B)"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang133_Hinh9.1_figure_9_1_acute.jpg", "src": "Tâm phế cấp: (A) Giãn thất phải nặng với tỉ lệ diện tích cuối tâm trương RV/LV > 1 trên mặt cắt mỏm 4 buồng; (B) Vận động nghịch thường vách liên thất tạo dấu hiệu hình chữ D trên trục ngắn"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang79_Hinh3.22_figure_3_22_pericardial.jpg", "src": "Tràn dịch màng ngoài tim (*) trên ba mặt cắt: (A) Dưới sườn; (B) Cạnh ức trục dọc; (C) Cạnh ức trục ngắn"}
+      ]
+    ],
+    "subc": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang75_Hinh3.17_figure_3_17_normal.jpg", "src": "Các hình ảnh mặt cắt dưới sườn 4 buồng bình thường"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang60_Hinh16_fig_16_sc.jpg", "src": "Mặt cắt dưới sườn 4 buồng"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang41_Hinh2.24_figure_2_24_normal.jpg", "src": "Mặt cắt dưới sườn 4 buồng bình thường: thất trái (LV) và thất phải (RV)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang79_Hinh3.22_figure_3_22_pericardial.jpg", "src": "Tràn dịch màng ngoài tim (*) trên ba mặt cắt: (A) Dưới sườn; (B) Cạnh ức trục dọc; (C) Cạnh ức trục ngắn"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang63_Hinh20_fig_20_pericardial_effusion.jpg", "src": "Tràn dịch màng ngoài tim trên mặt cắt dưới sườn"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang81_Hinh3.25_figure_3_25_circumferential.jpg", "src": "Tràn dịch màng ngoài tim quanh tim trên mặt cắt dưới sườn 4 buồng kèm xẹp gần hoàn toàn thất phải"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang256_Hinh14.1_figure_14_1_cardiac.jpg", "src": "Ép tim cấp: xẹp thành tự do thất phải do dịch màng ngoài tim (*) chèn ép"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang134_Hinh9.2_figure_9_2_cardiac.jpg", "src": "Ép tim cấp trên mặt cắt dưới sườn: xẹp thất phải thì tâm trương (mũi tên trắng) do tràn dịch màng ngoài tim (*)"}
+      ]
+    ],
+    "ivc": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang62_Hinh18_fig_18_sc_ivc.jpg", "src": "Mặt cắt dưới sườn khảo sát tĩnh mạch chủ dưới (IVC)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang259_Hinh14.4_figure_14_4_inferior.jpg", "src": "Tĩnh mạch chủ dưới (IVC) đổ vào nhĩ phải (RA) và tĩnh mạch gan (*) đi qua nhu mô gan (L) đổ vào IVC"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang259_Hinh14.5_figure_14_5_small.jpg", "src": "(A) Tĩnh mạch chủ dưới đường kính nhỏ (mũi tên) sau gan (L) đổ vào nhĩ phải (RA); (B) Biến thiên đường kính theo nhịp thở trên M-mode gợi ý đáp ứng bù dịch"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang65_Hinh21_fig_21_normal_ivc.jpg", "src": "Đáp ứng xẹp bình thường của tĩnh mạch chủ dưới khi hít mạnh (nghiệm pháp sniff)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang260_Hinh14.6_figure_14_6_large.jpg", "src": "(A) Tĩnh mạch chủ dưới giãn to ở bệnh nhân quá tải dịch kèm tràn dịch màng ngoài tim (mũi tên); (B) Không xẹp theo nhịp thở trên M-mode"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang65_Hinh22_fig_22_non_collapsing.jpg", "src": "Tĩnh mạch chủ dưới giãn căng và không xẹp theo nhịp thở ở bệnh nhân tự thở"}
+      ]
+    ],
+    "lung": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang71_Hinh28_fig_28_normal_lus.jpg", "src": "Hình ảnh siêu âm phổi bình thường với dấu hiệu con dơi (bat sign) đặc trưng"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang194_Hinh9.4_figure_9_4_lines.jpg", "src": "Các đường A (A-lines) là ảnh giả dội âm nằm ngang song song với đường màng phổi"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang55_Hinh2.47_figure_2_47_seashore.jpg", "src": "Siêu âm phổi M-mode: (A) Dấu hiệu bờ biển (seashore sign) của phổi bình thường; (B) Dấu hiệu mã vạch (barcode sign) trong tràn khí màng phổi"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang195_Hinh9.5_figure_9_5_b.jpg", "src": "Các đường B (B-lines) dạng tia tăng âm thẳng đứng xuất phát từ đường màng phổi"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang72_Hinh32_fig_32_b_lines.jpg", "src": "Các đường B (*) xuất phát từ đường màng phổi trong hội chứng mô kẽ"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang142_Hinh9.8_figure_9_8_b.jpg", "src": "Các đường B trong phù phổi cấp (sự hiện diện > 3 đường B trong một khoang liên sườn là bệnh lý)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang56_Hinh2.48_figure_2_48_m.jpg", "src": "Hình ảnh M-mode minh họa dấu hiệu điểm phổi (lung point): nửa bờ biển, nửa mã vạch"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang262_Hinh14.8_figure_14_8_m.jpg", "src": "Hình ảnh M-mode của phổi bình thường (trái) và tràn khí màng phổi (phải) tại vị trí điểm phổi"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang43_Hinh3_fig_3_basic_lung.jpg", "src": "Siêu âm phổi M-mode cơ bản: dấu hiệu bờ biển (trái) và dấu hiệu mã vạch (phải)"}
+      ],
+      []
+    ],
+    "plaps": [
+      [],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang75_Hinh37A_fig_37_small_quantity.jpg", "src": "Tràn dịch màng phổi lượng ít tại điểm PLAPS"},
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang75_Hinh37B_fig_37_b_large.jpg", "src": "Tràn dịch màng phổi lượng nhiều tại điểm PLAPS"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang299_Hinh16.3_figure_16_3_pleural.jpg", "src": "Tràn dịch màng phổi (*) phía trên cơ hoành (D) và gan"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Blans_Trang75_Hinh38_fig_38_posterolateral_alveolar.jpg", "src": "Hội chứng phế nang và/hoặc màng phổi vùng sau bên (PLAPS) – đông đặc phổi"}
+      ]
+    ],
+    "diaph": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang57_Hinh2.49_figure_2_49_top.jpg", "src": "Siêu âm cơ hoành M-mode: (Trên) Biên độ di động cơ hoành bình thường theo chu kỳ hô hấp; (Dưới) Mất di động cơ hoành trong tổn thương cơ hoành"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang57_Hinh2.49_figure_2_49_top.jpg", "src": "Siêu âm cơ hoành M-mode: (Trên) Biên độ di động cơ hoành bình thường theo chu kỳ hô hấp; (Dưới) Mất di động cơ hoành trong tổn thương cơ hoành"}
+      ]
+    ],
+    "ruq": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang34_Hinh2.11_figure_2_11_normal.jpg", "src": "Mặt cắt hạ sườn phải (khoang Morison) bình thường với cân Gerota tăng âm bao quanh thận"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang40_Hinh2.20_figure_2_20_negative.jpg", "src": "Mặt cắt hạ sườn phải âm tính không có dịch trong khoang Morison giữa gan (L) và thận (K)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang35_Hinh2.12_figure_2_12_positive.jpg", "src": "eFAST dương tính: dịch tự do trong khoang Morison dọc theo cực dưới thận phải"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang42_Hinh2.27_figure_2_27_stripe.jpg", "src": "Dải dịch tự do trong khoang Morison; cơ hoành và cân Gerota hiện rõ dạng đường tăng âm"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang43_Hinh2.29_figure_2_29_fluid.jpg", "src": "Dịch tự do ổ bụng tích tụ trong khoang Morison"}
+      ]
+    ],
+    "luq": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang40_Hinh2.21_figure_2_21_normal.jpg", "src": "Mặt cắt hạ sườn trái (LUQ) bình thường"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang31_Hinh2.5_figure_2_5_labeled.jpg", "src": "Giải phẫu siêu âm khe lách – thận bình thường"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang43_Hinh2.28_figure_2_28_fluid.jpg", "src": "Dịch tự do ở cực dưới lách và khoang dưới cơ hoành trái"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang45_Hinh2.34_figure_2_34_there.jpg", "src": "Dịch tự do nằm giữa lách và vòm hoành trái"}
+      ]
+    ],
+    "pel": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang37_Hinh2.16_figure_2_16_normal.jpg", "src": "Mặt cắt ngang vùng tiểu khung trên xương mu bình thường"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang41_Hinh2.23_figure_2_23_normal.jpg", "src": "Mặt cắt ngang (A) và mặt cắt dọc (B) tiểu khung bình thường ở nam giới"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang46_Hinh2.37_figure_2_37_free.jpg", "src": "Dịch tự do tiểu khung bao quanh bàng quang"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang46_Hinh2.36_figure_2_36_bowel.jpg", "src": "Các quai ruột nổi trong dịch tự do vùng tiểu khung"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang45_Hinh2.35_figure_2_35_fluid.jpg", "src": "(A) Dịch tự do sau tử cung lan lên trên đáy tử cung; (B) Dịch tự do ngoài thành bàng quang lan vào túi cùng bàng quang – trực tràng"}
+      ]
+    ],
+    "gast": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang181_Hinh12.4_figure_12_4_point.jpg", "src": "Siêu âm hang vị dạ dày rỗng: (A) Hình bia/mắt bò trên mặt cắt dọc; (B) Hình ngón tay đeo găng trên mặt cắt ngang; (C) Hang vị dẹt trước–sau; (D) Sơ đồ các lớp giải phẫu thành dạ dày"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang182_Hinh12.5_figure_12_5_point.jpg", "src": "Hang vị dạ dày chứa dịch trong kèm bọt khí tạo hình ảnh \"bầu trời sao\" (starry night): (A) Mặt cắt dọc; (B) Mặt cắt ngang"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang183_Hinh12.6_figure_12_6_point.jpg", "src": "Hang vị dạ dày căng tròn chứa dịch đặc (sữa/sữa chua) tăng âm đồng nhất trên mặt cắt dọc"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang184_Hinh12.8_figure_12_8_point.jpg", "src": "Hang vị dạ dày chứa thức ăn đặc giai đoạn sau: cấu trúc hồi âm hỗn hợp, lợn cợn dạng hạt, thấy được thành sau dạ dày"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang183_Hinh12.7_figure_12_7_frosted.jpg", "src": "Hình ảnh \"kính mờ\" (frosted glass) ngay sau ăn thức ăn đặc do khí kẹt dưới thành trước hang vị che khuất thành sau: (A) Mặt cắt dọc; (B) Mặt cắt ngang"}
+      ]
+    ],
+    "aorta": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang119_Hinh5.4_figure_5_4_standard.jpg", "src": "Mặt cắt ngang đoạn gần động mạch chủ bụng (A), tĩnh mạch chủ dưới (IVC), bóng cản thân đốt sống (V) và tĩnh mạch thận trái (*)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang119_Hinh5.5_figure_5_5_standard.jpg", "src": "Đo đường kính động mạch chủ bụng bình thường trên mặt cắt ngang; tĩnh mạch chủ dưới (*) xẹp dẹt"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang125_Hinh5.14_figure_5_14_aaa.jpg", "src": "Phình động mạch chủ bụng có huyết khối bám thành (*), lòng mạch còn lưu thông (L) và bóng cản thân đốt sống (V)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang126_Hinh5.16_figure_5_16_same.jpg", "src": "Phình động mạch chủ bụng trên mặt cắt ngang (A) và mặt cắt dọc (B)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang262_Hinh14.7_figure_14_7_aortic.jpg", "src": "Phình động mạch chủ bụng kích thước lớn (> 8 cm)"}
+      ]
+    ],
+    "ijv": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang274_Hinh15.1_figure_15_1_variations.jpg", "src": "Các biến thể giải phẫu tương quan vị trí giữa tĩnh mạch cảnh trong (V) và động mạch cảnh chung (*)"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang36_Hinh4.7_figure_4_7_step.jpg", "src": "Khảo sát vùng giữa cổ mặt cắt trục ngắn: (a) Vị trí đặt đầu dò; (b) Hình ảnh siêu âm tĩnh mạch cảnh trong (IJV) và động mạch cảnh chung (CA)"}
+      ],
+      [],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang186_Hinh8.18_figure_8_18_thrombus.jpg", "src": "Huyết khối (*) trong lòng tĩnh mạch cảnh trong (V): không xẹp khi ấn đầu dò (hình phải)"}
+      ]
+    ],
+    "cfv": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang181_Hinh8.9_figure_8_9_common.jpg", "src": "Động mạch đùi chung (A) và tĩnh mạch đùi chung (V) trước khi ép (trái) và xẹp hoàn toàn khi ép đầu dò (phải)"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang195_Hinh13.3_figure_13_3_left.jpg", "src": "Bó mạch đùi chung trái: tĩnh mạch đùi chung (vòng xanh) nằm phía trong động mạch đùi chung (vòng đỏ)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang181_Hinh8.9_figure_8_9_common.jpg", "src": "Động mạch đùi chung (A) và tĩnh mạch đùi chung (V) trước khi ép (trái) và xẹp hoàn toàn khi ép đầu dò (phải)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang184_Hinh8.15_figure_8_15_common.jpg", "src": "Huyết khối tĩnh mạch đùi chung (V): không xẹp khi ép, siêu âm Doppler thấy dòng chảy trong động mạch (màu đỏ) nhưng khuyết tín hiệu trong tĩnh mạch"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang182_Hinh8.12_figure_8_12_common.jpg", "src": "Huyết khối tĩnh mạch đùi chung: cấu trúc tăng âm trong lòng mạch và tĩnh mạch không xẹp khi ép (mũi tên)"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang203_Hinh13.17_figure_13_17_deep.jpg", "src": "Huyết khối tĩnh mạch sâu tại chỗ hợp lưu tĩnh mạch đùi nông và đùi sâu (đường đỏ và mũi tên): (a) Mặt cắt ngang; (b) Mặt cắt dọc"}
+      ]
+    ],
+    "pop": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang182_Hinh8.11_figure_8_11_popliteal.jpg", "src": "Động mạch khoeo (A) và tĩnh mạch khoeo (thước đo) trước khi ép (trái) và xẹp hoàn toàn khi ép đầu dò (phải)"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang197_Hinh13.7_figure_13_7_popliteal.jpg", "src": "Khảo sát tĩnh mạch khoeo: (a) Đặt đầu dò ngang hõm khoeo với gối hơi gấp; (b) Tĩnh mạch khoeo (vòng xanh) nằm nông ngay phía trên động mạch khoeo (vòng đỏ)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang182_Hinh8.11_figure_8_11_popliteal.jpg", "src": "Động mạch khoeo (A) và tĩnh mạch khoeo (thước đo) trước khi ép (trái) và xẹp hoàn toàn khi ép đầu dò (phải)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang183_Hinh8.14_figure_8_14_popliteal.jpg", "src": "Huyết khối tĩnh mạch khoeo: khẩu kính tĩnh mạch không thay đổi khi ép đầu dò (hình phải)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang183_Hinh8.13_figure_8_13_popliteal.jpg", "src": "Huyết khối tĩnh mạch khoeo: tĩnh mạch không xẹp khi ép kèm khối tăng âm trong lòng mạch"}
+      ]
+    ],
+    "rad": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang44_Hinh4.28_figure_4_28_radial.jpg", "src": "Động mạch quay trên mặt cắt trục ngắn: (a) Vị trí đặt đầu dò; (b) Hình ảnh siêu âm động mạch quay"}
+      ],
+      []
+    ],
+    "onsd": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang207_Hinh10.3_figure_10_3_normal.jpg", "src": "Đo đường kính bao thần kinh thị (ONSD) bình thường tại vị trí 3 mm sau võng mạc: 4,5 mm"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang207_Hinh10.4_figure_10_4_normal.jpg", "src": "Đo đường kính bao thần kinh thị bình thường: 4,4 mm"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang163_Hinh11.9_figure_11_9_optic.jpg", "src": "Kỹ thuật đo đường kính bao thần kinh thị (D2) cách cực sau nhãn cầu 3 mm"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang208_Hinh10.5_figure_10_5_dilated.jpg", "src": "Giãn bao thần kinh thị trong tăng áp lực nội sọ: (A) 6,1 mm và (B) 7,5 mm"}
+      ]
+    ],
+    "crico": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang192_Hinh9.2_figure_9_2_longitudinal.jpg", "src": "Mặt cắt dọc giữa khảo sát màng nhẫn giáp"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang59_Hinh5.11_figure_5_11_cricothyroid.jpg", "src": "Khảo sát màng nhẫn giáp trên trục dọc: (a) Vị trí đặt đầu dò; (b) Hình ảnh siêu âm màng nhẫn giáp"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang57_Hinh5.9_figure_5_9_cricothyroid.jpg", "src": "Màng nhẫn giáp và khí quản trên trục ngắn (1 = sụn nhẫn, 2 = sụn giáp) theo kỹ thuật T.A.C.A."}
+      ]
+    ],
+    "ett": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang62_Hinh5.12_figure_5_12_ultrasound.jpg", "src": "Xác nhận vị trí ống nội khí quản: (a) Ống đặt đúng vào khí quản (mũi tên chỉ thực quản rỗng); (b) Đặt nhầm vào thực quản tạo dấu hiệu \"đường đôi\" (double-tract sign)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang193_Hinh9.3_figure_9_3_esophagus.jpg", "src": "Hình ảnh thực quản nằm ngay bên cạnh khí quản (T) trên mặt cắt ngang vùng cổ"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang62_Hinh5.12_figure_5_12_ultrasound.jpg", "src": "Xác nhận vị trí ống nội khí quản: (a) Ống đặt đúng vào khí quản (mũi tên chỉ thực quản rỗng); (b) Đặt nhầm vào thực quản tạo dấu hiệu \"đường đôi\" (double-tract sign)"}
+      ]
+    ],
+    "blad": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang139_Hinh6.5_figure_6_5_bladder.jpg", "src": "Ước tính thể tích bàng quang: (A) Đo chiều rộng và chiều cao trên mặt cắt ngang; (B) Đo chiều dài trên mặt cắt dọc"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang139_Hinh6.5_figure_6_5_bladder.jpg", "src": "Ước tính thể tích bàng quang: (A) Đo chiều rộng và chiều cao trên mặt cắt ngang; (B) Đo chiều dài trên mặt cắt dọc"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang141_Hinh6.8_figure_6_8_bulb.jpg", "src": "Bóng chèn ống thông tiểu Foley nằm trong lòng bàng quang đã xẹp bớt"}
+      ]
+    ],
+    "hydro": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang140_Hinh6.6_figure_6_6_normal.jpg", "src": "Hình ảnh thận bình thường: (A) Mặt cắt dọc thận phải và khoang Morison; (B) Mặt cắt ngang thận"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang135_Hinh6.2_figure_6_2_three.jpg", "src": "Thận bình thường trên mặt cắt dọc: các tháp thận giảm âm rõ nhưng hệ thống đài bể thận tăng âm không giãn (không có thận ứ nước)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang142_Hinh6.9_figure_6_9_grades.jpg", "src": "Các mức độ thận ứ nước (trên) và hình ảnh thận ứ nước mức độ vừa trên mặt cắt dọc và ngang (dưới)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang142_Hinh6.10_figure_6_10_dilated.jpg", "src": "Giãn lớn bể thận phải và các đài thận trong thận ứ nước mức độ nặng"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang143_Hinh6.11_figure_6_11_another.jpg", "src": "Thận ứ nước nặng với bể thận và các đài thận giãn to tách biệt rõ với các tháp thận"}
+      ]
+    ],
+    "gb": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang159_Hinh7.9_figure_7_9_normal.jpg", "src": "Hình ảnh túi mật bình thường"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang159_Hinh7.10_figure_7_10_normal.jpg", "src": "Túi mật (G) bình thường; ống mật chủ (mũi tên) nằm ngay phía trước tĩnh mạch cửa (P) và dưới gan (L)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang154_Hinh7.5_figure_7_5_exclamation.jpg", "src": "Dấu hiệu chấm than nằm ngang với ống mật chủ nằm phía trước tĩnh mạch cửa; phía sau túi mật là tĩnh mạch chủ dưới"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang160_Hinh7.12_figure_7_12_large.jpg", "src": "Sỏi túi mật kích thước lớn (*) kèm bóng cản sạch trong lòng túi mật (G)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang161_Hinh7.14_figure_7_14_transverse.jpg", "src": "Mặt cắt ngang túi mật có sỏi kèm bóng cản phía sau"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang161_Hinh7.15_figure_7_15_longitudinal.jpg", "src": "Mặt cắt dọc túi mật có nhiều sỏi nhỏ (mũi tên) kèm bóng cản"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang163_Hinh7.19_figure_7_19_acute.jpg", "src": "Viêm túi mật cấp: túi mật (G) dày thành (mũi tên), có sỏi (S) và dịch quanh túi mật (*)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang163_Hinh7.17_figure_7_17_thickened.jpg", "src": "Dày thành túi mật (đo giữa hai mũi tên) sát nhu mô gan (L)"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang163_Hinh7.18_figure_7_18_pericholecystic.jpg", "src": "Lớp dịch quanh túi mật (mũi tên) ở thành sau túi mật"}
+      ]
+    ],
+    "cvc": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang286_Hinh15.17_figure_15_17_subxiphoid.jpg", "src": "Nghiệm pháp nước muối lắc trên mặt cắt dưới sườn: dòng vi bọt tăng âm (mũi tên) đổ nhanh vào nhĩ phải (RA) và lan khắp tim phải"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang286_Hinh15.16_figure_15_16_catheter.jpg", "src": "Hình ảnh ống thông (catheter, mũi tên) nằm trong lòng tĩnh mạch trên mặt cắt ngang (A) và mặt cắt dọc (B)"}
+      ],
+      [],
+      [],
+      []
+    ],
+    "pace": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang324_Hinh16.33_figure_16_33_ultrasound.jpg", "src": "Dây điện cực máy tạo nhịp tạm thời tăng âm dạng đường thẳng trong thất phải trên mặt cắt dưới sườn (A) và mỏm tim (B)"}
+      ],
+      [],
+      []
+    ],
+    "thora": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang299_Hinh16.3_figure_16_3_pleural.jpg", "src": "Tràn dịch màng phổi (*) phía trên cơ hoành (D) và gan"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang298_Hinh16.1_figure_16_1_black.jpg", "src": "Khoang dịch màng phổi trống âm phía trên cơ hoành và gan"}
+      ],
+      []
+    ],
+    "para": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang302_Hinh16.6_figure_16_6_left.jpg", "src": "Dịch cổ trướng (*) vùng hố chậu trái kèm các quai ruột; thước đo khoảng cách từ da đến phúc mạc thành"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang302_Hinh16.5_figure_16_5_right.jpg", "src": "(A) Dịch cổ trướng (*) vùng hố chậu phải có quai ruột (B) nổi sát thành bụng; (B) Tư thế bệnh nhân khi siêu âm ổ bụng"}
+      ]
+    ],
+    "peric": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang81_Hinh3.25_figure_3_25_circumferential.jpg", "src": "Tràn dịch màng ngoài tim quanh tim trên mặt cắt dưới sườn 4 buồng kèm xẹp gần hoàn toàn thất phải"},
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang80_Hinh3.24_figure_3_24_subxiphoid.jpg", "src": "Mặt cắt dưới sườn cho thấy tràn dịch màng ngoài tim kèm dấu hiệu đè lõm thành tự do thất phải (mũi tên), rõ nhất trong thì tâm trương"}
+      ],
+      []
+    ],
+    "lp": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang321_Hinh16.31_figure_16_31_ultrasound.jpg", "src": "Mặt cắt dọc khảo sát khe liên gai cột sống thắt lưng giữa hai bóng cản mỏm gai (mũi tên đậm)"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang90_Hinh7.8_figure_7_8_b.jpg", "src": "Mặt cắt dọc cạnh giữa chếch qua khe liên bản sống (parasagittal oblique interlaminar view)"}
+      ],
+      [
+        {"u": "sieu-am-hoi-suc_hinh/Noble_Trang320_Hinh16.29_figure_16_29_transverse.jpg", "src": "(A) Vị trí đặt đầu dò ngang; (B) Hình ảnh siêu âm mỏm gai dạng đường tăng âm mảnh kèm bóng cản thẳng đứng xác định đường giữa"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang91_Hinh7.10_figure_7_10_b.jpg", "src": "Mặt cắt ngang qua mỏm gai cột sống thắt lưng"}
+      ]
+    ],
+    "pdt": [
+      [
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang58_Hinh5.10_figure_5_10_trachea.jpg", "src": "Khảo sát khí quản trên mặt cắt trục dọc với hình ảnh \"chuỗi ngọc\" của các vòng sụn khí quản"},
+        {"u": "sieu-am-hoi-suc_hinh/PUA_Trang57_Hinh5.9_figure_5_9_cricothyroid.jpg", "src": "Màng nhẫn giáp và khí quản trên mặt cắt trục ngắn (1 = sụn nhẫn, 2 = sụn giáp)"}
+      ],
+      []
+    ]
+  };
+  Object.keys(BOOKIMG).forEach(function (k) { if (!V[k]) return; BOOKIMG[k].forEach(function (a, i) { if (V[k].st[i] && a.length) V[k].st[i].imgs = a; }); });
+
+  /* ------------------------------ NHÓM ------------------------------ */
+  var GROUPS = [
+    { id: 'qt', name: 'Quy trình' },
+    { id: 'tim', name: 'Tim', sub: [{ n: 'Cửa sổ cạnh ức', ids: ['plax', 'psax'] }, { n: 'Mỏm – dưới sườn', ids: ['a4c', 'subc', 'ivc'] }] },
+    { id: 'phoi', name: 'Phổi – màng phổi', sub: [{ n: 'Phổi', ids: ['lung', 'plaps'] }, { n: 'Cơ hoành', ids: ['diaph'] }] },
+    { id: 'bung', name: 'Bụng – eFAST', sub: [{ n: 'Dịch tự do (eFAST)', ids: ['ruq', 'luq', 'pel'] }, { n: 'Khác', ids: ['gast', 'aorta'] }, { n: 'Thận – tiết niệu – mật', ids: ['blad', 'hydro', 'gb'] }] },
+    { id: 'mach', name: 'Mạch máu', sub: [{ n: 'Đặt catheter', ids: ['ijv', 'rad'] }, { n: 'Huyết khối TM sâu', ids: ['cfv', 'pop'] }] },
+    { id: 'dau', name: 'Đầu – cổ – đường thở', sub: [{ n: 'Thần kinh', ids: ['onsd'] }, { n: 'Đường thở', ids: ['crico', 'ett', 'pdt'] }] },
+    { id: 'tt', name: 'Thủ thuật', sub: [{ n: 'Catheter – máy tạo nhịp', ids: ['cvc', 'pace'] }, { n: 'Chọc dịch', ids: ['thora', 'para', 'peric'] }, { n: 'Gây tê – chọc dò', ids: ['lp'] }] }
+  ];
+
+  /* ---------------------------- QUY TRÌNH ---------------------------- */
+  var PROTO = [
+    { id: 'rush', name: 'RUSH (sốc)', full: 'RUSH – siêu âm đánh giá sốc không rõ nguyên nhân',
+      d: 'Đánh giá theo 3 phần: Bơm (tim) → Bình chứa (thể tích, dịch, khí) → Ống dẫn (ĐMC, TM sâu).',
+      parts: [
+        { n: 'Bơm', s: [['psax', 'Co bóp thất trái: tăng động, bình thường hay giảm?'], ['subc', 'Có tràn dịch màng ngoài tim, ép tim?'], ['a4c', 'Thất phải có giãn (≥ thất trái)?']] },
+        { n: 'Bình chứa', s: [['ivc', 'TMC dưới xẹp hay căng?'], ['ruq', 'Dịch ổ bụng – màng phổi phải'], ['luq', 'Dịch quanh lách – màng phổi trái'], ['pel', 'Dịch túi cùng'], ['lung', 'Tràn khí màng phổi? Đường B (phù phổi)?']] },
+        { n: 'Ống dẫn', s: [['aorta', 'Phình/vỡ ĐMC bụng?'], ['cfv', 'DVT đùi chung'], ['pop', 'DVT khoeo']] }
+      ],
+      t: [['Thiếu dịch / mất máu: tim tăng động, TMC dưới nhỏ xẹp, ± dịch ổ bụng/màng phổi', 'Sốc giảm thể tích'],
+        ['Thất trái giãn, giảm động; TMC dưới căng; đường B lan toả', 'Sốc tim'],
+        ['Tràn dịch màng ngoài tim + thất phải xẹp tâm trương + TMC căng', 'Tắc nghẽn – ép tim'],
+        ['Thất phải giãn (dấu D) ± DVT, TMC căng', 'Tắc nghẽn – thuyên tắc phổi'],
+        ['Mất trượt màng phổi, điểm phổi, TMC căng', 'Tắc nghẽn – tràn khí áp lực'],
+        ['Tim tăng động (giai đoạn sớm), TMC bình thường/nhỏ; tìm ổ nhiễm (phổi, bụng)', 'Sốc phân bố (nhiễm khuẩn)']] },
+
+    { id: 'blue', name: 'BLUE (suy hô hấp)', full: 'BLUE – siêu âm phổi trong suy hô hấp cấp (Lichtenstein)',
+      d: 'Khám 3 điểm mỗi bên: BLUE trên, BLUE dưới, PLAPS; nếu hồ sơ A thì tìm DVT.',
+      parts: [{ n: 'Các bước', s: [['lung', 'BLUE trên – dưới 2 bên: có trượt? đường A hay B?'], ['plaps', 'PLAPS: dịch hoặc đông đặc?'], ['cfv', 'Hồ sơ A → tìm DVT đùi'], ['pop', 'Hồ sơ A → tìm DVT khoeo']] }],
+      t: [['Hồ sơ B: đường B lan toả 2 bên, có trượt', 'Phù phổi huyết động'],
+        ['Hồ sơ A (đường A, có trượt) + có DVT', 'Thuyên tắc phổi'],
+        ['Hồ sơ A, không DVT, có PLAPS', 'Viêm phổi'],
+        ['Hồ sơ A, không DVT, không PLAPS', 'COPD / hen'],
+        ['Hồ sơ A′ (mất trượt, chỉ đường A) + điểm phổi', 'Tràn khí màng phổi'],
+        ['Hồ sơ B′ (đường B, mất trượt), A/B (không đối xứng), C (đông đặc phía trước)', 'Viêm phổi']] },
+
+    { id: 'efast', name: 'eFAST (chấn thương)', full: 'eFAST – siêu âm nhanh trong chấn thương',
+      d: 'Tìm dịch tự do ổ bụng, màng ngoài tim, màng phổi và tràn khí màng phổi. Nhắc lại khi lâm sàng thay đổi.',
+      parts: [{ n: 'Các bước', s: [['ruq', 'Hạ sườn phải: Morison, cực dưới gan, trên cơ hoành'], ['luq', 'Hạ sườn trái: quanh lách, lách – thận'], ['pel', 'Trên mu: túi cùng'], ['subc', 'Dưới sườn: màng ngoài tim'], ['lung', 'Phổi trước 2 bên: tràn khí'], ['plaps', 'Trên cơ hoành 2 bên: tràn máu màng phổi']] }],
+      t: [['Dịch tự do ổ bụng + huyết động không ổn định', 'Hội chẩn phẫu thuật cấp'],
+        ['Tràn dịch màng ngoài tim sau chấn thương', 'Nghi chèn ép tim do máu'],
+        ['Mất trượt màng phổi + điểm phổi', 'Tràn khí màng phổi'],
+        ['eFAST âm tính', 'Không loại trừ tổn thương: theo dõi, nhắc lại, CT nếu ổn định']] },
+
+    { id: 'fluid', name: 'Đáp ứng dịch', full: 'Đánh giá đáp ứng dịch và giới hạn truyền dịch',
+      d: 'Trả lời 3 câu: có cần dịch? có đáp ứng dịch? có an toàn để truyền tiếp?',
+      parts: [{ n: 'Các bước', s: [['psax', 'Thất trái tăng động, buồng nhỏ (gợi ý thiếu dịch)?'], ['a4c', 'Thất phải giãn → thận trọng truyền dịch'], ['ivc', 'TMC dưới: đường kính, chỉ số xẹp/giãn'], ['lung', 'Đường B mới xuất hiện → dấu hiệu dừng truyền dịch']] }],
+      t: [['VTI đường ra thất trái (mỏm 5 buồng, Doppler xung) tăng ≥ 10–15% sau nâng chân thụ động (PLR)', 'Có đáp ứng dịch'],
+        ['Thở máy, không tự thở: chỉ số giãn TMC dưới > 12–18%', 'Gợi ý đáp ứng dịch'],
+        ['TMC dưới căng, không đổi theo nhịp thở + thất phải giãn', 'Ít khả năng đáp ứng, nguy cơ quá tải'],
+        ['Đường B tăng dần, xuất hiện ở vùng trước đó sạch', 'Dừng/giảm truyền dịch']] },
+
+    { id: 'cvcp', name: 'Đặt catheter TMTT', full: 'Siêu âm trong và sau đặt catheter TM trung tâm',
+      d: 'Bổ sung cho X-quang sau đặt: loại trừ tràn khí và xác nhận catheter trong lòng mạch ngay tại giường.',
+      parts: [{ n: 'Trong khi đặt', s: [['ijv', 'Chọn vị trí: TM xẹp khi ép, không huyết khối'], ['ijv', 'Dây dẫn nằm trong TM (cắt dọc) trước khi nong']] },
+        { n: 'Sau khi đặt', s: [['lung', 'Trượt màng phổi cùng bên → loại trừ tràn khí'], ['cvc', 'Nước muối lắc: bọt vào nhĩ phải trong 2 giây']] }],
+      t: [['Nhiều bọt, dòng thẳng từ TMC trên vào nhĩ phải ≤ 2 giây', 'Đúng vị trí'],
+        ['Bọt xoáy hỗn loạn trong nhĩ/thất phải, thấy đầu catheter trong nhĩ phải', 'Vào quá sâu (trong tim)'],
+        ['Ít bọt hoặc > 2 giây', 'Lạc chỗ trong TM khác / đầu catheter còn xa'],
+        ['Không có bọt', 'Nghi ngoài lòng mạch'],
+        ['Mất trượt màng phổi cùng bên', 'Nghi tràn khí màng phổi']] },
+
+    { id: 'arrest', name: 'Ngừng tim', full: 'Siêu âm trong ngừng tim',
+      d: 'Dùng mặt cắt dưới sườn hoặc PLAX; ngừng ép tim và thông khí khi siêu âm vì nhịp thở có thể giống cử động thất; có thể đặt M-mode qua thành thất trái.',
+      parts: [{ n: 'Các bước', s: [['subc', 'Tim có co bóp? Có rung thất? Có dịch màng ngoài tim?'], ['plax', 'Thay thế khi dưới sườn khó: M-mode qua thành thất trái'], ['a4c', 'Thất phải giãn, co kém?']] }],
+      t: [['Tim có co bóp', 'Tiếp tục hồi sức'],
+        ['Rung thất', 'Sốc điện'],
+        ['Thất phải giãn, co kém', 'Nghi thuyên tắc phổi – cân nhắc tiêu sợi huyết'],
+        ['Dịch màng ngoài tim', 'Cân nhắc chọc dịch màng ngoài tim'],
+        ['Tim đứng yên', 'Cân nhắc ngừng hồi sức (tim đứng yên khi tới cấp cứu: giá trị dự đoán dương 100% cho tử vong)']] },
+
+    { id: 'ptrauma', name: 'Chấn thương ngực xuyên thấu', full: 'Chấn thương ngực xuyên thấu',
+      d: 'Tìm dịch màng ngoài tim ở bệnh nhân vết thương ngực xuyên thấu.',
+      parts: [{ n: 'Các bước', s: [['subc', 'Dưới sườn: có dịch màng ngoài tim?'], ['plax', 'Nếu dưới sườn khó: cạnh ức trục dọc']] }],
+      t: [['Có dịch + tụt huyết áp / PEA', 'Mở ngực tại cấp cứu hoặc phòng mổ'],
+        ['Có dịch + sinh hiệu ổn', 'Phòng mổ'],
+        ['Không có dịch', 'Theo dõi, làm lại siêu âm hoặc CT']] },
+
+    { id: 'aaa', name: 'Nghi phình ĐMC bụng', full: 'Nghi phình động mạch chủ bụng',
+      d: 'Khảo sát ĐMC bụng từ trên (thân tạng) xuống chỗ chia đôi, cắt ngang và cắt dọc.',
+      parts: [{ n: 'Các bước', s: [['aorta', 'Cắt ngang từ trên xuống chỗ chia đôi, đo đường kính ngoài – ngoài'], ['ruq', 'Dịch tự do ổ bụng?']] }],
+      t: [['Bệnh nhân ổn định, khảo sát đầy đủ, không phình', 'Loại trừ AAA'],
+        ['Bệnh nhân không ổn định + AAA lớn', 'Hội chẩn mạch máu ngay / phòng mổ'],
+        ['Khảo sát hạn chế kỹ thuật, hoặc ổn định nhưng chưa rõ chẩn đoán', 'Chẩn đoán hình ảnh thêm']] },
+
+    { id: 'renal', name: 'Đau hông – tiểu máu', full: 'Đau hông, tiểu máu, bàng quang căng',
+      d: 'Câu hỏi: có thận ứ nước? bàng quang có căng? Ứ nước nặng phải đánh giá ĐMC bụng.',
+      parts: [{ n: 'Các bước', s: [['hydro', 'Thận 2 bên, dọc và ngang: có ứ nước, mức độ?'], ['blad', 'Thể tích bàng quang'], ['aorta', 'Ứ nước nặng → đánh giá ĐMC bụng']] }],
+      t: [['Ứ nước nặng + ĐMC bất thường', 'CT nếu ổn định, phòng mổ nếu không ổn định'],
+        ['Ứ nước nặng + ĐMC bình thường', 'Cân nhắc CT'],
+        ['Ứ nước nhẹ–vừa + bàng quang to', 'Đặt Foley và đánh giá lại'],
+        ['Ứ nước nhẹ–vừa + bàng quang bình thường', 'Điều trị cơn đau quặn thận; không cải thiện → CT, hội chẩn'],
+        ['Không ứ nước', 'Làm lại sau bù dịch; vẫn không → nghĩ chẩn đoán khác']] },
+
+    { id: 'dvt', name: 'Huyết khối TM sâu', full: 'Siêu âm ép tìm huyết khối TM sâu chi dưới',
+      d: 'Quy trình 2 điểm: TM đùi chung 1–2 cm trên và dưới hợp lưu hiển lớn + TM khoeo tới hợp lưu ba TM cẳng chân. 3 điểm: thêm toàn bộ TM đùi nông và hợp lưu đùi sâu.',
+      parts: [{ n: 'Các bước', s: [['cfv', 'TM đùi chung: ép hoàn toàn?'], ['pop', 'TM khoeo: ép hoàn toàn?']] }],
+      t: [['Xác suất trước test thấp + D-dimer âm', 'An toàn, không chống đông'],
+        ['Xác suất trung bình/cao hoặc D-dimer dương', 'Siêu âm ép tại giường'],
+        ['Siêu âm ép âm tính', 'Làm lại sau 7 ngày'],
+        ['Siêu âm ép dương tính (TM không ép xẹp)', 'Cân nhắc siêu âm chính thức, chống đông']] },
+
+    { id: 'gastric', name: 'Dạ dày trước gây mê', full: 'Đánh giá dạ dày trước gây mê',
+      d: 'Quy trình 3 mặt cắt dọc – ngang – dọc ở thượng vị; khám nằm ngửa rồi nghiêng phải (tư thế khuyến cáo để định lượng).',
+      parts: [{ n: 'Các bước', s: [['gast', 'Dọc: hang vị trục ngắn ở mức ĐMC hoặc TMC dưới'], ['gast', 'Ngang: hang vị – môn vị – tá tràng'], ['gast', 'Dọc lại, nghiêng phải: đo CSA giữa các nhịp co bóp, lấy trung bình 3 lần']] }],
+      t: [['Thể tích dịch (mL) = 27,0 + 14,6 × CSA nghiêng phải (cm²) − 1,28 × tuổi', 'Công thức ước tính'],
+        ['Dịch > 1,5 mL/kg (CSA nghiêng phải khoảng 9–10 cm²)', 'Nguy cơ hít sặc cao hơn nền'],
+        ['Có chất rắn', 'Nguy cơ cao'],
+        ['Dù nhịn ăn đúng: 4,5% còn dịch > 1,5 mL/kg, 1,7% còn chất rắn', 'Vẫn nên kiểm tra khi nghi ngờ']] }
+  ];
+
+  /* =========================== BỘ VẼ SIÊU ÂM =========================== */
+  var WV = 340, HV = 250;
+  function geom(v) {
+    var g = {}, D = v.depth, ox = WV / 2, oy = 12;
+    if (v.probe === 'linear') {
+      var s = Math.min(300 / v.pw, (HV - oy - 6) / D);
+      g.s = s; g.R = null;
+      g.clip = 'M' + (ox - v.pw / 2 * s) + ',' + oy + 'H' + (ox + v.pw / 2 * s) + 'V' + (oy + D * s) + 'H' + (ox - v.pw / 2 * s) + 'Z';
+      g.left = ox - v.pw / 2 * s;
+    } else {
+      var R = v.probe === 'convex' ? 4 : 0, half = (v.probe === 'convex' ? 32 : 44) * Math.PI / 180;
+      var s2 = (HV - oy - 6) / D; g.s = s2; g.R = R;
+      var ax = ox, ay = oy - R * s2, r1 = R * s2, r2 = (R + D) * s2, sn = Math.sin(half), cs = Math.cos(half);
+      var oL = [ax - r2 * sn, ay + r2 * cs], oR = [ax + r2 * sn, ay + r2 * cs];
+      if (R) {
+        var iL = [ax - r1 * sn, ay + r1 * cs], iR = [ax + r1 * sn, ay + r1 * cs];
+        g.clip = 'M' + iL + 'L' + oL + 'A' + r2 + ',' + r2 + ' 0 0 0 ' + oR + 'L' + iR + 'A' + r1 + ',' + r1 + ' 0 0 1 ' + iL + 'Z';
+      } else g.clip = 'M' + ax + ',' + ay + 'L' + oL + 'A' + r2 + ',' + r2 + ' 0 0 0 ' + oR + 'Z';
+      g.left = oL[0];
+    }
+    g.X = function (x) { return +(ox + x * g.s).toFixed(1); };
+    g.Y = function (y) { return +(oy + y * g.s).toFixed(1); };
+    g.D = D; g.oy = oy;
+    return g;
+  }
+  function pt(g, p) { return g.X(p[0]) + ',' + g.Y(p[1]); }
+  function pathD(g, pts, smooth, closed) {
+    var P = pts.map(function (p) { return [g.X(p[0]), g.Y(p[1])]; });
+    if (!smooth || P.length < 3) return 'M' + P.join('L') + (closed ? 'Z' : '');
+    var n = P.length, d = 'M' + P[0];
+    var last = closed ? n : n - 1;
+    for (var i = 0; i < last; i++) {
+      var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      if (!closed) { if (i === 0) p0 = p1; if (i + 2 >= n) p3 = p2; }
+      var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += 'C' + c1.map(function (x) { return x.toFixed(1); }) + ' ' + c2.map(function (x) { return x.toFixed(1); }) + ' ' + p2;
+    }
+    return d + (closed ? 'Z' : '');
+  }
+  function bbox(sh) {
+    if (sh.k === 'el') return { x0: sh.x - sh.rx, x1: sh.x + sh.rx, y: sh.y };
+    var xs = sh.p.map(function (p) { return p[0]; }), ys = sh.p.map(function (p) { return p[1]; });
+    return { x0: Math.min.apply(0, xs), x1: Math.max.apply(0, xs), y: (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2 };
+  }
+  function proj(g, x, y) {
+    var far = g.D + 8;
+    if (g.R === null) return [x, far];
+    var ay = -g.R, dx = x, dy = y - ay, L = Math.sqrt(dx * dx + dy * dy), k = (g.D + g.R + 8) / L;
+    return [dx * k, ay + dy * k];
+  }
+  function shadow(g, sh) {
+    var b = bbox(sh), a = [b.x0, b.y], c = [b.x1, b.y];
+    return '<path pointer-events="none" d="M' + pt(g, a) + 'L' + pt(g, c) + 'L' + pt(g, proj(g, c[0], c[1])) + 'L' + pt(g, proj(g, a[0], a[1])) + 'Z" fill="#000" opacity=".82" filter="url(#sahs-soft)"/>';
+  }
+  function anchor(sh) {
+    if (sh.a) return sh.a;
+    if (sh.k === 'el') return [sh.x, sh.y];
+    if (sh.k === 'bl') return [sh.xs[0], sh.y0 + 1];
+    if (sh.k === 'al') return [0, sh.ys[0]];
+    if (sh.k === 'dots') return sh.pts[0];
+    var p = sh.p, sx = 0, sy = 0;
+    if (sh.k === 'ln' || sh.k === 'meas') { var m = Math.floor((p.length - 1) / 2); return [(p[m][0] + p[m + 1][0]) / 2, (p[m][1] + p[m + 1][1]) / 2]; }
+    p.forEach(function (q) { sx += q[0]; sy += q[1]; });
+    return [sx / p.length, sy / p.length];
+  }
+  function col(f) { return C[f] || f || '#444'; }
+
+  function shapeSVG(g, sh, k, forMask) {
+    var at = (k != null && !forMask) ? ' data-k="' + k + '"' : '';
+    var fill = forMask ? '#000' : col(sh.f);
+    var stroke = (!forMask && sh.wl) ? ' stroke="#d8d8d8" stroke-width="1.6"' : ' stroke="transparent" stroke-width="0"';
+    var soft = forMask ? '' : ' filter="url(#sahs-soft)"';
+    if (sh.k === 'el') {
+      var tr = sh.rot ? ' transform="rotate(' + sh.rot + ' ' + g.X(sh.x) + ' ' + g.Y(sh.y) + ')"' : '';
+      return '<ellipse class="shp"' + at + ' cx="' + g.X(sh.x) + '" cy="' + g.Y(sh.y) + '" rx="' + (sh.rx * g.s).toFixed(1) + '" ry="' + (sh.ry * g.s).toFixed(1) + '"' + tr + ' fill="' + fill + '"' + stroke + soft + '/>';
+    }
+    if (sh.k === 'poly') return '<path class="shp"' + at + ' d="' + pathD(g, sh.p, sh.c, true) + '" fill="' + fill + '"' + stroke + soft + '/>';
+    if (forMask) return '';
+    if (sh.k === 'ln') return '<path class="ln' + (sh.cls ? ' ' + sh.cls : '') + '"' + at + ' d="' + pathD(g, sh.p, sh.c, false) + '" fill="none" stroke="' + col(sh.f) + '" stroke-width="' + (sh.w || 2.5) + '" stroke-linecap="round"' + (sh.d ? ' stroke-dasharray="' + sh.d + '"' : '') + '/>';
+    if (sh.k === 'meas') {
+      var a = sh.p[0], b = sh.p[1];
+      return '<g class="ln"' + at + ' stroke="#F2C14E" stroke-width="1.6"><path d="M' + pt(g, a) + 'L' + pt(g, b) + '" stroke-dasharray="4 3"/>' +
+        '<circle cx="' + g.X(a[0]) + '" cy="' + g.Y(a[1]) + '" r="2.2" fill="#F2C14E"/><circle cx="' + g.X(b[0]) + '" cy="' + g.Y(b[1]) + '" r="2.2" fill="#F2C14E"/></g>';
+    }
+    if (sh.k === 'al') return '<g class="ln"' + at + ' stroke="#c4c4c4" stroke-width="2.2" opacity=".75" filter="url(#sahs-soft)">' + sh.ys.map(function (y) {
+      return '<path d="M' + g.X(-30) + ',' + g.Y(y) + 'H' + g.X(30) + '"/>'; }).join('') + '</g>';
+    if (sh.k === 'dots') return '<g class="ln"' + at + ' fill="#f4f4f4">' + sh.pts.map(function (q) {
+      return '<circle cx="' + g.X(q[0]) + '" cy="' + g.Y(q[1]) + '" r="' + ((sh.r || 0.11) * g.s).toFixed(1) + '"/>'; }).join('') + '</g>';
+    if (sh.k === 'ndl') {
+      var n0 = sh.p[0], n1 = sh.p[1];
+      return '<g class="ln"' + at + ' stroke="#7FE0C4" stroke-width="2.2" fill="#7FE0C4"><path d="M' + pt(g, n0) + 'L' + pt(g, n1) + '" stroke-dasharray="6 4"/><circle cx="' + g.X(n1[0]) + '" cy="' + g.Y(n1[1]) + '" r="3"/></g>';
+    }
+    if (sh.k === 'bl') return '<g class="ln"' + at + ' stroke="#dedede" stroke-width="3.4" opacity=".9" filter="url(#sahs-soft)">' + sh.xs.map(function (x) {
+      var e = proj(g, x, sh.y0); return '<path d="M' + pt(g, [x, sh.y0]) + 'L' + pt(g, e) + '"/>'; }).join('') + '</g>';
+    return '';
+  }
+
+  function stateShapes(v, si) {
+    var st = v.st && v.st[si], list = v.sh.map(function (o) { return o; });
+    if (!st) return list;
+    if (st.mod) list = list.map(function (o) { var m = o.id && st.mod[o.id]; if (!m) return o; var c = {}; for (var a in o) c[a] = o[a]; for (var b in m) c[b] = m[b]; return c; });
+    if (st.hide) list = list.filter(function (o) { return st.hide.indexOf(o.id) < 0; });
+    (st.add || []).forEach(function (a) {
+      if (a.at) { for (var i = 0; i < list.length; i++) if (list[i].id === a.at) { list.splice(i, 0, a); return; } }
+      list.push(a);
+    });
+    return list;
+  }
+
+  function usSVG(v, si) {
+    var g = geom(v), list = stateShapes(v, si), keys = {}, names = [], out = [], over = [], mask = [];
+    list.forEach(function (sh) {
+      var key = sh.g || (sh.n ? '#' + sh.n : null);
+      if (!key) return;
+      if (!(key in keys)) { keys[key] = names.length; names.push({ n: '', a: null }); }
+      if (sh.n) { names[keys[key]].n = sh.n; names[keys[key]].a = anchor(sh); }
+    });
+    names.forEach(function (o, i) { if (!o.n) o.skip = true; });
+    list.forEach(function (sh) {
+      var key = sh.g || (sh.n ? '#' + sh.n : null), k = key && !names[keys[key]].skip ? keys[key] : null;
+      if (sh.sh) out.push(shadow(g, sh));
+      (sh.k === 'ln' || sh.k === 'meas' || sh.k === 'ndl' || sh.k === 'dots' ? over : out).push(shapeSVG(g, sh, k, false));
+      if (sh.f === 'fluid' || sh.f === 'lens') mask.push(shapeSVG(g, sh, null, true));
+    });
+    var ticks = [], step = g.D <= 3 ? 0.5 : g.D <= 6 ? 1 : 2;
+    for (var y = 0; y <= g.D + 0.01; y += step) {
+      ticks.push('<text x="4" y="' + (g.Y(y) + 3) + '" font-size="9" fill="#8a8a8a">' + (Math.round(y * 10) / 10) + '</text>');
+      ticks.push('<path d="M' + (Math.min(g.left, 30) - 6) + ',' + g.Y(y) + 'h4" stroke="#8a8a8a"/>');
+    }
+    var badges = names.map(function (o, i) {
+      if (o.skip) return '';
+      var x = g.X(o.a[0]), yy = g.Y(o.a[1]);
+      return '<g class="bd" data-k="' + i + '"><circle cx="' + x + '" cy="' + yy + '" r="7" fill="#0f766e" stroke="#fff" stroke-width="1"/>' +
+        '<text x="' + x + '" y="' + (yy + 3.2) + '" text-anchor="middle" font-size="8.5" font-weight="600" fill="#fff">' + (i + 1) + '</text></g>';
+    });
+    var svg = '<svg viewBox="0 0 ' + WV + ' ' + HV + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><clipPath id="sahs-clip"><path d="' + g.clip + '"/></clipPath>' +
+      '<filter id="sahs-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter>' +
+      '<filter id="sahs-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".32 .85" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  0 0 0 0 1"/></filter>' +
+      '<linearGradient id="sahs-att" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>' +
+      '<mask id="sahs-mask"><rect width="' + WV + '" height="' + HV + '" fill="#fff"/>' + mask.join('') + '</mask></defs>' +
+      '<rect width="' + WV + '" height="' + HV + '" fill="#000"/>' + ticks.join('') +
+      '<g clip-path="url(#sahs-clip)"><rect width="' + WV + '" height="' + HV + '" fill="' + col('tis') + '"/>' + out.join('') +
+      '<rect pointer-events="none" width="' + WV + '" height="' + HV + '" filter="url(#sahs-noise)" opacity=".38" style="mix-blend-mode:overlay" mask="url(#sahs-mask)"/>' +
+      '<rect pointer-events="none" width="' + WV + '" height="' + HV + '" fill="url(#sahs-att)"/>' + over.join('') + '</g>' +
+      '<path d="' + g.clip + '" fill="none" stroke="#333" stroke-width="1"/>' +
+      '<text x="' + (WV - 6) + '" y="' + (HV - 6) + '" text-anchor="end" font-size="9" fill="#777">cm</text>' +
+      badges.join('') + '</svg>';
+    return { svg: svg, names: names };
+  }
+
+  /* M-mode: sea (bờ biển), bar (mã vạch), dia (cơ hoành), ivc */
+  function mmSVG(m) {
+    if (!m) return '';
+    var W = 340, H = 74, s = ['<svg viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" fill="#000"/>'];
+    var x0 = 70, lab = { sea: 'M-mode: bờ biển', bar: 'M-mode: mã vạch', dia: 'M-mode cơ hoành', ivc: 'M-mode TMC dưới' }[m.t];
+    s.push('<text x="6" y="14" font-size="9.5" fill="#bbb">' + lab + '</text>');
+    if (m.t === 'sea' || m.t === 'bar') {
+      for (var i = 0; i < 5; i++) s.push('<path d="M' + x0 + ',' + (8 + i * 4.5) + 'H' + W + '" stroke="#777" stroke-width="1.6" opacity=".8"/>');
+      s.push('<path d="M' + x0 + ',32H' + W + '" stroke="#eee" stroke-width="2.4"/>');
+      if (m.t === 'sea') s.push('<rect x="' + x0 + '" y="34" width="' + (W - x0) + '" height="' + (H - 34) + '" filter="url(#sahs-mmn)" opacity=".9"/>');
+      else for (var j = 0; j < 9; j++) s.push('<path d="M' + x0 + ',' + (37 + j * 4.2) + 'H' + W + '" stroke="#8a8a8a" stroke-width="1.5" opacity=".85"/>');
+      s.push('<text x="6" y="30" font-size="9" fill="#888">da – cơ</text><text x="6" y="44" font-size="9" fill="#888">' + (m.t === 'sea' ? '"cát" – phổi' : 'không trượt') + '</text>');
+      s.push('<defs><filter id="sahs-mmn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .25" numOctaves="2" seed="2"/><feColorMatrix type="saturate" values="0"/></filter></defs>');
+    } else if (m.t === 'dia') {
+      var amp = m.a * 10, d = 'M' + x0 + ',40';
+      for (var x = x0; x <= W; x += 3) d += 'L' + x + ',' + (40 - amp * Math.max(0, Math.sin((x - x0) / 90 * Math.PI * 2))).toFixed(1);
+      s.push('<path d="' + d + '" stroke="#eee" stroke-width="2.6" fill="none"/>');
+      s.push('<text x="6" y="30" font-size="9" fill="#888">hít vào ↑</text><text x="6" y="44" font-size="9" fill="#888">' + (m.a > 0 ? '~' + m.a.toString().replace('.', ',') + ' cm' : 'ngược chiều') + '</text>');
+    } else if (m.t === 'ivc') {
+      var top = 'M' + x0, bot = 'M' + x0, c = 40, k = 11;
+      for (var xx = x0; xx <= W; xx += 3) {
+        var ph = (1 - Math.cos((xx - x0) / 90 * Math.PI * 2)) / 2, dd = (m.d1 - (m.d1 - m.d2) * ph) * k / 2;
+        top += (xx === x0 ? ',' : 'L' + xx + ',') + (c - dd).toFixed(1); bot += (xx === x0 ? ',' : 'L' + xx + ',') + (c + dd).toFixed(1);
+      }
+      s.push('<path d="' + top + '" stroke="#ddd" stroke-width="2.2" fill="none"/><path d="' + bot + '" stroke="#ddd" stroke-width="2.2" fill="none"/>');
+      var ci = Math.round((m.d1 - m.d2) / m.d1 * 100);
+      s.push('<text x="6" y="30" font-size="9" fill="#888">' + m.d1.toString().replace('.', ',') + ' → ' + m.d2.toString().replace('.', ',') + ' cm</text><text x="6" y="44" font-size="9" fill="#888">xẹp ~' + ci + '%</text>');
+    }
+    s.push('</svg>');
+    return '<div class="us mm">' + s.join('') + '</div>';
+  }
+
+  /* ============================ HÌNH CƠ THỂ ============================ */
+  function bodySVG(marks) {
+    var s = ['<svg viewBox="0 0 160 300" xmlns="http://www.w3.org/2000/svg">'];
+    var F = ' fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1.2" stroke-linejoin="round"';
+    s.push('<path' + F + ' d="M44,60 L36,64 L29,118 L26,168 L35,170 L38,122 L46,82 Z"/>');
+    s.push('<path' + F + ' d="M116,60 L124,64 L131,118 L134,168 L125,170 L122,122 L114,82 Z"/>');
+    s.push('<path' + F + ' d="M52,158 L79,158 L77,232 L73,292 L60,292 L58,232 Z"/>');
+    s.push('<path' + F + ' d="M81,158 L108,158 L102,232 L100,292 L87,292 L83,232 Z"/>');
+    s.push('<path' + F + ' d="M73,36 L87,36 L88,52 L72,52 Z"/>');
+    s.push('<path' + F + ' d="M50,53 Q80,46 110,53 L117,64 L114,110 Q112,138 110,160 L50,160 Q48,138 46,110 L43,64 Z"/>');
+    s.push('<circle cx="80" cy="22" r="15"' + F + '/>');
+    s.push('<path d="M66,58 Q72,62 78,58 M82,58 Q88,62 94,58" stroke="#D3D1C7" fill="none"/>');
+    s.push('<path d="M58,104 Q80,112 102,104" stroke="#D3D1C7" fill="none"/>');
+    s.push('<text x="30" y="298" font-size="10" fill="#888780">P</text><text x="124" y="298" font-size="10" fill="#888780">T</text>');
+    marks.forEach(function (m) {
+      var tr = 'translate(' + m.x + ',' + m.y + ') rotate(' + (m.r || 0) + ')';
+      if (m.on) s.push('<circle cx="' + m.x + '" cy="' + m.y + '" r="12" fill="#9FE1CB" opacity=".55"/>');
+      s.push('<g transform="' + tr + '" opacity="' + (m.faint ? .35 : 1) + '"><rect x="-8" y="-3" width="16" height="6" rx="2" fill="' + (m.on ? '#085041' : '#5F5E5A') + '"' +
+        (m.b ? ' stroke="#fff" stroke-dasharray="2 1.5" stroke-width="1"' : '') + '/><circle cx="-7.5" cy="0" r="1.8" fill="#EF9F27"/></g>');
+      if (m.num) s.push('<g><circle cx="' + (m.x + 9) + '" cy="' + (m.y - 8) + '" r="6.5" fill="#085041" stroke="#fff"/><text x="' + (m.x + 9) + '" y="' + (m.y - 5.2) + '" text-anchor="middle" font-size="8" font-weight="600" fill="#fff">' + m.num + '</text></g>');
+    });
+    s.push('</svg>');
+    return s.join('');
+  }
+
+  /* ============================ HÌNH THỰC TẾ ============================ */
+  function driveId(u) { var m = /\/d\/([\w-]{20,})/.exec(u) || /[?&]id=([\w-]{20,})/.exec(u); return m ? m[1] : null; }
+  function realHTML(src) {
+    if (!src) return '<div class="msg">Chưa có hình thực tế cho trạng thái này.</div>';
+    src = fullUrl(src);
+    var vid = /^video:/i.test(src), u = src.replace(/^video:/i, ''), id = driveId(u);
+    if (id) return vid ? '<iframe src="https://drive.google.com/file/d/' + id + '/preview" allow="autoplay" loading="lazy"></iframe>'
+      : '<img loading="lazy" alt="Hình siêu âm thực tế" src="https://drive.google.com/thumbnail?id=' + id + '&sz=w1000">';
+    if (vid || /\.(mp4|webm|mov|ogv)(\?|$)/i.test(u)) return '<video src="' + u + '" controls loop muted playsinline preload="metadata" onerror="this.parentNode.innerHTML=\'<div class=msg>Máy này không phát được clip (thường gặp với file .ogv trên iPhone).<br><a style=color:#9FE1CB target=_blank rel=noopener href=' + u.replace(/Special:FilePath\//, 'File:') + '>Mở clip</a></div>\'"></video>';
+    return '<img loading="lazy" decoding="async" alt="Hình siêu âm thực tế" data-zoom="1" src="' + u + '" onerror="this.parentNode.innerHTML=\'<div class=msg>Không tải được ảnh – kiểm tra kết nối mạng.</div>\'">';
+  }
+
+  /* ============================== BIỂU TƯỢNG ============================== */
+  var IC = {
+    qt: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    tim: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+    phoi: '<path d="M12 3.5v8M12 9.5c-1 1.5-2.4 2.3-3.6 2.3M12 9.5c1 1.5 2.4 2.3 3.6 2.3"/><path d="M8.4 6.5C5.6 7.4 4 12.5 4 16.6c0 2 1.6 3 3.4 2.3l2-.8V8.2c0-1-.4-1.7-1-1.7zM15.6 6.5c2.8.9 4.4 6 4.4 10.1 0 2-1.6 3-3.4 2.3l-2-.8V8.2c0-1 .4-1.7 1-1.7z"/>',
+    bung: '<path d="M10 3.5v3.2c0 1.8 1.3 2.8 3.2 2.8 3.4 0 6.3 1.7 6.3 5.4 0 3.6-3.2 5.6-7.2 5.6-3.7 0-6.2-1.9-6.2-4.4 0-2 1.6-3.2 3.6-2.6"/>',
+    mach: '<path d="M4 19.5c4.2 0 3.8-15 8-15s3.8 15 8 15"/><path d="M8 12h8"/>',
+    dau: '<path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 2.4-1.4 3.4-1.4 4.8V16H7.9v-2.2c0-1.4-1.4-2.4-1.4-4.8A5.5 5.5 0 0 1 12 3.5z"/><path d="M9.5 19h5M10.5 21.5h3"/>',
+    tt: '<path d="M17.5 3.5l3 3M16 5l3 3M18 7l-9 9-3-3 9-9M9 16l-4.5 4.5M10.5 10.5l1.5 1.5M12.5 8.5L14 10"/>',
+    rush: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    blue: '<path d="M12 3.5v8"/><path d="M8.4 6.5C5.6 7.4 4 12.5 4 16.6c0 2 1.6 3 3.4 2.3l2-.8V8.2c0-1-.4-1.7-1-1.7zM15.6 6.5c2.8.9 4.4 6 4.4 10.1 0 2-1.6 3-3.4 2.3l-2-.8V8.2c0-1 .4-1.7 1-1.7z"/>',
+    efast: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M6.5 12h3l1.3-2.5 2 5 1.3-2.5h3.4"/>',
+    fluid: '<path d="M12 3.5s6 6.8 6 10.8a6 6 0 0 1-12 0c0-4 6-10.8 6-10.8z"/>',
+    cvcp: '<rect x="3.5" y="4" width="17" height="11.5" rx="2"/><path d="M8.5 20h7M12 15.5V20M7 10h2.5l1.2-2.5 2 5 1.3-2.5H17"/>',
+    arrest: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M8 12h8"/>',
+    ptrauma: '<path d="M12 3.5l7.5 3v5.6c0 4.4-3.2 7.4-7.5 8.4-4.3-1-7.5-4-7.5-8.4V6.5z"/><path d="M12 8.5v6M9 11.5h6"/>',
+    aaa: '<path d="M12 3v4M12 17v4"/><path d="M12 7c-2.4 0-3.5 2.2-3.5 5s1.1 5 3.5 5 3.5-2.2 3.5-5-1.1-5-3.5-5z"/>',
+    renal: '<path d="M14.5 4c3.2 0 5 3.4 5 8s-1.8 8-5 8c-2.4 0-3.6-1.6-3.6-3.3 0-1.4 1-2.3 1-4.7s-1-3.3-1-4.7C10.9 5.6 12.1 4 14.5 4z"/><path d="M11 12H6.5c-1.6 0-2.5 1.4-2.5 3v5"/>',
+    dvt: '<path d="M9.5 3.5v8.5l-2.4 6.5c-.5 1.3.4 2 1.6 2h7.8c1.2 0 1.4-1.4.3-2l-4.3-2.3V3.5"/>',
+    gastric: '<path d="M10 3.5v3.2c0 1.8 1.3 2.8 3.2 2.8 3.4 0 6.3 1.7 6.3 5.4 0 3.6-3.2 5.6-7.2 5.6-3.7 0-6.2-1.9-6.2-4.4 0-2 1.6-3.2 3.6-2.6"/>',
+    draw: '<path d="M4 18.5l3.5-12h9l3.5 12z"/><path d="M9 12.5h6"/>',
+    photo: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8.5 8"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    back: '<path d="M14.5 6l-6 6 6 6"/>',
+    next: '<path d="M9.5 6l6 6-6 6"/>',
+    arrow: '<path d="M5 12h13M13 7l5 5-5 5"/>',
+    probe: '<path d="M8 3.5h8a1.5 1.5 0 0 1 1.5 1.5v6.5l-2 2.5h-7l-2-2.5V5A1.5 1.5 0 0 1 8 3.5z"/><path d="M12 14v3.5c0 1.7 1.3 3 3 3h3"/>',
+    depth: '<path d="M12 3.5v17M8.5 17l3.5 3.5 3.5-3.5M6 6.5h12"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    ruler: '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+    alert: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17h.01"/>'
+  };
+  function ico(k, st) { return IC[k] ? '<svg class="ic" viewBox="0 0 24 24"' + (st ? ' style="' + st + '"' : '') + '>' + IC[k] + '</svg>' : ''; }
+
+  /* Ảnh để ở GitHub Pages (repo dascap): đường dẫn tương đối được nối với địa chỉ này */
+  var IMG_BASE = 'https://haimat93-cyber.github.io/dascap/';
+  function fullUrl(u) { return /^(https?:|data:|video:)/i.test(u) ? u : IMG_BASE + u.replace(/^\.?\//, ''); }
+
+  /* ============================== GIAO DIỆN ============================== */
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { g: 'qt', v: 'plax', si: 0, p: 'rush', back: null, mode: 'draw', sel: null };
+  function groupOf(id) { for (var i = 0; i < GROUPS.length; i++) { var gr = GROUPS[i]; if (gr.sub) for (var j = 0; j < gr.sub.length; j++) if (gr.sub[j].ids.indexOf(id) >= 0) return gr.id; } return null; }
+  function firstOf(gid) { var gr = GROUPS.filter(function (x) { return x.id === gid; })[0]; return gr.sub[0].ids[0]; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+  function renderTabs() {
+    $('sahs-tabs').innerHTML = GROUPS.map(function (gr) { return '<button class="tab' + (gr.id === S.g ? ' on' : '') + '" data-g="' + gr.id + '">' + ico(gr.id) + '<span>' + gr.name + '</span></button>'; }).join('');
+  }
+  /* Hàng chọn mặt cắt / quy trình: 1 hàng vuốt ngang (điện thoại), xuống dòng (máy tính) */
+  function renderTop() {
+    var html;
+    if (S.g === 'qt') {
+      html = PROTO.map(function (p) { return '<button class="chip' + (p.id === S.p ? ' on' : '') + '" data-p="' + p.id + '">' + p.name + '</button>'; }).join('');
+    } else {
+      var gr = GROUPS.filter(function (x) { return x.id === S.g; })[0];
+      html = gr.sub.map(function (sb) {
+        return '<span class="lbl">' + sb.n + '</span>' + sb.ids.map(function (id) { return '<button class="chip' + (id === S.v ? ' on' : '') + '" data-v="' + id + '">' + V[id].name + '</button>'; }).join('');
+      }).join('<span class="sep"></span>');
+    }
+    $('sahs-vl').innerHTML = html;
+    var vl = $('sahs-vl'), on = vl.querySelector('.chip.on');
+    if (on && vl.scrollWidth > vl.clientWidth) vl.scrollLeft = Math.max(0, on.offsetLeft - vl.offsetLeft - (vl.clientWidth - on.offsetWidth) / 2);
+  }
+  var PROBE = { phased: 'Đầu dò tim', convex: 'Convex', linear: 'Linear' };
+  function tile(icon, label, text, open, fig) {
+    return text ? '<div class="tl"><div class="th">' + ico(icon) + '<span>' + label + '</span></div><div class="tb">' + (fig ? '<div class="mini">' + fig + '</div>' : '') + '<div>' + text + '</div></div></div>' : '';
+  }
+  function wide() { return window.innerWidth >= 760; }
+
+  function renderCard() {
+    var card = $('sahs-card'); S.sel = null;
+    if (S.g === 'qt') {
+      var pr = PROTO.filter(function (p) { return p.id === S.p; })[0], n = 0, marks = [], seen = {};
+      pr.parts.forEach(function (pa) { pa.s.forEach(function (st) { n++; var v = V[st[0]]; if (seen[st[0]]) return; seen[st[0]] = 1; marks.push({ x: v.pos.x, y: v.pos.y, r: v.pos.r, b: v.pos.b, num: n, on: true }); }); });
+      n = 0;
+      card.innerHTML = '<div class="ch"><div class="ct"><h3>' + pr.full + '</h3><div class="sub">' + pr.d + '</div></div>' +
+        '<div class="mini big">' + bodySVG(marks) + '</div></div>' +
+        pr.parts.map(function (pa) {
+          return '<div class="sh3"><span>' + pa.n + '</span></div><div class="steps">' + pa.s.map(function (st) { n++;
+            return '<button class="step" data-go="' + st[0] + '"><i>' + n + '</i><span>' + V[st[0]].full + '<em>' + st[1] + '</em></span>' + ico('next') + '</button>'; }).join('') + '</div>';
+        }).join('') +
+        '<div class="sh3"><span>Gợi ý kết luận</span></div><div class="concl">' + pr.t.map(function (r) { return '<div class="cc"><div>' + r[0] + '</div><b>' + ico('arrow') + r[1] + '</b></div>'; }).join('') + '</div>';
+      return;
+    }
+    var v = V[S.v], st = v.st[S.si] || {}, img = st.img || v.img, src = st.img ? st.src : (st.src || v.src);
+    var nReal = (st.imgs || []).length + (img ? 1 : 0);
+    var gr = GROUPS.filter(function (x) { return x.id === S.g; })[0];
+    var head = (S.back ? '<button class="back" data-back="1">' + ico('back') + 'Quay lại ' + S.back.name + '</button>' : '') +
+      '<div class="ch"><div class="ct"><h3>' + v.full + '</h3><div class="sub">' + PROBE[v.probe] + ' · sâu ' + v.depth + ' cm</div></div></div>' +
+      '<div class="bar">' + (v.st.length > 1 ? '<div class="st">' + v.st.map(function (x, i) { return '<button class="chip' + (i === S.si ? ' on' : '') + '" data-si="' + i + '">' + x.n + '</button>'; }).join('') + '</div>' : '<div class="st"></div>') +
+      '<div class="mode"><button data-mode="draw" class="' + (S.mode === 'draw' ? 'on' : '') + '">' + ico('draw') + 'Sơ đồ</button><button data-mode="real" class="' + (S.mode === 'real' ? 'on' : '') + '">' + ico('photo') + 'Hình thật' + (nReal ? '<b>' + nReal + '</b>' : '') + '</button></div></div>';
+    var pic;
+    if (S.mode === 'real') {
+      var list = (st.imgs || []).slice(); if (img) list.push({ u: img, src: src });
+      pic = '<div class="gal">' + (list.length ? list.map(function (o) { return '<div class="ph"><div class="real">' + realHTML(o.u) + '</div>' + (o.src ? '<div class="src">' + esc(o.src) + '</div>' : '') + '</div>'; }).join('') : '<div class="ph"><div class="real">' + realHTML(null) + '</div></div>') + '</div>';
+    } else {
+      var r = usSVG(v, S.si);
+      pic = '<div class="us" id="sahs-us">' + r.svg + '</div>' + mmSVG(st.mm) +
+        '<div class="lgs" id="sahs-lgs">' + r.names.map(function (o, i) { return o.skip ? '' : '<span class="lg" data-k="' + i + '"><i>' + (i + 1) + '</i>' + o.n + '</span>'; }).join('') + '</div>';
+    }
+    var w = wide();
+    var info = (st.sign ? '<div class="sign">' + ico('info') + '<div><b>' + (st.n || '') + '</b>' + st.sign + '</div></div>' : '') +
+      '<div class="tls">' + tile('pin', 'Đặt đầu dò', v.p + ' ' + v.w, true, bodySVG([{ x: v.pos.x, y: v.pos.y, r: v.pos.r, b: v.pos.b, on: true }])) + tile('eye', 'Hình thấy', v.see, w) + tile('ruler', 'Đo – ngưỡng', v.m, w) + tile('alert', 'Lưu ý', v.tip, w) + '</div>';
+    card.innerHTML = head + '<div class="cols"><div>' + pic + '</div><div class="info">' + info + '</div></div>';
+  }
+  function render() { renderTabs(); renderTop(); renderCard(); }
+
+  function applySel(k) {
+    var card = $('sahs-card'), svg = card.querySelector('#sahs-us svg'), lgs = $('sahs-lgs');
+    if (!svg) return;
+    card.querySelectorAll('[data-k]').forEach(function (el) { el.classList.toggle('sel', k != null && el.getAttribute('data-k') === k); });
+    svg.classList.toggle('has', k != null); if (lgs) lgs.classList.toggle('has', k != null);
+  }
+
+  var root = $('sahs'), lb = $('sahs-lb');
+  root.addEventListener('click', function (e) {
+    if (e.target.closest('#sahs-lb')) { lb.classList.remove('on'); return; }
+    var z = e.target.closest('img[data-zoom]');
+    if (z) { var cap = z.closest('.ph').querySelector('.src'); lb.querySelector('img').src = z.src; lb.querySelector('p').textContent = cap ? cap.textContent : ''; lb.classList.add('on'); return; }
+    var t = e.target.closest('[data-g],[data-v],[data-p],[data-si],[data-go],[data-back],[data-mode],[data-k]');
+    if (!t) { if (e.target.closest('#sahs-us')) { S.sel = null; applySel(null); } return; }
+    if (t.hasAttribute('data-k')) { var k = t.getAttribute('data-k'); S.sel = S.sel === k ? null : k; applySel(S.sel); return; }
+    if (t.dataset.mode) { S.mode = t.dataset.mode; renderCard(); return; }
+    if (t.dataset.si) { S.si = +t.dataset.si; renderCard(); return; }
+    if (t.dataset.g) { S.g = t.dataset.g; S.back = null; S.si = 0; if (S.g !== 'qt' && groupOf(S.v) !== S.g) S.v = firstOf(S.g); render(); return; }
+    if (t.dataset.v) { S.v = t.dataset.v; S.si = 0; S.back = null; render(); return; }
+    if (t.dataset.p) { S.p = t.dataset.p; render(); return; }
+    if (t.dataset.go) { var pr = PROTO.filter(function (p) { return p.id === S.p; })[0]; S.back = { id: pr.id, name: pr.name }; S.v = t.dataset.go; S.g = groupOf(S.v); S.si = 0; render(); root.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.back) { S.g = 'qt'; S.p = S.back.id; S.back = null; render(); }
+  });
+  var mouse = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (mouse) {
+    $('sahs-card').addEventListener('mouseover', function (e) { var t = e.target.closest('[data-k]'); if (t) applySel(t.getAttribute('data-k')); });
+    $('sahs-card').addEventListener('mouseout', function (e) { var t = e.target.closest('[data-k]'); if (t) applySel(S.sel); });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('on'); });
+  render();
+})();
+</script>
+</body>
+</html>
