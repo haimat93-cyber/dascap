@@ -2109,12 +2109,17 @@ body:not([data-tab=db]):not([data-tab=kt]) .db-fab{display:none}
 .q-ex{grid-area:ex;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#64748b}.q-ex>span{display:inline-flex;align-items:center;gap:4px}.q-ex .ic{color:#94a3b8}
 .q-day{grid-area:day;justify-self:end;font-size:12.5px;font-weight:700;color:#334155;white-space:nowrap}.q-day.due{color:#b91c1c}
 .q-act{grid-area:act;justify-self:end}.q-end{grid-area:end;justify-self:end}
+.q-dose{grid-area:dose;display:none}
+#gdSeg .seg .ic{flex:none}#gdSeg .g-act .ic{color:#0d9488}#gdSeg .g-mix .ic{color:#d97706}#gdSeg .g-due .ic{color:#dc2626}#gdSeg .g-end .ic{color:#64748b}
+@media(max-width:860px){#gdSeg .seg{gap:4px}#gdSeg .seg .ic{width:14px;height:14px}}
+.gd-hint{font-size:12px;color:#64748b;margin:2px 4px 6px}.gd-more{display:flex;justify-content:center;margin:10px 0 4px}.gd-more span{font-size:12px;color:#94a3b8}
 .gtd{height:28px;padding:0 14px;border-radius:99px;border:none;background:#0f766e;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(15,118,110,.3);white-space:nowrap}.gtd:hover{background:#115e59}
 .gend{height:26px;padding:0 9px;border-radius:7px;border:1px solid #fecaca;background:#fff;color:#dc2626;font:inherit;font-size:12px;font-weight:600;cursor:pointer}.gend:hover{background:#fef2f2}
 #view-gd .gdr .detail{padding:10px 16px}
 @media(max-width:860px){
   #view-gd .gdr .case-main{padding:9px 12px!important}
-  .gq{grid-template-columns:auto 1fr auto;grid-template-areas:"name name st" "pp pp pp" "day act end";row-gap:4px}
+  .gq{grid-template-columns:auto 1fr auto;grid-template-areas:"name name st" "pp pp pp" "dose dose dose" "day act end";row-gap:4px}
+  .q-dose{display:flex;align-items:flex-start;gap:5px;font-size:12px;line-height:1.4;color:#0f766e;background:#f0fdfa;border-radius:6px;padding:3px 7px;min-width:0}.q-dose svg{flex:none;margin-top:2px;color:#0d9488}.q-dose span{min-width:0}
   .q-ex,.gba,.qi{display:none!important}
   .q-name{flex-wrap:wrap;row-gap:0;column-gap:6px}.q-name .name{white-space:normal;overflow:visible}.q-name .gm{font-size:12.5px}.gq{align-items:start}.q-st{margin-top:1px}.q-day,.q-act,.q-end{align-self:center}
   .q-day{justify-self:start;font-size:12px}
@@ -3802,7 +3807,7 @@ async function doLogout(){
   SESS_N++;const t=getToken();setToken('');cacheClear();try{LS.removeItem('DASCAP_DASH');LS.removeItem('DASCAP_WANT')}catch(e){}
   SILENT_TRIED=true;LOGIN_PENDING=false;closeAll();
   if(PC_EDIT){PC_EDIT=false;PC_SCOPE=null;PC_DRAFT=null;PC_CARD=null}
-  Object.keys(DCACHE).forEach(k=>delete DCACHE[k]);GD_LIST=null;DASH=null;DASH_AT=0;DRUGS_DB=null;DB=null;PROTOS=null;LT=null;
+  Object.keys(DCACHE).forEach(k=>delete DCACHE[k]);GD_LIST=null;gdHistReset();DASH=null;DASH_AT=0;DRUGS_DB=null;DB=null;PROTOS=null;LT=null;
   APP={cases:[],gd:[],pc:null,staff:{},khoaList:[],perms:{},user:null};
   ['thuocBody','dbBody'].forEach(id=>{if($(id)){$(id).innerHTML='';delete $(id).dataset.ok}});showSk();
   renderUserChip();switchTab('home',true);showToast('Đã đăng xuất');
@@ -3909,7 +3914,7 @@ async function loadData(silent){
     const tk=getToken(),split=!!tk,needDash=!DASH||Date.now()-DASH_AT>60000;
     const force=FORCE_NEXT;FORCE_NEXT=false;
     /* Đã có phiên: tải SONG SONG 3 phần → Phân công / Lịch PT / Sổ PT hiện trước, Giảm đau & Tổng quan về sau */
-    if(split){if(needDash&&!DASH_LOADING)loadDash(true)}else DASH_LOADING=needDash;
+    if(split){if(needDash&&!DASH_LOADING)loadDash(true);if(gdEarly())gdFetch(tk)}else DASH_LOADING=needDash;
     const sn=SESS_N,pre=tk&&split?preTake('waGetData|'+want):null,res=pre||await callT(30000,'waGetData',want,tk,split?false:needDash,force,split);if(BOOT_CHECK){BOOT_CHECK=false;renderUserChip()}if(!split)DASH_LOADING=false;if(sn!==SESS_N)return;
     if(res&&res.dash){DASH=res.dash;DASH_AT=Date.now();dashSave()}
     if(res&&res.noGd)res.gd=GD_LIST||(APP&&APP.gd)||[];
@@ -3930,9 +3935,9 @@ async function loadData(silent){
   finally{LOADING=false;if(PENDING){PENDING=false;loadData(true)}}
 }
 /* ===== Bản lưu dữ liệu trên máy (mở app là thấy ngay – rồi cập nhật ngầm) ===== */
-function dataSig(r){try{return JSON.stringify([r.cases,r.gd,r.pc,r.staff,r.perms,r.khoaList,r.aiSheetDate,r.user&&r.user.email])}catch(e){return Math.random()+''}}
+function dataSig(r){try{return JSON.stringify([r.cases,(r.gd||[]).filter(g=>!g._h),r.pc,r.staff,r.perms,r.khoaList,r.aiSheetDate,r.user&&r.user.email])}catch(e){return Math.random()+''}}
 function snapSave(date,res){try{if(!res||!res.user||GUEST)return;const o=JSON.parse(LS.getItem('DASCAP_SNAP')||'null');
-  const keep=o&&o.email===res.user.email?o.d:{},d={};d[date]=Object.assign({},res,{dash:undefined,cached:undefined,_t:Date.now()});
+  const keep=o&&o.email===res.user.email?o.d:{},d={};d[date]=Object.assign({},res,{dash:undefined,cached:undefined,_t:Date.now()},res.gd?{gd:res.gd.filter(g=>!g._h)}:{});
   Object.keys(keep).filter(k=>k!==date).sort().reverse().slice(0,2).forEach(k=>d[k]=keep[k]);
   const j=JSON.stringify({email:res.user.email,t:Date.now(),d});
   try{LS.setItem('DASCAP_SNAP',j)}catch(e){LS.setItem('DASCAP_SNAP',JSON.stringify({email:res.user.email,t:Date.now(),d:{[date]:d[date]}}))}
@@ -3950,17 +3955,39 @@ function snapBoot(){
     if(!applyPerms())return true;prep();renderAll();if(TAB==='home')renderHome();
     $('syncInfo').textContent='Đang cập nhật…';$('syncInfoM').textContent='Đang cập nhật…';$('syncT').textContent='…';setTimeout(appReady,30);return true}catch(e){return false}}
 /* Sau khi Phân công/Lịch/Sổ PT về: tải Giảm đau → rồi các mục khác (tra liều, danh bạ, phác đồ, lịch tháng, ngày mai…) */
-function afterCore(split){const go=()=>{if(IDLE_DONE)prefetchNear();prefetchNow()};
-  if(split&&canView('gd')&&APP.noGd)gdFetch(getToken()).finally(go);else go()}
+function afterCore(split){const go=()=>{if(IDLE_DONE)prefetchNear();prefetchNow()};try{LS.setItem('DASCAP_GDV',canView('gd')?'1':'0')}catch(e){}
+  if(split&&canView('gd')&&APP.noGd)(GD_P||Date.now()-GD_AT>15000?gdFetch(getToken()):Promise.resolve()).finally(go);else go()}
+/* Có quyền xem Giảm đau (theo phiên đang mở, hoặc lần mở trước) → tải danh sách cùng lúc với phần chính */
+function gdEarly(){try{return APP&&APP.perms?canView('gd'):LS.getItem('DASCAP_GDV')==='1'}catch(e){return false}}
 /* Giảm đau tải riêng */
-let GD_LIST=null,GD_P=null;
+let GD_LIST=null,GD_P=null,GD_AT=0;
+/* Lịch sử Giảm đau ngoài danh sách thường: GD_HIST = các trang "Xem thêm" (2 tuần/lần), GD_SRCH = kết quả tìm BN trong toàn bộ hồ sơ.
+   Ghép vào APP.gd (đánh dấu _h) để dùng chung gdRow / sửa hồ sơ; không lưu vào ảnh chụp trên máy */
+let GD_HIST={list:[],before:'',from:'',more:true,loading:false},GD_SRCH={q:'',list:null,loading:false,more:false,total:0},GD_SEQ=0,GD_STMR=0;
+function gdHistReset(){GD_HIST={list:[],before:'',from:'',more:true,loading:false};GD_SRCH={q:'',list:null,loading:false,more:false,total:0};GD_SEQ++;clearTimeout(GD_STMR)}
+function gdMerge(){if(!APP)return;const base=(APP.gd||[]).filter(g=>!g._h),seen=new Set(base.map(g=>String(gdKey(g)))),ex=[];
+  [[GD_HIST.list,'h'],[GD_SRCH.list||[],'s']].forEach(([L,t])=>L.forEach(g=>{const k=String(gdKey(g));if(seen.has(k))return;seen.add(k);g._h=t;ex.push(g)}));
+  APP.gd=ex.length?base.concat(ex):base}
+async function gdMore(){if(GD_HIST.loading||!GD_HIST.more)return;GD_HIST.loading=true;renderGdList();const sn=SESS_N;
+  try{const r=await call('waGdHistory',getToken(),{before:GD_HIST.before||addDays(todayStr(),-7)});if(sn!==SESS_N)return;
+    GD_HIST.list=GD_HIST.list.concat(r&&r.list||[]);GD_HIST.before=GD_HIST.from=r&&r.from||'';GD_HIST.more=!!(r&&r.more&&r.from)}
+  catch(e){showToast(errMsg(e))}
+  GD_HIST.loading=false;if(APP){prep();renderGdList()}}
+function gdSearch(q){if(q.length<2){if(GD_SRCH.q){GD_SEQ++;clearTimeout(GD_STMR);GD_SRCH={q:'',list:null,loading:false,more:false,total:0};prep()}return}
+  if(GD_SRCH.q===q)return;clearTimeout(GD_STMR);const sn=++GD_SEQ;GD_SRCH={q,list:GD_SRCH.list,loading:true,more:false,total:0};
+  GD_STMR=setTimeout(()=>call('waGdHistory',getToken(),{q}).then(r=>{if(sn!==GD_SEQ)return;const L=r&&r.list||[];
+      GD_SRCH={q,list:L,loading:false,more:!!(r&&r.more),total:r&&r.total||L.length};if(APP){prep();renderGdList()}})
+    .catch(()=>{if(sn!==GD_SEQ)return;GD_SRCH.loading=false;GD_SRCH.err=1;renderGdList()}),500)}
+/* Sửa / đổi trạng thái một ca lấy từ lịch sử: tải lại đúng hồ sơ đó */
+function gdHRefresh(g){if(!g||!g._h||!g.id)return;call('waGdHistory',getToken(),{id:g.id}).then(r=>{const n=(r&&r.list||[])[0];
+    [GD_HIST.list,GD_SRCH.list||[]].forEach(L=>{const j=L.findIndex(x=>x.id===g.id);if(j>=0){if(n)L[j]=n;else L.splice(j,1)}});if(APP){prep();renderGdList()}}).catch(()=>{})}
 function gdFetch(tk){if(GD_P)return GD_P;const sn=SESS_N;
-  const pg=preTake('gd');GD_P=(pg?Promise.resolve(pg):callT(30000,'waGetGdList',tk)).then(r=>{if(sn!==SESS_N||!r||!r.gd)return;GD_LIST=r.gd;
+  const pg=preTake('gd');GD_P=(pg?Promise.resolve(pg):callT(30000,'waGetGdList',tk)).then(r=>{if(sn!==SESS_N||!r||!r.gd)return;GD_LIST=r.gd;GD_AT=Date.now();
     [APP,...Object.values(DCACHE)].forEach(x=>{if(x&&x.noGd)x.gd=r.gd});
     if(APP&&APP.user){prep();if(canView('gd'))renderGdList();if(canView('spt'))renderSptList();APP._sig=dataSig(APP);snapSave(APP.date,APP)}})
     .catch(()=>{}).finally(()=>GD_P=null);return GD_P}
 function prep(){
-  if(APP&&APP.noGd&&GD_LIST)APP.gd=GD_LIST;
+  if(APP&&APP.noGd&&GD_LIST)APP.gd=GD_LIST;gdMerge();
   (APP.cases||[]).forEach((c,i)=>{c._i=i;c._st=caseStatus(c)});
   (APP.gd||[]).forEach((g,i)=>{g._i=i;Object.assign(g,gdInfo(g))});
 }
@@ -4531,23 +4558,31 @@ function openGdLogs(i){openGdEdit(i);setGdStep(2)}
 function gdKey(g){return g.id?'id:'+g.id:g.row}
 function drugList(g){return String(g.thuoc||'').split(/\s*[,;\n]\s*/).map(s=>s.trim()).filter(Boolean)}
 function renderGdSeg(){
-  const L=APP.gd||[],n={active:L.filter(g=>!gdDone(g)).length,unmixed:L.filter(g=>!gdDone(g)&&g.tinhTrang==='Chưa pha thuốc').length,due:L.filter(g=>g._exp==='today').length,ended:L.filter(gdDone).length};
-  const defs=[['active','Đang thực hiện',''],['unmixed','Chưa pha thuốc','s-in'],['due','Kết thúc hôm nay',''],['ended','Đã kết thúc','']];
-  $('gdSeg').innerHTML=defs.map(([k,l,c])=>`<button class="seg ${c} ${GD_FILTER===k?'active':''}" onclick="GD_FILTER='${k}';renderGdSeg();renderGdList()">${l}<b>${n[k]}</b></button>`).join('');
+  const L=(APP.gd||[]).filter(g=>!g._h),n={active:L.filter(g=>!gdDone(g)).length,unmixed:L.filter(g=>!gdDone(g)&&g.tinhTrang==='Chưa pha thuốc').length,due:L.filter(g=>g._exp==='today').length,ended:L.filter(gdDone).length};
+  const defs=[['active','Đang thực hiện','g-act','pulse'],['unmixed','Chưa pha thuốc','s-in g-mix','pill'],['due','Kết thúc hôm nay','g-due','clock'],['ended','Đã kết thúc','g-end','check']];
+  $('gdSeg').innerHTML=defs.map(([k,l,c,i])=>`<button class="seg ${c} ${GD_FILTER===k?'active':''}" onclick="GD_FILTER='${k}';renderGdSeg();renderGdList()">${ic(i,15)}${l}${k==='ended'?'':`<b>${n[k]}</b>`}</button>`).join('');
 }
 function renderGdList(){
   if(notReady(false)){$('gdList').innerHTML=LOADING_HTML;return}
-  const q=($('searchGd').value||'').toLowerCase().trim();
+  const raw=($('searchGd').value||'').trim(),q=fold(raw),srch=q.length>=2,ended=GD_FILTER==='ended'&&!q,wk=addDays(todayStr(),-7);
+  gdSearch(srch?q:'');
+  /* Có từ khóa (≥2 ký tự): tìm trong mọi ca, kể cả toàn bộ lịch sử; không có: theo mục đang chọn */
   const list=(APP.gd||[]).filter(g=>{
+    if(q){if(!fold(`${g.hoTen} ${g.maBA} ${g.id||''} ${g.bacSi} ${g.phuongPhap} ${g.thuoc} ${g.khoa}`).includes(q))return false;return srch||!g._h}
+    if(g._h)return ended&&g._h==='h';
     if(GD_FILTER==='active'&&gdDone(g))return false;if(GD_FILTER==='unmixed'&&(gdDone(g)||g.tinhTrang!=='Chưa pha thuốc'))return false;
-    if(GD_FILTER==='due'&&g._exp!=='today')return false;if(GD_FILTER==='ended'&&!gdDone(g))return false;
-    if(q&&!`${g.hoTen} ${g.maBA} ${g.bacSi} ${g.phuongPhap} ${g.thuoc} ${g.khoa}`.toLowerCase().includes(q))return false;return true});
-  if(!list.length){$('gdList').innerHTML='<div class="card empty">Không có bệnh nhân nào trong mục này.</div>';return}
+    if(GD_FILTER==='due'&&g._exp!=='today')return false;if(GD_FILTER==='ended'&&(!gdDone(g)||(g.ketThuc&&g.ketThuc<wk)))return false;return true});
+  const head=srch?`<div class="gd-hint">${GD_SRCH.loading?'Đang tìm trong toàn bộ lịch sử…':GD_SRCH.err?'Chưa tìm được trong lịch sử, đang hiện ca gần đây.':`Tìm trong toàn bộ lịch sử: ${list.length} ca${GD_SRCH.more?` (hiện ${GD_SRCH.list.length} ca mới nhất trong ${GD_SRCH.total}, gõ thêm để thu hẹp)`:''}`}</div>`
+    :ended?`<div class="gd-hint">Ca kết thúc từ ${fmtVN(GD_HIST.from||wk).slice(0,5)} đến nay</div>`:'';
+  const foot=ended?(GD_HIST.loading?'<div class="gd-more"><button class="mini" disabled>Đang tải…</button></div>'
+    :GD_HIST.more?'<div class="gd-more"><button class="mini" onclick="gdMore()">Xem thêm 2 tuần trước</button></div>':'<div class="gd-more"><span>Đã hết lịch sử</span></div>'):'';
+  if(!list.length){$('gdList').innerHTML=head+(srch&&GD_SRCH.loading?'':`<div class="card empty">${srch?'Không tìm thấy bệnh nhân nào.':'Không có bệnh nhân nào trong mục này.'}</div>`)+foot;return}
   const groups={};list.forEach(g=>{const k=(g.khoa||'Khoa khác').trim();(groups[k]=groups[k]||[]).push(g)});
   $('gdList').innerHTML=Object.keys(groups).sort((a,b)=>a.localeCompare(b,'vi')).map(k=>{
     const items=groups[k].sort((a,b)=>gdPrio(a)-gdPrio(b)||String(b.batDau).localeCompare(String(a.batDau)));
     return `<div class="grp-h khd">${esc(k)}<span>${items.length} bệnh nhân</span></div><div class="card">${items.map((g,n)=>gdRow(g,n+1)).join('')}</div>`;
-  }).join('');
+  }).join('')+foot;
+  if(head)$('gdList').insertAdjacentHTML('afterbegin',head);
 }
 function gdRow(g,no){
   const st=g.tinhTrang,editable=canEdit('gd'),done=gdDone(g);
@@ -4568,6 +4603,7 @@ function gdRow(g,no){
   const ppMain=[g.phuongPhap||'Chưa chọn phương pháp',g.viTri?`(${g.viTri})`:''].filter(Boolean).join(' ');
   const drug=g.thuoc&&!/^#N\/A$/i.test(g.thuoc)?g.thuoc:'';
   const sub2=[drug,g.bacSi,may?'máy '+may:''].filter(Boolean).join(' · ');
+  const dose=[g.thietBi?g.thietBi+(g.theTich?' '+g.theTich+' mL':''):'',params,g.lieu1Mui?'1 mũi: '+g.lieu1Mui:''].filter(Boolean).join(' · ');
   return `<div class="case gdr ${done?'st-ended':''} st-${sc}${GD_HL!=null&&String(gdKey(g))===GD_HL?' hl':''}" id="gd-${g._i}"><div class="case-main" onclick="toggleItem('gd-${g._i}')">
     <div class="case-body">
       <div class="gq">
@@ -4575,6 +4611,7 @@ function gdRow(g,no){
         <div class="q-st">${stEl}</div>
         <div class="q-pp"><span class="qi q1">${ic('stetho',14)}</span><b>${esc(ppMain)}</b>${drug?`<span class="qsep"> · </span><span class="qi q3">${ic('pill',14)}</span><span>${esc(drug)}</span>`:''}${g.bacSi?`<span class="qsep"> · </span><span class="qi q2">${ic('users',14)}</span><span class="qbs">${esc(g.bacSi)}</span>`:''}</div>
         <div class="q-ex">${may?`<span>${ic('monitor',13)}máy ${esc(may)}</span>`:''}${g.thietBi?`<span>${ic('pulse',13)}${esc(g.thietBi)}${g.theTich?' '+esc(g.theTich)+' mL':''}</span>`:''}${params?`<span>${ic('chart',13)}${esc(params)}</span>`:''}<span>${ic('cal',13)}${fmtVN(g.batDau).slice(0,5)} → ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'}</span>${last?`<span class="qx-td">${ic('clock',13)}theo dõi ${esc(last.time)}</span>`:''}${expB}</div>
+        ${dose?`<div class="q-dose">${ic('chart',13)}<span>${esc(dose)}</span></div>`:''}
         <div class="q-day${g._exp==='today'&&!done?' due':''}">${done?'Kết thúc '+(g.ketThuc?fmtVN(g.ketThuc):''):`Ngày ${g._day}/${g._total}`}</div>
         <div class="q-act">${editable&&!done?`<button class="gtd" onclick="openLog(event,${g._i})">＋ Theo dõi</button>`:''}</div>
         <div class="q-end">${endBtn}</div>
@@ -4612,12 +4649,12 @@ function gdDetail(g,editable){
 async function setGdSt(i,v,el){const g=APP.gd[i];if(v===g.tinhTrang)return;
   try{const r=await call('waGdStatus',gdKey(g),g.hoTen,v,getToken());g.tinhTrang=v;
     showToast(r.message,()=>call('waGdStatus',gdKey(g),g.hoTen,r.prev||'Chưa pha thuốc',getToken()).then(()=>{showToast('Đã hoàn tác');loadData(true)}).catch(e=>showToast(errMsg(e))))}
-  catch(e){showToast(errMsg(e));el.value=g.tinhTrang}loadData(true)}
+  catch(e){showToast(errMsg(e));el.value=g.tinhTrang}loadData(true);gdHRefresh(g)}
 async function advanceGd(ev,i,next){
   ev.stopPropagation();const g=APP.gd[i];
   try{const r=await call('waGdStatus',gdKey(g),g.hoTen,next,getToken());
     showToast(r.message,()=>call('waGdStatus',gdKey(g),g.hoTen,r.prev||'Chưa pha thuốc',getToken()).then(()=>{showToast('Đã hoàn tác');loadData(true)}).catch(e=>showToast(errMsg(e))))}
-  catch(e){showToast(errMsg(e))}loadData(true);
+  catch(e){showToast(errMsg(e))}loadData(true);gdHRefresh(g);
 }
 /* ===== Phiếu theo dõi giảm đau (giống bảng TheoDoiDieuDuong) =====
    Mỗi mục: [key, nhãn, [lựa chọn…]] – lựa chọn đầu là bình thường; chọn mức khác thì tô màu bất thường */
@@ -4899,7 +4936,7 @@ async function submitGiamDau(){
   const old=p.row?(APP.gd||[]).find(g=>g.row===p.row):null;if(old&&old.batDau===p.batDau)p.gioBatDau=old.gioBatDau;
   if(old){if(old.ro)return showToast('Chưa lưu được hồ sơ này. Báo quản trị kiểm tra quyền dữ liệu Giảm đau.');p.id=old.id||'';p.thuoc0=GD_DRUG0;p.logsDel=GD_DELM.slice()}
   const back=closeKeep();
-  try{const r=await callL('waSaveGd',p,getToken());showToast(r.message);loadData(true)}catch(e){reopenErr(back,e)}
+  try{const r=await callL('waSaveGd',p,getToken());showToast(r.message);loadData(true);gdHRefresh(old)}catch(e){reopenErr(back,e)}
 }
 
 /* ██████████████████████████████████████████████████████████████████████████████
