@@ -2513,6 +2513,8 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 .lg-i .lday,.lgi .lday{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;margin-right:6px;background:var(--bg,#f1f5f9);color:var(--sub);white-space:nowrap}
 .lday.lo{background:#f0fdf4!important;color:var(--done)!important}.lday.mid{background:var(--in-bg)!important;color:var(--in)!important}.lday.hi{background:var(--red-bg)!important;color:var(--red)!important}
 .lg-i .lday{flex:none}
+.q-nm{display:none}
+@media(max-width:860px){.q-nm{display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 4px;border-radius:99px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:800;align-self:center}}
 /* Giảm đau – ít màu: chữ/biểu tượng xám, xanh chủ đạo cho tiêu đề khoa và nút chính; màu khác chỉ cho trạng thái, ca đến hạn */
 #view-gd .grp-h.khd{background:#0f766e!important;border:none!important;border-radius:8px!important;padding:8px 12px!important;margin:20px 0 8px!important;
   color:#fff!important;font-size:14.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.4px!important;
@@ -4646,7 +4648,7 @@ function gdRow(g,no){
   return `<div class="case gdr ${done?'st-ended':''} st-${sc}${GD_HL!=null&&String(gdKey(g))===GD_HL?' hl':''}" id="gd-${g._i}"><div class="case-main" onclick="toggleItem('gd-${g._i}')">
     <div class="case-body">
       <div class="gq">
-        ${no?`<div class="q-no">${no}</div>`:''}<div class="q-name"><span class="name">${esc(nameCase(g.hoTen))}</span><span class="gm">${esc([ageTxt(g.tuoi),g.gioi].filter(Boolean).join(' · '))}</span>${g.phongGiuong?`<span class="gbed">${ic('bed',14)}${esc(g.phongGiuong)}</span>`:''}${g.maBA?`<span class="gba">BA ${esc(g.maBA)}</span>`:''}</div>
+        ${no?`<div class="q-no">${no}</div>`:''}<div class="q-name">${no?`<span class="q-nm">${no}</span>`:''}<span class="name">${esc(nameCase(g.hoTen))}</span><span class="gm">${esc([ageTxt(g.tuoi),g.gioi].filter(Boolean).join(' · '))}</span>${g.phongGiuong?`<span class="gbed">${ic('bed',14)}${esc(g.phongGiuong)}</span>`:''}${g.maBA?`<span class="gba">BA ${esc(g.maBA)}</span>`:''}</div>
         <div class="q-st">${stEl}</div>
         <div class="q-pp"><span class="qi q1">${ic('stetho',14)}</span><b>${esc(ppMain)}</b>${drug?`<span class="qsep"> · </span><span class="qi q3">${ic('pill',14)}</span><span>${esc(drug)}</span>`:''}${g.bacSi?`<span class="qsep"> · </span><span class="qi q2">${ic('users',14)}</span><span class="qbs">${esc(g.bacSi)}</span>`:''}</div>
         <div class="q-ex">${may?`<span>${ic('monitor',13)}máy ${esc(may)}</span>`:''}${g.thietBi?`<span>${ic('pulse',13)}${esc(g.thietBi)}${g.theTich?' '+esc(gdU(g.theTich,'mL')):''}</span>`:''}${params?`<span>${ic('chart',13)}${esc(params)}</span>`:''}<span>${ic('cal',13)}${fmtVN(g.batDau).slice(0,5)} → ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'}</span>${last?`<span class="qx-td">${ic('clock',13)}theo dõi ${esc(last.time)}</span>`:''}${expB}</div>
