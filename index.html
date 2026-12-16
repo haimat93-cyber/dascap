@@ -2513,6 +2513,82 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 .lg-i .lday,.lgi .lday{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;margin-right:6px;background:var(--bg,#f1f5f9);color:var(--sub);white-space:nowrap}
 .lday.lo{background:#f0fdf4!important;color:var(--done)!important}.lday.mid{background:var(--in-bg)!important;color:var(--in)!important}.lday.hi{background:var(--red-bg)!important;color:var(--red)!important}
 .lg-i .lday{flex:none}
+/* ===== Giảm đau – giao diện mới (16/12) ===== */
+#view-gd .gr .case-main{padding:0!important}
+.gr-row{display:grid;grid-template-columns:34px minmax(150px,210px) minmax(0,1fr) auto auto;grid-template-areas:"no who inf day act";align-items:center;column-gap:14px;padding:11px 14px}
+.gr-no{grid-area:no;width:28px;height:28px;border-radius:50%;background:#e6f4f1;color:#0f766e;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;align-self:start;margin-top:1px}
+.gr-who{grid-area:who;min-width:0;padding-right:12px;border-right:1px solid #e2e8f0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.gr-nm{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px}.gr-nm .name{font-size:15px;font-weight:800;color:#0f172a}
+.gr-age{font-size:13px;color:#64748b}
+.gr-bed{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:12px;color:#475569}.gr-bd{display:inline-flex;align-items:center;gap:4px;font-weight:600}.gr-bd svg{color:#94a3b8}.gr-ba{color:#94a3b8}
+.gr-st .stsel{height:24px;font-size:11.5px}
+.gr-inf{grid-area:inf;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gr-pp,.gr-dose{display:flex;gap:7px;align-items:flex-start;line-height:1.4;min-width:0}.gr-pp svg,.gr-dose svg{flex:none;margin-top:2px;color:#0d9488}
+.gr-pp{font-size:13.5px;color:#334155}.gr-pp b{color:#0f172a;font-weight:700}.gr-nod{font-style:italic;color:#94a3b8}
+.gr-ex{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;color:#64748b}.gr-ex>span{display:inline-flex;align-items:center;gap:4px}.gr-ex svg{color:#94a3b8}
+.gr-dose{display:none;font-size:12.5px;color:#475569}
+.gr-day{grid-area:day;display:flex;flex-direction:column;align-items:center;gap:3px}
+.gr-rng{display:inline-flex;align-items:center;gap:6px;background:#e6f4f1;color:#0f766e;font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:9px;white-space:nowrap}
+.gr-dn{font-size:11.5px;color:#64748b;font-weight:600;white-space:nowrap}.gr-due .gr-dn{color:#b91c1c;font-weight:700}.gr-due .gr-rng{background:#fef2f2;color:#b91c1c}
+.gr-act{grid-area:act;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.gr-td{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 16px;border:none;border-radius:10px;background:#0f766e;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 1px 3px rgba(15,118,110,.3)}.gr-td:hover{background:#115e59}
+.gr-act .gend{height:26px}
+#view-gd .gr+.gr{border-top:1px solid #edf2f7}
+/* nhóm khoa */
+.gdk{background:#e6f4f1;border:1px solid #cce9e2;border-radius:14px;margin:12px 0 14px;overflow:clip}
+.gdk-h{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;position:sticky;top:60px;z-index:6;background:#e6f4f1;user-select:none}
+.gdk-ic{color:#0f766e;display:flex}.gdk-h b{font-size:15.5px;font-weight:800;color:#134e4a;min-width:0}
+.gdk-n{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:#0f766e;background:#fff;border:1px solid #99d5c9;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.gdk-cv{flex:none;color:#0f766e;display:flex;transform:rotate(-90deg);transition:transform .15s}.gdk.fold .gdk-cv{transform:rotate(90deg)}
+.gdk .gdk-c{margin:0 6px 6px!important;border-radius:11px!important;overflow:hidden}.gdk.fold .gdk-c{display:none}
+@media(min-width:861px){.gdk-h{top:72px}}
+/* bộ lọc: mục đang chọn nền xanh */
+#gdSeg .seg.active{background:#0f766e!important;color:#fff!important}#gdSeg .seg.active b{background:#fff!important;color:#0f766e!important}#gdSeg .seg.active .ic{color:#fff!important;opacity:1}
+/* điện thoại / máy tính bảng: tên + trạng thái bên trái, Ngày + Theo dõi bên phải; dòng liều thay cho dòng máy */
+@media(max-width:860px){
+  .gr-row{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"no who day" "no inf act";column-gap:10px;row-gap:6px;padding:10px 11px;align-items:start}
+  .gr-who{border-right:none;padding-right:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 8px}
+  .gr-nm{flex:1 1 100%}.gr-ba{display:none}
+  .gr-ex{display:none}.gr-dose{display:flex}.gr-rng{display:none}
+  .gr-day{align-self:start}.gr-dn{background:#e6f4f1;color:#0f766e;padding:4px 9px;border-radius:8px;font-size:12px}.gr-due .gr-dn{background:#fef2f2}
+  .gr-act{align-self:end;flex-direction:row;flex-wrap:wrap;justify-content:flex-end}
+  .gr-pp{font-size:13px}.gr-dose{font-size:12px}
+}
+@media(max-width:560px){
+  .gr-row{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"no who who" "no inf inf" "no day act"}
+  .gr-no{width:26px;height:26px;font-size:12.5px}
+  .gr-day{justify-self:start;align-self:center}.gr-act{align-self:center}
+  .gdk{border-radius:12px;margin:10px 0 12px}.gdk-h{top:54px;padding:10px 12px}.gdk-h b{font-size:14.5px}.gdk .gdk-c{margin:0 4px 4px!important}
+}
+/* nút Thêm BN nổi góc dưới phải (thay nút trên thanh công cụ) */
+#btnAddGd{display:none!important}
+.gd-fab{position:fixed;right:22px;bottom:24px;z-index:30;height:50px;padding:0 20px 0 16px;border-radius:99px;border:none;background:#0f766e;color:#fff;font:inherit;font-size:14.5px;font-weight:800;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 6px 18px rgba(15,118,110,.38)}
+.gd-fab:hover{background:#115e59}.gd-fab.hidden,body:not([data-tab=gd]) .gd-fab{display:none}
+#gdList{padding-bottom:72px}
+@media(max-width:860px){.gd-fab{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));height:46px;font-size:14px;padding:0 18px 0 14px}}
+/* nút Lưu có chữ */
+.gfab-s{width:auto;height:44px;padding:0 18px 0 14px;border-radius:99px;gap:7px;font:inherit;font-size:14.5px;font-weight:800}
+/* ca đang lưu */
+.gr-pend{opacity:.75}.gr-pend-t{font-size:11px;font-weight:700;color:#0f766e;background:#e6f4f1;border-radius:99px;padding:1px 8px;animation:gdpl 1.2s ease-in-out infinite}
+@keyframes gdpl{50%{opacity:.45}}
+.gr-bm{display:none}
+/* điện thoại: bộ lọc 2×2 không cuộn ngang; tên – giường – trạng thái một dòng; số nhỏ; nút gọn */
+@media(max-width:560px){
+  #view-gd .toolbar{gap:8px;margin-bottom:10px}
+  #gdSeg{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:none;overflow:visible;gap:3px}
+  #gdSeg .seg{min-width:0;height:34px;padding:0 9px;font-size:12.5px;gap:5px}#gdSeg .seg b{margin-left:auto}
+  #view-gd .search-box{flex:1 1 100%;width:100%}
+  .gr-row{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"no nm st" "no inf inf" "no day act";column-gap:8px;row-gap:5px;padding:9px 10px 9px 8px}
+  .gr-who{display:contents}.gr-nm{grid-area:nm;flex:initial;align-self:center;column-gap:6px;row-gap:1px}.gr-st{grid-area:st;align-self:start}.gr-bed{display:none}
+  .gr-st .stsel{field-sizing:content;max-width:150px}
+  .gr-bm{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#475569}.gr-bm svg{color:#94a3b8}
+  .gr-nm .name{font-size:14.5px}.gr-age{font-size:12px}
+  .gr-no{width:22px;height:22px;font-size:11.5px;margin-top:1px}
+  .gr-pp{font-size:13px;gap:6px}.gr-dose{font-size:12px;gap:6px}
+  .gr-dn{padding:3px 8px;font-size:11.5px}
+  .gr-act{gap:6px}.gr-td{height:30px;padding:0 12px;font-size:12.5px;border-radius:9px}.gr-act .gend{height:30px}
+  .gdk{margin:8px 0 10px}.gdk-h{padding:9px 11px;gap:8px}.gdk-h b{font-size:14px}.gdk-n{font-size:11px;padding:1px 8px}.gdk .gdk-c{margin:0 3px 3px!important}
+}
 .q-nm{display:none}
 @media(max-width:860px){.q-nm{display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 4px;border-radius:99px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:800;align-self:center}}
 /* Giảm đau – ít màu: chữ/biểu tượng xám, xanh chủ đạo cho tiêu đề khoa và nút chính; màu khác chỉ cho trạng thái, ca đến hạn */
@@ -2866,6 +2942,7 @@ em.t,b.t{color:#b91c1c}em.d,b.d{color:#1d4ed8}
   </section>
 </main>
 
+<button class="gd-fab hidden" id="gdFab" onclick="openGdNew()" title="Thêm bệnh nhân giảm đau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Thêm BN</span></button>
 <button class="pc-fab hidden" id="pcFab" onclick="startPcEdit()"><span data-ic="edit" data-s="16"></span><span>Sửa phân công</span></button>
 <div class="editbar hidden" id="editBar">
   <button class="btn ghost" onclick="openAddZone('BAN')" style="margin-right:auto"><span data-ic="plus" data-s="15"></span>Vị trí khác</button>
@@ -3226,7 +3303,7 @@ em.t,b.t{color:#b91c1c}em.d,b.d{color:#1d4ed8}
   <div class="gfab">
     <button type="button" class="gfab-b" id="gdBack" onclick="setGdStep(1)">← Hồ sơ</button>
     <button type="button" class="gfab-b pri" id="gdNext" onclick="setGdStep(2)">Theo dõi →</button>
-    <button type="button" class="gfab-s" id="gdSave" onclick="submitGiamDau()" title="Lưu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button>
+    <button type="button" class="gfab-s" id="gdSave" onclick="submitGiamDau()" title="Lưu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Lưu</span></button>
   </div>
 </div>
 
@@ -3860,7 +3937,7 @@ function applyPerms(){
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('hidden',!canView(b.dataset.tab)));
   const otp=APP.user&&APP.user.authType!=='session';
   $('btnLogout').classList.toggle('hidden',!otp);
-  $('btnAddSpt').classList.toggle('hidden',!canEdit('spt'));try{$('moreKt').classList.toggle('hidden',!canView('kt'))}catch(e){}$('btnAddDb').classList.toggle('hidden',!canEdit('db'));$('btnAddGd').classList.toggle('hidden',!canEdit('gd'));
+  $('btnAddSpt').classList.toggle('hidden',!canEdit('spt'));try{$('moreKt').classList.toggle('hidden',!canView('kt'))}catch(e){}$('btnAddDb').classList.toggle('hidden',!canEdit('db'));$('btnAddGd').classList.toggle('hidden',!canEdit('gd'));try{$('gdFab').classList.toggle('hidden',!canEdit('gd'))}catch(e){}
   if(APP.noAccess||!vis.length){TABS.forEach(k=>$('view-'+k).classList.add('hidden'));$('view-noaccess').classList.remove('hidden');
     $('noAccessEmail').textContent=APP.user?'Email: '+APP.user.email:'';updatePcBars();return false}
   $('view-noaccess').classList.add('hidden');
@@ -3983,9 +4060,12 @@ let GD_LIST=null,GD_P=null,GD_AT=0;
    Ghép vào APP.gd (đánh dấu _h) để dùng chung gdRow / sửa hồ sơ; không lưu vào ảnh chụp trên máy */
 let GD_HIST={list:[],before:'',from:'',more:true,loading:false},GD_SRCH={q:'',list:null,loading:false,more:false,total:0},GD_SEQ=0,GD_STMR=0;
 function gdHistReset(){GD_HIST={list:[],before:'',from:'',more:true,loading:false};GD_SRCH={q:'',list:null,loading:false,more:false,total:0};GD_SEQ++;clearTimeout(GD_STMR)}
-function gdMerge(){if(!APP)return;const base=(APP.gd||[]).filter(g=>!g._h),seen=new Set(base.map(g=>String(gdKey(g)))),ex=[];
+/* Ca mới vừa bấm Lưu: hiện ngay trong danh sách (Đang lưu…) tới khi máy chủ trả về */
+let GD_PEND=[];
+function gdMerge(){if(!APP)return;const base=(APP.gd||[]).filter(g=>!g._h&&!g._pend),seen=new Set(base.map(g=>String(gdKey(g)))),ex=[];
+  GD_PEND=GD_PEND.filter(g=>!(g.id&&seen.has('id:'+g.id)));
   [[GD_HIST.list,'h'],[GD_SRCH.list||[],'s']].forEach(([L,t])=>L.forEach(g=>{const k=String(gdKey(g));if(seen.has(k))return;seen.add(k);g._h=t;ex.push(g)}));
-  APP.gd=ex.length?base.concat(ex):base}
+  APP.gd=base.concat(GD_PEND,ex)}
 async function gdMore(){if(GD_HIST.loading||!GD_HIST.more)return;GD_HIST.loading=true;renderGdList();const sn=SESS_N;
   try{const r=await call('waGdHistory',getToken(),{before:GD_HIST.before||addDays(todayStr(),-7)});if(sn!==SESS_N)return;
     GD_HIST.list=GD_HIST.list.concat(r&&r.list||[]);GD_HIST.before=GD_HIST.from=r&&r.from||'';GD_HIST.more=!!(r&&r.more&&r.from)}
@@ -4622,12 +4702,13 @@ function renderGdList(){
   const groups={};list.forEach(g=>{const k=(g.khoa||'Khoa khác').trim();(groups[k]=groups[k]||[]).push(g)});
   $('gdList').innerHTML=Object.keys(groups).sort((a,b)=>a.localeCompare(b,'vi')).map(k=>{
     const items=groups[k].sort((a,b)=>gdPrio(a)-gdPrio(b)||String(b.batDau).localeCompare(String(a.batDau)));
-    return `<div class="grp-h khd">${esc(k)}<span>${items.length} bệnh nhân</span></div><div class="card">${items.map((g,n)=>gdRow(g,n+1)).join('')}</div>`;
+    const f=GD_FOLD.has(k);
+    return `<section class="gdk${f?' fold':''}" data-k="${esc(k)}"><div class="gdk-h" onclick="gdFold(this)"><span class="gdk-ic">${ic('bed',20)}</span><b>${esc(k)}</b><span class="gdk-n">${items.length} bệnh nhân</span><span class="gdk-cv">${ic('chev',16)}</span></div><div class="card gdk-c">${items.map((g,n)=>gdRow(g,n+1)).join('')}</div></section>`;
   }).join('')+foot;
   if(head)$('gdList').insertAdjacentHTML('afterbegin',head);
 }
 function gdRow(g,no){
-  const st=g.tinhTrang,editable=canEdit('gd'),done=gdDone(g);
+  const st=g.tinhTrang,editable=canEdit('gd')&&!g._pend,done=gdDone(g);
   const sc=({'Chưa pha thuốc':'in','Đã pha':'wait','Đã lắp':'done','Kết thúc':'end','Chuyển khoa':'done'})[st]||'';
   const stEl=editable?`<select class="stsel ${sc}" onclick="event.stopPropagation()" onchange="setGdSt(${g._i},this.value,this)">${GD_ST.map(x=>`<option ${x===st?'selected':''}>${x}</option>`).join('')}</select>`
     :`<span class="stsel ${sc}">${esc(st)}</span>`;
@@ -4645,22 +4726,33 @@ function gdRow(g,no){
   const drug=g.thuoc&&!/^#N\/A$/i.test(g.thuoc)?g.thuoc:'';
   const sub2=[drug,g.bacSi,may?'máy '+may:''].filter(Boolean).join(' · ');
   const dose=params&&(/casset/i.test(g.thietBi||'')?'Máy casset: ':'')+params; /* chế độ + đủ các ô đã cài, có đơn vị; không ghi thể tích, liều tê 1 mũi */
-  return `<div class="case gdr ${done?'st-ended':''} st-${sc}${GD_HL!=null&&String(gdKey(g))===GD_HL?' hl':''}" id="gd-${g._i}"><div class="case-main" onclick="toggleItem('gd-${g._i}')">
-    <div class="case-body">
-      <div class="gq">
-        ${no?`<div class="q-no">${no}</div>`:''}<div class="q-name">${no?`<span class="q-nm">${no}</span>`:''}<span class="name">${esc(nameCase(g.hoTen))}</span><span class="gm">${esc([ageTxt(g.tuoi),g.gioi].filter(Boolean).join(' · '))}</span>${g.phongGiuong?`<span class="gbed">${ic('bed',14)}${esc(g.phongGiuong)}</span>`:''}${g.maBA?`<span class="gba">BA ${esc(g.maBA)}</span>`:''}</div>
-        <div class="q-st">${stEl}</div>
-        <div class="q-pp"><span class="qi q1">${ic('stetho',14)}</span><b>${esc(ppMain)}</b>${drug?`<span class="qsep"> · </span><span class="qi q3">${ic('pill',14)}</span><span>${esc(drug)}</span>`:''}${g.bacSi?`<span class="qsep"> · </span><span class="qi q2">${ic('users',14)}</span><span class="qbs">${esc(g.bacSi)}</span>`:''}</div>
-        <div class="q-ex">${may?`<span>${ic('monitor',13)}máy ${esc(may)}</span>`:''}${g.thietBi?`<span>${ic('pulse',13)}${esc(g.thietBi)}${g.theTich?' '+esc(gdU(g.theTich,'mL')):''}</span>`:''}${params?`<span>${ic('chart',13)}${esc(params)}</span>`:''}<span>${ic('cal',13)}${fmtVN(g.batDau).slice(0,5)} → ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'}</span>${last?`<span class="qx-td">${ic('clock',13)}theo dõi ${esc(last.time)}</span>`:''}${expB}</div>
-        ${dose?`<div class="q-dose">${ic('chart',13)}<span>${esc(dose)}</span></div>`:''}
-        <div class="q-day${g._exp==='today'&&!done?' due':''}">${done?'Kết thúc '+(g.ketThuc?fmtVN(g.ketThuc):''):`Ngày ${g._day}/${g._total}`}</div>
-        <div class="q-act">${editable&&!done?`<button class="gtd" onclick="openLog(event,${g._i})">＋ Theo dõi</button>`:''}</div>
-        <div class="q-end">${endBtn}</div>
-      </div>
+  const due=g._exp==='today'&&!done,overdue=!done&&g.ketThuc&&g.ketThuc<todayStr();
+  const dayTx=done?'Kết thúc '+(g.ketThuc?fmtVN(g.ketThuc):''):`Ngày ${g._day}/${g._total}`;
+  const rng=`${fmtVN(g.batDau).slice(0,5)} – ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'}`;
+  const tdBtn=editable&&!done?`<button class="gr-td" onclick="openLog(event,${g._i})"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Theo dõi</button>`:'';
+  const ppLine=`<b>${esc(ppMain)}</b>${drug?': '+esc(drug):': <i class="gr-nod">chưa có thuốc</i>'}${g.bacSi?` · ${esc(g.bacSi)}`:''}`;
+  /* dòng máy (máy tính): giữ đủ như trước – mã máy, thiết bị + thể tích, cài đặt, lượt theo dõi gần nhất, hết hạn */
+  const exL=[may?`<span>${ic('monitor',13)}máy ${esc(may)}</span>`:'',g.thietBi?`<span>${ic('pulse',13)}${esc(g.thietBi)}${g.theTich?' '+esc(gdU(g.theTich,'mL')):''}</span>`:'',
+    params?`<span>${ic('chart',13)}${esc(params)}</span>`:'',last?`<span class="qx-td">${ic('clock',13)}theo dõi ${esc(last.time)}</span>`:'',expB].join('');
+  return `<div class="case gdr gr${g._pend?' gr-pend':''} ${done?'st-ended':''} st-${sc}${due||overdue?' gr-due':''}${GD_HL!=null&&String(gdKey(g))===GD_HL?' hl':''}" id="gd-${g._i}"><div class="case-main" onclick="toggleItem('gd-${g._i}')">
+    <div class="gr-row">
+      <div class="gr-no">${no||''}</div>
+      <div class="gr-who"><div class="gr-nm"><span class="name">${esc(nameCase(g.hoTen))}</span><span class="gr-age">${esc([ageTxt(g.tuoi),g.gioi].filter(Boolean).join(' · '))}</span>${g.phongGiuong?`<span class="gr-bm">${ic('bed',12)}${esc(g.phongGiuong)}</span>`:''}${g._pend?'<span class="gr-pend-t">Đang lưu…</span>':''}</div>
+        ${g.phongGiuong||g.maBA?`<div class="gr-bed">${g.phongGiuong?`<span class="gr-bd">${ic('bed',13)}${esc(g.phongGiuong)}</span>`:''}${g.maBA?`<span class="gr-ba">BA ${esc(g.maBA)}</span>`:''}</div>`:''}
+        <div class="gr-st">${stEl}</div></div>
+      <div class="gr-inf"><div class="gr-pp">${ic('edit',14)}<span>${ppLine}</span></div>
+        ${exL?`<div class="gr-ex">${exL}</div>`:''}
+        ${dose?`<div class="gr-dose">${ic('monitor',14)}<span>${esc(dose)}</span></div>`:''}</div>
+      <div class="gr-day"><span class="gr-rng">${ic('cal',14)}${rng}</span><span class="gr-dn">${esc(dayTx)}</span></div>
+      <div class="gr-act">${tdBtn}${endBtn}</div>
     </div></div>
     <div class="detail gx">${gdDetail(g,editable)}</div></div>`;
 }
 /* Chi tiết hồ sơ giảm đau – gọn: vài dòng nhãn / nội dung + 3 lượt theo dõi gần nhất */
+/* Thu gọn / mở nhóm khoa – nhớ trong phiên làm việc */
+const GD_FOLD=new Set((()=>{try{return JSON.parse(SS.getItem('DASCAP_GDFOLD')||'[]')}catch(e){return[]}})());
+function gdFold(h){const s=h.closest('.gdk'),k=s&&s.dataset.k;if(!k)return;const f=s.classList.toggle('fold');if(f)GD_FOLD.add(k);else GD_FOLD.delete(k);
+  try{SS.setItem('DASCAP_GDFOLD',JSON.stringify([...GD_FOLD]))}catch(e){}}
 function gdDetail(g,editable){
   const J=a=>a.filter(Boolean).join(' · ');
   const caiDat=J([g.thietBi&&g.thietBi+(g.theTich?' '+gdU(g.theTich,'mL'):''),...gdSet(g),(g.maMay1||g.maMay2)&&'mã máy '+[g.maMay1,g.maMay2].filter(Boolean).join(', ')]);
@@ -4956,7 +5048,7 @@ function openGdNew(){
   DRUGS=[];LOGS=[];GD_DELM=[];GD_DRUG0='';GD_LOGDAY=-1;GD_VDAY=null;renderDrugs();renderLogs();gdBsDefault(true);syncGdBoxes();gdPatMode(false);gdPpMode(false);setGdStep(1);openEl('drawerGd');gdProtoLoad();
 }
 function openGdEdit(i){
-  if(!canEdit('gd'))return;const g=APP.gd[i];gdHl(i);$('gdTitle').textContent='';$('gdPickWrap').classList.add('hidden');
+  if(!canEdit('gd'))return;const g=APP.gd[i];if(g&&g._pend)return showToast('Ca này đang lưu, đợi một chút rồi mở lại');gdHl(i);$('gdTitle').textContent='';$('gdPickWrap').classList.add('hidden');
   GD_F.forEach(k=>{if($('gd_'+k))$('gd_'+k).value=g[k]==null?'':g[k]});$('gd_row').value=g.row;$('gd_origHoTen').value=g.hoTen;
   setSelect('gd_khoa',g.khoa);syncMethodBtns(g.phuongPhap);selectByText('gdDeviceBtns',g.thietBi||'__none__');selectByText('gdModeBtns',g.cheDo||'__none__');
   $('gd_tinhTrang').value=g.tinhTrang||'Chưa pha thuốc';selectByText('gdStatusBtns',$('gd_tinhTrang').value);
@@ -4976,9 +5068,17 @@ async function submitGiamDau(){
   GD_F.forEach(k=>{if($('gd_'+k))p[k]=v('gd_'+k)});
   const old=p.row?(APP.gd||[]).find(g=>g.row===p.row):null;if(old&&old.batDau===p.batDau)p.gioBatDau=old.gioBatDau;
   if(old){if(old.ro)return showToast('Chưa lưu được hồ sơ này. Báo quản trị kiểm tra quyền dữ liệu Giảm đau.');p.id=old.id||'';p.thuoc0=GD_DRUG0;p.logsDel=GD_DELM.slice()}
-  const back=closeKeep();
-  try{const r=await callL('waSaveGd',p,getToken());showToast(r.message);loadData(true);gdHRefresh(old)}catch(e){reopenErr(back,e)}
+  const back=closeKeep(),opt=gdOptSave(p,old);
+  try{const r=await callL('waSaveGd',p,getToken());showToast(r.message);opt.ok(r);loadData(true);gdHRefresh(old)}catch(e){opt.fail();reopenErr(back,e)}
 }
+/* Hiện ngay khi bấm Lưu: ca mới thêm tạm vào danh sách, ca đang sửa đổi ngay trên máy; lỗi thì trả lại như cũ */
+function gdOptSave(p,old){const f={khoa:p.khoa,thuoc:p.thuoc,logs:JSON.parse(JSON.stringify(p.logs||[]))};
+  GD_F.forEach(k=>{if(p[k]!==undefined)f[k]=p[k]});f.soNgay=+f.soNgay||3;if(!f.ketThuc&&f.batDau)f.ketThuc=addDays(f.batDau,f.soNgay);
+  try{if(old){const bk={};Object.keys(f).forEach(k=>bk[k]=old[k]);Object.assign(old,f);quickRender();return{ok(){},fail(){Object.assign(old,bk);quickRender()}}}
+    const g=Object.assign({row:0,id:'',_pend:1},f);GD_PEND.push(g);quickRender();
+    const drop=()=>{const j=GD_PEND.indexOf(g);if(j>=0){GD_PEND.splice(j,1);quickRender()}};
+    return{ok(r){if(r&&r.id){g.id=String(r.id);setTimeout(drop,120000)}else drop()},fail:drop}}
+  catch(e){return{ok(){},fail(){}}}}
 
 /* ██████████████████████████████████████████████████████████████████████████████
    KHỐI JS-07 · PHÂN CÔNG · theo khu vực / nhân sự, lịch trực
