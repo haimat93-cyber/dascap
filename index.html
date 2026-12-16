@@ -2513,6 +2513,21 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 .lg-i .lday,.lgi .lday{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;margin-right:6px;background:var(--bg,#f1f5f9);color:var(--sub);white-space:nowrap}
 .lday.lo{background:#f0fdf4!important;color:var(--done)!important}.lday.mid{background:var(--in-bg)!important;color:var(--in)!important}.lday.hi{background:var(--red-bg)!important;color:var(--red)!important}
 .lg-i .lday{flex:none}
+/* Giảm đau – ít màu: chữ/biểu tượng xám, xanh chủ đạo cho tiêu đề khoa và nút chính; màu khác chỉ cho trạng thái, ca đến hạn */
+#view-gd .grp-h.khd{background:#0f766e!important;border:none!important;border-radius:8px!important;padding:8px 12px!important;margin:20px 0 8px!important;
+  color:#fff!important;font-size:14.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.4px!important;
+  position:sticky;top:60px;z-index:6;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+#view-gd .grp-h.khd:first-child{margin-top:4px!important}
+#view-gd .grp-h.khd span{color:#0f766e!important;font-size:12px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;background:#fff!important;border-radius:99px;padding:1px 9px!important}
+@media(max-width:720px){#view-gd .grp-h.khd{top:54px;font-size:13.5px!important;padding:7px 10px!important;margin:18px 0 6px!important}}
+@media(min-width:861px){#view-gd .grp-h.khd{top:72px}}
+#view-gd .qi,#view-gd .qi.q1,#view-gd .qi.q2,#view-gd .qi.q3,#view-gd .q-ex svg,#view-gd .q-ex .qx-td svg{color:#94a3b8}
+#view-gd .gbed{color:#334155}#view-gd .gbed .ic,#view-gd .gbed svg{color:#94a3b8}
+#view-gd .q-dose{background:none;color:#334155;border:none;padding:0;border-radius:0}#view-gd .q-dose svg{color:#94a3b8}
+#view-gd .q-no{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
+#view-gd .gend{border-color:#cbd5e1;color:#334155}#view-gd .gend:hover{background:#f1f5f9}
+#view-gd .gy-lb.c1,#view-gd .gy-lb.c2,#view-gd .gy-lb.c3,#view-gd .gy-lb.c4,#view-gd .gy-lb.c5,#view-gd .gy-lb.c6{color:#475569}#view-gd .gy-lb svg{color:#94a3b8}
+#gdSeg .seg .ic,#gdSeg .g-act .ic,#gdSeg .g-mix .ic,#gdSeg .g-due .ic,#gdSeg .g-end .ic{color:inherit;opacity:.75}#gdSeg .seg.active .ic{opacity:1}
 /* Tóm tắt khoa: lưới nhiều hàng × nhiều cột (tên khoa viết gọn) */
 .klist{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))!important;gap:4px 6px!important}
 .krow{padding:5px 7px 6px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
@@ -4155,8 +4170,16 @@ async function lichDate(i){const c=APP.cases[i];
   if(!v||v===(c.ngayMo||curDate()))return;lichSet(i,'ngayMo',v,'Đã dời ca sang '+fmtVN(v))}
 async function lichCancel(i){const c=APP.cases[i];
   if(!await ask('Hủy ca mổ của '+nameCase(c.hoTen)+'?\nCa chuyển xuống mục "Ca đã hủy" trong Sổ PT, có thể khôi phục lại.'))return;
-  try{const r=await callL('waCancelCase',c.row,c.hoTen,true,getToken());c.huy=true;c._st='huy';prep();renderAll();
-    showToast(r.message,()=>call('waCancelCase',c.row,c.hoTen,false,getToken()).then(()=>{showToast('Đã khôi phục');loadData(true)}));loadData(true)}catch(e){showToast(errMsg(e))}}
+  caseHuy(c,true)}
+/* Hủy (cancel=true) / khôi phục ca: đổi trên màn hình ngay, lưu nền. Các lần bấm của cùng một ca gửi lần lượt;
+   lần nào trùng trạng thái máy chủ đã có thì bỏ qua (khôi phục ghi đè cột 18). Lỗi: trả lại như cũ và báo. */
+function caseHuy(c,cancel,after){if(!c)return;cancel=!!cancel;if(c._srv===undefined)c._srv=!!c.huy;
+  c.huy=cancel;quickRender();if(after)try{after()}catch(e){}
+  const nm=nameCase(c.hoTen);showToast((cancel?'Đã hủy ca ':'Đã khôi phục ca ')+nm,cancel?()=>caseHuy(c,false):null);
+  c._cq=(c._cq||Promise.resolve()).then(()=>{if(c._srv===cancel)return;
+    return callL('waCancelCase',c.row,c.hoTen,cancel,getToken()).then(()=>{c._srv=cancel;delete DCACHE[curDate()];FORCE_NEXT=true;loadData(true)},
+      e=>{c.huy=c._srv;quickRender();showToast((cancel?'Chưa hủy được ca ':'Chưa khôi phục được ca ')+nm+' – thử lại sau'+(NET_ERR.test(errMsg(e))?'':' ('+errMsg(e)+')'))})});
+  return c._cq}
 function setLang(k){LANG=k;try{LS.setItem('DASCAP_LANG',k)}catch(e){}renderLich()}
 function printLich(){
   const groups=lichGroups();if(!groups.length)return showToast('Không có ca để in');
@@ -4417,10 +4440,11 @@ const STAMP_F={start:'gioVao',end:'gioRaPM',pacu:'gioRaHT'},STAMP_COL={27:'gioVa
 function quickRender(){try{prep();renderAll();if(APP)APP._sig=''}catch(e){}}
 async function undoStamp(c,prev){const f=prev&&STAMP_COL[prev.col],old=f?c[f]:'';if(f){c[f]=prev.val||'';quickRender()}
   try{await callL('waUndoStamp',c.row,c.hoTen,prev,getToken());showToast('Đã hoàn tác')}catch(e){if(f){c[f]=old;quickRender()}showToast(errMsg(e))}loadData(true)}
-async function restoreCase(i){const c=APP.cases[i];if(!await ask('Khôi phục ca mổ của '+nameCase(c.hoTen)+'?'))return;try{const r=await callL('waCancelCase',c.row,c.hoTen,false,getToken());showToast(r.message)}catch(e){showToast(errMsg(e))}loadData(true)}
+async function restoreCase(i){const c=APP.cases[i];if(!await ask('Khôi phục ca mổ của '+nameCase(c.hoTen)+'?'))return;caseHuy(c,false)}
 async function cancelCase(){
   const row=+$('f_row').value,name=$('f_origHoTen').value;if(!row)return;
   if(!await ask('Hủy ca mổ của '+name+'?\nCa sẽ chuyển xuống mục "Ca đã hủy", có thể khôi phục lại.'))return;
+  const c=(APP.cases||[]).find(x=>x.row===row);if(c)return caseHuy(c,true,closeAll);
   try{const r=await callL('waCancelCase',row,name,true,getToken());showToast(r.message);closeAll();loadData(true)}catch(e){showToast(errMsg(e))}
 }
 function printSo(){
@@ -4511,7 +4535,7 @@ function qkEdit(k,kind,dl){
   inp.addEventListener('blur',()=>setTimeout(()=>fin(true),120));
 }
 async function qkCancel(){const c=APP.cases[QK_I];if(!c||!await ask('Hủy ca mổ của '+nameCase(c.hoTen)+'?\nCa sẽ chuyển xuống mục "Ca đã hủy", có thể khôi phục lại.'))return;
-  try{const r=await callL('waCancelCase',c.row,c.hoTen,true,getToken());c.huy=true;c._st='huy';QK_DIRTY=false;closeAll();prep();renderRoomSteps();renderSptSeg();renderSptList();showToast(r.message,()=>call('waCancelCase',c.row,c.hoTen,false,getToken()).then(()=>{showToast('Đã khôi phục');loadData(true)}));loadData(true)}catch(e){showToast(errMsg(e))}}
+  QK_DIRTY=false;caseHuy(c,true,()=>{closeAll();renderRoomSteps();renderSptSeg();renderSptList()})}
 async function qkSave(k,v){
   const c=APP.cases[QK_I];if(!c)return;const old=c[k];if((old||'')===(v||''))return renderQuick();
   c[k]=v;QK_DIRTY=true;renderQuick();if(k==='phongMo'||k==='stt'){prep();renderRoomSteps();renderSptList()}
@@ -4557,6 +4581,21 @@ function gdInfo(g){const t=todayStr();let day=g.batDau?diffDays(g.batDau,t):0;if
 function gdPrio(g){if(g._exp==='today'&&!isEnded(g))return 1;return({'Chưa pha thuốc':2,'Đã pha':3,'Đã lắp':4})[g.tinhTrang]??5}
 function openGdLogs(i){openGdEdit(i);setGdStep(2)}
 function gdKey(g){return g.id?'id:'+g.id:g.row}
+/* Số + đơn vị như form nhập: "3" → "3 mL/h", "40/4" hay "40ml/4h" → "40 mL/4h", "45" → "45 phút"; chữ khác giữ nguyên */
+function gdU(v,u){v=String(v==null?'':v).trim();if(!v)return'';const n='([\\d.,]+)\\s*(?:ml)?';
+  if(/^[\d.,]+$/.test(v))return v+' '+u;
+  const re={'mL/4h':new RegExp('^'+n+'\\s*\\/\\s*4\\s*(?:h|giờ)?$','i'),'mL/h':new RegExp('^'+n+'\\s*\\/\\s*(?:h|giờ)$','i'),'mL':new RegExp('^'+n+'$','i'),'phút':/^([\d.,]+)\s*(?:p|ph|phút|')$/i,'giờ':/^([\d.,]+)\s*(?:h|giờ)$/i}[u];
+  const m=re&&v.match(re);return m?m[1]+' '+u:v.replace(/(\d)\s*ml\b/gi,'$1 mL')}
+/* Cài đặt theo đúng ô đang dùng trong form: máy casset → 6 ô của máy; bơm tiêm điện → chế độ PCA (4 ô) hoặc TIVA (tốc độ).
+   Ô của chế độ / thiết bị khác còn sót lại trong dữ liệu thì không hiện. Không ghi liều tê 1 mũi. */
+function gdSet(g){const J=(l,v,u)=>{const x=gdU(v,u);return x?(l?l+' ':'')+x:''},cas=/casset/i.test(g.thietBi||''),md=String(g.cheDo||'');
+  const may=()=>[J('nạp',g.mayNap,'mL'),J('duy trì',g.mayDuyTri,'mL/h'),g.mayBolusAuto?J('bolus tự động',g.mayBolusAuto,'mL')+(g.mayTgBolus?' mỗi '+gdU(g.mayTgBolus,'giờ'):''):'',
+      J('PCA',g.mayDonPCA,'mL'),J('khóa',g.mayKhoaPCA,'phút'),J('tối đa',g.mayToiDa,'mL/4h')];
+  const tiva=()=>[J('TIVA',g.tivaRate,'mL/h')||'TIVA'],pca=()=>['PCA',J('duy trì',g.pcaDuyTri,'mL/h'),J('bolus',g.pcaBolus,'mL'),J('lockout',g.pcaLockout,'phút'),J('giới hạn',g.pcaGioiHan,'mL/4h')];
+  let L;if(cas)L=may();else if(/^TIVA/i.test(md))L=tiva();else if(/^PCA/i.test(md))L=pca();
+  else if(g.thietBi)L=g.tivaRate&&!g.pcaDuyTri&&!g.pcaBolus?tiva():pca();
+  else L=[g.mayNap,g.mayDuyTri,g.mayDonPCA,g.mayToiDa].some(Boolean)?may():g.tivaRate?tiva():pca();
+  L=L.filter(Boolean);return L.length===1&&/^(PCA|TIVA)$/.test(L[0])?[]:L}
 function drugList(g){return String(g.thuoc||'').split(/\s*[,;\n]\s*/).map(s=>s.trim()).filter(Boolean)}
 function renderGdSeg(){
   const L=(APP.gd||[]).filter(g=>!g._h),n={active:L.filter(g=>!gdDone(g)).length,unmixed:L.filter(g=>!gdDone(g)&&g.tinhTrang==='Chưa pha thuốc').length,due:L.filter(g=>g._exp==='today').length,ended:L.filter(gdDone).length};
@@ -4594,8 +4633,7 @@ function gdRow(g,no){
   const last=(g.logs||[]).slice(-1)[0],may=[g.maMay1,g.maMay2].filter(Boolean).join(', ');
   const pp=[g.phuongPhap||'Chưa chọn phương pháp',g.viTri?`(${g.viTri})`:'',g.thuoc&&!/^#N\/A$/i.test(g.thuoc)?'· '+g.thuoc:''].filter(Boolean).join(' ');
   const sub=[g.bacSi,may?'máy '+may:'',last?'theo dõi '+last.time:''].filter(Boolean).join(' · ');
-  const params=[g.cheDo,g.tivaRate?'TIVA '+g.tivaRate+' mL/h':'',g.pcaDuyTri?'PCA duy trì '+g.pcaDuyTri:'',g.pcaBolus?'bolus '+g.pcaBolus:'',g.pcaLockout?'lockout '+g.pcaLockout+"'":'',g.pcaGioiHan?'giới hạn '+g.pcaGioiHan:'',
-    g.mayNap?'nạp '+g.mayNap:'',g.mayDuyTri?'máy duy trì '+g.mayDuyTri:'',g.mayBolusAuto?'bolus tự động '+g.mayBolusAuto+(g.mayTgBolus?'/'+g.mayTgBolus:''):'',g.mayDonPCA?'PCA '+g.mayDonPCA+(g.mayKhoaPCA?' khóa '+g.mayKhoaPCA:''):'',g.mayToiDa?'tối đa '+g.mayToiDa+' mL/h':''].filter(Boolean).join(' · ');
+  const params=gdSet(g).join(' · ');
   const logs=(g.logs||[]).length?g.logs.map(l=>{const v=vasOf(l),bad=v>=4||/buồn nôn|nôn|ngứa|bí tiểu|tụt|hô hấp|ngủ say|không đáp|tê bì|bromage/i.test(String(l.vas).replace(/^VAS[^·]*·?/,'')),k=gdDayOf(l,g.batDau),lan=(String(l.moment||'').match(/lần\s*(\d+)/i)||[])[1];
       const mo=/ngày\s*\d+\s*lần\s*\d+/i.test(l.moment||'')?'':(l.moment?l.moment+' · ':'');
       return `<div class="lgi${bad?' bad':''}"><span class="lday ${v!==null?vasCls(v):''}">${k>=0?'Ngày '+k:'?'}${lan?' – lần '+lan:''}</span><b>${esc(l.time)}</b> ${esc(mo)}${esc(String(l.vas||'').replace(/^VAS\s*\d+(\/\d+)?(\s*\(nghỉ\/VĐ\))?\s*·?\s*/i,l.vasR!=null?`VAS nghỉ ${l.vasR}${l.vasM!=null?' / VĐ '+l.vasM:''} · `:'').replace(/\s*·\s*$/,''))}${l.nurse?' — '+esc(l.nurse):''}</div>`}).join(''):'Chưa có lượt theo dõi';
@@ -4604,29 +4642,26 @@ function gdRow(g,no){
   const ppMain=[g.phuongPhap||'Chưa chọn phương pháp',g.viTri?`(${g.viTri})`:''].filter(Boolean).join(' ');
   const drug=g.thuoc&&!/^#N\/A$/i.test(g.thuoc)?g.thuoc:'';
   const sub2=[drug,g.bacSi,may?'máy '+may:''].filter(Boolean).join(' · ');
-  const dose=params; /* chỉ chế độ + liều cài đặt; không ghi máy, thể tích, liều tê 1 mũi */
+  const dose=params&&(/casset/i.test(g.thietBi||'')?'Máy casset: ':'')+params; /* chế độ + đủ các ô đã cài, có đơn vị; không ghi thể tích, liều tê 1 mũi */
   return `<div class="case gdr ${done?'st-ended':''} st-${sc}${GD_HL!=null&&String(gdKey(g))===GD_HL?' hl':''}" id="gd-${g._i}"><div class="case-main" onclick="toggleItem('gd-${g._i}')">
     <div class="case-body">
       <div class="gq">
         ${no?`<div class="q-no">${no}</div>`:''}<div class="q-name"><span class="name">${esc(nameCase(g.hoTen))}</span><span class="gm">${esc([ageTxt(g.tuoi),g.gioi].filter(Boolean).join(' · '))}</span>${g.phongGiuong?`<span class="gbed">${ic('bed',14)}${esc(g.phongGiuong)}</span>`:''}${g.maBA?`<span class="gba">BA ${esc(g.maBA)}</span>`:''}</div>
         <div class="q-st">${stEl}</div>
         <div class="q-pp"><span class="qi q1">${ic('stetho',14)}</span><b>${esc(ppMain)}</b>${drug?`<span class="qsep"> · </span><span class="qi q3">${ic('pill',14)}</span><span>${esc(drug)}</span>`:''}${g.bacSi?`<span class="qsep"> · </span><span class="qi q2">${ic('users',14)}</span><span class="qbs">${esc(g.bacSi)}</span>`:''}</div>
-        <div class="q-ex">${may?`<span>${ic('monitor',13)}máy ${esc(may)}</span>`:''}${g.thietBi?`<span>${ic('pulse',13)}${esc(g.thietBi)}${g.theTich?' '+esc(g.theTich)+' mL':''}</span>`:''}${params?`<span>${ic('chart',13)}${esc(params)}</span>`:''}<span>${ic('cal',13)}${fmtVN(g.batDau).slice(0,5)} → ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'}</span>${last?`<span class="qx-td">${ic('clock',13)}theo dõi ${esc(last.time)}</span>`:''}${expB}</div>
+        <div class="q-ex">${may?`<span>${ic('monitor',13)}máy ${esc(may)}</span>`:''}${g.thietBi?`<span>${ic('pulse',13)}${esc(g.thietBi)}${g.theTich?' '+esc(gdU(g.theTich,'mL')):''}</span>`:''}${params?`<span>${ic('chart',13)}${esc(params)}</span>`:''}<span>${ic('cal',13)}${fmtVN(g.batDau).slice(0,5)} → ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'}</span>${last?`<span class="qx-td">${ic('clock',13)}theo dõi ${esc(last.time)}</span>`:''}${expB}</div>
         ${dose?`<div class="q-dose">${ic('chart',13)}<span>${esc(dose)}</span></div>`:''}
         <div class="q-day${g._exp==='today'&&!done?' due':''}">${done?'Kết thúc '+(g.ketThuc?fmtVN(g.ketThuc):''):`Ngày ${g._day}/${g._total}`}</div>
         <div class="q-act">${editable&&!done?`<button class="gtd" onclick="openLog(event,${g._i})">＋ Theo dõi</button>`:''}</div>
         <div class="q-end">${endBtn}</div>
       </div>
     </div></div>
-    <div class="detail gx">${gdDetail(g,editable)}</div></div></div>`;
+    <div class="detail gx">${gdDetail(g,editable)}</div></div>`;
 }
 /* Chi tiết hồ sơ giảm đau – gọn: vài dòng nhãn / nội dung + 3 lượt theo dõi gần nhất */
 function gdDetail(g,editable){
   const J=a=>a.filter(Boolean).join(' · ');
-  const caiDat=J([g.thietBi&&g.thietBi+(g.theTich?' '+g.theTich+' mL':''),g.cheDo,g.tivaRate&&'TIVA '+g.tivaRate+' mL/h',g.pcaDuyTri&&'duy trì '+g.pcaDuyTri,g.pcaBolus&&'bolus '+g.pcaBolus,
-    g.pcaLockout&&'lockout '+g.pcaLockout+"'",g.pcaGioiHan&&'giới hạn '+g.pcaGioiHan,g.mayNap&&'nạp '+g.mayNap,g.mayDuyTri&&'máy duy trì '+g.mayDuyTri,
-    g.mayBolusAuto&&'bolus tự động '+g.mayBolusAuto+(g.mayTgBolus?'/'+g.mayTgBolus:''),g.mayDonPCA&&'PCA '+g.mayDonPCA,g.mayKhoaPCA&&'khóa '+g.mayKhoaPCA,g.mayToiDa&&'tối đa '+g.mayToiDa+' mL/h',
-    (g.maMay1||g.maMay2)&&'máy '+[g.maMay1,g.maMay2].filter(Boolean).join(', ')]);
+  const caiDat=J([g.thietBi&&g.thietBi+(g.theTich?' '+gdU(g.theTich,'mL'):''),...gdSet(g),(g.maMay1||g.maMay2)&&'mã máy '+[g.maMay1,g.maMay2].filter(Boolean).join(', ')]);
   const thuoc=(g.thuocCT||g.thuoc||'').replace(/\s*·\s*/g,', ');
   const L=(g.logs||[]).slice(-3).reverse();
   const lg=l=>{const v=vasOf(l),k=gdDayOf(l,g.batDau),r=l.vasR!=null?l.vasR:(String(l.vas||'').match(/VAS\s*(\d+)/i)||[])[1],m=l.vasM!=null?l.vasM:(String(l.vas||'').match(/VAS\s*\d+\/(\d+)/i)||[])[1];
