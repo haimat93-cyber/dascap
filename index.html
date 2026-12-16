@@ -2927,6 +2927,242 @@ body.susp-on{overflow:hidden}
 .lv-r:first-child{border-top:none}.lv-r span{color:#64748b}.lv-r b{font-weight:600;color:#0f172a;word-break:break-word}
 .lv-r.bad{background:#fff7ed}.lv-r.bad b{color:#c2410c}
 .lv-note{margin-top:8px;font-size:12.5px;color:#64748b}
+.inst-ov{position:fixed;inset:0;z-index:100001;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.inst-bx{background:#fff;border-radius:16px;max-width:360px;width:100%;padding:20px 18px 12px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.inst-lg{width:64px;height:64px;border-radius:16px}.inst-bx h3{margin:8px 0 10px;font-size:18px;color:#0f766e}
+.inst-p{margin:0 0 14px;font-size:14px;color:#4b5563;line-height:1.5}.inst-go{display:flex;align-items:center;justify-content:center;gap:8px}
+.inst-st{list-style:none;margin:0;padding:0;text-align:left}.inst-st li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #eef2f2;font-size:14px;line-height:1.45;color:#1f2937}
+.inst-st li:first-child{border-top:0}.inst-n{flex:0 0 22px;height:22px;border-radius:50%;background:#e6f4f1;color:#0f766e;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.inst-i{display:inline-flex;vertical-align:-4px;color:#0f766e}.inst-nt{margin:10px 0 0;font-size:12.5px;color:#92400e;background:#fdf7df;border-radius:8px;padding:8px 10px;text-align:left;line-height:1.45}
+.inst-x{margin-top:10px;background:none;border:0;color:#6b7280;font-size:14px;padding:8px;cursor:pointer}
+/* Lịch PT: chế độ chiếu TV (lần 12g) – cỡ chữ theo bề ngang màn hình (TV 50 inch trở lên) */
+.tv-ctl{display:none}
+@media(max-width:860px){.ss-tvb{display:none!important}}
+body.tv{--tvf:calc(clamp(16px,1.4vw,48px)*var(--tvz,1))}
+body.tv .topbar,body.tv .tabs-mobile,body.tv .tabs-desk{display:none!important}
+body.tv .container{max-width:none;padding:.4vw .8vw}
+body.tv #view-lich .ss-bar{font-size:var(--tvf);padding:.25em .6em;margin-bottom:.35em;gap:.6em;flex-wrap:nowrap;border-radius:10px}
+body.tv .ss-bar .ss-sbtn,body.tv .ss-bar .search-box,body.tv .ss-pr,body.tv .ss-tvb,body.tv #ssDept{display:none!important}
+body.tv #view-lich .ss-title{display:block!important}
+body.tv #view-lich .ss-title h2{font-size:1.3em!important;margin:0}
+body.tv #view-lich #ssDay{font-size:1em!important;display:flex!important;align-items:baseline;gap:.4em;border-right:1px solid var(--border);padding:0 .6em 0 0}
+body.tv #view-lich .ss-day b{font-size:1.15em!important}body.tv #view-lich .ss-day span{font-size:.8em!important}
+body.tv #view-lich .ss-bar .segmented{font-size:.55em}
+body.tv #view-lich .ss-total{padding:.1em .7em!important}body.tv #view-lich .ss-total small{display:inline!important;font-size:.6em!important}body.tv #view-lich .ss-total b{font-size:1.15em!important}
+body.tv .tv-ctl{display:flex;align-items:center;gap:.35em}
+body.tv .tv-clk{font-size:1.15em;color:var(--forest);font-variant-numeric:tabular-nums;margin-right:.3em}
+body.tv .tv-ctl button{font:inherit;font-size:.6em;font-weight:800;border:1px solid var(--border-strong);background:#fff;color:#334155;border-radius:8px;padding:.3em .65em;cursor:pointer}
+body.tv .tv-ctl button.on{background:var(--forest);border-color:var(--forest);color:#fff}
+body.tv .tv-ctl .tv-x{color:#b91c1c}
+body.tv .ss-wrap{display:block!important;max-height:none;overflow:visible;border-radius:10px;box-shadow:none}
+body.tv .ss-cards{display:none!important}
+body.tv .ss-table{font-size:var(--tvf);min-width:0}
+body.tv .ss-table th{font-size:.7em;padding:.4em .45em;position:static;white-space:normal}
+body.tv #view-lich .ss-dept td{font-size:1em!important;padding:.3em .6em!important;position:static}
+body.tv #view-lich .ss-dept td span{font-size:.75em}
+body.tv .ss-row td{padding:.32em .45em}
+body.tv .ss-row td:nth-child(2){white-space:nowrap}
+body.tv .ss-row:hover td{background:inherit}
+body.tv .ss-table .en{line-height:1.22}body.tv .ss-table .vi{font-size:.78em;line-height:1.22}
+body.tv .or-pill{font-size:.85em}body.tv .ss-in{font-size:.7em}body.tv .badge{font-size:.5em}
+body.tv .ss-row td:nth-child(12){font-size:.62em;color:#475569;max-width:15em}
+body.tv .ss-row td:nth-child(12) .en{font-weight:500}body.tv .ss-row td:nth-child(12) .vi{font-size:1em}
+body.tv .ss-row td:nth-child(13),body.tv .ss-table th:nth-child(13),body.tv .ss-ed,body.tv .ss-more,body.tv .gg{display:none!important}
+/* Lịch PT – bảng chiếu TV (lần 12i): dải tiêu đề tối có logo, ngày, đồng hồ; mỗi khoa một khối; ít cột; ca xong mờ; nút điều khiển nổi, tự ẩn */
+.tvb{display:none}
+body.tv{background:#eef2f1}
+body.tv #lichBody,body.tv #ssWarn{display:none!important}
+body.tv #tvBoard{display:block;font-size:var(--tvf);color:#0f172a;font-variant-numeric:tabular-nums}
+body.tv .container{padding:0 0 1.2vw}
+.tvb-hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1em;padding:.55em 1.4em;background:linear-gradient(100deg,#0c3b38 0%,#0f766e 70%,#14857c 100%);color:#fff;box-shadow:0 .15em .6em rgba(15,60,56,.25)}
+.tvb-lg{width:2.6em;height:2.3em;border-radius:.55em;background-color:#fff;background-size:80% auto;background-position:center;background-repeat:no-repeat;box-shadow:0 0 0 .08em rgba(255,255,255,.35)}
+.tvb-tt{display:flex;flex-direction:column;line-height:1.1}
+.tvb-tt b{font-size:1.35em;font-weight:800;letter-spacing:.06em}
+.tvb-tt small{font-size:.55em;letter-spacing:.18em;text-transform:uppercase;opacity:.75;font-weight:600;margin-top:.25em}
+.tvb-dt{display:flex;flex-direction:column;line-height:1.15;padding-left:1em;margin-left:.2em;border-left:.06em solid rgba(255,255,255,.3)}
+.tvb-dt b{font-size:1.05em;font-weight:700}.tvb-dt span{font-size:.6em;opacity:.8;letter-spacing:.04em}
+.tvb-sp{flex:1}
+.tvb-st{display:flex;gap:.5em}
+.tvb-st span{display:flex;align-items:baseline;gap:.35em;padding:.25em .75em;border-radius:999px;background:rgba(255,255,255,.12);font-size:.62em;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+.tvb-st span b{font-size:1.5em;font-weight:800}
+.tvb-st .in i{width:.55em;height:.55em;border-radius:50%;background:#fdba74;align-self:center;animation:lgfd 1.4s ease-in-out infinite}
+.tvb-ck{font-size:1.9em;font-weight:300;letter-spacing:.02em;padding-left:.45em;margin-left:.1em;border-left:.03em solid rgba(255,255,255,.3);line-height:1}
+.tvb{--tvcols:2.2em minmax(8em,1.35fr) 4.2em 5.4em minmax(0,1.7fr) minmax(0,1.9fr) minmax(0,1.2fr) minmax(0,1fr)}
+.tvb-ch{display:grid;grid-template-columns:var(--tvcols);gap:0 1.1em;padding:.75em 2.2em .1em 2.52em}
+.tvb-ch span{font-size:.5em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#64748b;white-space:nowrap}
+.tvb-ch span:nth-child(3),.tvb-ch span:nth-child(4){text-align:center}
+.tvb-d{margin:.55em 1.2em 0;background:#fff;border-radius:.6em;box-shadow:0 .05em .25em rgba(15,23,42,.07);overflow:hidden}
+.tvb-dh{display:flex;align-items:center;gap:.7em;padding:.5em 1em .45em;border-left:.32em solid var(--tvc);background:linear-gradient(90deg,var(--tvbg),#fff 70%)}
+.tvb-dh b{font-size:.92em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tvtx)}
+.tvb-dh em{font-style:normal;font-size:.62em;color:#64748b;font-weight:600;letter-spacing:.02em}
+.tvb-dh .tvb-sum{margin-left:auto;display:flex;gap:.4em;font-size:.56em;font-weight:700;letter-spacing:.03em}
+.tvb-sum span{padding:.2em .7em;border-radius:999px;background:#f1f5f9;color:#475569;white-space:nowrap}
+.tvb-sum .s-in{background:#fff7ed;color:#c2410c}.tvb-sum .s-ok{background:#ecfdf5;color:#047857}
+.tvd0{--tvc:#0f766e;--tvbg:#e6f4f1;--tvtx:#0b4f4a}.tvd1{--tvc:#3b6fb6;--tvbg:#e8eef8;--tvtx:#1e3a6e}
+.tvb-r{display:grid;grid-template-columns:var(--tvcols);gap:0 1.1em;align-items:start;padding:.5em 1em .5em 1.32em;border-top:.04em solid #e8edf0}
+.tvb-r:nth-child(odd){background:#fbfcfc}
+.tvb-r.in{background:linear-gradient(90deg,#fff4e8,#fffaf5 40%,#fff);box-shadow:inset .18em 0 0 #f59e0b}
+.tvb-r.done>*{opacity:.5}.tvb-r.done .tvb-tm{opacity:1}
+.tvb-no{font-weight:700;color:#94a3b8;font-size:.8em;padding-top:.12em}
+.tvb-nm b{display:block;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvb-nm small,.tvb-sub{display:block;font-size:.6em;color:#64748b;font-weight:500;margin-top:.2em;line-height:1.25}
+.tvb-or{text-align:center}
+.tvb-or .or-pill{font-size:.8em;padding:.12em .5em;border-radius:.35em}
+.tvb-or small{display:block;font-size:.55em;color:#94a3b8;font-weight:700;margin-top:.25em}
+.tvb-tm{text-align:center;white-space:nowrap}
+.tvb-tm .t{font-size:.95em;font-weight:600;color:#0f172a}
+.tvb-tm .ok{display:inline-flex;align-items:center;gap:.3em;font-size:.62em;font-weight:700;color:#047857;background:#ecfdf5;border-radius:999px;padding:.25em .7em}
+.tvb-tm .in{display:inline-flex;align-items:center;gap:.35em;font-size:.62em;font-weight:800;color:#c2410c;background:#ffedd5;border-radius:999px;padding:.25em .7em}
+.tvb-tm .in i{width:.6em;height:.6em;border-radius:50%;background:#ea580c;animation:lgfd 1.4s ease-in-out infinite}
+.tvb-tx{font-size:.84em;line-height:1.25;font-weight:500}
+.tvb-tx .s,.tvb-nt .s{display:block;font-size:.74em;color:#64748b;font-style:italic;margin-top:.15em}.tvb-nt .s{font-size:.95em}
+.tvb-pt{font-size:.84em;font-weight:650;line-height:1.25}
+.tvb-pt .tvb-sub{font-weight:500}
+.tvb-nt{font-size:.6em;color:#64748b;line-height:1.3}
+.tvb-em{margin:3em auto;text-align:center;color:#64748b;font-size:1em}
+body.tv #view-lich .ss-bar{position:fixed;right:1.2vw;bottom:1.2vw;z-index:60;width:auto;margin:0;padding:.3em .45em;gap:.4em;border:none;border-radius:999px;background:rgba(15,23,42,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 .3em 1.2em rgba(0,0,0,.25);font-size:calc(var(--tvf)*.95);transition:opacity .5s}
+body.tv #view-lich .ss-bar>#ssTitle,body.tv #view-lich .ss-bar>#ssDay,body.tv #view-lich .ss-bar>.ss-total,body.tv #view-lich .tv-clk{display:none!important}
+body.tv #view-lich .ss-bar .segmented{background:rgba(255,255,255,.1)}
+body.tv #view-lich .ss-bar .seg{color:#cbd5e1}body.tv #view-lich .ss-bar .seg.active{background:#fff;color:#0f766e}
+body.tv .tv-ctl button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#f1f5f9}
+body.tv .tv-ctl button.on{background:#0f766e;border-color:#14b8a6;color:#fff}
+body.tv .tv-ctl .tv-x{color:#fecaca}
+body.tv.tv-idle #view-lich .ss-bar{opacity:0;pointer-events:none}
+body.tv.tv-idle,body.tv.tv-idle *{cursor:none!important}
+/* Chiếu TV (lần 12j): không toàn màn hình; thanh menu của app nổi phía trên, hiện khi động chuột, tự ẩn cùng nút điều khiển */
+body.tv .topbar{display:flex!important;position:fixed!important;left:0;right:0;top:0;z-index:70;transition:transform .35s ease,opacity .35s}
+body.tv .topbar .tabs-desk{display:flex!important}
+body.tv.tv-idle .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
+/* Tra liều – ngăn Thêm / Sửa thuốc (lần 12l) */
+.drx{background:#f6f8f9;padding:12px 14px}
+.drs{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px 4px;margin-bottom:10px}
+.drs h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;font-weight:800;color:#0f172a}
+.drs h4 i{width:20px;height:20px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-style:normal;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #99f6e4}
+.drs h4 small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:auto}
+.drs .f label small{font-weight:500;color:var(--muted)}.drs .req{color:#dc2626}
+.drg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.drg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.dr-in{display:flex;align-items:stretch;border:1px solid var(--border-strong);border-radius:9px;background:#fff;overflow:hidden}
+.dr-in:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.dr-in input{border:none!important;box-shadow:none!important;flex:1;min-width:0;width:100%;height:40px!important;padding:0 10px!important;font-size:14px;border-radius:0!important;background:transparent;outline:none}
+.drg3 .dr-u{display:none}.dr-uL{font-weight:700;color:#475569}
+.dr-in i,.dr-in .dr-uin{font-style:normal;font-size:12px;font-weight:700;color:#475569;background:#f1f5f9;padding:0 9px;display:flex;align-items:center;white-space:nowrap;border-left:1px solid var(--border)}
+.dr-in .dr-uin{flex:0 0 74px;width:74px;text-align:center}
+.dr-in i:empty{display:none}
+.drpha{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.drpha>span{font-size:13px;font-weight:600;color:var(--sub)}
+.dr-conc{font-size:13px;color:#0f5f58;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-bottom:10px}
+.dr-conc:empty{display:none}.dr-conc b{font-size:14px}
+.dr-warn{margin:-2px 0 10px}.dr-warn:empty{display:none}
+.dr-warn div{font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:5px 9px;margin-top:5px}
+.dr-pv{background:#fbfefd;border-color:#b6e3da}
+.dr-pv table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+.dr-pv th{font-size:11px;font-weight:700;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--border)}
+.dr-pv td{padding:6px;border-bottom:1px solid #eef2f4}.dr-pv td:last-child,.dr-pv th:last-child{text-align:right}
+.dr-pv td b{font-size:14px;color:var(--primary)}
+.dr-pv .dr-pe{font-size:12.5px;color:var(--muted);padding:2px 0 10px}
+#drawerDrug .dfoot .btn.ghost{flex:0 0 auto}
+@media(max-width:520px){.drg3{grid-template-columns:1fr 1fr 1fr}.drpha{grid-template-columns:auto 1fr;row-gap:6px}.dr-in i{padding:0 6px;font-size:11px}.dr-in .dr-uin{flex-basis:58px;width:58px}.drx{padding:10px}.drs{padding:11px 11px 3px}}
+/* Giảm đau – phần Thuốc (16/12, lần 12m) */
+#drawerGd .gdx-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}#drawerGd .gdx-h .glabel{margin:0}
+#drawerGd .gdx-tip{margin-left:auto;font-size:12px;color:var(--muted)}
+#drawerGd .gdx-list{display:flex;flex-direction:column;gap:6px}
+#drawerGd .gdx-r{display:grid;grid-template-columns:24px minmax(0,1fr) auto 34px 34px;align-items:center;gap:8px;padding:7px 6px 7px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+#drawerGd .gdx-r:hover{border-color:#99d5cc;background:#fbfefd}
+#drawerGd .gdx-n{width:22px;height:22px;border-radius:50%;background:#eef2f6;color:var(--sub);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+#drawerGd .gdx-nm{font-weight:600;color:var(--text);font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#drawerGd .gdx-sub{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+#drawerGd .gdx-sub .q{color:var(--muted)}#drawerGd .gdx-sub .c{font-size:12px;color:#115e59;background:#f0fdfa;border:1px solid #ccebe5;border-radius:99px;padding:1px 8px}
+#drawerGd .gdx-sub .no{color:#b45309;font-size:12.5px}
+#drawerGd .gdx-e,#drawerGd .gdx-x{width:34px;height:34px;border:none;background:none;border-radius:8px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
+#drawerGd .gdx-e:hover{background:#f0fdfa;color:var(--primary)}#drawerGd .gdx-x:hover{background:#fef2f2;color:#dc2626}
+#drawerGd .gdx-r.ed{display:block;cursor:default;border:1.5px solid var(--primary);background:#f6fdfb;padding:10px}
+#drawerGd .gdx-eh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--primary);margin-bottom:8px}
+#drawerGd .gdx-f{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 12px minmax(0,.8fr);gap:8px;align-items:end}
+#drawerGd .gdx-f label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+#drawerGd .gdx-f input{height:38px;width:100%;box-sizing:border-box}#drawerGd .gdx-f .ugrp{height:38px}#drawerGd .gdx-f .ugrp input{height:36px}
+#drawerGd .gdx-f>input,#drawerGd .gdx-f .nm input{border:1px solid var(--border-strong);border-radius:9px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+#drawerGd .gdx-f .sl{font-size:20px;color:var(--muted);text-align:center;padding-bottom:7px}
+#drawerGd .gdx-fb{display:flex;align-items:center;gap:8px;margin-top:10px}#drawerGd .gdx-fb .pv{font-size:12.5px;color:var(--sub);margin-right:auto}
+#drawerGd .gdx-0{font-size:13px;color:var(--muted);padding:10px 12px;border:1px dashed var(--border-strong);border-radius:10px;background:#fafbfc}
+#drawerGd .gdx-u{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);padding:2px 4px}
+#drawerGd .gdx-u button{border:none;background:none;color:var(--primary);font:inherit;font-weight:600;cursor:pointer;padding:2px 4px;text-decoration:underline}
+#drawerGd .gdx-add{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)}
+#drawerGd .gdx-ah{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px}
+#drawerGd .gdx-cl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+#drawerGd .gdx-ch{margin-bottom:10px}#drawerGd .gdx-ch .dchip.on{opacity:.75}
+#drawerGd .gdx-r.flash{animation:gdxF 1.2s}
+@keyframes gdxF{0%{background:#ccfbf1}100%{background:#fff}}
+@media(max-width:600px){#drawerGd .gdx-r{grid-template-columns:24px minmax(0,1fr) 34px 34px;grid-template-areas:"n nm e x" "n sub e x";row-gap:2px}
+ #drawerGd .gdx-n{grid-area:n}#drawerGd .gdx-nm{grid-area:nm}#drawerGd .gdx-sub{grid-area:sub;flex-wrap:wrap;row-gap:3px}#drawerGd .gdx-e{grid-area:e}#drawerGd .gdx-x{grid-area:x}
+ #drawerGd .gdx-tip{display:none}
+ #drawerGd .gdx-f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#drawerGd .gdx-f .nm{grid-column:1/-1}#drawerGd .gdx-f .sl{display:none}
+ #drawerGd .gdx-fb{flex-wrap:wrap}#drawerGd .gdx-fb .pv{flex-basis:100%}#drawerGd .gdx-fb .btn{flex:1}
+ #drawerGd .gdx-add .dprev{flex-wrap:wrap}#drawerGd .gdx-add .dprev .btn{flex:1 1 100%;margin-left:0}}
+/* Ngăn thêm/sửa BN giảm đau – gọn, rõ từng phần (16/12, lần 12n) */
+#drawerGd .dbody{background:#f1f5f9;counter-reset:gds;padding:10px 12px}
+#drawerGd #gdPane1>.gcard2,#drawerGd #gdPane2>.gcard2{padding:0 12px 12px;margin-bottom:10px;border:1px solid #dbe3ea;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05);overflow:hidden}
+#drawerGd #gdPane1>.gcard2>.gsec,#drawerGd #gdPane2>.gcard2>.gsec,#drawerGd #gdPane2>.gcard2>.glabel:first-child,#drawerGd #gdPane2>.gcard2>.gdx-h{
+ counter-increment:gds;display:flex;align-items:center;gap:8px;margin:0 -12px 10px;padding:8px 12px;background:#f0f7f6;border:0;border-bottom:1px solid #d6e9e5;
+ font-size:13.5px;font-weight:700;color:#134e4a;letter-spacing:.1px;line-height:1.3}
+#drawerGd #gdPane1>.gcard2>.gsec::before,#drawerGd #gdPane2>.gcard2>.gsec::before,#drawerGd #gdPane2>.gcard2>.glabel:first-child::before,#drawerGd #gdPane2>.gcard2>.gdx-h::before{
+ content:counter(gds);flex:none;width:20px;height:20px;border-radius:50%;background:#0f766e;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#drawerGd #gdPane2>.gcard2>.gdx-h .glabel{margin:0;font-size:inherit;font-weight:inherit;color:inherit}#drawerGd .gdx-tip{font-weight:400}
+#drawerGd .gcard2 .glabel small{font-weight:500;color:#5f8f88}
+/* Ô nhập thấp, khít hơn */
+#drawerGd .gpat2{gap:8px 10px}#drawerGd .gpat2 .f{margin:0}
+#drawerGd .gpat2 .f label,#drawerGd .gdates span,#drawerGd #gdDevBox .f label,#drawerGd .dbuild label{font-size:12px;font-weight:600;color:#475569;margin-bottom:3px}
+#drawerGd .gpat2 .f input,#drawerGd .gpat2 .f select{height:38px;font-size:14px;border-radius:9px}
+#drawerGd .gpat2 .scanbtn{height:38px;width:38px}
+#drawerGd .gstrow{margin-top:10px;padding-top:10px;border-top:1px dashed #e2e8f0}
+#drawerGd .gmeth{gap:8px}#drawerGd .gmg{padding:7px 8px;border-radius:10px}#drawerGd .gmh{font-size:11px;margin-bottom:5px}
+#drawerGd .gmg .opt{height:30px;padding:0 9px;font-size:12.5px}
+#drawerGd .optcards{gap:6px}#drawerGd .optcard{flex-direction:row;justify-content:center;gap:6px;padding:0 6px;height:38px;border-radius:10px;font-size:12.5px;border-width:1px}
+#drawerGd .optcard i{font-size:15px}
+#drawerGd #gdDevBox{margin-top:10px!important}#drawerGd #gdDevBox .g2{gap:8px 10px}#drawerGd #gdDevBox .f{margin-bottom:0}
+#drawerGd .stepper button,#drawerGd .stepper input,#drawerGd #gdModeBtns .seg{height:36px!important}
+#drawerGd .gsub{padding:8px 10px;margin-top:8px;border-radius:9px}#drawerGd .gsub .f{margin-bottom:6px}#drawerGd .gsub input{height:36px}
+#drawerGd .gmay-g input{height:34px}
+#drawerGd .gdates input{height:36px}
+#drawerGd .qp{margin-bottom:10px}
+#drawerGd .gdx-r{padding:5px 6px 5px 10px}#drawerGd .gdx-add{margin-top:10px;padding-top:10px}
+#drawerGd .dbuild input,#drawerGd .dbuild .ugrp{height:38px}
+@media(max-width:600px){
+ #drawerGd .dbody{padding:8px}
+ #drawerGd #gdPane1>.gcard2,#drawerGd #gdPane2>.gcard2{padding:0 10px 10px;margin-bottom:8px}
+ #drawerGd #gdPane1>.gcard2>.gsec,#drawerGd #gdPane2>.gcard2>.gsec,#drawerGd #gdPane2>.gcard2>.glabel:first-child,#drawerGd #gdPane2>.gcard2>.gdx-h{margin:0 -10px 8px;padding:7px 10px}
+ #drawerGd .gpat2{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 8px}
+ #drawerGd .gpat2 .gp-nm{grid-column:span 4}#drawerGd .gpat2 .gp-age{grid-column:span 2}
+ #drawerGd .gpat2 .gp-ma,#drawerGd .gpat2 .gp-pg,#drawerGd .gpat2 .gp-k,#drawerGd .gpat2 .gp-bs{grid-column:span 3}#drawerGd .gpat2 .gp-pt{grid-column:1/-1}
+ #drawerGd .gpat2 .scanbtn{width:34px}
+ #drawerGd .gmeth{grid-template-columns:1fr}
+ #drawerGd .gst1 .opt{font-size:11.5px!important;padding:0 1px!important;height:30px}
+ #drawerGd .gdx-ch{margin-bottom:8px}}
+/* Giảm đau – phần Thuốc gọn (16/12, lần 12o) */
+#drawerGd .gdx-list{gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+#drawerGd .gdx-list:empty{display:none}
+#drawerGd .gdx-r{grid-template-columns:20px auto minmax(0,1fr) 30px 30px;grid-template-areas:none;gap:6px;border:0;border-radius:0;border-top:1px solid #eef2f6;padding:3px 2px 3px 8px;min-height:36px}
+#drawerGd .gdx-r:first-child{border-top:0}
+#drawerGd .gdx-r>*{grid-area:auto!important}
+#drawerGd .gdx-n{width:18px;height:18px;font-size:11px}
+#drawerGd .gdx-nm{font-size:14px}
+#drawerGd .gdx-sub{gap:4px;font-size:13px;overflow:hidden;text-overflow:ellipsis;flex-wrap:nowrap!important;min-width:0}
+#drawerGd .gdx-sub .c{background:none;border:0;padding:0;color:var(--muted);font-size:12px}#drawerGd .gdx-sub .c::before{content:"· "}
+#drawerGd .gdx-e,#drawerGd .gdx-x{width:30px;height:30px;font-size:17px}
+#drawerGd .gdx-r.ed{border-top:1px solid #eef2f6;border-left:3px solid var(--primary);border-right:0;border-bottom:0;padding:8px 10px;background:#f6fdfb}
+#drawerGd .gdx-0{border:0;padding:8px 10px;font-size:12.5px;background:#fafbfc}
+#drawerGd .gdx-u{border-top:1px solid #eef2f6;padding:5px 10px;background:#fffbeb}
+#drawerGd .gdx-add{margin-top:8px;padding-top:0;border-top:0}
+#drawerGd .gdx-ch{margin:0;gap:5px}#drawerGd .gdx-ch .dchip{height:28px;padding:0 10px;font-size:12.5px;display:inline-flex;align-items:center}
+#drawerGd .gdx-ch .dchip.more{border:1px dashed #5eaaa0;color:var(--primary);background:#fff;font-weight:600}
+#drawerGd .gdx-ch .dchip.more.on{background:#f0fdfa;opacity:1}
+#drawerGd .gdx-b{display:none;margin-top:8px;padding:8px;background:#f8fafc;border:1px solid var(--border);border-radius:10px}
+#drawerGd .gdx-b.open{display:block}
+#drawerGd .gdx-b .dprev{margin:6px 0 0}#drawerGd .dprev .btn+.btn{margin-left:0}
+#drawerGd .gdx-h{margin-bottom:8px}
+@media(max-width:600px){#drawerGd .gdx-ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px 2px}#drawerGd .gdx-ch::-webkit-scrollbar{display:none}
+ #drawerGd .gdx-ch .dchip{flex:none}#drawerGd .gdx-ch .dchip.more{order:-1}
+ #drawerGd .gdx-add .dprev{flex-wrap:wrap}#drawerGd .gdx-add .dprev .btn{flex:1 1 0;margin-left:0}#drawerGd .gdx-add .dprev #dPrev{flex-basis:100%}}
+@media(max-width:420px){#drawerGd .gdx-sub .c{display:none}}
 </style>
 </head>
 <body>
@@ -3020,10 +3256,11 @@ body.susp-on{overflow:hidden}
       <button class="ss-sbtn" onclick="this.parentElement.classList.toggle('srch');setTimeout(()=>$('searchLich').focus(),30)" title="Tìm kiếm"><span data-ic="search" data-s="17"></span></button>
       <div class="search-box"><span data-ic="search"></span><input class="search" id="searchLich" placeholder="Tìm BN, chẩn đoán, PTV…" oninput="renderLich()"></div>
       <div class="ss-total"><small>Total</small><b id="ssTotal">0 cases</b></div>
-      <button class="btn ghost ss-pr" onclick="printLich()" title="In lịch"><span data-ic="print"></span><span id="ssPrint">In lịch</span></button>
+      <button class="btn ghost ss-tvb" onclick="tvToggle()" title="Chiếu lịch lên TV / màn hình lớn: chữ to; động chuột là hiện menu để chuyển sang mục khác"><span data-ic="monitor"></span><span>Chiếu TV</span></button><div class="tv-ctl"><b class="tv-clk" id="tvClk"></b><button type="button" onclick="tvZoom(-1)" title="Chữ nhỏ hơn">A−</button><button type="button" onclick="tvZoom(1)" title="Chữ to hơn">A+</button><button type="button" id="tvScr" onclick="tvScroll()" title="Tự cuộn chậm xuống cuối lịch rồi quay lại đầu">Tự cuộn</button><button type="button" id="tvAuto" onclick="tvAuto()" title="Bật: mở app trên máy này là vào thẳng chế độ chiếu">Máy này tự chiếu</button><button type="button" class="tv-x" onclick="tvToggle(false)">✕ Thoát</button></div><button class="btn ghost ss-pr" onclick="printLich()" title="In lịch"><span data-ic="print"></span><span id="ssPrint">In lịch</span></button>
     </div>
     <div id="ssWarn"></div>
     <div id="lichBody"></div>
+    <div id="tvBoard" class="tvb"></div>
   </section>
 
   <!-- SỔ PHẪU THUẬT -->
@@ -3198,18 +3435,32 @@ body.susp-on{overflow:hidden}
 <!-- NGĂN: THUỐC -->
 <div class="drawer" id="drawerDrug">
   <div class="dhead"><h2 id="drugTitle">Thuốc</h2><button class="xbtn" onclick="closeAll()">&times;</button></div>
-  <div class="dbody">
+  <div class="dbody drx" oninput="drPrev()">
     <input type="hidden" id="dr__origTen">
-    <div class="g2"><div class="f"><label>Tên thuốc *</label><input id="dr_ten"></div><div class="f"><label>Nhóm</label><input id="dr_nhom" list="dl_nhom"></div></div>
-    <div class="g3"><div class="f"><label>Đơn vị liều</label><input id="dr_donViLieu" placeholder="mcg/kg/min"></div><div class="f"><label>Lượng</label><input id="dr_luong" inputmode="decimal"></div><div class="f"><label>Đơn vị lượng</label><input id="dr_donViLuong" placeholder="mg"></div></div>
-    <div class="g3"><div class="f"><label>Thể tích (mL)</label><input id="dr_theTich" inputmode="decimal"></div><div class="f"><label>Liều min</label><input id="dr_lieuMin" inputmode="decimal"></div><div class="f"><label>Liều max</label><input id="dr_lieuMax" inputmode="decimal"></div></div>
-    <div class="g3"><div class="f"><label>Mốc 1</label><input id="dr_moc1" inputmode="decimal"></div><div class="f"><label>Mốc 2</label><input id="dr_moc2" inputmode="decimal"></div><div class="f"><label>Mốc 3</label><input id="dr_moc3" inputmode="decimal"></div></div>
-    <div class="f"><label>Liều khởi đầu</label><input id="dr_lieuKhoiDau" inputmode="decimal"></div>
-    <div class="f"><label>Cách pha</label><textarea id="dr_cachPha"></textarea></div>
-    <div class="f"><label>Khuyến cáo liều</label><textarea id="dr_khuyenCao"></textarea></div>
-    <div class="f"><label>Lưu ý</label><textarea id="dr_luuY"></textarea></div>
+    <section class="drs"><h4><i>1</i>Thuốc</h4>
+      <div class="drg2"><div class="f"><label>Tên thuốc <b class="req">*</b></label><input id="dr_ten" placeholder="VD: Noradrenalin" autocomplete="off"></div>
+        <div class="f"><label>Nhóm</label><input id="dr_nhom" list="dl_nhom" placeholder="VD: Vận mạch" autocomplete="off"></div></div></section>
+    <section class="drs"><h4><i>2</i>Cách pha</h4>
+      <div class="drpha"><span>Pha</span><div class="dr-in"><input id="dr_luong" inputmode="decimal" placeholder="4"><input id="dr_donViLuong" class="dr-uin" list="dl_dvLuong" placeholder="mg" autocomplete="off"></div>
+        <span>trong</span><div class="dr-in"><input id="dr_theTich" inputmode="decimal" placeholder="50"><i>mL</i></div></div>
+      <div class="dr-conc" id="drConc"></div>
+      <div class="f"><label>Hướng dẫn pha <small>(hiện ngay dưới nồng độ)</small></label><textarea id="dr_cachPha" rows="2" placeholder="VD: 2 ống 2 mg/2 mL + Glucose 5% vừa đủ 50 mL"></textarea></div></section>
+    <section class="drs"><h4><i>3</i>Liều</h4>
+      <div class="f"><label>Đơn vị liều <small>(tính tốc độ bơm theo đơn vị này)</small></label><input id="dr_donViLieu" list="dl_dvLieu" placeholder="mcg/kg/min" autocomplete="off"></div>
+      <div class="drg2"><div class="f"><label>Liều thấp nhất</label><div class="dr-in"><input id="dr_lieuMin" inputmode="decimal"><i class="dr-u"></i></div></div>
+        <div class="f"><label>Liều cao nhất</label><div class="dr-in"><input id="dr_lieuMax" inputmode="decimal"><i class="dr-u"></i></div></div></div>
+      <div class="f"><label>Liều khởi đầu <small>(mở thuốc là hiện liều này)</small></label><div class="dr-in"><input id="dr_lieuKhoiDau" inputmode="decimal"><i class="dr-u"></i></div></div>
+      <div class="f"><label>Nút liều nhanh <span class="dr-uL"></span> <small>(tối đa 3 liều hay dùng, hiện thành nút bấm và bảng mL/h)</small></label>
+        <div class="drg3"><div class="dr-in"><input id="dr_moc1" inputmode="decimal" placeholder="Liều 1"><i class="dr-u"></i></div><div class="dr-in"><input id="dr_moc2" inputmode="decimal" placeholder="Liều 2"><i class="dr-u"></i></div><div class="dr-in"><input id="dr_moc3" inputmode="decimal" placeholder="Liều 3"><i class="dr-u"></i></div></div></div>
+      <div class="dr-warn" id="drWarn"></div></section>
+    <section class="drs dr-pv"><h4><i>✓</i>Xem trước tốc độ bơm <small id="drPvW"></small></h4><div id="drPv"></div></section>
+    <section class="drs"><h4><i>4</i>Ghi chú</h4>
+      <div class="f"><label>Khuyến cáo liều</label><textarea id="dr_khuyenCao" rows="2" placeholder="VD: Khởi đầu 0,05; tăng 0,02 mỗi 5 phút đến khi HATB ≥ 65"></textarea></div>
+      <div class="f"><label>Lưu ý <small>(hiện ở ô vàng "Chú ý")</small></label><textarea id="dr_luuY" rows="2" placeholder="VD: Truyền đường tĩnh mạch trung tâm"></textarea></div></section>
+    <datalist id="dl_dvLuong"><option>mg</option><option>mcg</option><option>g</option><option>UI</option><option>mmol</option></datalist>
+    <datalist id="dl_dvLieu"><option>mcg/kg/min</option><option>mcg/kg/h</option><option>mg/kg/h</option><option>mcg/min</option><option>mg/h</option><option>mcg/h</option><option>UI/h</option><option>UI/kg/h</option><option>mg/24h</option></datalist>
   </div>
-  <div class="dfoot"><button class="btn danger hidden" id="btnDelDrug" onclick="saveDrug(true)">Xóa</button><button class="btn primary block" onclick="saveDrug()">Lưu thuốc</button></div>
+  <div class="dfoot"><button class="btn danger hidden" id="btnDelDrug" onclick="saveDrug(true)">Xóa thuốc</button><button class="btn ghost" onclick="closeAll()">Hủy</button><button class="btn primary block" onclick="saveDrug()">Lưu thuốc</button></div>
 </div>
 
 <!-- NGĂN: LIÊN HỆ -->
@@ -3317,7 +3568,7 @@ body.susp-on{overflow:hidden}
     <div id="gdPane1">
       <div class="hidden" id="gdPickWrap"></div>
       <div class="gcard2">
-        <div class="gsec" id="gdPatSec">👤 Thông tin bệnh nhân</div><div class="gst-l hidden"></div>
+        <div class="gsec" id="gdPatSec">Bệnh nhân</div><div class="gst-l hidden"></div>
         <div class="gpv hidden" id="gdPatView" onclick="gdPatMode(false)" title="Bấm để sửa"></div>
         <div class="gpat gpat2" id="gdPatForm">
           <div class="f gp-nm"><label>Họ và tên <i>*</i></label><input id="gd_hoTen" oninput="gdSum()" placeholder="Nhập họ tên bệnh nhân" autocomplete="off"></div>
@@ -3340,7 +3591,7 @@ body.susp-on{overflow:hidden}
     </div>
     <div id="gdPane2" class="hidden">
       <div class="gcard2">
-        <div class="gsec">💉 Phương pháp giảm đau</div>
+        <div class="gsec">Phương pháp giảm đau</div>
         <div class="gpv hidden" id="gdPpView" onclick="gdPpMode(false)" title="Bấm để sửa"></div>
         <div id="gdPpForm">
         <div class="gmeth" id="gdMethodBtns">
@@ -3372,7 +3623,7 @@ body.susp-on{overflow:hidden}
         <div class="gproto hidden" id="gdProto"></div>
       </div>
       <div class="gcard2">
-        <div class="glabel">Thiết bị</div>
+        <div class="glabel">Thiết bị &amp; cài đặt máy</div>
         <div class="optcards" id="gdDeviceBtns">
           <button type="button" class="optcard" data-v="Bơm tiêm điện" onclick="pickOne('gdDeviceBtns','gd_thietBi',this);gdDevAuto();syncGdBoxes()"><i>💉</i>Bơm tiêm điện</button>
           <button type="button" class="optcard" data-v="Máy giảm đau casset" onclick="pickOne('gdDeviceBtns','gd_thietBi',this);gdDevAuto();syncGdBoxes()"><i>📟</i>Máy casset</button>
@@ -3404,20 +3655,20 @@ body.susp-on{overflow:hidden}
         </div>
       </div>
       <div class="gcard2">
-        <div class="glabel">Thuốc <small id="gdDrugCount"></small></div>
-        <div class="dchips" id="gdDrugChips"></div>
-        <div class="dbuild">
+        <div class="gdx-h"><div class="glabel">Thuốc <small id="gdDrugCount"></small></div><span class="gdx-tip">Bấm vào dòng thuốc để sửa</span></div>
+        <div id="gdDrugs" class="gdx-list"></div>
+        <div class="gdx-add"><div class="dchips gdx-ch" id="gdDrugChips"></div>
+        <div class="gdx-b" id="gdxB"><div class="dbuild">
           <div class="f dn"><label>Tên thuốc</label><input id="newDrug" list="dl_drug" placeholder="VD: Fentanyl" oninput="drugPrev()" onkeydown="if(event.key==='Enter'){event.preventDefault();$('dDose').focus()}"></div>
           <div class="f dd"><label>Liều</label><div class="ugrp"><input id="dDose" inputmode="decimal" placeholder="500" oninput="drugPrev()" onkeydown="if(event.key==='Enter'){event.preventDefault();$('dVol').focus()}">
             <select id="dUnit" onchange="drugPrev()"><option>mcg</option><option>mg</option><option>g</option><option>UI</option><option>%</option></select></div></div>
           <div class="sl">/</div>
           <div class="f dv"><label>Thể tích</label><div class="ugrp"><input id="dVol" inputmode="decimal" placeholder="50" oninput="drugPrev()" onkeydown="if(event.key==='Enter'){event.preventDefault();addDrug()}"><span>mL</span></div></div>
         </div>
-        <div class="dprev"><span id="dPrev">Nhập tên thuốc, liều và thể tích</span><button type="button" class="btn primary sm" onclick="addDrug()">＋ Thêm thuốc</button></div>
+        <div class="dprev"><span id="dPrev">Nhập tên thuốc, liều và thể tích</span><button type="button" class="btn primary sm" onclick="addDrug()">＋ Thêm</button><button type="button" class="btn ghost sm" onclick="gdAddOpen(false)">Đóng</button></div></div></div>
         <datalist id="dl_drug"><option>Fentanyl</option><option>Morphin</option><option>Sufentanil</option><option>Ketamin</option><option>Nefopam</option><option>Ketorolac</option><option>Paracetamol</option><option>Tramadol</option><option>Arcoxia</option><option>Ondansetron</option><option>Metoclopramid</option><option>Anaropin</option><option>Ropivacain</option><option>Levobupivacain</option><option>Dexmedetomidin</option><option>Dexamethason</option><option>Adrenalin</option></datalist>
-        <div id="gdDrugs"></div>
       </div>
-      <div class="gcard2"><div class="glabel">🗓 Thời gian giảm đau</div>
+      <div class="gcard2"><div class="glabel">Thời gian giảm đau</div>
         <div class="gdates">
           <label><span>Bắt đầu *</span><input id="gd_batDau" type="date" onchange="recalcGdEnd()"></label>
           <label><span>Số ngày</span><div class="mstep"><button type="button" onclick="stepDays(-1)">−</button><input id="gd_soNgay" inputmode="numeric" value="3" onchange="recalcGdEnd()"><button type="button" onclick="stepDays(1)">+</button></div></label>
@@ -3556,14 +3807,14 @@ const ICONS={
 function ic(n,s){s=s||16;return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
 function paintIcons(){document.querySelectorAll('[data-ic]').forEach(el=>{el.outerHTML=ic(el.dataset.ic,+(el.dataset.s||16))});paintNavColor()}
 /* Icon nhiều màu cho mục đang chọn (mục chưa chọn: icon nét xám đơn giản) */
-const NAV_TONE={"home": ["#0f766e", "#ccfbf1", "#5eead4"], "lich": ["#15803d", "#dcfce7", "#86efac"], "spt": ["#1d4ed8", "#dbeafe", "#93c5fd"], "gd": ["#c2410c", "#ffedd5", "#fdba74"], "pc": ["#6d28d9", "#ede9fe", "#c4b5fd"], "thuoc": ["#0e7490", "#cffafe", "#67e8f9"], "db": ["#be185d", "#fce7f3", "#f9a8d4"], "kt": ["#0f766e", "#ccfbf1", "#5eead4"]};
+const NAV_TONE={"home": ["#0f766e", "#ccfbf1", "#5eead4"], "lich": ["#15803d", "#dcfce7", "#86efac"], "spt": ["#0369a1", "#e0f2fe", "#7dd3fc"], "gd": ["#c2410c", "#ffedd5", "#fdba74"], "pc": ["#b45309", "#fef3c7", "#fcd34d"], "thuoc": ["#0e7490", "#cffafe", "#67e8f9"], "db": ["#be185d", "#fce7f3", "#f9a8d4"], "kt": ["#0f766e", "#ccfbf1", "#5eead4"]};
 const NAV_TPL={
   kt:(c,f,a)=>`<rect x="5" y="4.5" width="14" height="16.5" rx="2" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1" fill="${a}"/><path d="m9 13 2 2 4-4"/></g>`,
   home:(c,f,a)=>`<path d="M5.5 9.8V20h13V9.8" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5h4v5"/></g>`,
   lich:(c,f,a)=>`<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="${f}"/><path d="M3.5 9.5h17V7.5a2.5 2.5 0 0 0-2.5-2.5H6a2.5 2.5 0 0 0-2.5 2.5z" fill="${a}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></g><circle cx="8.5" cy="13.5" r="1.1" fill="${c}"/><circle cx="12" cy="13.5" r="1.1" fill="${c}"/><circle cx="15.5" cy="13.5" r="1.1" fill="${c}"/><circle cx="8.5" cy="17" r="1.1" fill="${c}"/>`,
-  spt:(c,f,a)=>`<rect x="5" y="4.5" width="14" height="16.5" rx="2" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1" fill="${a}"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></g>`,
+  spt:(c,f,a)=>`<g stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z" fill="${f}"/><path d="M6.5 3H9v18H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z" fill="${a}"/><path d="M14 9v6M11 12h6" fill="none"/></g>`,
   gd:(c,f,a)=>`<circle cx="12" cy="12" r="9.5" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h4l2.5-5 4 10 2.5-5H21"/></g>`,
-  pc:(c,f,a)=>`<circle cx="9" cy="8" r="3.2" fill="${f}"/><path d="M3 20c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8z" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8"/><circle cx="17" cy="9" r="2.5"/><path d="M16.8 14.3c2.6.3 4.4 2.3 4.4 5.2"/></g>`,
+  pc:(c,f,a)=>`<g stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.3 19.5c.3-3.3 2.3-5.3 5.3-5.3s5 2 5.3 5.3z" fill="${f}"/><circle cx="16.6" cy="8.3" r="2.7" fill="${f}"/><path d="M2.4 20.5c.3-3.8 2.9-6.1 6.6-6.1s6.3 2.3 6.6 6.1z" fill="${a}"/><circle cx="9" cy="8.4" r="3.4" fill="${a}"/></g>`,
   thuoc:(c,f,a)=>`<g transform="rotate(-45 12 12)"><path d="M12 8.5h4.5a3.5 3.5 0 0 1 0 7H12z" fill="${a}"/><path d="M12 8.5H7.5a3.5 3.5 0 0 0 0 7H12z" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4" y="8.5" width="16" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></g>`,
   db:(c,f,a)=>`<path d="M5.2 3.8h3l1.5 4-2 1.3a10.5 10.5 0 0 0 7.2 7.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3.2 6a2 2 0 0 1 2-2.2z" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5.2 3.8h3l1.5 4-2 1.3a10.5 10.5 0 0 0 7.2 7.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3.2 6a2 2 0 0 1 2-2.2z"/><path d="M15 3.8a5.2 5.2 0 0 1 5.2 5.2"/></g>`
 };
@@ -4328,7 +4579,7 @@ function renderLich(){
   const dnVi=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][d.getDay()],relVi=isToday()?'Hôm nay':rel==='(Tomorrow)'?'Ngày mai':rel==='(Yesterday)'?'Hôm qua':'';
   const relEn=rel.replace(/[()]/g,'');
   $('ssTitle').innerHTML=LANG==='vi'?'<h2>LỊCH PHẪU THUẬT</h2>':'<h2 title="Lịch phẫu thuật">SURGICAL SCHEDULE</h2>';
-  $('ssDay').innerHTML=LANG==='vi'?`<b>${dnVi.replace('Thứ ','T').replace('Chủ nhật','CN')} ${fmtVN(curDate()).slice(0,5)}</b>${relVi?`<span>${relVi}</span>`:''}`
+  $('ssDay').innerHTML=LANG==='vi'?`<b>${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]} ${fmtVN(curDate()).slice(0,5)}</b>${relVi?`<span>${relVi}</span>`:''}`
     :`<b>${dn} ${fmtVN(curDate()).slice(0,5)}</b>${relEn?`<span>${LANG==='en'?relEn:relVi}</span>`:''}`;
   $('ssTotal').textContent=LANG==='vi'?uniq+' ca':uniq+(uniq<=1?' case':' cases');
   document.querySelector('#ssTotal').previousElementSibling.textContent=L_('Total','Tổng');$('ssTotal').textContent=$('ssTotal').textContent.replace(' cases','').replace(' case','').replace(' ca','');
@@ -6000,10 +6251,11 @@ function homeLink(k){const L=(DASH&&DASH.links)||[];const f=L.find(x=>x.k===k);r
 /* Báo cho vỏ app (PWA) biết giao diện đã sẵn sàng → vỏ thu logo về góc trái rồi ẩn màn chờ */
 /* ===== Nút Back (điện thoại): đóng hộp thoại → về tab trước → về Tổng quan → ở lại app (không thoát) ===== */
 let TAB_HIST=[],BACKING=false,BACK_T=0;
-const BK_N=3;function bkIdx(){const s=history.state;return s&&s.dascapI>0?s.dascapI:0}
+const BK_N=8;function bkIdx(){const s=history.state;return s&&s.dascapI>0?s.dascapI:0}
 const HIST={push:n=>{try{let i=bkIdx();const m=n||i+1;while(i<m){i++;history.pushState({dascap:Date.now(),dascapI:i},'')}}catch(e){}},on:f=>window.addEventListener('popstate',()=>f())};
 function backGuard(n){HIST.push(n)}
-function bkFill(){if(bkIdx()<BK_N)HIST.push(BK_N)}
+/* Chrome chỉ giữ mục lịch sử được thêm ngay trong 1 cú chạm thật (mỗi chạm 1 mục); mục thêm lúc không chạm làm mục trước bị bỏ qua → Back thoát app */
+let BK_T=0;function bkFill(){try{const ua=navigator.userActivation;if(ua&&!ua.isActive)return;const n=Date.now();if(n-BK_T<400||bkIdx()>=BK_N)return;BK_T=n;HIST.push()}catch(e){}}
 function anyOverlay(){
   if(document.querySelector('.mt-wrap.open')){try{window.MT.close()}catch(e){document.querySelector('.mt-wrap.open').classList.remove('open')}return true}
   if($('askDlg').classList.contains('open')){if(!$('askNo').classList.contains('hidden'))$('askBd').click();return true}
@@ -6012,7 +6264,7 @@ function anyOverlay(){
   return false}
 /* Nút Back: đóng hộp thoại / ô đang sửa → về màn chính của tab (VD Lịch trực → Phân công) → về Tổng quan. Ở Tổng quan: ở lại app. */
 function onBack(fromWrap){
-  if(!fromWrap)setTimeout(()=>{if(bkIdx()===0)backGuard(1)},0);
+  if(document.body.classList.contains('tv')){tvToggle(false);return}
   if(anyOverlay())return;
   if(ROW_ED){try{ROW_ED.finish(false)}catch(e){}return}
   if(TAB==='pc'&&PC_MODE==='lt'&&!PC_EDIT){switchPcMode(PC_MODE_MAIN||'zone');return}
@@ -6024,9 +6276,9 @@ function onBack(fromWrap){
 try{if(window.visualViewport){const vv=()=>document.documentElement.style.setProperty('--vvh',visualViewport.height+'px');visualViewport.addEventListener('resize',vv);vv()}}catch(e){}
 /* Nút Back của điện thoại / trình duyệt: không thoát app – luôn giữ 1 mục lịch sử "chặn" phía trước */
 function initBack(){
-  HIST.on(onBack);if(bkIdx()===0)backGuard(1);
-  /* Chrome bỏ qua mục lịch sử tạo khi chưa chạm (bấm Back là thoát luôn): mỗi lần chạm / gõ phím, bổ sung cho đủ BK_N mục chặn */
-  ['pointerdown','keydown','touchend'].forEach(ev=>window.addEventListener(ev,bkFill,true))}
+  HIST.on(onBack);
+  /* Mỗi lần chạm / gõ phím thật: thêm 1 mục chặn (tối đa BK_N); mỗi mục cho 1 lần Back ở lại app */
+  ['click','keydown','touchend','pointerup','mousedown'].forEach(ev=>window.addEventListener(ev,bkFill,true))}
 
 /* ===== Vuốt ngang sang trái / phải để chuyển tab (theo thứ tự thanh tab dưới) ===== */
 const SWIPE_TABS=['home','pc','lich','spt','gd','thuoc'];
@@ -7649,6 +7901,214 @@ function gdLogEditStart(){if(!LV)return;const l=LV.l;
 async function gdLogEditSave(){if(!LV)return;const e=asRead('lv');if(!e)return;const {g,l}=LV;
   const back=closeKeep();
   try{await callL('waGdLogEdit',gdKey(g),g.hoTen,l.mid,e,getToken());showToast('Đã sửa lượt theo dõi');loadData(true)}catch(err){reopenErr(back,err)}}
+/* ===== CÀI APP: link trong file DASCAP_info mở app với ?cai=1 → hiện khung cài =====
+   Android/máy tính Chrome, Edge: 1 nút "Cài app" (beforeinstallprompt). iPhone: hướng dẫn Chia sẻ → Thêm vào MH chính. */
+let INST_EV=null;
+window.__CAI=/[?&]cai=1(&|$)/.test(location.search);
+if(window.__CAI)try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST_EV=e;instRender()});
+window.addEventListener('appinstalled',()=>{INST_EV=null;instClose();try{showToast('Đã cài app DASCAP')}catch(e){}});
+function instOS(){const u=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios';return /Android/i.test(u)?'android':'pc'}
+const INST_SH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
+const INST_PL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+function instShow(){if(isStandalone()){try{showToast('App DASCAP đã được cài trên máy này')}catch(e){}return}
+  let o=document.getElementById('instOv');if(!o){o=document.createElement('div');o.id='instOv';o.className='inst-ov';
+    o.innerHTML='<div class="inst-bx" role="dialog" aria-label="Cài app DASCAP"><img class="inst-lg" src="icon-192.png" alt=""><h3>Cài app DASCAP lên máy</h3><div id="instBody"></div><button class="inst-x" onclick="instClose()">Để sau</button></div>';
+    o.addEventListener('click',e=>{if(e.target===o)instClose()});document.body.appendChild(o)}
+  instRender()}
+function instRender(){const b=document.getElementById('instBody');if(!b)return;const os=instOS();
+  if(INST_EV){b.innerHTML='<p class="inst-p">Bấm nút dưới, rồi chọn <b>Cài đặt</b>. App hiện ngoài màn hình chính như app thường.</p><button class="btn primary block inst-go" onclick="instGo()">'+INST_PL+' Cài app</button>';return}
+  const st=(n,t)=>'<li><span class="inst-n">'+n+'</span><span>'+t+'</span></li>';
+  if(os==='ios')b.innerHTML='<ol class="inst-st">'+st(1,'Bấm nút <b>Chia sẻ</b> <i class="inst-i">'+INST_SH+'</i> của Safari (nếu không thấy: bấm <b>⋯</b> rồi Chia sẻ)')+st(2,'Kéo xuống, chọn <b>Thêm vào MH chính</b> <i class="inst-i">'+INST_PL+'</i>')+st(3,'Bấm <b>Thêm</b> ở góc trên phải')+'</ol><p class="inst-nt">Đang mở bên trong ứng dụng khác (Google Trang tính, Zalo…)? Bấm biểu tượng Safari hoặc <b>Mở bằng Safari</b> trước.</p>';
+  else if(os==='android')b.innerHTML='<ol class="inst-st">'+st(1,'Bấm <b>⋮</b> ở góc trên phải Chrome')+st(2,'Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>')+st(3,'Bấm <b>Cài đặt</b>')+'</ol><p class="inst-nt">Đang mở bên trong ứng dụng khác (Google Trang tính, Zalo…)? Bấm <b>⋮</b> → <b>Mở bằng Chrome</b> trước.</p>';
+  else b.innerHTML='<ol class="inst-st">'+st(1,'Bấm biểu tượng cài đặt <i class="inst-i">'+INST_PL+'</i> ở cuối thanh địa chỉ Chrome / Edge')+st(2,'Chọn <b>Cài đặt</b>')+'</ol>'}
+function instGo(){const e=INST_EV;if(!e)return;try{e.prompt();e.userChoice.then(r=>{INST_EV=null;if(r&&r.outcome==='accepted')instClose();else instRender()}).catch(()=>{})}catch(x){}}
+function instClose(){const o=document.getElementById('instOv');if(o)o.remove()}
+if(window.__CAI)setTimeout(()=>{if(!isStandalone())instShow()},900);
+/* ===== Lịch PT: chiếu TV – ẩn thanh trên, chữ to theo bề ngang màn hình, ghi chú nhỏ hơn; A−/A+ chỉnh cỡ (nhớ trong máy) ===== */
+let TV_Z=+(LS.getItem('DASCAP_TVZ')||1)||1,TV_FS=false;
+function tvApply(){document.documentElement.style.setProperty('--tvz',TV_Z)}
+function tvTick(){const c=$('tvClk');if(c)c.textContent=nowHM()}
+function tvToggle(on){if(on===undefined)on=!document.body.classList.contains('tv');
+  document.body.classList.toggle('tv',on);tvApply();
+  if(on){if(TAB!=='lich')switchTab('lich');tvTick();TV_FS=false;tvWake(true);{const ab=$('tvAuto');if(ab)ab.classList.toggle('on',LS.getItem('DASCAP_TVAUTO')==='1')}setTimeout(()=>tvScroll(TV_S),50);}
+  else{TV_FS=false;tvWake(false);try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+  window.scrollTo(0,0)}
+function tvZoom(d){TV_Z=Math.max(.6,Math.min(2,Math.round((TV_Z+d*.1)*10)/10));LS.setItem('DASCAP_TVZ',TV_Z);tvApply()}
+setInterval(()=>{if(document.body.classList.contains('tv'))tvTick()},15000);
+/* Tự cuộn: xuống chậm tới cuối, dừng 6 giây, về đầu, dừng 6 giây; người dùng cuộn / chạm thì tạm dừng 15 giây */
+let TV_S=LS.getItem('DASCAP_TVS')==='1',TV_SP=0,TV_SY=0,TV_SR=0;
+function tvScroll(on){TV_S=on===undefined?!TV_S:!!on;LS.setItem('DASCAP_TVS',TV_S?'1':'0');const b=$('tvScr');if(b)b.classList.toggle('on',TV_S);TV_SP=Date.now()+2000;TV_SY=window.scrollY;if(TV_S&&!TV_SR)TV_SR=requestAnimationFrame(tvStep)}
+function tvStep(){TV_SR=0;if(!TV_S||!document.body.classList.contains('tv'))return;const n=Date.now();
+  if(n>=TV_SP){const max=document.documentElement.scrollHeight-innerHeight;
+    if(max<=4){TV_SP=n+3000}
+    else if(window.scrollY>=max-2){TV_SP=n+6000;setTimeout(()=>{if(TV_S&&document.body.classList.contains('tv')){window.scrollTo(0,0);TV_SY=0;TV_SP=Date.now()+6000}},6000)}
+    else{TV_SY=Math.min(max,Math.max(TV_SY,window.scrollY)+Math.max(.5,innerHeight/1400));window.scrollTo(0,TV_SY)}}
+  TV_SR=requestAnimationFrame(tvStep)}
+['wheel','touchstart','keydown','mousedown'].forEach(ev=>window.addEventListener(ev,()=>{if(TV_S&&document.body.classList.contains('tv')){TV_SP=Date.now()+15000;setTimeout(()=>{TV_SY=window.scrollY},50)}},{passive:true}));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&TV_FS&&document.body.classList.contains('tv')){TV_FS=false;tvToggle(false)}});
+/* Máy nối TV: bật "Máy này tự chiếu" (hoặc mở link …/?tv=1) → lần sau mở app vào thẳng Lịch PT chế độ chiếu.
+   Trình duyệt không cho tự bật toàn màn hình khi chưa chạm: lần chạm / bấm chuột đầu tiên sẽ bật. Giữ màn hình không tự tắt khi đang chiếu. */
+function tvAuto(on){const v=on===undefined?LS.getItem('DASCAP_TVAUTO')!=='1':!!on;LS.setItem('DASCAP_TVAUTO',v?'1':'0');
+  const b=$('tvAuto');if(b)b.classList.toggle('on',v);showToast(v?'Từ nay mở app trên máy này sẽ vào thẳng chế độ chiếu':'Đã tắt tự chiếu trên máy này')}
+if(/[?&]tv=1(&|$)/.test(location.search))LS.setItem('DASCAP_TVAUTO','1');
+function tvAutoStart(){if(LS.getItem('DASCAP_TVAUTO')!=='1'||document.body.classList.contains('tv'))return;if(!$('view-lich'))return setTimeout(tvAutoStart,300);tvToggle(true)}
+if(document.readyState==='complete')setTimeout(tvAutoStart,800);else window.addEventListener('load',()=>setTimeout(tvAutoStart,800));
+let TV_WL=null;
+function tvWake(on){try{if(on){if(navigator.wakeLock&&!TV_WL)navigator.wakeLock.request('screen').then(l=>{TV_WL=l;l.addEventListener('release',()=>{TV_WL=null})}).catch(()=>{})}
+  else if(TV_WL){TV_WL.release().catch(()=>{});TV_WL=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('tv'))tvWake(true)});
+/* ===== Lịch PT – bảng chiếu TV (lần 12i): vẽ riêng từ lichGroups(); renderLich() tự vẽ lại bảng này khi đang chiếu ===== */
+function tvPaint(){const B=$('tvBoard');if(!B)return;
+  if(notReady(true)){B.innerHTML='<div class="tvb-em">Đang tải dữ liệu…</div>';return}
+  const vi=LANG==='vi',both=LANG==='both',groups=lichGroups(),all=groups.flatMap(g=>g.items);
+  const st=c=>{const x=c._st||caseStatus(c);return x==='pacu'?'done':x};
+  const nIn=all.filter(c=>st(c)==='in').length,nOk=all.filter(c=>st(c)==='done').length;
+  const isNone=v=>!String(v||'').trim()||/^(notes?:\s*)?(none|không|khong|-)$/i.test(String(v).trim());
+  const one=(en,vi_)=>esc(vi?(vi_||en||''):(en||vi_||''));
+  const two=(en,vi_)=>{en=String(en||'').trim();vi_=String(vi_||'').trim();
+    if(both&&en&&vi_&&en.toLowerCase()!==vi_.toLowerCase())return esc(en)+'<span class="s">'+esc(vi_)+'</span>';return one(en,vi_)};
+  const dr=c=>String(one(c.ptvEn,c.ptv)).replace(/Associate Professor/i,'Assoc. Prof.').replace(/^Professor/i,'Prof.');
+  const d=new Date(curDate()+'T00:00:00');
+  const dVi=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][d.getDay()],dEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()];
+  const rel=isToday()?L_('Today','Hôm nay'):curDate()===addDays(todayStr(),1)?L_('Tomorrow','Ngày mai'):curDate()===addDays(todayStr(),-1)?L_('Yesterday','Hôm qua'):'';
+  const uniq=new Set(lichCases().map(c=>(c.hoTen+'|'+c.tuoi+'|'+c.gioi).toUpperCase())).size;
+  const head=`<div class="tvb-hd"><span class="logo tvb-lg" role="img" aria-label="Logo DASCAP"></span>
+    <div class="tvb-tt"><b>${vi?'LỊCH PHẪU THUẬT':'SURGICAL SCHEDULE'}</b><small>${both?'Lịch phẫu thuật · DASCAP':'DASCAP'}</small></div>
+    <div class="tvb-dt"><b>${vi?dVi:dEn}, ${fmtVN(curDate())}</b><span>${esc(rel)}${both&&rel?' · '+dVi:''}</span></div>
+    <span class="tvb-sp"></span>
+    <div class="tvb-st"><span><b>${uniq}</b>${L_(uniq===1?'case':'cases','ca')}</span>${nIn?`<span class="in"><i></i><b>${nIn}</b>${L_('in surgery','đang mổ')}</span>`:''}${nOk?`<span><b>${nOk}</b>${L_('done','xong')}</span>`:''}</div>
+    <b class="tvb-ck" id="tvbClk">${nowHM()}</b></div>`;
+  if(!groups.length){B.innerHTML=head+`<div class="tvb-em">${L_('No surgery scheduled on ','Không có ca mổ ngày ')+fmtVN(curDate())}</div>`;return}
+  const H=vi?['#','Bệnh nhân','Phòng','Giờ','Chẩn đoán','Phương pháp phẫu thuật','PTV chính','Ghi chú']:['#','Patient','OR','Time','Diagnosis','Planned procedure','Surgeon','Notes'];
+  const ch=`<div class="tvb-ch">${H.map(h=>`<span>${h}</span>`).join('')}</div>`;
+  const tm=c=>{const x=st(c);if(x==='done')return `<span class="ok">✓ ${L_('Done','Xong')}</span>`;if(x==='in')return `<span class="in"><i></i>${L_('In OR','Đang mổ')}</span>`;
+    if(curDate()<todayStr())return '';return c.gioDuKien?`<span class="t">${esc(c.gioDuKien)}</span>`:'<span class="t" style="color:#cbd5e1">–</span>'};
+  const dn=k=>vi?esc(shortKhoa(k)):esc(nameCase(deptEn(k).replace(/\s*DEPT$/,'')).replace(/\b(And|Of)\b/g,m=>m.toLowerCase()));
+  const body=groups.map((g,gi)=>{const a=g.items.filter(c=>st(c)==='in').length,o=g.items.filter(c=>st(c)==='done').length,n=g.items.length;
+    const sum=`<span>${n} ${L_(n===1?'case':'cases','ca')}</span>${a?`<span class="s-in">${a} ${L_('in OR','đang mổ')}</span>`:''}${o?`<span class="s-ok">${o===n?L_('All done','Đã xong'):o+' '+L_('done','xong')}</span>`:''}`;
+    return `<section class="tvb-d tvd${gi%2}" data-k="${esc(g.khoa)}"><div class="tvb-dh"><b>${dn(g.khoa)}</b>${both?`<em>${esc(shortKhoa(g.khoa))}</em>`:''}<div class="tvb-sum">${sum}</div></div>`+
+      g.items.map((c,i)=>{const x=st(c),age=c.tuoi?(vi?esc(c.tuoi)+' tuổi':esc(c.tuoi)+' y'):'',sex=vi?esc(c.gioi||''):(c.gioi==='Nữ'?'F':(c.gioi?'M':''));
+        const nt=isNone(c.notesEn)&&isNone(c.yeuCau)?'':two(isNone(c.notesEn)?'':c.notesEn,isNone(c.yeuCau)?'':c.yeuCau);
+        const pm=c.phuMo||c.phuMoEn?`<span class="tvb-sub">${L_('Asst.','Phụ')}: ${one(c.phuMoEn,c.phuMo)}</span>`:'';
+        return `<div class="tvb-r${x==='done'?' done':x==='in'?' in':''}"><span class="tvb-no">${i+1}</span>
+          <div class="tvb-nm"><b>${esc(nameCase(c.hoTen))}</b><small>${[age,sex].filter(Boolean).join(' · ')}</small></div>
+          <div class="tvb-or">${c.phongMo?`<span class="or-pill ${orTone(c.phongMo)}">${esc(c.phongMo)}</span>`:''}${c.stt?`<small>#${esc(c.stt)}</small>`:''}</div>
+          <div class="tvb-tm">${tm(c)}</div>
+          <div class="tvb-tx">${two(c.diagEn,c.chanDoan)}</div>
+          <div class="tvb-tx">${two(c.procEn,c.ppPT)}</div>
+          <div class="tvb-pt">${dr(c)}${pm}</div>
+          <div class="tvb-nt">${nt}</div></div>`}).join('')+'</section>'}).join('');
+  B.innerHTML=head+ch+body}
+{const _rl=renderLich;renderLich=function(){const r=_rl.apply(this,arguments);try{if(document.body.classList.contains('tv'))tvPaint()}catch(e){}return r}}
+{const _tt=tvToggle;tvToggle=function(on){const want=on===undefined?!document.body.classList.contains('tv'):!!on;
+  if(want){try{if($('searchLich'))$('searchLich').value='';if($('ssDept'))$('ssDept').value=''}catch(e){}}
+  _tt(want);try{if(want){renderLich();tvIdle()}else document.body.classList.remove('tv-idle')}catch(e){}}}
+setInterval(()=>{const k=$('tvbClk');if(k&&document.body.classList.contains('tv'))k.textContent=nowHM()},10000);
+/* Nút điều khiển tự ẩn sau 4 giây không động chuột / chạm; con trỏ chuột cũng ẩn */
+let TV_IT=0;function tvIdle(){document.body.classList.remove('tv-idle');clearTimeout(TV_IT);
+  TV_IT=setTimeout(()=>{if(document.body.classList.contains('tv'))document.body.classList.add('tv-idle')},4000)}
+['mousemove','pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{if(document.body.classList.contains('tv'))tvIdle()},{passive:true}));
+/* Chiếu TV (lần 12j): TV_ON = đang bật chế độ chiếu. Chỉ áp dụng khi đứng ở Lịch PT; bấm mục khác trên menu thì app hiện bình thường,
+   quay lại Lịch PT là tự về giao diện chiếu. ✕ Thoát (hoặc nút Back ở Lịch PT) mới tắt hẳn. */
+let TV_ON=false;
+{const _tt=tvToggle;tvToggle=function(on){const want=on===undefined?!TV_ON:!!on;TV_ON=want;_tt(want)}}
+{const _sw=switchTab;switchTab=function(t,keep){const r=_sw.apply(this,arguments);try{if(TV_ON){const v=TAB==='lich',was=document.body.classList.contains('tv');
+  document.body.classList.toggle('tv',v);if(v&&!was){renderLich();tvIdle();setTimeout(()=>tvScroll(TV_S),50)}if(!v)document.body.classList.remove('tv-idle')}}catch(e){}return r}}
+/* Tự chiếu theo tài khoản (lần 12k): email nằm trong WA.TV_EMAILS ở WebApp.gs → APP.user.tv. Danh sách email chỉ ở máy chủ.
+   Bật 1 lần mỗi lần mở app (bấm ✕ Thoát thì không tự bật lại cho tới lần mở sau); điện thoại / màn hẹp thì bỏ qua. */
+let TV_ACC_DONE=false;
+function tvAccStart(){try{if(TV_ACC_DONE||!APP||!APP.user||!APP.user.tv||window.innerWidth<1000)return;TV_ACC_DONE=true;
+  if(!TV_ON){if(!$('view-lich')||!canView('lich'))return;tvToggle(true)}}catch(e){}}
+{const _ru=renderUserChip;renderUserChip=function(){const r=_ru.apply(this,arguments);setTimeout(tvAccStart,0);return r}}
+/* Tra liều – ngăn Thêm / Sửa thuốc (lần 12l): đơn vị liều hiện cạnh từng ô; xem trước nồng độ và tốc độ bơm theo cân nặng đang nhập ở Tra liều */
+function drPrev(){try{const g=k=>($('dr_'+k)?$('dr_'+k).value.trim():''),u=g('donViLieu'),lu=g('donViLuong')||'mg';
+  document.querySelectorAll('#drawerDrug .dr-u').forEach(e=>e.textContent=u);document.querySelectorAll('#drawerDrug .dr-uL').forEach(e=>e.textContent=u?'('+u+')':'');
+  const dr={donViLieu:u,donViLuong:lu},amt=num(g('luong')),vol=num(g('theTich'));
+  const w=num((LS.getItem('DASCAP_W')||60))||60,c=drugCalc(dr,w,amt,vol,0);
+  $('drConc').innerHTML=amt>0&&vol>0?`Nồng độ sau pha: <b>${fmtN(c.conc,3)} ${esc(c.cu)}</b>`:'';
+  const W=[],mn=g('lieuMin'),mx=g('lieuMax'),kd=g('lieuKhoiDau');
+  if(mn!==''&&mx!==''&&num(mn)>num(mx))W.push('Liều thấp nhất đang lớn hơn liều cao nhất.');
+  if(kd!==''&&mx!==''&&num(kd)>num(mx))W.push('Liều khởi đầu vượt liều cao nhất.');
+  ['moc1','moc2','moc3'].forEach((k,i)=>{if(g(k)!==''&&mx!==''&&num(g(k))>num(mx))W.push('Nút liều '+(i+1)+' vượt liều cao nhất.')});
+  if((amt>0)!==(vol>0))W.push('Cần nhập đủ lượng thuốc và thể tích để tính tốc độ bơm.');
+  if(u&&lu&&/mcg/i.test(u)&&!/^(mg|mcg)$/i.test(lu))W.push('Đơn vị liều là mcg nhưng thuốc pha theo '+lu+': kiểm tra lại đơn vị.');
+  $('drWarn').innerHTML=W.map(x=>`<div>⚠ ${esc(x)}</div>`).join('');
+  $('drPvW').textContent=/kg/i.test(u)?'cân nặng '+fmtN(w,1)+' kg':'';
+  const rows=[['Khởi đầu',kd],['Thấp nhất',mn],['Nút 1',g('moc1')],['Nút 2',g('moc2')],['Nút 3',g('moc3')],['Cao nhất',mx]].filter(r=>r[1]!=='');
+  $('drPv').innerHTML=!(amt>0&&vol>0)||!u?'<div class="dr-pe">Nhập cách pha và đơn vị liều để xem tốc độ bơm.</div>':!rows.length?'<div class="dr-pe">Nhập liều để xem tốc độ bơm.</div>'
+    :`<table><tr><th></th><th>Liều (${esc(u)})</th><th>Tốc độ bơm</th></tr>${rows.map(([l,v])=>`<tr><td>${l}</td><td>${esc(v)}</td><td><b>${fmtN(drugCalc(dr,w,amt,vol,num(v)).rate,2)}</b> mL/h</td></tr>`).join('')}</table>`}catch(e){}}
+{const _od=openDrug;openDrug=function(name){_od.apply(this,arguments);drPrev();try{$('drawerDrug').querySelector('.dbody').scrollTop=0;if(!name)setTimeout(()=>$('dr_ten').focus(),250)}catch(e){}}}
+{const _sd=saveDrug;saveDrug=function(del){if(!del){const t=$('dr_ten').value.trim();if(!t){showToast('Chưa nhập tên thuốc');$('dr_ten').focus();return}
+  const L=(DRUGS_DB&&DRUGS_DB.list)||[],o=$('dr__origTen').value;if(L.some(x=>x.ten.toLowerCase()===t.toLowerCase()&&x.ten!==o)){showToast('Đã có thuốc tên "'+t+'"');$('dr_ten').focus();return}}
+  return _sd.apply(this,arguments)}}
+/* ===== Giảm đau – phần Thuốc (lần 12m): mỗi thuốc 1 dòng (liều / thể tích · nồng độ), bấm dòng để sửa ngay tại chỗ, xóa có Hoàn tác ===== */
+let GD_DE=-1,GD_DUNDO=null;
+function gdNum(x){return Number(String(x==null?'':x).replace(',','.'))}
+function gdFmtN(c){const r=c>=100?Math.round(c):c>=10?Math.round(c*10)/10:Math.round(c*100)/100;return String(r).replace('.',',')}
+function gdConc(p){if(!p||!p.dose||!p.vol||p.u==='%')return'';let d=gdNum(p.dose),v=gdNum(p.vol),u=p.u;if(!(d>0&&v>0))return'';if(u==='g'){d*=1000;u='mg'}return gdFmtN(d/v)+' '+u+'/mL'}
+function gdDrugKey(s){return String(drugParse(s).n||'').trim().toLowerCase()}
+function gdDrugIdx(n,skip){const k=String(n||'').trim().toLowerCase();return DRUGS.findIndex((d,i)=>i!==skip&&gdDrugKey(d)===k)}
+function gdDrugRow(d,i){const p=drugParse(d),c=gdConc(p),hasD=!!p.dose;
+  const dose=hasD?`${esc(String(p.dose).replace('.',','))}${p.u==='%'?'%':' '+esc(p.u)}`:'';const vol=p.vol?`${esc(String(p.vol).replace('.',','))} mL`:'';
+  const sub=hasD||vol?`<span class="gdx-sub">${dose?`<span>${dose}</span>`:''}${dose&&vol?'<span class="q">/</span>':''}${vol?`<span>${vol}</span>`:''}${c?`<span class="c">${c}</span>`:''}</span>`
+    :`<span class="gdx-sub"><span class="no">Chưa ghi liều</span></span>`;
+  return `<div class="gdx-r" data-i="${i}" onclick="gdDrugEdit(${i})" title="Bấm để sửa"><span class="gdx-n">${i+1}</span><span class="gdx-nm">${esc(p.n)}</span>${sub}<button type="button" class="gdx-e" onclick="event.stopPropagation();gdDrugEdit(${i})" title="Sửa" aria-label="Sửa">${ic('edit',16)}</button><button type="button" class="gdx-x" onclick="event.stopPropagation();gdDrugDel(${i})" title="Xóa thuốc này" aria-label="Xóa">&times;</button></div>`}
+function gdDrugEdRow(d,i){const p=drugParse(d),U=['mcg','mg','g','UI','%'];if(!U.includes(p.u))U.push(p.u);
+  return `<div class="gdx-r ed" data-i="${i}"><div class="gdx-eh"><span class="gdx-n">${i+1}</span>Sửa thuốc</div>
+   <div class="gdx-f" onkeydown="gdDrugKey2(event)" oninput="gdDrugEdPv()">
+    <div class="nm"><label>Tên thuốc</label><input id="de_n" list="dl_drug" value="${esc(p.n)}" autocomplete="off"></div>
+    <div><label>Liều</label><div class="ugrp"><input id="de_d" inputmode="decimal" value="${esc(p.dose)}" placeholder="500"><select id="de_u" onchange="gdDrugEdPv()">${U.map(u=>`<option${u===p.u?' selected':''}>${u}</option>`).join('')}</select></div></div>
+    <div class="sl">/</div>
+    <div><label>Thể tích</label><div class="ugrp"><input id="de_v" inputmode="decimal" value="${esc(p.vol)}" placeholder="50"><span>mL</span></div></div>
+   </div>
+   <div class="gdx-fb"><span class="pv" id="de_pv"></span><button type="button" class="btn ghost sm" onclick="gdDrugEditEnd(false)">Hủy</button><button type="button" class="btn primary sm" onclick="gdDrugEditEnd(true)">Lưu thuốc</button></div></div>`}
+function gdDrugEdPv(){const e=$('de_pv');if(!e)return;const t=drugFmt($('de_n').value,$('de_d').value,$('de_u').value,$('de_v').value),c=gdConc({dose:$('de_d').value,vol:$('de_v').value,u:$('de_u').value});
+  e.innerHTML=t?`Thành: <b>${esc(t)}</b>${c?' · '+esc(c):''}`:''}
+function gdDrugKey2(e){if(e.key==='Enter'){e.preventDefault();gdDrugEditEnd(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();gdDrugEditEnd(false)}}
+renderDrugs=function(){setTimeout(gdSum,0);setTimeout(renderGdDrugChips,0);$('gdDrugCount').textContent=DRUGS.length?'('+DRUGS.length+')':'';
+  if(GD_DE>=DRUGS.length)GD_DE=-1;
+  let h=DRUGS.length?DRUGS.map((d,i)=>i===GD_DE?gdDrugEdRow(d,i):gdDrugRow(d,i)).join(''):'<div class="gdx-0">Chưa có thuốc. Chọn nhanh hoặc nhập tên thuốc ở phần Thêm thuốc bên dưới.</div>';
+  if(GD_DUNDO)h+=`<div class="gdx-u">Đã xóa <b>${esc(drugParse(GD_DUNDO.s).n)}</b><button type="button" onclick="gdDrugUndo()">Hoàn tác</button></div>`;
+  $('gdDrugs').innerHTML=h;const tip=document.querySelector('#drawerGd .gdx-tip');if(tip)tip.style.visibility=DRUGS.length&&GD_DE<0?'':'hidden';
+  if(GD_DE>=0)gdDrugEdPv()};
+function gdDrugEdit(i){if(GD_DE===i)return;if(GD_DE>=0&&!gdDrugEditEnd(true,true))return;GD_DE=i;GD_DUNDO=null;renderDrugs();
+  setTimeout(()=>{const e=$('de_d')&&$('de_d').value?$('de_d'):$('de_n');if(e){e.focus();try{e.select()}catch(x){}const r=e.closest('.gdx-r');if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest'})}},30)}
+editDrug=gdDrugEdit;
+function gdDrugEditEnd(save,quiet){const i=GD_DE;if(i<0)return true;
+  if(save){const n=$('de_n').value.trim();if(!n){showToast('Chưa nhập tên thuốc');$('de_n').focus();return false}
+    if(gdDrugIdx(n,i)>=0){showToast(n+' đã có trong danh sách');$('de_n').focus();return false}
+    DRUGS[i]=drugFmt(n,$('de_d').value,$('de_u').value,$('de_v').value)}
+  GD_DE=-1;if(!quiet){renderDrugs();const r=document.querySelector('#gdDrugs .gdx-r[data-i="'+i+'"]');if(r&&save)r.classList.add('flash')}return true}
+function gdDrugDel(i){if(GD_DE>=0&&GD_DE!==i)gdDrugEditEnd(true,true);GD_DE=-1;GD_DUNDO={i,s:DRUGS[i]};DRUGS.splice(i,1);renderDrugs()}
+function gdDrugUndo(){if(!GD_DUNDO)return;const u=GD_DUNDO;GD_DUNDO=null;DRUGS.splice(Math.min(u.i,DRUGS.length),0,u.s);renderDrugs()}
+quickDrug=function(n){const k=gdDrugIdx(n);if(k>=0)return gdDrugEdit(k);$('newDrug').value=n;$('dDose').value='';$('dVol').value=gdVolDef();$('dUnit').dataset.auto='';drugPrev();$('dDose').focus()};
+{const _ad=addDrug;addDrug=function(){const n=$('newDrug').value.trim();if(!n){showToast('Nhập tên thuốc');$('newDrug').focus();return}
+  const k=gdDrugIdx(n);if(k>=0){showToast(n+' đã có, sửa ở dòng '+(k+1));gdDrugEdit(k);return}
+  GD_DUNDO=null;_ad.apply(this,arguments);const r=document.querySelector('#gdDrugs .gdx-r[data-i="'+(DRUGS.length-1)+'"]');if(r)r.classList.add('flash')}}
+{const _gp=drugPrev;drugPrev=function(){_gp.apply(this,arguments);try{const n=$('newDrug').value.trim(),c=gdConc({dose:$('dDose').value,vol:$('dVol').value,u:$('dUnit').value});
+  if(n&&gdDrugIdx(n)>=0)$('dPrev').innerHTML=`<b>${esc(n)}</b> đã có trong danh sách, bấm dòng đó để sửa`;else if(c&&n)$('dPrev').innerHTML+=' · '+esc(c)}catch(e){}}}
+{const _on=openGdNew;openGdNew=function(){GD_DE=-1;GD_DUNDO=null;return _on.apply(this,arguments)}}
+{const _oe=openGdEdit;openGdEdit=function(){GD_DE=-1;GD_DUNDO=null;return _oe.apply(this,arguments)}}
+/* Bấm Lưu khi còn dòng đang sửa hoặc thuốc vừa nhập chưa thêm → tự đưa vào danh sách trước khi lưu */
+{const _sg=submitGiamDau;submitGiamDau=function(){if(GD_DE>=0&&!gdDrugEditEnd(true)){setGdStep(1);return}
+  if($('newDrug')&&$('newDrug').value.trim()){const n0=DRUGS.length;addDrug();if(DRUGS.length===n0){setGdStep(1);return}}
+  GD_DUNDO=null;return _sg.apply(this,arguments)}}
+/* ===== Giảm đau – phần Thuốc gọn (lần 12o) ===== */
+function gdAddOpen(on,keep){const b=$('gdxB');if(!b)return;b.classList.toggle('open',!!on);
+  if(!on&&!keep){['newDrug','dDose'].forEach(id=>{if($(id))$(id).value=''});if($('dVol'))$('dVol').value=gdVolDef();if($('dUnit'))$('dUnit').dataset.auto='';try{drugPrev()}catch(e){}}
+  const m=document.querySelector('#gdDrugChips .dchip.more');if(m)m.classList.toggle('on',!!on);
+  if(on&&!keep)setTimeout(()=>{try{$('newDrug').focus()}catch(e){}},30)}
+renderGdDrugChips=function(){const box=$('gdDrugChips');if(!box)return;
+  const parts=String($('gd_phuongPhap').value||'').toLowerCase().split(/\s*[,;]\s*/).map(x=>x.trim()).filter(Boolean);
+  let L=[];parts.forEach(p=>{const k=p==='khác'?'toàn thân khác':p;(GD_DRUG_BY_PP[k]||[]).forEach(d=>{if(!L.includes(d))L.push(d)})});
+  if(!L.length)L=GD_DRUG_DEFAULT;L=L.filter(d=>gdDrugIdx(d)<0);const op=$('gdxB')&&$('gdxB').classList.contains('open');
+  box.innerHTML=L.map(d=>`<span class="dchip" onclick="quickDrug('${d}')">+ ${d}</span>`).join('')+`<span class="dchip more${op?' on':''}" onclick="gdAddOpen(!$('gdxB').classList.contains('open'))">＋ Thuốc khác</span>`};
+{const _q=quickDrug;quickDrug=function(n){if(gdDrugIdx(n)<0)gdAddOpen(true,true);return _q.apply(this,arguments)}}
+{const _a=addDrug;addDrug=function(){const n0=DRUGS.length;const r=_a.apply(this,arguments);if(DRUGS.length>n0)gdAddOpen(false);return r}}
+{const _on=openGdNew;openGdNew=function(){const r=_on.apply(this,arguments);gdAddOpen(false);return r}}
+{const _oe=openGdEdit;openGdEdit=function(){const r=_oe.apply(this,arguments);gdAddOpen(false);return r}}
+try{GD_JUMP.thuoc=[1,'gdDrugs']}catch(e){}
 </script>
 </body>
 </html>
