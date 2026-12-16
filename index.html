@@ -2112,6 +2112,7 @@ body:not([data-tab=db]):not([data-tab=kt]) .db-fab{display:none}
 .q-dose{grid-area:dose;display:none}
 #gdSeg .seg .ic{flex:none}#gdSeg .g-act .ic{color:#0d9488}#gdSeg .g-mix .ic{color:#d97706}#gdSeg .g-due .ic{color:#dc2626}#gdSeg .g-end .ic{color:#64748b}
 @media(max-width:860px){#gdSeg .seg{gap:4px}#gdSeg .seg .ic{width:14px;height:14px}}
+@media(max-width:820px){#view-gd .gy-lb{width:84px;white-space:nowrap}}
 .gd-hint{font-size:12px;color:#64748b;margin:2px 4px 6px}.gd-more{display:flex;justify-content:center;margin:10px 0 4px}.gd-more span{font-size:12px;color:#94a3b8}
 .gtd{height:28px;padding:0 14px;border-radius:99px;border:none;background:#0f766e;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(15,118,110,.3);white-space:nowrap}.gtd:hover{background:#115e59}
 .gend{height:26px;padding:0 9px;border-radius:7px;border:1px solid #fecaca;background:#fff;color:#dc2626;font:inherit;font-size:12px;font-weight:600;cursor:pointer}.gend:hover{background:#fef2f2}
@@ -4603,7 +4604,7 @@ function gdRow(g,no){
   const ppMain=[g.phuongPhap||'Chưa chọn phương pháp',g.viTri?`(${g.viTri})`:''].filter(Boolean).join(' ');
   const drug=g.thuoc&&!/^#N\/A$/i.test(g.thuoc)?g.thuoc:'';
   const sub2=[drug,g.bacSi,may?'máy '+may:''].filter(Boolean).join(' · ');
-  const dose=[g.thietBi?g.thietBi+(g.theTich?' '+g.theTich+' mL':''):'',params,g.lieu1Mui?'1 mũi: '+g.lieu1Mui:''].filter(Boolean).join(' · ');
+  const dose=params; /* chỉ chế độ + liều cài đặt; không ghi máy, thể tích, liều tê 1 mũi */
   return `<div class="case gdr ${done?'st-ended':''} st-${sc}${GD_HL!=null&&String(gdKey(g))===GD_HL?' hl':''}" id="gd-${g._i}"><div class="case-main" onclick="toggleItem('gd-${g._i}')">
     <div class="case-body">
       <div class="gq">
@@ -4637,7 +4638,10 @@ function gdDetail(g,editable){
   const days=dks.map((k,j)=>{const it=byD[k],vs=it.map(vasOf).filter(v=>v!==null),mx=vs.length?Math.max(...vs):null,dt=k>=0&&g.batDau?fmtVN(addDays(g.batDau,k)).slice(0,5):'';
     return `<details class="gy-dd"${j===0?' open':''}><summary><b>${k>=0?'Ngày '+k:'Không rõ ngày'}</b>${dt?`<span>${dt}</span>`:''}<span>${it.length} lượt</span>${mx!=null?`<span class="vm ${vasCls(mx)}">VAS max ${mx}</span>`:''}</summary>${it.map(lg).join('')}</details>`}).join('');
   const row=(lb,v,icn,c)=>v?`<div class="gy-r"><span class="gy-lb ${c}">${ic(icn,14)}${lb}</span><span class="gy-v">${v}</span></div>`:'';
+  const pt=g.loaiPT||g.ppPT||'';
   return `<div class="gy"><div class="gy-c">
+    ${row('Chẩn đoán',esc(g.chanDoan||''),'list','c1')}
+    ${row('Phẫu thuật',esc(pt),'scalpel','c1')}
     ${row('Thời gian',`${fmtVN(g.batDau).slice(0,5)} ${esc(g.gioBatDau||'')} → ${g.ketThuc?fmtVN(g.ketThuc).slice(0,5):'?'} · Ngày ${g._day}/${g._total}`,'cal','c1')}
     ${row('Cài đặt',esc(caiDat),'monitor','c2')}
     ${row('Thuốc',esc(thuoc),'pill','c3')}
