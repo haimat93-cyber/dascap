@@ -3167,6 +3167,8 @@ body.tv.tv-idle .topbar{transform:translateY(-110%);opacity:0;pointer-events:non
 .tvb-nm b{font-size:.9em}
 .tvb-nm small{font-size:.82em;color:#334155;font-weight:600;margin-top:.12em}
 .tvb-r.done .tvb-nm small{color:#475569}
+/* Chiếu TV: ca xen kẽ có nền chuyển màu rất nhẹ (17/12, lần 12q) */
+.tvb-r.alt:not(.in){background:linear-gradient(90deg,#eef5f7 0%,#f5f9fa 45%,#fafcfc 100%)}
 </style>
 </head>
 <body>
@@ -7995,7 +7997,7 @@ function tvPaint(){const B=$('tvBoard');if(!B)return;
       g.items.map((c,i)=>{const x=st(c),age=c.tuoi?(vi?esc(c.tuoi)+' tuổi':esc(c.tuoi)+' y'):'',sex=vi?esc(c.gioi||''):(c.gioi==='Nữ'?'F':(c.gioi?'M':''));
         const nt=isNone(c.notesEn)&&isNone(c.yeuCau)?'':two(isNone(c.notesEn)?'':c.notesEn,isNone(c.yeuCau)?'':c.yeuCau);
         const pm=c.phuMo||c.phuMoEn?`<span class="tvb-sub">${L_('Asst.','Phụ')}: ${one(c.phuMoEn,c.phuMo)}</span>`:'';
-        return `<div class="tvb-r${x==='done'?' done':x==='in'?' in':''}"><span class="tvb-no">${i+1}</span>
+        return `<div class="tvb-r${x==='done'?' done':x==='in'?' in':''}${i%2?' alt':''}"><span class="tvb-no">${i+1}</span>
           <div class="tvb-nm"><b>${esc(nameCase(c.hoTen))}</b><small>${[age,sex].filter(Boolean).join(' · ')}</small></div>
           <div class="tvb-or">${c.phongMo?`<span class="or-pill ${orTone(c.phongMo)}">${esc(c.phongMo)}</span>`:''}${c.stt?`<small>#${esc(c.stt)}</small>`:''}</div>
           <div class="tvb-tm">${tm(c)}</div>
