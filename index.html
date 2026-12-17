@@ -3221,6 +3221,13 @@ body.tv.tv-idle .topbar{transform:translateY(-110%);opacity:0;pointer-events:non
 .sp-dup .sd-go{background:#0f766e;border-color:#0f766e;color:#fff}
 .sp-dup .sd-n{margin-top:5px;font-size:11.5px;color:#92400e}
 .dpx-l{color:#0f766e;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}.dpx-l:hover{background:#ccfbf1}
+.pg-rel{display:none!important}
+input[data-t24]{font-variant-numeric:tabular-nums}
+.d-room{display:none}
+@media(max-width:720px){#view-spt .d-room{display:flex;align-items:center;gap:8px;margin:2px 0 8px}#view-spt .d-room>span{font-size:12px;color:var(--muted);font-weight:600}
+  #view-spt .d-room .pm-sel{margin-left:0;height:32px;font-size:14px;min-width:140px}}
+.ss-cc{margin-left:5px;font-size:10px;padding:0 5px;vertical-align:1px;flex:none}
+.tvb-cc{display:inline-block;font-style:normal;margin-left:.5em;padding:0 .4em;border-radius:.3em;background:#fee2e2;color:#b91c1c;font-weight:700}
 </style>
 </head>
 <body>
@@ -3603,9 +3610,9 @@ body.tv.tv-idle .topbar{transform:translateY(-110%);opacity:0;pointer-events:non
     <div class="spc">
       <div class="gsec">⏱ Thời gian & khác</div>
       <div class="sg">
-        <div class="f s2"><label>Vào mổ</label><div class="nowrow"><input id="f_gioVao" placeholder="08:30"><button type="button" class="nowbtn" onclick="fillNow('f_gioVao')">Giờ</button></div></div>
-        <div class="f s2"><label>Rời PM</label><div class="nowrow"><input id="f_gioRaPM" placeholder="10:30"><button type="button" class="nowbtn" onclick="fillNow('f_gioRaPM')">Giờ</button></div></div>
-        <div class="f s2"><label>Rời hồi tỉnh</label><div class="nowrow"><input id="f_gioRaHT" placeholder="11:15"><button type="button" class="nowbtn" onclick="fillNow('f_gioRaHT')">Giờ</button></div></div>
+        <div class="f s2"><label>Vào mổ</label><div class="nowrow"><input id="f_gioVao" placeholder="08:30" data-t24 inputmode="numeric" maxlength="5" autocomplete="off"><button type="button" class="nowbtn" onclick="fillNow('f_gioVao')">Giờ</button></div></div>
+        <div class="f s2"><label>Rời PM</label><div class="nowrow"><input id="f_gioRaPM" placeholder="10:30" data-t24 inputmode="numeric" maxlength="5" autocomplete="off"><button type="button" class="nowbtn" onclick="fillNow('f_gioRaPM')">Giờ</button></div></div>
+        <div class="f s2"><label>Rời hồi tỉnh</label><div class="nowrow"><input id="f_gioRaHT" placeholder="11:15" data-t24 inputmode="numeric" maxlength="5" autocomplete="off"><button type="button" class="nowbtn" onclick="fillNow('f_gioRaHT')">Giờ</button></div></div>
         <div class="f s2"><label>Gửi GPB / Vi sinh</label><input id="f_guiGPB" list="dl_gpb"></div>
         <div class="f s4"><label>Ghi chú sổ</label><input id="f_ghiChu"></div>
       </div>
@@ -4605,7 +4612,7 @@ function L_(en,vi){return LANG==='vi'?vi:en}
 /* Cột giờ ở Lịch PT: ca xong → ✓; đang mổ → "Đang mổ" (không cần giờ dự kiến); chưa mổ → giờ dự kiến */
 function lichT(c,card){const st=c._st||caseStatus(c);
   if(st==='done'||st==='pacu')return `<span class="ss-ok" title="Đã xong${c.gioRaPM?' · rời PM '+esc(c.gioRaPM):''}">${ic('check',card?13:15)}</span>`;
-  if(st==='in')return `<span class="ss-in" title="${c.gioVao?'Vào mổ '+esc(c.gioVao):'Đang mổ'}"><i></i>${card?'':'Đang mổ'}</span>`;
+  if(st==='in')return `<span class="ss-in" title="${c.gioVao?L_('In at ','Vào mổ ')+esc(c.gioVao):L_('In OR','Đang mổ')}"><i></i>${card?'':L_('In OR','Đang mổ')}</span>`;
   if(curDate()<todayStr())return'';
   return c.gioDuKien?`<span class="ss-time">${card?' ':''}${esc(c.gioDuKien)}</span>`:''}
 function lichCases(){return (APP.cases||[]).filter(c=>!c.huy)}
@@ -4668,10 +4675,10 @@ function renderLich(){
     ${groups.map(g=>`<tr class="ss-dept" data-k="${esc(g.khoa)}" style="${dTone(g.khoa)}"><td colspan="13">${deptRow(g.khoa)}</td></tr>`+
       g.items.map((c,i)=>`<tr class="ss-row">
         <td class="c"><b>${i+1}</b></td>
-        <td>${nmEd(c,bi('',nameCase(c.hoTen),true))}${c.isNew?' <span class="badge new">NEW</span>':''}${edRow(c)}</td>
+        <td>${nmEd(c,bi('',nameCase(c.hoTen),true))}${ccTag(c)}${c.isNew?' <span class="badge new">NEW</span>':''}${edRow(c)}</td>
         <td class="c">${esc(c.tuoi)}</td>
         <td class="c">${LANG==='vi'?esc(c.gioi):bi(c.gioi==='Nữ'?'F':(c.gioi?'M':''),c.gioi)}</td>
-        <td class="c">${c.phongMo?`<span class="or-pill ${orTone(c.phongMo)}">${esc(c.phongMo)}</span>`:''}</td>
+        <td class="c">${c.phongMo?`<span class="or-pill ${orTone(c.phongMo)}">${esc(orTxt(c.phongMo))}</span>`:''}</td>
         <td class="c">${esc(c.stt)}</td>
         <td class="c">${lichT(c)}</td>
         <td>${bi(c.diagEn,c.chanDoan)}${c.ggtl?'<span class="gg" title="Bản dịch máy">GGTL</span>':''}</td>
@@ -4685,8 +4692,8 @@ function renderLich(){
   const line1=(en,vi)=>{const t=LANG==='vi'?(vi||en):(en||vi);return esc(t||'')};
   const cards=`<div class="ss-cards">${groups.map(g=>`<div class="ss-cdept" data-k="${esc(g.khoa)}" style="${dTone(g.khoa)}">${LANG==='vi'?esc(shortKhoa(g.khoa)):esc(deptEn(g.khoa).replace(/\s*DEPT$/,''))}<span>${LANG==='both'?esc(shortKhoa(g.khoa))+' · ':''}${g.items.length} ${L_(g.items.length>1?'cases':'case','ca')}</span></div>`+
     g.items.map((c,i)=>`<div class="ss-c" id="ssc-${c._i}" onclick="this.classList.toggle('open')">
-      <div class="r1"><span class="no">${i+1}</span><span class="nm">${nmEd(c,esc(nameCase(c.hoTen)))}</span><span class="mt"><b>${esc(c.tuoi)}${c.tuoi?(LANG==='vi'?'t':'y'):''}</b> · ${LANG==='vi'?esc(c.gioi):(c.gioi==='Nữ'?'F':'M')}</span>${c.isNew?'<span class="badge new">NEW</span>':''}
-        <span class="rt">${c.phongMo?`<b class="or-pill ${orTone(c.phongMo)}">${esc(c.phongMo)}</b>`:''}${lichT(c,1)}</span></div>
+      <div class="r1"><span class="no">${i+1}</span><span class="nm">${nmEd(c,esc(nameCase(c.hoTen)))}</span>${ccTag(c)}<span class="mt"><b>${esc(c.tuoi)}${c.tuoi?(LANG==='vi'?'t':'y'):''}</b> · ${LANG==='vi'?esc(c.gioi):(c.gioi==='Nữ'?'F':'M')}</span>${c.isNew?'<span class="badge new">NEW</span>':''}
+        <span class="rt">${c.phongMo?`<b class="or-pill ${orTone(c.phongMo)}">${esc(orTxt(c.phongMo))}</b>`:''}${lichT(c,1)}</span></div>
       ${edRow(c)}<div class="r2"><span class="dg">${line1(c.diagEn,c.chanDoan)}</span>${(n=>n?`<span class="ss-cn">${n}</span>`:'')(line1(isNone(c.notesEn)?'':c.notesEn,isNone(c.yeuCau)?'':c.yeuCau))}</div>
       <div class="r3"><span class="pp">${line1(c.procEn,c.ppPT)}</span><span class="pt">${line1(c.ptvEn,c.ptv).replace(/Associate Professor/i,'Assoc. Prof.').replace(/^Professor/i,'Prof.')}</span></div>
       <div class="more"><div class="ss-kv"><span>${L_('Diag.','Chẩn đoán')}</span><div>${bi(c.diagEn,c.chanDoan)}</div><span>${L_('Proc.','Phẫu thuật')}</span><div>${bi(c.procEn,c.ppPT)}</div>
@@ -4730,7 +4737,7 @@ function printLich(){
   const cell=(en,vi)=>`${esc(en||vi)}${en&&vi&&en!==vi?`<br><i>(${esc(vi)})</i>`:''}`;
   $('printArea').innerHTML=`<h2>SURGICAL SCHEDULE · LỊCH PHẪU THUẬT – ${fmtVN(curDate())}</h2><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
   ${groups.map(g=>`<tr class="pd"><td colspan="12">${esc(deptEn(g.khoa))} (${esc(g.khoa.toUpperCase())})</td></tr>`+g.items.map((c,i)=>`<tr><td>${i+1}</td><td><b>${esc(c.hoTen)}</b></td><td>${esc(c.tuoi)}</td>
-    <td>${c.gioi==='Nữ'?'F':'M'}<br><i>(${esc(c.gioi)})</i></td><td>${esc(c.phongMo)}</td><td>${esc(c.stt)}</td><td>${esc(c.gioDuKien)}</td>
+    <td>${c.gioi==='Nữ'?'F':'M'}<br><i>(${esc(c.gioi)})</i></td><td>${esc(orTxt(c.phongMo,1))}</td><td>${esc(c.stt)}</td><td>${esc(c.gioDuKien)}</td>
     <td>${cell(c.diagEn,c.chanDoan)}</td><td>${cell(c.procEn,c.ppPT)}</td><td>${cell(c.ptvEn,c.ptv)}</td><td>${cell(c.phuMoEn,c.phuMo)}</td><td>${cell(c.notesEn,c.yeuCau)}</td></tr>`).join('')).join('')}
   </tbody></table>`;setTimeout(()=>window.print(),80);
 }
@@ -4917,7 +4924,7 @@ function rowEdit(tr,ev){try{sptHl(+tr.dataset.i)}catch(e){}
   tr.classList.add('editing');
   tds.forEach(td=>{const k=td.dataset.k,v=k==='phongMo'?(c.phongMo||''):(c[k]||'');old[k]=v;
     if(td.dataset.cb){old[k]=/cấp cứu/i.test(v)?'Cấp cứu':'Mổ phiên';td.innerHTML=`<input type="checkbox" ${old[k]==='Cấp cứu'?'checked':''}>`;return}
-    td.innerHTML=`<input size="1" value="${esc(v)}" ${td.dataset.dl?`list="${td.dataset.dl}"`:''} ${/^gio/.test(k)?'inputmode="numeric" placeholder="hh:mm" maxlength="5"':k==='phongMo'?'placeholder="—"':SPT_FMT[k]?`placeholder="${SPT_FMT[k]('')}"`:''} autocomplete="off">`});
+    td.innerHTML=`<input size="1" value="${esc(v)}" ${td.dataset.dl?`list="${td.dataset.dl}"`:''} ${/^gio/.test(k)?'data-t24 inputmode="numeric" placeholder="hh:mm" maxlength="5"':k==='phongMo'?'placeholder="—"':SPT_FMT[k]?`placeholder="${SPT_FMT[k]('')}"`:''} autocomplete="off">`});
   const target=ev&&ev.target&&ev.target.closest('.te'),inp=(target||tds[0]).querySelector('input');inp.focus();if(inp.type!=='checkbox')inp.select();else if(target)inp.checked=!inp.checked;
   const show=(td,v)=>{td.innerHTML=td.dataset.cb?`<span class="cc${v==='Cấp cứu'?' on':''}">${v==='Cấp cứu'?'✓':''}</span>`:`<span class="dfv${v?'':' na'}">${sptCellTxt(td.dataset.k,v)}</span>`};
   let done=false;
@@ -4953,12 +4960,12 @@ function caseRow(c){
   if(canView('gd')&&!c.huy){if(hasGd)gdBtn=canEdit('gd')?`<button class="mini gd-edit" onclick="openGdFromSpt(${c._i})">${ic('edit',14)}Sửa giảm đau</button>`:`<button class="mini" onclick="openGdFromSpt(${c._i})">${ic('chart',14)}Xem giảm đau</button>`;
     else if(canEdit('gd'))gdBtn=`<button class="mini gd-add" onclick="openGdFromSpt(${c._i})">${ic('plus',14)}Thêm giảm đau</button>`}
   return `<div class="case st-${st}${c._i===SPT_HL?' hl':''}" id="spt-${c._i}"><div class="case-main" onclick="toggleItem('spt-${c._i}')"><div class="case-bar"></div>
-    <div class="case-body"><div class="m1">${SPT_SEQ[c._i]?`<span class="ms">${SPT_SEQ[c._i]}</span>`:''}<span class="mn"${editable?` onclick="event.stopPropagation();openQuick(${c._i})"`:''}>${esc(nameCase(c.hoTen))}</span><span class="ma">${esc([ageTxt(c.tuoi).replace(' tuổi','t'),c.gioi].filter(Boolean).join(' · '))}</span>${cc?'<span class="badge red">CC</span>':''}${hasGd?'<span class="badge wait">GĐ</span>':''}${!c.huy&&mtIsHeart(c)?`<button class="mt-hb" onclick="event.stopPropagation();mtOpen(${c._i})" title="Mổ tim – checklist &amp; liều">🫀 Mổ tim</button>`:''}<span class="mr">${right}</span></div><div class="l-khoa">${c.stt?`<span class="stt ${st==='done'&&isToday()?'stt-done':''}">${st==='done'&&isToday()?ic('check',11):''}#${esc(c.stt)}</span>`:''}
+    <div class="case-body"><div class="m1">${SPT_SEQ[c._i]?`<span class="ms">${SPT_SEQ[c._i]}</span>`:''}<span class="mn">${esc(nameCase(c.hoTen))}</span><span class="ma">${esc([ageTxt(c.tuoi).replace(' tuổi','t'),c.gioi].filter(Boolean).join(' · '))}</span>${cc?'<span class="badge red">CC</span>':''}${hasGd?'<span class="badge wait">GĐ</span>':''}${!c.huy&&mtIsHeart(c)?`<button class="mt-hb" onclick="event.stopPropagation();mtOpen(${c._i})" title="Mổ tim – checklist &amp; liều">🫀 Mổ tim</button>`:''}<span class="mr">${right}</span></div><div class="l-khoa">${c.stt?`<span class="stt ${st==='done'&&isToday()?'stt-done':''}">${st==='done'&&isToday()?ic('check',11):''}#${esc(c.stt)}</span>`:''}
       ${c.khoa?`<span class="khoa-tag">${esc(shortKhoa(c.khoa))}</span>`:''}${editable&&!c.huy?roomSel(c):''}${cc?'<span class="badge red">Cấp cứu</span>':''}${c.isNew?'<span class="badge new">Mới</span>':''}${hasGd?'<span class="badge wait">Giảm đau</span>':''}${!c.huy&&mtIsHeart(c)?`<button class="mt-hb" onclick="event.stopPropagation();mtOpen(${c._i})" title="Mổ tim – checklist &amp; liều">🫀 Mổ tim</button>`:''}</div>
       <div class="l1"><span class="name${editable?' ed':''}" ${editable?`onclick="event.stopPropagation();openQuick(${c._i})" title="Sửa nhanh người, giờ, phòng mổ"`:''}>${esc(nameCase(c.hoTen))}${editable?ic('edit',13):''}</span><span class="meta">${meta}</span></div>
       <div class="ln">${ic('scalpel',15)}<div>${diag}</div></div>${team?`<div class="ln sub">${ic('users',15)}<span>${team}</span></div>`:''}</div>
     <div class="case-right">${right}</div><div class="chev">${ic('chev',18)}</div></div>
-    <div class="detail">${dFields(c,editable)}<div class="dgrid">
+    <div class="detail">${editable&&!c.huy?`<div class="d-room"><span>Phòng mổ</span>${roomSel(c)}</div>`:''}${dFields(c,editable)}<div class="dgrid">
       ${c.ppGiamDau?`<div><div class="dl">Giảm đau</div><div class="dv" style="color:var(--wait)">${esc(c.ppGiamDau)}</div></div>`:''}
       ${c.guiGPB?`<div><div class="dl">GPB / Vi sinh</div><div class="dv">${esc(c.guiGPB)}</div></div>`:''}
       ${c.ghiChu?`<div class="dspan"><div class="dl">Ghi chú</div><div class="dv cnote">${esc(c.ghiChu).replace(/\n/g,'<br>')}</div></div>`:''}
@@ -5045,7 +5052,7 @@ let SPT_RT=null;
 function sptRefreshSoon(){clearTimeout(SPT_RT);SPT_RT=setTimeout(function chk(){if(document.querySelector('#sptList .df.editing,#sptList tr.editing'))return SPT_RT=setTimeout(chk,400);prep();renderRoomSteps();renderSptList()},500)}
 function dfEdit(box,i,k,kind,dl){
   if(box.querySelector('input'))return;const c=APP.cases[i],old=c[k]||'';
-  box.classList.add('editing');box.querySelector('.dfv').outerHTML=`<input ${kind==='time'?'type="time"':''} value="${esc(old)}" ${dl?`list="${dl}"`:''} autocomplete="off">${kind==='time'?`<button type="button" class="dfnow" onmousedown="event.preventDefault()">Bây giờ</button>`:''}`;
+  box.classList.add('editing');box.querySelector('.dfv').outerHTML=`<input ${kind==='time'?'data-t24 inputmode="numeric" placeholder="hh:mm" maxlength="5"':''} value="${esc(old)}" ${dl?`list="${dl}"`:''} autocomplete="off">${kind==='time'?`<button type="button" class="dfnow" onmousedown="event.preventDefault()">Bây giờ</button>`:''}`;
   const inp=box.querySelector('input'),now=box.querySelector('.dfnow');inp.focus();if(kind!=='time')inp.select();
   if(now)now.onclick=e=>{e.stopPropagation();inp.value=nowHM();fin(true)};
   inp.onclick=e=>e.stopPropagation();
@@ -5077,7 +5084,7 @@ function renderQuick(){
 }
 function qkEdit(k,kind,dl){
   const box=$('qk_'+k);if(!box||box.querySelector('input'))return;const c=APP.cases[QK_I],old=c[k]||'';
-  box.innerHTML=`<span class="ql">${box.querySelector('.ql').textContent}</span><input ${kind==='time'?'type="time"':''} value="${esc(old)}" ${dl?`list="${dl}"`:''} autocomplete="off">${kind==='time'?`<button type="button" class="mini" onmousedown="event.preventDefault()" onclick="event.stopPropagation();this.previousElementSibling.value=nowStamp().slice(0,5);this.previousElementSibling.blur()">Bây giờ</button>`:''}`;
+  box.innerHTML=`<span class="ql">${box.querySelector('.ql').textContent}</span><input ${kind==='time'?'data-t24 inputmode="numeric" placeholder="hh:mm" maxlength="5"':''} value="${esc(old)}" ${dl?`list="${dl}"`:''} autocomplete="off">${kind==='time'?`<button type="button" class="mini" onmousedown="event.preventDefault()" onclick="event.stopPropagation();this.previousElementSibling.value=nowStamp().slice(0,5);this.previousElementSibling.blur()">Bây giờ</button>`:''}`;
   const inp=box.querySelector('input');inp.focus();if(kind!=='time')inp.select();
   let done=false;const fin=save=>{if(done)return;done=true;const v=inp.value.trim();if(save&&v!==old)qkSave(k,v);else renderQuick()};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}});
@@ -5303,7 +5310,7 @@ function asForm(pre,moment,withTime){
     <label>Bất thường <small style="font-weight:500;color:var(--muted)">(bấm để chọn mức độ)</small></label>
     <div class="as-chips">${AS_ITEMS.map(([k])=>`<button type="button" id="${pre}_c_${k}" onclick="asTog('${pre}','${k}')">${AS_CHIP[k]}</button>`).join('')}</div>
     <div class="as-lvs">${AS_ITEMS.map(([k,l,o])=>`<div class="as-lv hidden" id="${pre}_it_${k}"><span class="as-l">${AS_CHIP[k]}</span><div class="as-o">${o.slice(1).map((x,j)=>`<button type="button" class="${j===0?'sel bad':''}" onclick="asPick('${pre}','${k}',${j+1})">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>
-    ${withTime?`<div class="as-grid"><div class="f"><label>Giờ</label><input id="${pre}_time" type="time" value="${nowStamp().slice(0,5)}"></div></div>`:''}
+    ${withTime?`<div class="as-grid"><div class="f"><label>Giờ</label><input id="${pre}_time" data-t24 inputmode="numeric" placeholder="hh:mm" maxlength="5" value="${nowStamp().slice(0,5)}"></div></div>`:''}
     <div class="f as-xt hidden" id="${pre}_xtw"><label>Xử trí <small>(có bất thường hoặc VAS ≥ 4)</small></label><input id="${pre}_xuTri" placeholder="VD: bolus thêm, tăng tốc độ, báo BS, ondansetron 4mg…"></div>
     <div class="f" style="margin:0"><label>Bất thường khác / ghi chú</label><input id="${pre}_khac"></div>
   </div>`}
@@ -6971,7 +6978,7 @@ function renderRg(){
   if(rgPed())return renderRgPed();
   const w=rgW(),C=rgCeil(),h=LS.getItem('DASCAP_RGH')||'',g=LS.getItem('DASCAP_RGG')||'Nam',red=LS.getItem('DASCAP_RGR')==='1';
   const sec=(id,t,body,cls)=>`<section class="pk-s ${cls||''}" id="rg_${id}"><h4>${t}</h4>${body}</section>`;
-  let html=thModeBar()+rgModeBar()+`<div class="rg-ban">Ropivacaine · dưới siêu âm · <b>cần hội đồng chuyên môn của khoa duyệt trước khi áp dụng</b></div>
+  let html=thModeBar()+rgModeBar()+`<div class="rg-ban">Ropivacaine · dưới siêu âm</div>
   <div class="pk-in rg-in">
     <div class="pk-f"><label>Cân nặng</label><div class="pk-i"><input id="rg_w" inputmode="decimal" value="${esc(LS.getItem('DASCAP_RGW')||'')}" placeholder="kg" oninput="rgSet('DASCAP_RGW',this.value)"><span class="pk-k">kg</span></div></div>
     <div class="pk-f"><label>Chiều cao <small>(tính cân nặng lý tưởng)</small></label><div class="pk-i"><input id="rg_h" inputmode="decimal" value="${esc(h)}" placeholder="cm" oninput="rgSet('DASCAP_RGH',this.value)">
@@ -7038,7 +7045,7 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 /* ===== Trang tra cứu riêng (Kỹ thuật gây tê vùng, Siêu âm hồi sức, Gây mê BN béo phì): file tĩnh trong thư mục trang/
    trên GitHub, mở trong khung. sw.js lưu sẵn (mở tức thì, chạy khi mất mạng) và tự cập nhật ngầm khi file đổi.
    Thêm trang mới: đặt file vào trang/ + 1 mục PAGES + 1 dòng trong PG_FILES của sw.js + 1 thẻ trong renderPro ===== */
-const PG_VER='2026-12-15c';
+const PG_VER='2026-12-17';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',
@@ -7081,7 +7088,7 @@ function tpDoc(k,h){const P=PAGES[k];
     place();addEventListener('resize',place)})()<\/script>`;
   let x=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+inj):inj+h;
   const e=x.toLowerCase().lastIndexOf('</body>');return e>=0?x.slice(0,e)+js+x.slice(e):x+js}
-function tpShow(k){const h=tpCached(k);if(!h)return;const f=$('gtvFrame'),key=k+'·'+TP[k].v+'·4';
+function tpShow(k){const h=tpCached(k);if(!h)return;const f=$('gtvFrame'),key=k+'·'+TP[k].v+'·5';
   if(f.dataset.v!==key||!f.srcdoc){f.srcdoc=tpDoc(k,h);f.dataset.v=key;f.title=PAGES[k].t}
   f.classList.remove('hidden');$('gtvState').classList.add('hidden')}
 async function tpOpen(k){TP_CUR=k;openEl('gtvModal');
@@ -8054,8 +8061,8 @@ function tvPaint(){const B=$('tvBoard');if(!B)return;
         const nt=isNone(c.notesEn)&&isNone(c.yeuCau)?'':two(isNone(c.notesEn)?'':c.notesEn,isNone(c.yeuCau)?'':c.yeuCau);
         const pm=c.phuMo||c.phuMoEn?`<span class="tvb-sub">${L_('Asst.','Phụ')}: ${one(c.phuMoEn,c.phuMo)}</span>`:'';
         return `<div class="tvb-r${x==='done'?' done':x==='in'?' in':''}${i%2?' alt':''}"><span class="tvb-no">${i+1}</span>
-          <div class="tvb-nm"><b>${esc(nameCase(c.hoTen))}</b><small>${[age,sex].filter(Boolean).join(' · ')}</small></div>
-          <div class="tvb-or">${c.phongMo?`<span class="or-pill ${orTone(c.phongMo)}">${esc(c.phongMo)}</span>`:''}${c.stt?`<small>#${esc(c.stt)}</small>`:''}</div>
+          <div class="tvb-nm"><b>${esc(nameCase(c.hoTen))}</b><small>${[age,sex].filter(Boolean).join(' · ')}${ccTag(c,1)}</small></div>
+          <div class="tvb-or">${c.phongMo?`<span class="or-pill ${orTone(c.phongMo)}">${esc(orTxt(c.phongMo))}</span>`:''}${c.stt?`<small>#${esc(c.stt)}</small>`:''}</div>
           <div class="tvb-tm">${tm(c)}</div>
           <div class="tvb-tx">${two(c.diagEn,c.chanDoan)}</div>
           <div class="tvb-tx">${two(c.procEn,c.ppPT)}</div>
@@ -8333,6 +8340,29 @@ function gdUnDate(v){const m=String(v==null?'':v).match(/^(?:Mon|Tue|Wed|Thu|Fri
 function gdFixTxt(g){if(g)GD_TXT.forEach(k=>{if(g[k])g[k]=gdUnDate(g[k])});return g}
 {const _gi=gdInfo;gdInfo=function(g){gdFixTxt(g);return _gi.apply(this,arguments)}}
 {const _oe=openGdEdit;openGdEdit=function(i){gdFixTxt(APP&&APP.gd&&APP.gd[i]);return _oe.apply(this,arguments)}}
+/* Bỏ hàng "Phác đồ khác" dưới các trang phác đồ (anh Hoàng 17/12) – chỉ còn liên kết trong nội dung */
+pgRelHtml=function(){return ''};
+/* Trang Béo phì: menu bên gọn – vòng số đều, bỏ đường nối và số 1.1/1.2, chỉ mở mục con của bước đang xem */
+const BP_SIDE_CSS=`<style id="bpSide">.side .sg-h .gi{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;line-height:1;padding:0}
+.side .sg:not(:last-child)::after{display:none}.side .snav{gap:3px}.side .sg-h{padding:7px 8px}
+.side .sg-l button i{display:none}.side .sg-l{padding:0 0 6px}.side .sg-l button{padding:5px 10px 5px 40px;font-size:13px}
+.side .sg-l button.on{box-shadow:none}.side .sg:not(.cur) .sg-l{display:none}</style>`;
+{const _td=tpDoc;tpDoc=function(k,h){const x=_td(k,h);if(k!=='bp')return x;const e=x.toLowerCase().lastIndexOf('</head>');return e>=0?x.slice(0,e)+BP_SIDE_CSS+x.slice(e):BP_SIDE_CSS+x}}
+/* Ô giờ 24h: gõ số là tự thêm dấu ":" (8 → 08:, 1430 → 14:30); rời ô thì chuẩn hóa (8 → 08:00, 830 → 08:30) */
+function t24Fmt(v,del){let d=String(v||'').replace(/\D/g,'').slice(0,4);if(!d)return'';
+  if(!del){if(d.length===1&&+d>2)d='0'+d;else if(d.length>=2&&+d.slice(0,2)>23)d=('0'+d).slice(0,4)}
+  return d.length>2||(d.length===2&&!del)?d.slice(0,2)+':'+d.slice(2,4):d}
+function t24Norm(v){const s=String(v||'').trim();if(!s)return'';let m=s.match(/^(\d{1,2})(?:[:hg.,\s]+(\d{1,2}))?$/i),h,mi;
+  if(m){h=+m[1];mi=m[2]!=null?+m[2]:0}
+  else{const d=s.replace(/\D/g,'');if(d.length===3){h=+d[0];mi=+d.slice(1)}else if(d.length===4){h=+d.slice(0,2);mi=+d.slice(2)}else return s}
+  if(m&&m[2]==null&&m[1].length===2&&+m[1]>23){h=+m[1][0];mi=+m[1][1]*10}
+  return h<24&&mi<60?String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0'):s}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('input[data-t24]'))return;
+  const del=/^delete/.test(e.inputType||''),v=t24Fmt(t.value,del);if(v!==t.value){t.value=v;try{t.setSelectionRange(v.length,v.length)}catch(x){}}},true);
+['blur','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches('input[data-t24]')){const v=t24Norm(t.value);if(v!==t.value)t.value=v}},true));
+/* lần 13b: tên phòng mổ theo tiếng Anh (PM 1 → OR 1) và nhãn cấp cứu trong Lịch PT */
+function orTxt(p,en){p=String(p||'');return (en||LANG!=='vi')?p.replace(/^(\s*)PM/i,'$1OR'):p}
+function ccTag(c,tv){if(!/cấp cứu/i.test(c&&c.loaiPT||''))return '';const t=L_('Emergency','Cấp cứu');return tv?`<em class="tvb-cc">${t}</em>`:`<span class="badge red ss-cc">${t}</span>`}
 </script>
 </body>
 </html>
