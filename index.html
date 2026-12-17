@@ -4800,7 +4800,9 @@ function nameCase(s){s=String(s||'').trim().replace(/\s+/g,' ');return s.toLocal
 function ageTxt(t){t=String(t||'').trim();return !t?'':/^\d+$/.test(t)?t+' tuổi':t}
 const SPT_TW=[70,190,130,270,58,112,104,92,92,92,92,82,96,58,58,58,120,170,92];
 const SPT_FMT={tuoi:v=>v?(/^\d+$/.test(v)?v+'t':v):'tuổi',gioi:v=>v||'giới',maBA:v=>v?'BA '+v:'mã BA',khoa:v=>shortKhoa(v)||'·',chanDoan:v=>softCase(v)||'chẩn đoán',ppPT:v=>v||'phẫu thuật'};
-function sptCellTxt(k,v){return esc(SPT_FMT[k]?SPT_FMT[k](v||''):(v||(k==='phongMo'?'—':'·')))}
+const SPT_PPL=['bsGM','ddGM','dungCu','chayNgoai','hoLy','ddHoiTinh'];
+function sptPpl(k,v){return SPT_PPL.includes(k)&&v?shortNames(v):v}
+function sptCellTxt(k,v){v=sptPpl(k,v);return esc(SPT_FMT[k]?SPT_FMT[k](v||''):(v||(k==='phongMo'?'—':'·')))}
 const SPT_TCOLS=[['ptv','PTV'],['phuMo','Phụ mổ'],['bsGM','BS GM','dl_bs'],['ddGM','Phụ mê','dl_pm'],['dungCu','Dụng cụ','dl_dc'],['chayNgoai','Chạy ngoài','dl_dc'],['hoLy','Hộ lý','dl_hl'],['ddHoiTinh','ĐD hồi tỉnh','dl_ht'],['gioVao','Vào','','tm'],['gioRaPM','Ra PM','','tm'],['gioRaHT','Ra HT','','tm']];
 function renderSptTable(list){
   SPT_SEQ=sptSeq();const rows=list.slice().sort(cmpCase);
@@ -4819,7 +4821,7 @@ function renderSptTable(list){
       ${E(c)?td(c,'khoa','dl_khoa2'):`<td>${esc(shortKhoa(c.khoa))}</td>`}
       <td class="cd">${E(c)?sp(c,'chanDoan','','bd')+sp(c,'ppPT','','sd'):`<b>${esc(softCase(c.chanDoan))}</b>${c.ppPT?`<div class="s">${esc(c.ppPT)}</div>`:''}`}</td>
       <td class="c${E(c)?' te':''}" data-k="loaiPT" data-cb="1"><span class="cc${cc(c)?' on':''}">${cc(c)?'✓':''}</span></td>
-      ${E(c)?SPT_TCOLS.map(x=>td(c,x[0],x[2],x[3])).join(''):SPT_TCOLS.map(x=>`<td class="${x[3]||''}">${esc(c[x[0]]||'')}</td>`).join('')}
+      ${E(c)?SPT_TCOLS.map(x=>td(c,x[0],x[2],x[3])).join(''):SPT_TCOLS.map(x=>`<td class="${x[3]||''}"${SPT_PPL.includes(x[0])&&c[x[0]]?` title="${esc(c[x[0]])}"`:''}>${esc(sptPpl(x[0],c[x[0]]||''))}</td>`).join('')}
       <td class="s">${esc(c.ppGiamDau||'')}</td>
       ${E(c)?td(c,'ghiChu','','gc'):`<td class="gc">${esc(c.ghiChu||'')}</td>`}
       <td>${curDate()<todayStr()&&c._st==='wait'?(sptPm6(c)?'':'<span class="stb q" title="Không ghi nhận giờ vào mổ">?</span>'):`<span class="stb ${c._st}">${stl[c._st]}</span>`}</td></tr>`).join('')}
@@ -4890,7 +4892,7 @@ function caseRow(c){
     else right=`<div class="done-right"><div class="tp-wrap"><span class="tp done">${esc(c.gioVao||'?')} – ${esc(c.gioRaPM||'?')}</span>${c.gioRaHT?`<span class="tp-sub">${ic('monitor',12)} HT ${esc(c.gioRaHT)}</span>`:''}</div></div>`}
   const mx=[c.maBA?'BA '+c.maBA:'',c.loaiBN].filter(Boolean).map(esc).join(' · ');
   const meta=[ageTxt(c.tuoi),c.gioi].filter(Boolean).map(esc).join(' · ')+(mx?`<span class="mx"> · ${mx}</span>`:'');
-  const team=[c.ptv?'PTV '+c.ptv:'',c.bsGM?'GM '+c.bsGM:'',c.ddGM?'PM '+c.ddGM:'',c.dungCu?'DC '+c.dungCu:'',c.chayNgoai?'CN '+c.chayNgoai:''].filter(Boolean).map(esc).join(' · ');
+  const team=[c.ptv?'PTV '+c.ptv:'',c.bsGM?'GM '+shortNames(c.bsGM):'',c.ddGM?'PM '+shortNames(c.ddGM):'',c.dungCu?'DC '+shortNames(c.dungCu):'',c.chayNgoai?'CN '+shortNames(c.chayNgoai):''].filter(Boolean).map(esc).join(' · ');
   const cd=(c.chanDoan||'').trim(),pp=(c.ppPT||'').trim();
   const diag=cd?`<span class="diag-up">${esc(softCase(cd))}</span>${pp&&pp.toUpperCase()!==cd.toUpperCase()?`<span class="pp-txt"> · ${esc(pp)}</span>`:''}`:`<span>${esc(pp||'Chưa nhập chẩn đoán / phẫu thuật')}</span>`;
   const gdRec=findGdForCase(c),hasGd=Boolean(gdRec||c.ppGiamDau);let gdBtn='';
@@ -4975,7 +4977,7 @@ const QK_PEOPLE=[['ptv','PTV chính',''],['phuMo','Phụ mổ',''],['bsGM','BS g
 const QK_TIMES=[['gioDuKien','Dự kiến'],['gioVao','Vào mổ'],['gioRaPM','Ra PM'],['gioRaHT','Ra hồi tỉnh']];
 /* Chi tiết ca: người làm & giờ – bấm thẳng vào ô để sửa (không cần mở "Sửa ca mổ") */
 function dFields(c,ed){
-  const cell=(k,l,kind,dl)=>{const v=c[k]||'';return `<div class="df${ed?' ed':''}" data-k="${k}" ${ed?`onclick="event.stopPropagation();dfEdit(this,${c._i},'${k}','${kind}','${dl||''}')"`:''}><span class="dfl">${l}</span><span class="dfv${v?'':' na'}">${esc(v||'—')}</span></div>`};
+  const cell=(k,l,kind,dl)=>{const v=c[k]||'';return `<div class="df${ed?' ed':''}" data-k="${k}" ${ed?`onclick="event.stopPropagation();dfEdit(this,${c._i},'${k}','${kind}','${dl||''}')"`:''}><span class="dfl">${l}</span><span class="dfv${v?'':' na'}">${esc(sptPpl(k,v)||'—')}</span></div>`};
   return `<div class="dsec">Ekip</div><div class="dfs">${QK_PEOPLE.map(([k,l,dl])=>cell(k,l,'text',dl)).join('')}</div>
     <div class="dsec">Thời gian</div><div class="dfs t">${QK_TIMES.filter(([k])=>k!=='gioDuKien').map(([k,l])=>cell(k,{gioVao:'Vào',gioRaHT:'Ra HT'}[k]||l,'time')).join('')}</div>`}
 function roomSel(c){const rooms=['PM 1','PM 2','PM 3','PM 4','PM 5','PM 6'];if(c.phongMo&&!rooms.includes(c.phongMo))rooms.push(c.phongMo);
@@ -4994,7 +4996,7 @@ function dfEdit(box,i,k,kind,dl){
   if(now)now.onclick=e=>{e.stopPropagation();inp.value=nowHM();fin(true)};
   inp.onclick=e=>e.stopPropagation();
   const lbl=box.querySelector('.dfl').textContent;
-  const restore=v=>{box.classList.remove('editing');box.innerHTML=`<span class="dfl">${esc(lbl)}</span><span class="dfv${v?'':' na'}">${esc(v||'—')}</span>`};
+  const restore=v=>{box.classList.remove('editing');box.innerHTML=`<span class="dfl">${esc(lbl)}</span><span class="dfv${v?'':' na'}">${esc(sptPpl(k,v)||'—')}</span>`};
   let done=false;const fin=async save=>{if(done)return;done=true;const v=inp.value.trim();
     if(!save||v===old){restore(old);return}
     c[k]=v;restore(v);sptRefreshSoon();
