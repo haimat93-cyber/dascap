@@ -5231,7 +5231,7 @@ function gdFold(h){const s=h.closest('.gdk'),k=s&&s.dataset.k;if(!k)return;const
 function gdDetail(g,editable){
   const J=a=>a.filter(Boolean).join(' · ');
   const caiDat=J([g.thietBi&&g.thietBi+(g.theTich?' '+gdU(g.theTich,'mL'):''),...gdSet(g),(g.maMay1||g.maMay2)&&'mã máy '+[g.maMay1,g.maMay2].filter(Boolean).join(', ')]);
-  const thuoc=gdDoseUnDate(g.thuocCT||g.thuoc||'').replace(/\s*·\s*/g,', ').replace(/(\d)\.(\d)/g,'$1,$2');
+  const thuoc=gdDrugShort(g);
   const L=(g.logs||[]).slice(-3).reverse();
   const lg=l=>{const v=vasOf(l),k=gdDayOf(l,g.batDau),r=l.vasR!=null?l.vasR:(String(l.vas||'').match(/VAS\s*(\d+)/i)||[])[1],m=l.vasM!=null?l.vasM:(String(l.vas||'').match(/VAS\s*\d+\/(\d+)/i)||[])[1];
     const rest=String(l.vas||'').replace(/^VAS\s*\d+(\/\d+)?(\s*\(nghỉ\/VĐ\))?\s*(·\s*)?/i,'').trim();
@@ -8368,6 +8368,18 @@ function ccTag(c,tv){if(!/cấp cứu/i.test(c&&c.loaiPT||''))return '';const t=
 function gdDoseUnDate(s){return String(s==null?'':s).replace(/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}) \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}(?: \([^)]*\))?/g,(m,mo,d)=>(+d)+'.'+('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(mo)/3+1))}
 {const _dl=drugList;drugList=function(g){const ct=g&&g.thuocCT?String(g.thuocCT).split(/\s+·\s+/).map(x=>gdDoseUnDate(x).trim()).filter(Boolean):[];return ct.length?ct:_dl(g).map(gdDoseUnDate)}}
 {const _os=gdOptSave;gdOptSave=function(p,old){try{if(old&&p&&p.thuoc!=null)old.thuocCT=drugList({thuoc:p.thuoc}).join(' · ')}catch(e){}return _os.apply(this,arguments)}}
+/* lần 13d: công thức thuốc gọn – cùng thể tích thì gộp: "Fentanyl 1,5 mg + Ketorolac 270 mg / 150 mL" */
+function gdDrugShort(g){const vn=x=>String(x).replace('.',',');let L=[];try{L=drugList(g)}catch(e){}
+  if(!L.length)return gdDoseUnDate(g.thuocCT||g.thuoc||'').replace(/\s*·\s*/g,', ').replace(/(\d)\.(\d)/g,'$1,$2');
+  const P=L.map(drugParse),dz=p=>p.dose?vn(p.dose)+(p.u==='%'?'%':' '+p.u):'';
+  /* Thể tích chung = thể tích máy nếu có thuốc pha theo đó, nếu không thì thể tích gặp nhiều nhất; thuốc khác thể tích hoặc không pha chung → ghi "Dùng riêng" */
+  const cnt={};P.forEach(p=>{if(p.vol){const k=gdNum(p.vol);cnt[k]=(cnt[k]||0)+1}});const tt=gdNum(g.theTich);
+  let v0=tt>0&&cnt[tt]?tt:null;if(v0==null){const ks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);v0=ks.length?+ks[0]:null}
+  const mix=v0==null?[]:P.filter(p=>p.vol&&gdNum(p.vol)===v0),own=P.filter(p=>!mix.includes(p));
+  const one=p=>[p.n,dz(p)+(p.vol?(p.dose?'/':'')+vn(p.vol)+' mL':'')].filter(Boolean).join(' ');
+  if(!mix.length)return own.map(one).join(', ');
+  const m=mix.map(p=>[p.n,dz(p)].filter(Boolean).join(' ')).join(' + ')+' / '+vn(v0)+' mL';
+  return own.length?m+' · Dùng riêng: '+own.map(one).join(', '):m}
 /* Thuốc mới: thể tích mặc định = thể tích máy đã nhập ở trên */
 {const _vd=gdVolDef;gdVolDef=function(){const t=$('gd_theTich')?String($('gd_theTich').value||'').trim():'';return +t>0?t:_vd()}}
 {const _ao=gdAddOpen;gdAddOpen=function(on,keep){const r=_ao.apply(this,arguments);try{const n=$('newDrug');if(on&&!keep&&$('dVol')&&!(n&&n.value.trim())){$('dVol').value=gdVolDef();drugPrev()}}catch(e){}return r}}
