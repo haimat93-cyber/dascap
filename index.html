@@ -3229,6 +3229,19 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 .ss-cc{margin-left:5px;font-size:10px;padding:0 5px;vertical-align:1px;flex:none}
 .tvb-cc{display:inline-block;font-style:normal;margin-left:.5em;padding:0 .4em;border-radius:.3em;background:#fee2e2;color:#b91c1c;font-weight:700}
 .gy-go::after{display:none!important}.gy-go{padding-right:6px!important}
+#drawerGd .mstep:has(#gd_soNgay){border:2px solid #0f766e;background:#ecfdf5;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+#drawerGd .mstep:has(#gd_soNgay) button{background:#ccfbf1;color:#0f766e}
+#drawerGd #gd_soNgay{background:#ecfdf5;color:#0f766e;font-size:17px;font-weight:800}
+#drawerGd label:has(#gd_soNgay)>span{color:#0f766e;font-weight:800}
+.gd-req{outline:2px solid #dc2626!important;outline-offset:3px;border-radius:10px;animation:gdReq .9s ease 2}
+@keyframes gdReq{50%{outline-color:#fca5a5}}
+#toastIco{display:none}
+#toast.ok{left:auto;right:18px;bottom:18px;transform:none;background:#fff;color:#0f172a;border:1px solid #d1e7e4;padding:7px 12px 7px 9px;border-radius:999px;font-size:12.5px;font-weight:600;gap:7px;max-width:min(360px,80vw);box-shadow:0 6px 16px rgba(15,23,42,.12)}
+#toast.ok #toastIco{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#0f766e;color:#fff;flex:none}
+#toast.ok #toastIco svg{width:11px;height:11px;stroke-width:3}
+#toast.ok #toastMsg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast.ok button{color:#0f766e;font-size:12.5px}
+@media (max-width:720px){#toast.ok{right:10px;bottom:80px}}
 </style>
 </head>
 <body>
@@ -3683,7 +3696,7 @@ input[data-t24]{font-variant-numeric:tabular-nums}
           </div>
           <div class="g2">
             <div class="f" style="margin:0"><label>Vị trí gây tê</label><input id="gd_viTri" oninput="gdSum();gdProtoShow()"></div>
-            <div class="f" style="margin:0"><label>Liều thuốc tê 1 mũi</label><input id="gd_lieu1Mui" placeholder="Anaropin 0.5% 20mL"></div>
+            <div class="f" style="margin:0" id="gdL1Wrap"><label>Liều thuốc tê 1 liều</label><input id="gd_lieu1Mui" placeholder="Anaropin 0.5% 20mL"></div>
           </div>
         </div>
         <div class="f hidden" id="gdKhacWrap" style="margin:10px 0 0"><label>Phương pháp khác</label><input id="gd_ppKhac"></div>
@@ -3810,7 +3823,7 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 <datalist id="dl_moment"><option>Trước khi rời hồi tỉnh</option><option>Sau mổ ngày 1 lần 1</option><option>Sau mổ ngày 1 lần 2</option><option>Sau mổ ngày 2 lần 1</option><option>Sau mổ ngày 2 lần 2</option><option>Sau mổ ngày 3 lần 1</option><option>Sau mổ ngày 3 lần 2</option></datalist><datalist id="dl_nhom"></datalist><datalist id="dl_role"></datalist><datalist id="dl_bs"></datalist><datalist id="dl_bs2"></datalist><datalist id="dl_pm"></datalist><datalist id="dl_dc"></datalist><datalist id="dl_ht"></datalist><datalist id="dl_hl"></datalist>
 <datalist id="dl_gd"><option value="Tĩnh mạch"><option value="PCA"><option value="Gây tê vùng liên tục (OCK)"><option value="Gây tê vùng liên tục (Mạc chậu)"><option value="Gây tê single shot (ĐRTKCT)"><option value="Tĩnh mạch , Gây tê single shot (Scalp lock)"><option value="Ngoài màng cứng"></datalist>
 <datalist id="dl_gpb"><option value="GPB"><option value="Vi sinh"><option value="GPB + Vi sinh"><option value="Không"></datalist>
-<div id="toast"><span id="toastMsg"></span><button id="toastUndo" class="hidden">Hoàn tác</button></div>
+<div id="toast"><span id="toastIco"></span><span id="toastMsg"></span><button id="toastUndo" class="hidden">Hoàn tác</button></div>
 <div class="modal wide" id="modalKt"><div id="ktMBody"></div></div>
 <div id="printArea"></div>
 
@@ -5447,7 +5460,7 @@ function setGdStep(n){
 let GD_PP_RO=false;
 function gdPpMode(ro){GD_PP_RO=ro;const pp=$('gd_phuongPhap').value.trim(),vt=$('gd_viTri').value.trim(),l1=$('gd_lieu1Mui').value.trim(),kh=$('gd_ppKhac').value.trim();
   const show=ro&&!!pp;$('gdPpView').classList.toggle('hidden',!show);$('gdPpForm').classList.toggle('hidden',show);
-  if(show)$('gdPpView').innerHTML=`<div class="gpv-t"><b>${esc(pp)}</b>${vt?`<span>Vị trí: ${esc(vt)}</span>`:''}${l1?`<span>Liều 1 mũi: ${esc(l1)}</span>`:''}${kh?`<span>${esc(kh)}</span>`:''}</div><span class="gpv-e">${ic('edit',14)}</span>`;
+  if(show)$('gdPpView').innerHTML=`<div class="gpv-t"><b>${esc(pp)}</b>${vt?`<span>Vị trí: ${esc(vt)}</span>`:''}${l1&&gdHasSS()?`<span>Liều tê 1 liều: ${esc(l1)}</span>`:''}${kh?`<span>${esc(kh)}</span>`:''}</div><span class="gpv-e">${ic('edit',14)}</span>`;
 }
 function gdSum(){
   if(!$('gdSum'))return;
@@ -8386,6 +8399,27 @@ function gdDrugShort(g){const vn=x=>String(x).replace('.',',');let L=[];try{L=dr
 function gdVolSync(){const v=$('dVol'),n=$('newDrug');if(v&&(!(n&&n.value.trim())||!v.value))v.value=gdVolDef()}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='gd_theTich')gdVolSync()},true);
 {const _sn=stepNum;stepNum=function(id){const r=_sn.apply(this,arguments);if(id==='gd_theTich')try{gdVolSync()}catch(e){}return r}}
+/* lần 13e: kiểm mục bắt buộc trước khi lưu hồ sơ giảm đau */
+function gdReqMark(el,msg){setGdStep(1);showToast(msg);if(!el)return false;el.classList.add('gd-req');setTimeout(()=>el.classList.remove('gd-req'),2600);
+  try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}const i=el.matches&&el.matches('input')?el:null;if(i)setTimeout(()=>{try{i.focus()}catch(e){}},250);return false}
+function gdReqCheck(){const v=id=>($(id)&&$(id).value||'').trim();
+  if(!v('gd_maBA')){try{gdPatMode(false)}catch(e){}return gdReqMark($('gd_maBA'),'Vui lòng nhập mã BN / BA')}
+  if(!v('gd_phuongPhap')){try{gdPpMode(false)}catch(e){}return gdReqMark($('gdMethodBtns'),'Vui lòng chọn phương pháp giảm đau (mục 2)')}
+  if(!gdIsSS()){
+    const devOk=!!v('gd_thietBi')||!!document.querySelector('#gdDeviceBtns .optcard.sel');
+    if(!devOk)return gdReqMark($('gdDeviceBtns'),'Vui lòng chọn thiết bị (mục 3)');
+    const hasDrug=DRUGS.length>0||!!v('newDrug')||GD_DE>=0;
+    if(!hasDrug){try{gdAddOpen(true)}catch(e){}return gdReqMark($('gdDrugs'),'Vui lòng thêm thuốc (mục 4)')}}
+  return true}
+{const _sq=submitGiamDau;submitGiamDau=function(){if(!(($('gd_hoTen')&&$('gd_hoTen').value.trim())))return _sq.apply(this,arguments);if(!gdReqCheck())return;return _sq.apply(this,arguments)}}
+/* 13f: ô liều thuốc tê 1 liều chỉ hiện khi phương pháp có single shot */
+function gdHasSS(){return /single\s*shot/i.test(String(($('gd_phuongPhap')||{}).value||''))}
+{const _sb=syncGdBoxes;syncGdBoxes=function(){const r=_sb.apply(this,arguments);const w=$('gdL1Wrap');if(w)w.classList.toggle('hidden',!gdHasSS());return r}}
+/* 13g: thông báo đã lưu / đã xong → ô nhỏ góc phải, dấu tích + nội dung */
+const TOAST_OK=/^\s*(✓|✅|Đã (?!có |tồn tại)|Saved|Updated|Done)/i;
+function toastOk(m){return TOAST_OK.test(String(m||''))&&!/lỗi|chưa |không /i.test(String(m||''))}
+function toastDecor(m){const t=$('toast');if(!t)return;const ok=toastOk(m);t.classList.toggle('ok',ok);const i=$('toastIco');if(i&&ok&&!i.firstChild)i.innerHTML=ic('check',11)}
+{const _tk=showToast;showToast=function(m){toastDecor(m);return _tk.apply(this,arguments)}}
 </script>
 </body>
 </html>
