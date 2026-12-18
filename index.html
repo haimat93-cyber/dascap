@@ -3228,6 +3228,7 @@ input[data-t24]{font-variant-numeric:tabular-nums}
   #view-spt .d-room .pm-sel{margin-left:0;height:32px;font-size:14px;min-width:140px}}
 .ss-cc{margin-left:5px;font-size:10px;padding:0 5px;vertical-align:1px;flex:none}
 .tvb-cc{display:inline-block;font-style:normal;margin-left:.5em;padding:0 .4em;border-radius:.3em;background:#fee2e2;color:#b91c1c;font-weight:700}
+.gy-go::after{display:none!important}.gy-go{padding-right:6px!important}
 </style>
 </head>
 <body>
@@ -5230,7 +5231,7 @@ function gdFold(h){const s=h.closest('.gdk'),k=s&&s.dataset.k;if(!k)return;const
 function gdDetail(g,editable){
   const J=a=>a.filter(Boolean).join(' · ');
   const caiDat=J([g.thietBi&&g.thietBi+(g.theTich?' '+gdU(g.theTich,'mL'):''),...gdSet(g),(g.maMay1||g.maMay2)&&'mã máy '+[g.maMay1,g.maMay2].filter(Boolean).join(', ')]);
-  const thuoc=(g.thuocCT||g.thuoc||'').replace(/\s*·\s*/g,', ');
+  const thuoc=gdDoseUnDate(g.thuocCT||g.thuoc||'').replace(/\s*·\s*/g,', ').replace(/(\d)\.(\d)/g,'$1,$2');
   const L=(g.logs||[]).slice(-3).reverse();
   const lg=l=>{const v=vasOf(l),k=gdDayOf(l,g.batDau),r=l.vasR!=null?l.vasR:(String(l.vas||'').match(/VAS\s*(\d+)/i)||[])[1],m=l.vasM!=null?l.vasM:(String(l.vas||'').match(/VAS\s*\d+\/(\d+)/i)||[])[1];
     const rest=String(l.vas||'').replace(/^VAS\s*\d+(\/\d+)?(\s*\(nghỉ\/VĐ\))?\s*(·\s*)?/i,'').trim();
@@ -8363,6 +8364,16 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.mat
 /* lần 13b: tên phòng mổ theo tiếng Anh (PM 1 → OR 1) và nhãn cấp cứu trong Lịch PT */
 function orTxt(p,en){p=String(p||'');return (en||LANG!=='vi')?p.replace(/^(\s*)PM/i,'$1OR'):p}
 function ccTag(c,tv){if(!/cấp cứu/i.test(c&&c.loaiPT||''))return '';const t=L_('Emergency','Cấp cứu');return tv?`<em class="tvb-cc">${t}</em>`:`<span class="badge red ss-cc">${t}</span>`}
+/* lần 13c: liều thuốc lỡ thành ngày ("Fri May 01 2026 …" ← 1.5) → "1.5"; mở sửa lấy thuốc kèm liều (thuocCT) */
+function gdDoseUnDate(s){return String(s==null?'':s).replace(/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}) \d{4} \d\d:\d\d:\d\d GMT[+-]\d{4}(?: \([^)]*\))?/g,(m,mo,d)=>(+d)+'.'+('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(mo)/3+1))}
+{const _dl=drugList;drugList=function(g){const ct=g&&g.thuocCT?String(g.thuocCT).split(/\s+·\s+/).map(x=>gdDoseUnDate(x).trim()).filter(Boolean):[];return ct.length?ct:_dl(g).map(gdDoseUnDate)}}
+{const _os=gdOptSave;gdOptSave=function(p,old){try{if(old&&p&&p.thuoc!=null)old.thuocCT=drugList({thuoc:p.thuoc}).join(' · ')}catch(e){}return _os.apply(this,arguments)}}
+/* Thuốc mới: thể tích mặc định = thể tích máy đã nhập ở trên */
+{const _vd=gdVolDef;gdVolDef=function(){const t=$('gd_theTich')?String($('gd_theTich').value||'').trim():'';return +t>0?t:_vd()}}
+{const _ao=gdAddOpen;gdAddOpen=function(on,keep){const r=_ao.apply(this,arguments);try{const n=$('newDrug');if(on&&!keep&&$('dVol')&&!(n&&n.value.trim())){$('dVol').value=gdVolDef();drugPrev()}}catch(e){}return r}}
+function gdVolSync(){const v=$('dVol'),n=$('newDrug');if(v&&(!(n&&n.value.trim())||!v.value))v.value=gdVolDef()}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gd_theTich')gdVolSync()},true);
+{const _sn=stepNum;stepNum=function(id){const r=_sn.apply(this,arguments);if(id==='gd_theTich')try{gdVolSync()}catch(e){}return r}}
 </script>
 </body>
 </html>
