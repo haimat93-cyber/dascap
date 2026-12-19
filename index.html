@@ -3256,6 +3256,50 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 #drawerGd .gdx-r.ed2 .gdx-x{width:30px;height:30px;flex:none}
 @media (max-width:720px){#drawerGd .gdx-q{gap:4px}#drawerGd .gdx-q .qn{flex-basis:100%}#drawerGd .gdx-q .qd{width:52px}#drawerGd .gdx-q select{width:58px}#drawerGd .gdx-q .qv{width:48px}#drawerGd .gdx-r.ed2{padding:6px 4px 6px 8px;gap:4px}}
 #toast.ok.hi{bottom:84px}
+.as-vas{position:relative}
+.as-vas>div:first-of-type>label{display:flex;align-items:center;min-height:28px}
+.as-pt{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid #99d5cc;border-radius:999px;background:#f0fdfa;color:#0f766e;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.as-pt svg{width:14px;height:14px}
+#vasPt{position:fixed;inset:0;z-index:300;background:#fff;display:none;flex-direction:column;padding:16px 18px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#0f172a}
+#vasPt.open{display:flex}
+#vasPt .vp-top{display:flex;align-items:center;gap:10px;min-height:40px}
+#vasPt .vp-step{font-size:13px;font-weight:700;color:#0f766e;background:#f0fdfa;border-radius:999px;padding:4px 12px}
+#vasPt .vp-x{margin-left:auto;width:40px;height:40px;border:none;background:#f1f5f9;border-radius:50%;font-size:24px;line-height:1;color:#475569;cursor:pointer}
+#vasPt .vp-q{font-size:clamp(24px,4.4vw,40px);font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.2}
+#vasPt .vp-s{font-size:clamp(15px,2.2vw,20px);color:#475569;text-align:center;margin-bottom:12px}
+#vasPt .vp-sc{flex:1;display:grid;grid-template-columns:repeat(11,1fr);gap:8px;min-height:0}
+#vasPt .vp-b{border:none;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#0f172a;font:inherit;padding:8px 2px;transition:transform .1s}
+#vasPt .vp-b:active{transform:scale(.95)}
+#vasPt .vp-b b{font-size:clamp(26px,4vw,44px);font-weight:800;line-height:1}
+#vasPt .vp-b svg{width:clamp(34px,5.5vw,64px);height:auto}
+#vasPt .vp-b span{font-size:clamp(11px,1.4vw,14px);font-weight:600;text-align:center;line-height:1.2;min-height:2.4em}
+#vasPt .vp-ft{display:flex;justify-content:center;gap:10px;margin-top:12px}
+#vasPt .vp-ft button{height:46px;padding:0 22px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#vasPt .vp-ft .pri{background:#0f766e;border-color:#0f766e;color:#fff}
+#vasPt .vp-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#vasPt .vp-done .t{font-size:clamp(26px,5vw,40px);font-weight:800}
+#vasPt .vp-done .r{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#vasPt .vp-done .r div{border-radius:16px;padding:14px 22px;font-size:17px;font-weight:600}
+#vasPt .vp-done .r b{display:block;font-size:44px}
+#vasPt .vp-b{box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)}
+@media (orientation:landscape){#vasPt .vp-sc{max-height:460px;margin:auto 0;width:100%}}
+#vasPt .vp-b.on{transform:scale(1.06);box-shadow:0 0 0 4px #0f766e,0 10px 24px rgba(15,23,42,.18);z-index:1}
+#vasPt .vp-b.dim{opacity:.45}
+#vasPt .vp-bar{height:10px;border-radius:99px;margin:10px 4px 0;background:linear-gradient(90deg,#86efac,#fde047,#fb923c,#f43f5e)}
+#vasPt .vp-ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#475569;margin:4px 6px 0}
+@media (orientation:landscape) and (max-height:520px){#vasPt{padding:8px 12px}#vasPt .vp-top{min-height:32px}#vasPt .vp-x{width:34px;height:34px;font-size:20px}
+ #vasPt .vp-q{font-size:20px;margin:0 0 6px}#vasPt .vp-s{display:none}#vasPt .vp-sc{gap:5px}#vasPt .vp-b{border-radius:12px;gap:4px}
+ #vasPt .vp-b b{font-size:24px}#vasPt .vp-b svg{width:36px}#vasPt .vp-b span{font-size:10.5px}#vasPt .vp-ft{margin-top:6px}#vasPt .vp-ft button{height:38px}#vasPt .vp-bar{margin-top:6px}}
+@media (orientation:portrait){#vasPt .vp-bar,#vasPt .vp-ends{display:none}}
+@media (orientation:portrait){#vasPt .vp-sc{grid-template-columns:1fr;grid-auto-rows:1fr;gap:5px}
+ #vasPt .vp-b{flex-direction:row;justify-content:flex-start;gap:14px;padding:0 16px;border-radius:12px}
+ #vasPt .vp-b b{font-size:26px;width:34px;text-align:center}#vasPt .vp-b svg{width:34px}
+ #vasPt .vp-b span{font-size:15px;text-align:left;min-height:0}
+ #vasPt .vp-q{font-size:24px;margin-top:4px}#vasPt .vp-s{font-size:14px;margin-bottom:8px}}
+#gdLogs .lg-i.tap{cursor:pointer;transition:border-color .15s,background .15s}
+#gdLogs .lg-i.tap:hover{border-color:#99d5cc;background:#fbfefd}
+#gdLogs .lg-i .who{font-size:11.5px;color:var(--muted);white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+#gdLogs .lg-i .go{color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
 </style>
 </head>
 <body>
@@ -5334,7 +5378,7 @@ function asForm(pre,moment,withTime){
   const vas=key=>`<div class="vas vas11" id="${pre}_${key}">${Array.from({length:11},(_,v)=>`<button type="button" class="${vasCls(v)}" onclick="asVas('${pre}','${key}',${v})">${v}</button>`).join('')}</div>`;
   return `<div class="asf">
     <div class="as-row"><label>Thời điểm đánh giá</label><input id="${pre}_moment" value="${esc(moment||'')}" list="dl_moment"></div>
-    <div class="as-vas"><div><label>VAS khi nghỉ *</label>${vas('vasR')}</div><div><label>VAS khi vận động</label>${vas('vasM')}</div></div>
+    <div class="as-vas"><button type="button" class="as-pt" onclick="vasPt('${pre}')">${ic('user',14)} Cho BN tự chọn</button><div><label>VAS khi nghỉ *</label>${vas('vasR')}</div><div><label>VAS khi vận động</label>${vas('vasM')}</div></div>
     <label>Bất thường <small style="font-weight:500;color:var(--muted)">(bấm để chọn mức độ)</small></label>
     <div class="as-chips">${AS_ITEMS.map(([k])=>`<button type="button" id="${pre}_c_${k}" onclick="asTog('${pre}','${k}')">${AS_CHIP[k]}</button>`).join('')}</div>
     <div class="as-lvs">${AS_ITEMS.map(([k,l,o])=>`<div class="as-lv hidden" id="${pre}_it_${k}"><span class="as-l">${AS_CHIP[k]}</span><div class="as-o">${o.slice(1).map((x,j)=>`<button type="button" class="${j===0?'sel bad':''}" onclick="asPick('${pre}','${k}',${j+1})">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>
@@ -7955,7 +7999,7 @@ function gdKc(k,ki){if(ki!=null){const p=GD_KPAL[ki%2?7:0];return `--kb:${p[0]};
 let LV=null;
 function gdLogDate(l){const m=String(l&&l.time||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''}
 function gdLogCanEdit(g,l){return !!(g&&l)&&canEdit('gd')&&!g._h&&!g._pend&&!g.ro&&!!l.mid&&gdLogDate(l)===todayStr()}
-function gdLogView(i,j){const g=APP.gd[i],l=g&&(g.logs||[])[j];if(!l)return;LV={i,j,g,l};
+function gdLogView(i,j,G,L0){const drw=G&&LV&&LV.drw!=null?LV.drw:null;const g=G||APP.gd[i],l=L0||g&&(g.logs||[])[j];if(!l)return;LV={i,j,g,l,drw};
   const isBad=v=>{const s=String(v==null?'':v).trim();return !!s&&!/^(0\b|0\s*·|không$|bình thường)/i.test(s)};
   const R=[['Thời điểm đánh giá',l.moment],['Giờ ghi',l.time],['Người đánh giá',l.nurse],
     ['VAS khi nghỉ',l.vasR!=null?String(l.vasR):'',l.vasR>=4],['VAS khi vận động',l.vasM!=null?String(l.vasM):'',l.vasM>=4],
@@ -7963,7 +8007,7 @@ function gdLogView(i,j){const g=APP.gd[i],l=g&&(g.logs||[])[j];if(!l)return;LV={
     ['Bất thường khác / xử trí',l.khac,!!l.khac],['Lượng thuốc đã dùng',l.luong?l.luong+' mL':'']];
   const structured=['triGiac','non','ngua','camGiac','vanDong','biTieu'].some(k=>l[k]);
   if(!structured&&l.vas)R.push(['Ghi nhận',String(l.vas).replace(/^VAS\s*\d+(\/\d+)?(\s*\(nghỉ\/VĐ\))?\s*·?\s*/i,'')||l.vas]);
-  const can=gdLogCanEdit(g,l);
+  const can=LV.drw!=null?gdDrwCan(g,l):gdLogCanEdit(g,l);
   $('lvT').textContent='Chi tiết theo dõi';$('lvSub').textContent=`${nameCase(g.hoTen)}${g.khoa?' · '+g.khoa:''}`;
   $('lvBody').innerHTML=`<div class="lv-g">${R.filter(r=>r[1]!==''&&r[1]!=null).map(([k,v,b])=>{const bad=b===undefined?(/^(Tri|Nôn|Ngứa|Cảm|Vận|Bí)/.test(k)&&isBad(v)):b;
       return `<div class="lv-r${bad?' bad':''}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`}).join('')}</div>
@@ -8462,6 +8506,57 @@ gdDrugEdRow=function(d,i){const p=drugParse(d),U=['mcg','mg','g','UI','%'];if(p.
    </div>
    <button type="button" class="gdx-ok" onclick="gdDrugEditEnd(true)" title="Lưu thuốc" aria-label="Lưu thuốc">${ic('check',16)}</button>
    <button type="button" class="gdx-x" onclick="gdDrugEditEnd(false)" title="Hủy sửa" aria-label="Hủy sửa">&times;</button></div>`};
+/* 13j: màn hình cho bệnh nhân tự chọn điểm VAS (0–10), 2 bước: nằm yên → cử động/ho; điều dưỡng xem lại rồi Lưu */
+const VP_BG=['#dcfce7','#e3f7d3','#ecf6c4','#f6f3b6','#fdeeaa','#fde3a0','#fdd49a','#fcc298','#fbb09a','#f99d9d','#f58a9e'];
+function vpLbl(v){return v===0?L_('No pain','Không đau'):v<=3?L_('Mild','Đau nhẹ'):v<=6?L_('Moderate','Đau vừa'):v<=9?L_('Severe','Đau nhiều'):L_('Worst possible','Đau không chịu nổi')}
+function vpFace(v){const c=(5-v)*1.5,ey=v>=6?'<path d="M12 19.5l6 -2.5M36 19.5l-6 -2.5" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>':'',
+  eye=v>=9?'<path d="M15 23l5 0M28 23l5 0" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>':'<circle cx="17.5" cy="23" r="2.6" fill="#334155"/><circle cx="30.5" cy="23" r="2.6" fill="#334155"/>',
+  tear=v===10?'<path d="M14 28q-2 4 0 6q2-2 0-6z" fill="#38bdf8"/>':'';
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#334155" stroke-width="2"/>${ey}${eye}${tear}<path d="M15 ${33-c/2} Q24 ${33+c} 33 ${33-c/2}" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/></svg>`}
+let VP={pre:'',step:0,r:null,m:null};
+function vasPt(pre){VP={pre,step:1,r:null,m:null};let el=$('vasPt');if(!el){el=document.createElement('div');el.id='vasPt';document.body.appendChild(el)}
+  vpDraw();el.classList.add('open');try{const rq=el.requestFullscreen||el.webkitRequestFullscreen;const lk=()=>{try{const o=screen.orientation;if(o&&o.lock){const q=o.lock('landscape');if(q&&q.catch)q.catch(()=>{})}}catch(e){}};if(rq){const r=rq.call(el);if(r&&r.then)r.then(lk,lk);else lk()}else lk()}catch(e){}}
+function vpClose(){const el=$('vasPt');if(el)el.classList.remove('open');try{const o=screen.orientation;if(o&&o.unlock)o.unlock()}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function vpDraw(){const el=$('vasPt');if(!el)return;const x=`<button type="button" class="vp-x" onclick="vpClose()" title="${L_('Close','Đóng')}" aria-label="${L_('Close','Đóng')}">&times;</button>`;
+  if(VP.step===3){el.innerHTML=`<div class="vp-top">${x}</div><div class="vp-done"><div class="t">${L_('Thank you!','Cảm ơn bạn!')}</div>
+    <div class="r"><div style="background:${VP_BG[VP.r]}">${L_('At rest','Lúc nằm yên')}<b>${VP.r}</b></div>${VP.m!=null?`<div style="background:${VP_BG[VP.m]}">${L_('On movement','Khi cử động, ho')}<b>${VP.m}</b></div>`:''}</div>
+    <div style="font-size:16px;color:#475569">${L_('Please hand the device back to the nurse','Vui lòng đưa lại máy cho điều dưỡng')}</div></div>
+    <div class="vp-ft"><button type="button" onclick="VP.step=1;VP.r=VP.m=null;vpDraw()">${L_('Choose again','Chọn lại')}</button><button type="button" class="pri" onclick="vpApply()">${L_('Done','Xong')}</button></div>`;return}
+  const q=VP.step===1?L_('How much pain do you have when lying still?','Bạn đau mức nào khi nằm yên?'):L_('How much pain when you move or cough?','Bạn đau mức nào khi cử động, ho?');
+  el.innerHTML=`<div class="vp-top"><span class="vp-step">${L_('Step','Bước')} ${VP.step}/2</span>${x}</div><div class="vp-q">${q}</div><div class="vp-s">${L_('Tap the number that best matches your pain','Chạm vào số đúng nhất với mức đau của bạn')}</div>
+   <div class="vp-sc">${Array.from({length:11},(_,v)=>`<button type="button" class="vp-b" style="background:${VP_BG[v]}" onclick="vpPick(${v},this)"><b>${v}</b>${vpFace(v)}<span>${[0,2,5,8,10].includes(v)?vpLbl(v):''}</span></button>`).join('')}</div><div class="vp-bar"></div><div class="vp-ends"><span>${L_('No pain','Không đau')}</span><span>${L_('Worst pain','Đau nhất')}</span></div>
+   <div class="vp-ft">${VP.step===2?`<button type="button" onclick="VP.step=1;vpDraw()">${L_('Back','Quay lại')}</button><button type="button" onclick="VP.m=null;VP.step=3;vpDraw()">${L_('Skip','Bỏ qua')}</button>`:''}</div>`}
+function vpPick(v,btn){if(VP.busy)return;if(VP.step===1){VP.r=v;VP.step=2}else{VP.m=v;VP.step=3}
+  if(btn&&btn.classList){VP.busy=true;btn.classList.add('on');document.querySelectorAll('#vasPt .vp-b').forEach(b=>{if(b!==btn)b.classList.add('dim')});setTimeout(()=>{VP.busy=false;vpDraw()},320)}else vpDraw()}
+function vpApply(){const p=VP.pre;vpClose();if(!p||!$(p+'_vasR'))return;
+  AS.vasR=undefined;asVas(p,'vasR',VP.r);AS.vasM=undefined;if(VP.m!=null)asVas(p,'vasM',VP.m);else{AS.vasM=null;document.querySelectorAll('#'+p+'_vasM button').forEach(b=>b.classList.remove('sel'));asWarn(p)}
+  const w=$(p+'_vasR');if(w&&w.scrollIntoView)w.scrollIntoView({block:'center'});showToast(L_('Patient score filled in, please check and save','Đã điền điểm BN tự chọn, xem lại rồi Lưu'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vasPt')&&$('vasPt').classList.contains('open')){e.stopPropagation();vpClose()}},true);
+/* 13k + 13l: lượt theo dõi trong form – bấm xem chi tiết; sửa được lượt ghi hôm nay; chỉ người ghi (hoặc quản trị) mới xóa */
+function gdMe(){return APP.user?String(APP.user.name||APP.user.email||''):''}
+function gdNm(x){return String(x||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function gdLogMine(l){if(!l||!l.mid)return true;if(APP.user&&APP.user.isAdmin)return true;const w=gdNm(l.nurse);if(!w)return true;
+  return w===gdNm(APP.user&&APP.user.name)||w===gdNm(APP.user&&APP.user.email)}
+function gdDrwCan(g,l){if(!canEdit('gd'))return false;if(!l.mid)return true;return !!g&&!g._h&&!g._pend&&!g.ro&&gdLogDate(l)===todayStr()}
+function gdDrwLog(k){const l=LOGS[k];if(!l)return;const gi=APP.gd.findIndex(x=>String(x.row)===String($('gd_row').value||'-'));
+  const g=gi>=0?APP.gd[gi]:{hoTen:$('gd_hoTen').value,khoa:$('gd_khoa').value,logs:[]};LV={drw:k};gdLogView(gi,-1,g,l);gdLvFix()}
+function gdLvFix(){if(!LV||LV.drw==null)return;document.querySelectorAll('#lvFoot [onclick]').forEach(b=>{const o=b.getAttribute('onclick');
+  if(o==='closeAll()')b.setAttribute('onclick','gdLvClose()');else if(/^gdLogView\(LV\.i,LV\.j\)$/.test(o))b.setAttribute('onclick','gdDrwLog(LV.drw)')})}
+function gdLvClose(){const m=$('modalLogV');if(m)m.classList.remove('open');if(!document.querySelector('.drawer.open,.modal.open'))$('backdrop').classList.remove('open')}
+{const _es=gdLogEditStart;gdLogEditStart=function(){const r=_es.apply(this,arguments);gdLvFix();return r}}
+{const _sv=gdLogEditSave;gdLogEditSave=async function(){if(!LV||LV.drw==null)return _sv.apply(this,arguments);
+  const e=asRead('lv');if(!e)return;const k=LV.drw,l=LOGS[k],g=LV.g;if(!l)return gdLvClose();
+  delete e.nurse;if(!e.luong)delete e.luong;
+  if(l.mid){try{showToast('Đang lưu…');await callL('waGdLogEdit',gdKey(g),g.hoTen,l.mid,e,getToken())}catch(err){showToast(errMsg(err)+' – chưa lưu');return}
+    const o=(g.logs||[]).find(x=>x.mid===l.mid);if(o)Object.assign(o,e)}
+  Object.assign(l,e);gdLvClose();renderLogs();showToast(l.mid?'Đã sửa lượt theo dõi':'Đã sửa lượt theo dõi, bấm Lưu để ghi')}}
+{const _dl=gdDelLog;gdDelLog=function(i){const l=LOGS[i];if(l&&!gdLogMine(l)){showToast('Chỉ '+(l.nurse||'người ghi')+' mới xóa được lượt này');return}return _dl.apply(this,arguments)}}
+{const _rl=renderLogs;renderLogs=function(){const r=_rl.apply(this,arguments);
+  document.querySelectorAll('#gdLogs .lg-i').forEach(row=>{const x=row.querySelector('.x'),m=x&&(x.getAttribute('onclick')||'').match(/gdDelLog\((\d+)\)/);if(!m)return;const i=+m[1],l=LOGS[i];if(!l)return;
+    row.classList.add('tap');row.title='Bấm để xem chi tiết';row.addEventListener('click',ev=>{if(ev.target.closest('.x'))return;gdDrwLog(i)});
+    if(l.nurse){const w=document.createElement('span');w.className='who';w.textContent=l.nurse;row.insertBefore(w,x)}
+    if(!gdLogMine(l)){const g=document.createElement('span');g.className='go';g.textContent='›';x.replaceWith(g)}});
+  return r}}
 </script>
 </body>
 </html>
