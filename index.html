@@ -3242,6 +3242,20 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 #toast.ok #toastMsg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toast.ok button{color:#0f766e;font-size:12.5px}
 @media (max-width:720px){#toast.ok{right:10px;bottom:80px}}
+#drawerGd .gdx-r.ed2{display:flex;align-items:center;gap:6px;cursor:default;border:1.5px solid var(--primary);background:#f6fdfb;padding:6px 6px 6px 10px}
+#drawerGd .gdx-q{display:flex;align-items:center;gap:5px;flex:1;min-width:0;flex-wrap:wrap}
+#drawerGd .gdx-q input,#drawerGd .gdx-q select{height:32px;border:1px solid var(--border-strong);border-radius:8px;padding:0 8px;font:inherit;font-size:14px;background:#fff;box-sizing:border-box;min-width:0}
+#drawerGd .gdx-q .qn{flex:1 1 120px;font-weight:600}
+#drawerGd .gdx-q .qd{width:64px;text-align:right}
+#drawerGd .gdx-q select{width:64px;padding:0 4px}
+#drawerGd .gdx-q .qv{width:56px;text-align:right}
+#drawerGd .gdx-q .s{color:var(--muted);font-size:16px}
+#drawerGd .gdx-q .u{color:var(--sub);font-size:13px}
+#drawerGd .gdx-ok{width:32px;height:32px;flex:none;border:none;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#drawerGd .gdx-ok svg{width:16px;height:16px;stroke-width:3}
+#drawerGd .gdx-r.ed2 .gdx-x{width:30px;height:30px;flex:none}
+@media (max-width:720px){#drawerGd .gdx-q{gap:4px}#drawerGd .gdx-q .qn{flex-basis:100%}#drawerGd .gdx-q .qd{width:52px}#drawerGd .gdx-q select{width:58px}#drawerGd .gdx-q .qv{width:48px}#drawerGd .gdx-r.ed2{padding:6px 4px 6px 8px;gap:4px}}
+#toast.ok.hi{bottom:84px}
 </style>
 </head>
 <body>
@@ -8418,8 +8432,36 @@ function gdHasSS(){return /single\s*shot/i.test(String(($('gd_phuongPhap')||{}).
 /* 13g: thông báo đã lưu / đã xong → ô nhỏ góc phải, dấu tích + nội dung */
 const TOAST_OK=/^\s*(✓|✅|Đã (?!có |tồn tại)|Saved|Updated|Done)/i;
 function toastOk(m){return TOAST_OK.test(String(m||''))&&!/lỗi|chưa |không /i.test(String(m||''))}
-function toastDecor(m){const t=$('toast');if(!t)return;const ok=toastOk(m);t.classList.toggle('ok',ok);const i=$('toastIco');if(i&&ok&&!i.firstChild)i.innerHTML=ic('check',11)}
+function toastDecor(m){const t=$('toast');if(!t)return;const ok=toastOk(m);t.classList.toggle('ok',ok);t.classList.toggle('hi',ok&&!!document.querySelector('.drawer.open,.modal.open'));const i=$('toastIco');if(i&&ok&&!i.firstChild)i.innerHTML=ic('check',11)}
 {const _tk=showToast;showToast=function(m){toastDecor(m);return _tk.apply(this,arguments)}}
+/* 13h: chuyển thuốc khi đang nhập dở → tự lưu thuốc đang nhập rồi mở thuốc vừa bấm */
+function gdPendClear(){const n=$('newDrug');if(!n)return;n.value='';n.dataset.q='';$('dDose').value='';$('dVol').value=gdVolDef();$('dUnit').dataset.auto='';try{drugPrev()}catch(e){}}
+function gdPendAdd(){const ne=$('newDrug');if(!ne)return false;const n=ne.value.trim();if(!n)return false;
+  const d=$('dDose').value.trim(),q=String(ne.dataset.q||'').toLowerCase();
+  if(!d&&n.toLowerCase()===q){gdPendClear();return false}   /* mới bấm chọn nhanh, chưa nhập gì: bỏ qua */
+  if(gdDrugIdx(n)>=0){gdPendClear();return false}
+  DRUGS.push(drugFmt(n,d,$('dUnit').value,$('dVol').value));GD_DUNDO=null;gdPendClear();showToast('Đã thêm '+n);return true}
+function gdFlash(i){setTimeout(()=>{const r=document.querySelector('#gdDrugs .gdx-r[data-i="'+i+'"]');if(r)r.classList.add('flash')},0)}
+{const _q=quickDrug;quickDrug=function(n){const ne=$('newDrug'),op=$('gdxB')&&$('gdxB').classList.contains('open');
+  if(ne&&op&&ne.value.trim().toLowerCase()===String(n).toLowerCase()){$('dDose').focus();return}
+  if(GD_DE>=0&&!gdDrugEditEnd(true))return;
+  if(gdPendAdd()){renderDrugs();gdFlash(DRUGS.length-1)}
+  const r=_q.apply(this,arguments);if(ne&&ne.value===n)ne.dataset.q=n;return r}}
+{const _de=gdDrugEdit;gdDrugEdit=function(i){if(GD_DE!==i){const a=gdPendAdd();if(!$('newDrug').value.trim())gdAddOpen(false,true);if(a)gdFlash(DRUGS.length-1)}return _de.apply(this,arguments)}}
+function gdMoreClick(){const op=$('gdxB').classList.contains('open');if(GD_DE>=0&&!gdDrugEditEnd(true))return;
+  if(op&&gdPendAdd()){renderDrugs();gdFlash(DRUGS.length-1);gdAddOpen(true);return}gdAddOpen(!op)}
+{const _rc=renderGdDrugChips;renderGdDrugChips=function(){const r=_rc.apply(this,arguments);const m=document.querySelector('#gdDrugChips .dchip.more');if(m)m.setAttribute('onclick','gdMoreClick()');return r}}
+/* 13i: dòng sửa thuốc gọn – không tiêu đề, không nhãn, không dòng xem trước */
+gdDrugEdRow=function(d,i){const p=drugParse(d),U=['mcg','mg','g','UI','%'];if(p.u&&!U.includes(p.u))U.push(p.u);
+  return `<div class="gdx-r ed ed2" data-i="${i}"><span class="gdx-n">${i+1}</span>
+   <div class="gdx-q" onkeydown="gdDrugKey2(event)">
+    <input id="de_n" class="qn" list="dl_drug" value="${esc(p.n)}" autocomplete="off" placeholder="Tên thuốc" aria-label="Tên thuốc">
+    <input id="de_d" class="qd" inputmode="decimal" value="${esc(String(p.dose||'').replace('.',','))}" placeholder="Liều" aria-label="Liều">
+    <select id="de_u" aria-label="Đơn vị">${U.map(u=>`<option${u===(p.u||'mg')?' selected':''}>${u}</option>`).join('')}</select>
+    <span class="s">/</span><input id="de_v" class="qv" inputmode="decimal" value="${esc(String(p.vol||'').replace('.',','))}" placeholder="TT" aria-label="Thể tích"><span class="u">mL</span>
+   </div>
+   <button type="button" class="gdx-ok" onclick="gdDrugEditEnd(true)" title="Lưu thuốc" aria-label="Lưu thuốc">${ic('check',16)}</button>
+   <button type="button" class="gdx-x" onclick="gdDrugEditEnd(false)" title="Hủy sửa" aria-label="Hủy sửa">&times;</button></div>`};
 </script>
 </body>
 </html>
