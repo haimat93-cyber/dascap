@@ -3340,6 +3340,37 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 .us-row .us-n{flex:1;min-width:0}.us-row .us-n b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .us-row .us-n small{color:#64748b;font-size:12px}.us-row .us-p{font-size:12px;white-space:nowrap;border-radius:999px;padding:3px 8px;background:#f1f5f9;color:#64748b}
 .us-row .us-p.on{background:#ccfbf1;color:#0f766e;font-weight:700}
+/* Bảng chọn của app (13v) */
+#selSheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.38);animation:ssIn .14s ease-out}
+#selSheet .ss-b{background:#fff;width:100%;max-width:520px;max-height:72vh;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+#selSheet .ss-h{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid #eef2f7}
+#selSheet .ss-h b{flex:1;font-size:15px;color:#134e4a}#selSheet .ss-x{background:none;border:0;font-size:22px;color:#94a3b8;padding:2px 6px;line-height:1}
+#selSheet .ss-l{overflow-y:auto;padding:4px 6px 10px;-webkit-overflow-scrolling:touch}
+#selSheet .ss-o{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:12px 12px;font-size:16px;color:#0f172a;min-height:46px}
+#selSheet .ss-o:active{background:#f0fdfa}#selSheet .ss-o.on{color:#0f766e;font-weight:700;background:#f0fdfa}
+#selSheet .ss-o.on::after{content:'✓';margin-left:auto;color:#0f766e;font-weight:800}#selSheet .ss-o[disabled]{color:#cbd5e1}
+#selSheet .ss-g{font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;padding:10px 12px 4px}
+@keyframes ssIn{from{opacity:0}to{opacity:1}}
+/* 13w: danh sách tên */
+#selSheet .ss-f{font-size:12px;color:#64748b;padding:0 14px 8px}
+#selSheet .ss-o small{color:#94a3b8;font-size:12.5px;margin-left:8px;font-weight:400}
+/* 13x: Kíp thường trú thu gọn */
+.duty-s{display:none}
+@media(max-width:760px){
+  body.pcm-min #view-pc #dutyCard:not(.open) .duty{padding:7px 10px;margin-bottom:8px}
+  body.pcm-min #view-pc #dutyCard:not(.open) .duty-h{margin:0;cursor:pointer}
+  body.pcm-min #view-pc #dutyCard:not(.open) .duty-g,body.pcm-min #view-pc #dutyCard:not(.open) .duty-foot,body.pcm-min #view-pc #dutyCard:not(.open) .octgs{display:none}
+  body.pcm-min #view-pc #dutyCard:not(.open) .duty-s{display:block;font-size:13px;color:#334155;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  body.pcm-min #view-pc #dutyCard .duty-h{cursor:pointer}
+  body.pcm-min #view-pc #dutyCard .duty-h::after{content:'▾';margin-left:auto;font-size:14px;color:#0f766e;transition:transform .15s}
+  body.pcm-min #view-pc #dutyCard.open .duty-h::after{transform:rotate(180deg)}
+}
+/* 13y: nút Thêm ca nổi */
+#fabSpt{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:55;width:56px;height:56px;border-radius:50%;border:0;
+  background:#0f766e;color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.38);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#fabSpt:active{transform:scale(.95)}#fabSpt svg{width:26px;height:26px}
+@media(min-width:900px){#fabSpt{bottom:24px;right:24px}}
+body:not([data-tab="spt"]) #fabSpt,#fabSpt.hidden{display:none}
 </style>
 </head>
 <body>
@@ -8636,7 +8667,7 @@ async function pushInit(){
   let c=null;try{c=await call('waPushCfg',getToken());PUSH.pub=c&&c.pub||''}catch(e){return}
   if(!PUSH.pub)return;
   // chỉ hỏi bác sĩ (nhận báo VAS > 5) và người hôm nay làm phụ mê (nhận nhắc điền Sổ PT)
-  if(c.dr||await pushIsPm())pushBar(true)}
+  if(c.dr||(APP.user&&APP.user.isAdmin)||await pushIsPm())pushBar(true)}
 /* Người đang đăng nhập hôm nay làm phụ mê: có tên phụ mê ở bàn trong phân công, hoặc có tên phụ mê trong một ca Sổ PT hôm nay */
 async function pushIsPm(){try{const p=myPcPre();if(p)await p}catch(e){}
   const me=pushMe(),L=MYPC&&MYPC.u===me&&MYPC.d===todayStr()&&MYPC.list||[];
@@ -8692,18 +8723,87 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function usAgo(t,now){if(!t)return 'chưa ghi nhận';const m=Math.round((now-t)/6e4);if(m<2)return 'vừa xong';if(m<60)return m+' phút trước';const h=Math.round(m/60);if(h<24)return h+' giờ trước';const d=Math.round(h/24);return d<=30?d+' ngày trước':new Date(t).toLocaleDateString('vi-VN')}
 async function openUsers(){let el=$('drawerUsers');
   if(!el){el=document.createElement('div');el.className='drawer';el.id='drawerUsers';
-    el.innerHTML='<div class="dhead"><div><h3 style="margin:0">Người dùng app</h3><div class="msub" style="margin:0">Lần cuối mở app và đã bật thông báo chưa. Chỉ quản trị thấy.</div></div><button class="xbtn" onclick="closeAll()">&times;</button></div><div class="dbody" id="usBody"></div>';
+    el.innerHTML='<div class="dhead"><div><h3 style="margin:0">Người dùng app</h3><div class="msub" style="margin:0">Mọi người đang đăng nhập app, lần cuối mở app và đã bật thông báo chưa. Chỉ quản trị thấy.</div></div><button class="xbtn" onclick="closeAll()">&times;</button></div><div class="dbody" id="usBody"></div>';
     ($('drawerPerm')||document.body).after(el)}
   openEl('drawerUsers');$('usBody').innerHTML='<div class="sk"></div><div class="sk"></div>';
   try{const r=await call('waAdminUsers',getToken()),L=r&&r.list||[],now=r&&r.now||Date.now();
-    const d7=L.filter(x=>x.last&&now-x.last<7*864e5).length,pn=L.filter(x=>x.push).length;
-    $('usBody').innerHTML=`<div class="us-sum"><div><b>${d7}</b><span>mở app 7 ngày qua</span></div><div><b>${pn}</b><span>bật thông báo</span></div><div><b>${L.length}</b><span>tổng</span></div></div>`+
-      (L.length?L.map(x=>`<div class="us-row"><div class="us-n"><b>${esc(x.name)}</b><small>${esc(usAgo(x.last,now))}${x.dev?' · '+esc(x.dev):''}</small></div><span class="us-p${x.push?' on':''}">${x.push?'🔔 Đã bật'+(x.push>1?' ('+x.push+' máy)':''):'Chưa bật'}</span></div>`).join(''):'<p class="msub">Chưa có ai mở app từ khi cập nhật bản này.</p>')}
+    const d7=L.filter(x=>x.last&&now-x.last<7*864e5).length,pn=L.filter(x=>x.push).length,ns=L.filter(x=>x.sess).length;
+    const sub=x=>x.last?'Mở app '+usAgo(x.last,now)+(x.dev?' · '+x.dev:''):x.login?'Đăng nhập '+usAgo(x.login,now):'Chưa ghi nhận lần mở app';
+    $('usBody').innerHTML=`<div class="us-sum"><div><b>${ns}</b><span>đang đăng nhập</span></div><div><b>${d7}</b><span>mở app 7 ngày qua</span></div><div><b>${pn}</b><span>bật thông báo</span></div></div>`+
+      (L.length?L.map(x=>`<div class="us-row"><div class="us-n"><b>${esc(x.name)}</b><small>${esc(sub(x))}${x.sess>1?' · '+x.sess+' máy':''}</small></div><span class="us-p${x.push?' on':''}">${x.push?'🔔 Đã bật'+(x.push>1?' ('+x.push+' máy)':''):'Chưa bật'}</span></div>`).join(''):'<p class="msub">Chưa có ai đăng nhập.</p>')}
   catch(e){$('usBody').innerHTML='<p class="msub">Chưa tải được danh sách. Thử lại sau.</p>'}}
 (function(){if(typeof openAcct!=='function')return;const _o=openAcct;openAcct=function(){const x=_o.apply(this,arguments);
   try{let b=$('btnUsers');const pa=$('btnPermAdmin');
     if(!b&&pa){b=document.createElement('button');b.id='btnUsers';b.className='btn ghost block';b.style.marginTop='8px';b.textContent='👥 Người dùng app';b.onclick=()=>{closeAll();openUsers()};(pa.parentElement||pa).after(b)}
     if(b)b.classList.toggle('hidden',!(APP.user&&APP.user.isAdmin))}catch(e){}return x}})();
+/* ----- Điện thoại (13v, 19/12): ô chọn đơn giản mở bảng chọn của app, không dùng bảng chọn của máy -----
+   Chỉ màn hình cảm ứng; ô chọn nhiều mục (multiple) hoặc quá 60 lựa chọn vẫn dùng của máy. Chọn xong gửi sự kiện change như thường. */
+const SELS={x:0,y:0,on:false};
+function selUse(el){try{return el&&el.tagName==='SELECT'&&!el.multiple&&!el.disabled&&el.options.length>0&&el.options.length<=60&&!el.classList.contains('native')&&matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+function selLabel(el){try{const f=el.closest('.f,label,.fld,.row');const l=f&&f.querySelector('label');if(l&&l.textContent.trim())return l.textContent.trim();if(el.id){const l2=document.querySelector('label[for="'+el.id+'"]');if(l2)return l2.textContent.trim()}}catch(e){}return el.getAttribute('aria-label')||el.title||'Chọn'}
+function selOpen(el){selClose();const w=document.createElement('div');w.id='selSheet';w.setAttribute('role','dialog');
+  let h='',idx=0;const add=o=>{const i=idx++;h+='<button type="button" class="ss-o'+(o.selected?' on':'')+'" data-i="'+i+'"'+(o.disabled?' disabled':'')+'>'+esc(o.text||'\u00a0')+'</button>'};
+  [...el.children].forEach(c=>{if(c.tagName==='OPTGROUP'){h+='<div class="ss-g">'+esc(c.label||'')+'</div>';[...c.children].forEach(add)}else if(c.tagName==='OPTION'&&!c.hidden)add(c);else if(c.tagName==='OPTION')idx++});
+  w.innerHTML='<div class="ss-b"><div class="ss-h"><b>'+esc(selLabel(el))+'</b><button type="button" class="ss-x" aria-label="Đóng">×</button></div><div class="ss-l">'+h+'</div></div>';
+  w.addEventListener('click',ev=>{const b=ev.target.closest('.ss-o');
+    if(b&&!b.disabled){const i=+b.dataset.i,o=el.options[i];if(o&&el.selectedIndex!==i){el.selectedIndex=i;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}selClose();return}
+    if(ev.target===w||ev.target.closest('.ss-x'))selClose()});
+  document.body.appendChild(w);SELS.on=true;const on=w.querySelector('.ss-o.on');try{if(on&&on.scrollIntoView)on.scrollIntoView({block:'center'})}catch(e){}}
+function selClose(){const w=$('selSheet');if(w)w.remove();SELS.on=false}
+document.addEventListener('touchstart',ev=>{const t=ev.touches&&ev.touches[0];if(t){SELS.x=t.clientX;SELS.y=t.clientY}},{passive:true,capture:true});
+document.addEventListener('touchend',ev=>{const el=ev.target&&ev.target.closest&&ev.target.closest('select');if(!selUse(el))return;
+  const t=ev.changedTouches&&ev.changedTouches[0];if(t&&(Math.abs(t.clientX-SELS.x)>10||Math.abs(t.clientY-SELS.y)>10))return; // đang cuộn
+  ev.preventDefault();try{el.blur()}catch(e){}selOpen(el)},{passive:false,capture:true});
+document.addEventListener('mousedown',ev=>{const el=ev.target&&ev.target.closest&&ev.target.closest('select');if(!selUse(el))return;ev.preventDefault();selOpen(el)},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&SELS.on){selClose();ev.stopPropagation()}},true);
+/* ----- 13w: ô nhập tên người làm (danh sách nhân sự) trên điện thoại -----
+   Chạm lần đầu: bàn phím không hiện, mở danh sách tên để chọn. Đóng danh sách rồi chạm lại vào ô: hiện bàn phím để gõ.
+   Ô đang có nhiều tên (A - B) vẫn gõ như cũ để không ghi đè. */
+const NK={cur:null,open:false};
+function nkList(el){const id=el&&el.getAttribute&&el.getAttribute('list');if(!id)return null;if(!(id in DL_GROUPS)&&id!=='dl_ktStaffG'&&id!=='dl_kt')return null;return document.getElementById(id)}
+function nkUse(el){try{return el&&el.tagName==='INPUT'&&!el.readOnly&&!el.disabled&&!!nkList(el)&&matchMedia('(pointer:coarse)').matches&&!/\s[-–+,]\s|,|;/.test(el.value||'')&&!el.dataset.nkType}catch(e){return false}}
+function nkArm(el){if(nkUse(el)&&!el.dataset.nkType){el.setAttribute('inputmode','none');el.dataset.nk='1'}}
+function nkType(el){if(!el)return;el.removeAttribute('inputmode');el.dataset.nkType='1';delete el.dataset.nk}
+(function(){const f=HTMLInputElement.prototype.focus;HTMLInputElement.prototype.focus=function(){try{nkArm(this)}catch(e){}return f.apply(this,arguments)}})();
+function nkOpen(el){selClose();const dl=nkList(el);if(!dl)return;NK.cur=el;
+  const seen={},items=[];[...dl.options].forEach(o=>{const v=(o.value||o.textContent||'').trim();if(!v||seen[v])return;seen[v]=1;items.push([v,(o.label&&o.label!==v)?o.label:''])});
+  const w=document.createElement('div');w.id='selSheet';w.className='nk';
+  w.innerHTML='<div class="ss-b"><div class="ss-h"><b>'+esc(selLabel(el))+'</b><button type="button" class="ss-x" aria-label="Đóng">×</button></div><div class="ss-f">Chọn tên trong danh sách · muốn gõ thì đóng lại rồi chạm vào ô lần nữa</div><div class="ss-l">'+
+    (items.length?items.map((x,i)=>'<div role="button" class="ss-o'+(x[0]===el.value.trim()?' on':'')+'" data-i="'+i+'">'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</div>').join(''):'<div class="ss-f">Danh sách trống – đóng lại rồi chạm vào ô để gõ.</div>')+'</div></div>';
+  const pick=t=>{const b=t.closest&&t.closest('.ss-o');if(b){const it=items[+b.dataset.i];selClose();if(it){el.value=it[0];el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));nkType(el);try{el.blur()}catch(e){}}return true}
+    if(t===w||(t.closest&&t.closest('.ss-x'))){selClose();nkType(el);return true}return false};
+  let sx=0,sy=0;w.addEventListener('touchstart',ev=>{const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+  w.addEventListener('touchend',ev=>{const t=ev.changedTouches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)return;if(pick(ev.target))ev.preventDefault()},{passive:false});
+  w.addEventListener('mousedown',ev=>ev.preventDefault());w.addEventListener('click',ev=>pick(ev.target));
+  document.body.appendChild(w);NK.open=true;SELS.on=true}
+// Chạm vào ô: lần đầu mở danh sách; ô đang được chọn và danh sách đã đóng → cho gõ
+document.addEventListener('touchstart',ev=>{const el=ev.target&&ev.target.closest&&ev.target.closest('input[list]');if(!el)return;
+  if(document.activeElement===el&&!$('selSheet')&&el.dataset.nk){nkType(el);return}nkArm(el)},{passive:true,capture:true});
+document.addEventListener('focusin',ev=>{const el=ev.target;if(el&&el.dataset&&el.dataset.nk==='1'&&nkUse(el))setTimeout(()=>{if(document.activeElement===el&&!$('selSheet'))nkOpen(el)},0)},true);
+document.addEventListener('focusout',ev=>{const el=ev.target;if(el&&el.dataset&&el.dataset.nkType){delete el.dataset.nkType}},true);
+
+/* ----- 13x: Phân công trên điện thoại, xem Theo nhân sự / Lịch trực tháng → Kíp thường trú thu gọn ----- */
+function dutyMin(){try{document.body.classList.toggle('pcm-min',PC_MODE==='role'||PC_MODE==='lt');const c=$('dutyCard');if(!c)return;
+  const dv=c.querySelector('.duty');if(!dv)return;const d=APP.pc&&APP.pc.duty||{};
+  if(!dv.querySelector('.duty-s')){const s=document.createElement('div');s.className='duty-s';
+    const t=[['BS',shortNames(d.bs)],['ĐD',shortNames(d.dd)],['DC',shortNames(d.dc)],['HT',shortNames(htHs(d))]].filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' · ');
+    s.textContent=t||'Chưa có lịch trực';const h=dv.querySelector('.duty-h');if(h)h.after(s);else dv.prepend(s)}}catch(e){}}
+document.addEventListener('click',ev=>{if(!document.body.classList.contains('pcm-min'))return;const c=$('dutyCard');if(!c||!c.contains(ev.target)||ev.target.closest('.octg'))return;
+  if(ev.target.closest('.duty-h,.duty-s')&&matchMedia('(max-width:760px)').matches)c.classList.toggle('open')});
+(function(){if(typeof renderDuty==='function'){const _d=renderDuty;renderDuty=function(){const x=_d.apply(this,arguments);dutyMin();return x}}
+  if(typeof renderPc==='function'){const _p=renderPc;renderPc=function(){const x=_p.apply(this,arguments);dutyMin();return x}}})();
+
+/* ----- 13y: Sổ PT – nút Thêm ca nổi góc dưới phải (cùng quyền với nút Thêm ca) ----- */
+function fabSync(){try{let b=$('fabSpt');if(!b){b=document.createElement('button');b.id='fabSpt';b.title='Thêm ca';b.setAttribute('aria-label','Thêm ca');b.innerHTML=ic('plus',26);b.onclick=()=>openSptNew();document.body.appendChild(b)}
+  const a=$('btnAddSpt');b.classList.toggle('hidden',!a||a.classList.contains('hidden'))}catch(e){}}
+(function(){if(typeof switchTab==='function'){const _s=switchTab;switchTab=function(){const x=_s.apply(this,arguments);fabSync();return x}}
+  if(typeof renderAll==='function'){const _r=renderAll;renderAll=function(){const x=_r.apply(this,arguments);fabSync();return x}}})();
+/* ----- 13z: Thứ 7 / Chủ nhật → bỏ tab Ngày mai, chỉ còn Hôm nay và Thứ 2 ----- */
+(function(){if(typeof khoaViews!=='function')return;const _k=khoaViews;
+  khoaViews=function(){const v=_k.apply(this,arguments),d=DASH;try{const wd=new Date(d.today+'T00:00:00').getDay();
+    if(wd===6||wd===0){const i=v.findIndex(x=>x[0]==='tomorrow');if(i>-1){const t=v[i];v.splice(i,1);
+      if(!v.some(x=>x[0]==='sum')&&t[2]&&new Date(t[2]+'T00:00:00').getDay()===1)v.push(['sum','Thứ 2',t[2],t[3],t[4]])}}}catch(e){}return v};
+  if(typeof renderKhoa==='function'){const _r=renderKhoa;renderKhoa=function(){try{const vs=khoaViews();if(DASH&&(!KHOA_VIEW||!vs.some(x=>x[0]===KHOA_VIEW)))KHOA_VIEW=vs.some(x=>x[0]==='sum')&&DASH.sumDate!==DASH.today?'sum':'today'}catch(e){}return _r.apply(this,arguments)}}})();
 </script>
 </body>
 </html>
