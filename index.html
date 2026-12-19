@@ -8626,12 +8626,19 @@ async function pushInit(){
   const s=await pushSub(),me=pushMe();
   if(s){const d=todayStr()+'|'+me;if(LS.getItem('DASCAP_PUSH_D')!==d){try{await call('waPushSub',s.toJSON(),getToken());LS.setItem('DASCAP_PUSH_D',d)}catch(e){}}return}
   if(Notification.permission==='denied'||LS.getItem('DASCAP_PUSH_X')==='1')return;
+  if(!(await pushIsPm()))return;   // chỉ hỏi người hôm nay làm phụ mê (lần đầu có thể nhận nhắc)
   try{const c=await call('waPushCfg',getToken());PUSH.pub=c&&c.pub||''}catch(e){return}
   if(PUSH.pub)pushBar(true)}
+/* Người đang đăng nhập hôm nay làm phụ mê: có tên phụ mê ở bàn trong phân công, hoặc có tên phụ mê trong một ca Sổ PT hôm nay */
+async function pushIsPm(){try{const p=myPcPre();if(p)await p}catch(e){}
+  const me=pushMe(),L=MYPC&&MYPC.u===me&&MYPC.d===todayStr()&&MYPC.list||[];
+  if(L.some(x=>x.r==='Phụ mê'&&/^Bàn/i.test(x.z||'')))return true;
+  const nm=String(APP.user&&APP.user.name||'').replace(/^(đd|dd|cn|ks)\.?\s+/i,'').trim().toLowerCase();if(!nm)return false;
+  return(APP.cases||[]).some(c=>c&&!c.huy&&String(c.ddGM||'').toLowerCase().split(/\s*[-–,\/;\n+]\s*/).some(t=>t.replace(/^(đd|dd|cn|ks)\.?\s+/i,'').trim()===nm))}
 function pushBar(on){let b=$('pushBar');
   if(!on){if(b)b.remove();return}
   if(b)return;b=document.createElement('div');b.id='pushBar';b.setAttribute('role','dialog');
-  b.innerHTML='<div class="pb-t"><b>Bật thông báo trên máy này</b><small>Nhắc điền Sổ PT lúc 16h nếu ca còn thiếu người thực hiện hoặc giờ.</small></div><button class="pb-on" onclick="pushOn()">Bật</button><button class="pb-x" aria-label="Đóng" onclick="pushLater()">×</button>';
+  b.innerHTML='<div class="pb-t"><b>Bật thông báo từ DASCAP</b></div><button class="pb-on" onclick="pushOn()">Bật</button><button class="pb-x" aria-label="Đóng" onclick="pushLater()">×</button>';
   document.body.appendChild(b)}
 function pushLater(){LS.setItem('DASCAP_PUSH_X','1');pushBar(false)}
 async function pushOn(){if(PUSH.busy)return;PUSH.busy=true;
@@ -8643,12 +8650,12 @@ async function pushOn(){if(PUSH.busy)return;PUSH.busy=true;
     const r=await pushReg();let s=await r.pushManager.getSubscription();
     if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey(PUSH.pub)});
     await call('waPushSub',s.toJSON(),getToken());LS.setItem('DASCAP_PUSH_D',todayStr()+'|'+pushMe());LS.removeItem('DASCAP_PUSH_X');
-    pushBar(false);showToast('Đã bật thông báo trên máy này');pushAcctFill()}
+    pushBar(false);showToast('Đã bật thông báo')}
   catch(e){showToast('Chưa bật được thông báo trên máy này')}
   finally{PUSH.busy=false}}
 async function pushOff(){if(PUSH.busy)return;PUSH.busy=true;
   try{const s=await pushSub();if(s){try{await call('waPushUnsub',s.endpoint,getToken())}catch(e){}try{await s.unsubscribe()}catch(e){}}
-    LS.removeItem('DASCAP_PUSH_D');LS.setItem('DASCAP_PUSH_X','1');showToast('Đã tắt thông báo trên máy này');pushAcctFill()}
+    LS.removeItem('DASCAP_PUSH_D');LS.setItem('DASCAP_PUSH_X','1');showToast('Đã tắt thông báo')}
   finally{PUSH.busy=false}}
 async function pushAcctFill(){if(GUEST||!pushOk())return;let el=$('acctPush');
   if(!el){const h=document.querySelector('#modalAcct .acct-h');if(!h)return;el=document.createElement('div');el.id='acctPush';el.className='acct-push';(($('acctPc')||h)).after(el)}
@@ -8661,7 +8668,6 @@ window.__TABQ=((location.search.match(/[?&]tab=([a-z]+)/)||[])[1])||'';
   try{if(APP&&APP.user&&!GUEST&&getToken()){
     if(window.__TABQ){const t=window.__TABQ;window.__TABQ='';try{history.replaceState(history.state,'',location.pathname)}catch(e){}if(TABS.includes(t)&&canView(t)&&TAB!==t)setTimeout(()=>{try{switchTab(t)}catch(e){}},0)}
     if(!window.__PUSH0){window.__PUSH0=1;setTimeout(()=>{pushInit().catch(()=>{})},2500)}}}catch(e){}return x}})();
-(function(){if(typeof openAcct!=='function')return;const _o=openAcct;openAcct=function(){const x=_o.apply(this,arguments);try{pushAcctFill()}catch(e){}return x}})();
 </script>
 </body>
 </html>
