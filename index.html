@@ -3424,6 +3424,38 @@ body:not([data-tab="spt"]) #fabSpt,#fabSpt.hidden{display:none}
 #dbGrid td.c-act button{border:0;background:none;color:#94a3b8;font-size:15px;cursor:pointer;padding:4px}
 #dbGrid tr.del td{opacity:.35}#dbGrid tr.new td{background:#fefce8}
 #dbGrid .dg-add{margin:10px 12px 18px;border:1px dashed #14b8a6;background:#f0fdfa;color:#0f766e;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer}
+/* 13ai */
+@media(max-width:760px){
+  body.pcm-min #view-pc #dutyCard:not(.open) .duty{padding:0!important}
+  body.pcm-min #view-pc #dutyCard:not(.open) .duty-s{display:flex!important;align-items:center;gap:9px;padding:6px 10px 6px 6px!important;line-height:1.35}
+  #view-pc .duty-s .dt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;padding:3px 6px;margin:0;border-radius:9px;background:#0f766e;color:#fff;font-size:13px;font-weight:800;letter-spacing:0;vertical-align:0;line-height:1.15}
+  #view-pc .duty-s .dt small{font-size:9px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.5px}
+  #view-pc .duty-s .dl{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:3px 12px}
+  #view-pc .duty-s .dg{white-space:normal;font-size:13px;font-weight:600;color:#0f172a}
+  #view-pc .duty-s .dg+.dg::before{content:none}
+  #view-pc .duty-s .dg i{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;padding:0 5px;border-radius:5px;margin-right:4px;line-height:16px;vertical-align:1px}
+  #view-pc .duty-s .g-bs i{background:#ccfbf1;color:#0f766e}#view-pc .duty-s .g-dd i{background:#dbeafe;color:#1d4ed8}
+  #view-pc .duty-s .g-dc i{background:#fef3c7;color:#b45309}#view-pc .duty-s .g-ht i{background:#ede9fe;color:#6d28d9}
+  #view-pc .duty-s .dg.none{color:#94a3b8;font-style:italic;font-weight:500}
+  #view-pc .duty-s .dm{flex:none;margin:0;color:#94a3b8;font-size:13px}
+}
+.chips.pc-truc{display:flex;flex-direction:column;gap:1px;font-size:13.5px;font-weight:600;color:#0f172a;padding:3px 2px}
+.chips.pc-truc small{font-size:11px;font-weight:500;color:#64748b}
+#toast.ok{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#475569;border:1px solid rgba(15,118,110,.14);box-shadow:0 2px 8px rgba(15,23,42,.06);font-weight:500;font-size:12px;padding:5px 11px 5px 8px;gap:6px}
+#toast.ok #toastIco{background:transparent;color:#0f766e;width:14px;height:14px}
+#toast.ok #toastIco svg{width:12px;height:12px;stroke-width:2.6}
+.sx-ov{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:120;display:flex;align-items:center;justify-content:center;padding:16px}
+.sx{background:#fff;border-radius:14px;width:min(360px,100%);padding:14px 14px 12px;box-shadow:0 18px 40px rgba(15,23,42,.25)}
+.sx-h{display:flex;align-items:center;margin-bottom:10px}.sx-h b{flex:1;font-size:15px;color:#0f172a}
+.sx-x{border:none;background:none;font-size:22px;line-height:1;color:#64748b;cursor:pointer;padding:0 4px}
+.sx-seg{display:flex;background:#f1f5f9;border-radius:9px;padding:3px;gap:3px}
+.sx-seg button{flex:1;border:none;background:none;border-radius:7px;padding:6px 0;font:inherit;font-size:13px;font-weight:600;color:#475569;cursor:pointer}
+.sx-seg button.on{background:#fff;color:#0f766e;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.sx-nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0 12px}
+.sx-nav button{border:1px solid #e2e8f0;background:#fff;border-radius:8px;width:34px;height:32px;font-size:18px;color:#0f766e;cursor:pointer}
+.sx-nav span{font-weight:700;font-size:14px;color:#0f172a;text-align:center}
+.sx-a{display:flex;gap:8px}.sx-a .btn{flex:1;justify-content:center}
+.sx-m{min-height:16px;margin-top:8px;font-size:12px;color:#64748b;text-align:center}.sx-m.err{color:#b91c1c}
 </style>
 </head>
 <body>
@@ -3534,7 +3566,7 @@ body:not([data-tab="spt"]) #fabSpt,#fabSpt.hidden{display:none}
       <div class="segmented hidden" id="sptSeg"></div>
       <div class="spacer"></div>
       <div class="segmented" id="sptView"></div>
-      <button class="btn ghost" onclick="printSo()"><span data-ic="print"></span>In sổ</button>
+      <button class="btn ghost" id="btnSoX" onclick="printSo()"><span data-ic="print"></span>In / Excel</button>
       <button class="btn primary" id="btnAddSpt" onclick="openSptNew()"><span data-ic="plus"></span>Thêm ca</button>
     </div>
     <div id="sptList"></div>
@@ -8989,6 +9021,100 @@ function dirSync(it,del){try{if(DB_BOOK!=='dascap'||!APP.staff||!APP.staff.dir)r
   if(del){if(i>-1)L.splice(i,1)}else if(i>-1){L[i].n=it.name;if(it.short)L[i].s=it.short;else delete L[i].s}else L.push(Object.assign({n:it.name,g:''},it.short?{s:it.short}:{}));
   DIR_MAP=null}catch(e){}}
 (function(){const _d=dbLocal;dbLocal=function(it,r,del){const x=_d.apply(this,arguments);dirSync(it,del);return x}})();
+/* ----- 13ai: Kíp thường trú thu gọn – không hiện Oncall; ô ngày gọn, nhóm có màu ----- */
+dutyMin=function(){try{document.body.classList.toggle('pcm-min',PC_MODE==='role'||PC_MODE==='lt');const c=$('dutyCard');if(!c)return;
+  const dv=c.querySelector('.duty');if(!dv)return;const d=APP.pc&&APP.pc.duty||{};
+  let s=dv.querySelector('.duty-s');if(!s){s=document.createElement('div');s.className='duty-s';const h=dv.querySelector('.duty-h');if(h)h.after(s);else dv.prepend(s)}
+  const G=[['BS','bs',splitNames(d.bs)],['ĐD','dd',splitNames(d.dd)],['DC','dc',splitNames(d.dc)],['HT','ht',[...new Set([...splitNames(d.ht),...splitNames(d.hs)])]]].filter(x=>x[2].length);
+  const all=[].concat(...G.map(x=>x[2])),sh=dutyShort(all);let k=0;
+  s.innerHTML='<span class="dt"><small>Trực</small>'+esc(fmtVN(curDate()).slice(0,5))+'</span><span class="dl">'+(G.length?G.map(g=>'<span class="dg g-'+g[1]+'"><i>'+esc(g[0])+'</i>'+esc(g[2].map(()=>sh[k++]).join(', '))+'</span>').join(''):'<span class="dg none">Chưa có lịch trực</span>')+'</span><span class="dm">▾</span>'}catch(e){}};
+/* ----- 13ai: vị trí "Trực / Oncall" của ĐD HT–HSTC = ĐD hồi tỉnh – hồi sức trong lịch trực thường trú ----- */
+function pcIsTruc(r){return /^\s*trực\s*\/\s*oncall\s*$/i.test(String((r&&r.khuVuc)||''))}
+function pcTrucDuty(){const d=APP.pc&&APP.pc.duty;if(!d)return null;const v=splitNames(htHs(d));return v.length?v:null}
+(function(){const _v=pcVals;pcVals=function(r,k){if(k==='hanhChinh'&&pcIsTruc(r)){const v=pcTrucDuty();if(v)return v.slice()}return _v.apply(this,arguments)};
+  const _c=chipsHtml;chipsHtml=function(i,k,arr,dl,dups){const r=PC_DRAFT&&PC_DRAFT[i],v=k==='hanhChinh'&&pcIsTruc(r)?pcTrucDuty():null;
+    if(v)return '<div class="chips pc-truc">'+esc(v.map(dispName).join(' · '))+'<small>Theo lịch trực thường trú</small></div>';return _c.apply(this,arguments)}})();
+/* ----- 13ai: danh sách ĐD HT–HSTC: ĐD hồi tỉnh – HSTC trước (theo danh bạ), phụ mê sau (từ dưới lên) ----- */
+function dlHtFill(){try{const dir=(APP.staff&&APP.staff.dir)||[],el=$('dl_ht');if(!el||!dir.length)return;
+  const a=dir.filter(x=>x.g==='hoiTinh').map(x=>x.n),b=dir.filter(x=>x.g==='phuMe').map(x=>x.n).reverse();
+  el.innerHTML=[...new Set([...a,...b])].map(n=>'<option value="'+esc(n)+'" label="'+esc(dispName(n))+'">').join('')}catch(e){}}
+(function(){const _f=fillDatalists;fillDatalists=function(){const x=_f.apply(this,arguments);dlHtFill();return x}})();
+/* ----- 13ai: Sổ PT – In / Xuất Excel theo ngày, tuần, tháng; chỉ tải dữ liệu khi bấm ----- */
+const printSoDay=printSo;let SX={k:'week',d:null},SX_C={};
+const SX_DOW=['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+function sxRange(){const d=SX.d||curDate();if(SX.k==='day')return[d,d];
+  if(SX.k==='week'){const w=(new Date(d+'T00:00:00').getDay()+6)%7,f=addDays(d,-w);return[f,addDays(f,6)]}
+  return[d.slice(0,8)+'01',ymd(new Date(+d.slice(0,4),+d.slice(5,7),0))]}
+function sxLabel(){const[f,t]=sxRange();if(SX.k==='day')return SX_DOW[new Date(f+'T00:00:00').getDay()]+', '+fmtVN(f);
+  if(SX.k==='week')return fmtVN(f).slice(0,5)+' – '+fmtVN(t);return 'Tháng '+(+f.slice(5,7))+'/'+f.slice(0,4)}
+function sxShift(n){const d=SX.d||curDate();if(SX.k==='day')SX.d=addDays(d,n);else if(SX.k==='week')SX.d=addDays(d,7*n);else SX.d=ymd(new Date(+d.slice(0,4),+d.slice(5,7)-1+n,1));sxDraw()}
+function sxKind(k){SX.k=k;sxDraw()}
+function sxDraw(){const o=$('sxOv');if(!o)return;o.querySelectorAll('.sx-seg button').forEach(b=>b.classList.toggle('on',b.dataset.k===SX.k));$('sxLab').textContent=sxLabel();sxMsg('')}
+function sxMsg(t,err){const m=$('sxMsg');if(m){m.textContent=t||'';m.classList.toggle('err',!!err)}}
+function sxClose(){const o=$('sxOv');if(o)o.remove()}
+printSo=function(){SX.d=curDate();sxClose();const o=document.createElement('div');o.className='sx-ov';o.id='sxOv';o.onclick=e=>{if(e.target===o)sxClose()};
+  o.innerHTML='<div class="sx" role="dialog"><div class="sx-h"><b>In / xuất sổ phẫu thuật</b><button class="sx-x" onclick="sxClose()" title="Đóng">&times;</button></div>'+
+    '<div class="sx-seg">'+[['day','Ngày'],['week','Tuần'],['month','Tháng']].map(([k,l])=>'<button type="button" data-k="'+k+'" onclick="sxKind(this.dataset.k)">'+l+'</button>').join('')+'</div>'+
+    '<div class="sx-nav"><button type="button" onclick="sxShift(-1)" title="Trước">‹</button><span id="sxLab"></span><button type="button" onclick="sxShift(1)" title="Sau">›</button></div>'+
+    '<div class="sx-a"><button class="btn ghost" id="sxPrint" onclick="sxGo(0)">'+ic('print',15)+'In</button><button class="btn primary" id="sxXls" onclick="sxGo(1)">'+ic('file',15)+'Xuất Excel</button></div><div class="sx-m" id="sxMsg"></div></div>';
+  document.body.appendChild(o);sxDraw()};
+async function sxData(f,t){if(f===t&&f===curDate()&&APP.cases)return APP.cases.slice();
+  const key=f+'|'+t,h=SX_C[key];if(h&&Date.now()-h.at<120000)return h.list;
+  const r=await call('waSptRange',f,t,getToken());const list=(r&&r.cases)||[];SX_C[key]={at:Date.now(),list};return list}
+async function sxGo(x){const[f,t]=sxRange(),bs=[$('sxPrint'),$('sxXls')];bs.forEach(b=>b&&(b.disabled=true));sxMsg('Đang tải sổ phẫu thuật…');
+  try{const list=(await sxData(f,t)).map(c=>Object.assign({ngayMo:f},c));
+    if(!list.length){sxMsg('Không có ca mổ trong khoảng này',true);return}
+    if(x)sxXlsx(list,f,t);else sxPrint(list,f,t);sxMsg(x?'Đã tạo file Excel ('+list.length+' ca)':'')}
+  catch(e){sxMsg(/waSptRange|không (được phép|có hàm)|not (allowed|found)/i.test(errMsg(e))?'Máy chủ chưa cập nhật bản mới, chưa lấy được nhiều ngày':errMsg(e),true)}
+  finally{bs.forEach(b=>b&&(b.disabled=false))}}
+function sxTitle(f,t){return SX.k==='day'||f===t?'NGÀY '+fmtVN(f):SX.k==='month'?'THÁNG '+(+f.slice(5,7))+'/'+f.slice(0,4):'TỪ '+fmtVN(f)+' ĐẾN '+fmtVN(t)}
+function sxPrint(list,f,t){const rows=list.filter(c=>!c.huy);if(!rows.length)return sxMsg('Không có ca mổ để in',true);
+  const head=['STT','PM','Họ tên','Tuổi','Giới','Mã BA','Khoa','Chẩn đoán','Phương pháp PT','PTV','BS GM','ĐD GM','Dụng cụ','Vào','Rời PM','Rời HT','Giảm đau'];
+  const by={};rows.forEach(c=>(by[c.ngayMo]=by[c.ngayMo]||[]).push(c));
+  const days=Object.keys(by).sort(),one=days.length===1&&f===t,cc=rows.filter(c=>/cấp cứu/i.test(c.loaiPT||'')).length;
+  const body=days.map(d=>{const L=by[d].sort((a,b)=>cmpRoom(roomOf(a),roomOf(b))||((+a.stt||99)-(+b.stt||99)));
+    return(one?'':'<tr class="pd"><td colspan="'+head.length+'">'+SX_DOW[new Date(d+'T00:00:00').getDay()]+', '+fmtVN(d)+' · '+L.length+' ca</td></tr>')+
+      L.map(c=>'<tr>'+[c.stt,c.phongMo,c.hoTen,c.tuoi,c.gioi,c.maBA,shortKhoa(c.khoa),softCase(c.chanDoan),c.ppPT,c.ptv,c.bsGM,c.ddGM,c.dungCu,c.gioVao,c.gioRaPM,c.gioRaHT,c.ppGiamDau].map(v=>'<td>'+esc(v||'')+'</td>').join('')+'</tr>').join('')}).join('');
+  $('printArea').innerHTML='<h2>SỔ PHẪU THUẬT – '+sxTitle(f,t)+'</h2>'+(one?'':'<div style="text-align:center;font-size:10px;margin:-4px 0 6px">'+rows.length+' ca · '+cc+' cấp cứu · '+days.length+' ngày có mổ</div>')+
+    '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+  setTimeout(()=>window.print(),80)}
+/* File .xlsx tự tạo (không cần thư viện ngoài): zip không nén + bảng có tiêu đề cố định, lọc */
+function sxCrc(u){let crc=-1;for(let i=0;i<u.length;i++){let c=(crc^u[i])&255;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;crc=(crc>>>8)^c}return(crc^-1)>>>0}
+function sxZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const dt=((2026-1980)<<9)|(1<<5)|1;
+  files.forEach(([n,str])=>{const nb=enc.encode(n),db=enc.encode(str),crc=sxCrc(db);
+    const h=new DataView(new ArrayBuffer(30));[[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,dt,2],[14,crc,4],[18,db.length,4],[22,db.length,4],[26,nb.length,2],[28,0,2]].forEach(([o,v,z])=>z===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+    parts.push(new Uint8Array(h.buffer),nb,db);
+    const c=new DataView(new ArrayBuffer(46));[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,dt,2],[16,crc,4],[20,db.length,4],[24,db.length,4],[28,nb.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,z])=>z===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+    cd.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db.length});
+  const cl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function sxX(v){return String(v==null?'':v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function sxCol(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+const SX_COLS=[['Ngày',11,c=>fmtVN(c.ngayMo)],['Thứ',7,c=>SX_DOW[new Date(c.ngayMo+'T00:00:00').getDay()]],['PM',7,c=>c.phongMo],['STT',5,c=>c.stt],['Họ tên',24,c=>c.hoTen],['Tuổi',6,c=>c.tuoi],['Giới',6,c=>c.gioi],['Mã BA',12,c=>c.maBA],['Khoa',22,c=>shortKhoa(c.khoa)],
+  ['Đối tượng',9,c=>c.loaiBN],['Loại PT',10,c=>c.huy?'Hủy':c.loaiPT],['Chẩn đoán',34,c=>c.chanDoan],['Phương pháp PT',34,c=>c.ppPT],['PTV',18,c=>c.ptv],['Phụ mổ',18,c=>c.phuMo],['BS gây mê',18,c=>c.bsGM],['ĐD gây mê',18,c=>c.ddGM],
+  ['Dụng cụ',16,c=>c.dungCu],['Chạy ngoài',16,c=>c.chayNgoai],['Hộ lý',14,c=>c.hoLy],['ĐD hồi tỉnh',16,c=>c.ddHoiTinh],['Dự kiến',8,c=>c.gioDuKien],['Vào mổ',8,c=>c.gioVao],['Rời PM',8,c=>c.gioRaPM],['Rời HT',8,c=>c.gioRaHT],['PP giảm đau',18,c=>c.ppGiamDau],['Gửi GPB',9,c=>c.guiGPB],['Ghi chú',26,c=>c.ghiChu]];
+function sxXlsxBlob(list){const rows=list.slice().sort((a,b)=>String(a.ngayMo).localeCompare(String(b.ngayMo))||cmpRoom(roomOf(a),roomOf(b))||((+a.stt||99)-(+b.stt||99)));
+  const cell=(r,i,v,st)=>'<c r="'+sxCol(i)+r+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+sxX(v)+'</t></is></c>';
+  const data='<row r="1">'+SX_COLS.map((c,i)=>cell(1,i,c[0],1)).join('')+'</row>'+rows.map((c,ri)=>'<row r="'+(ri+2)+'">'+SX_COLS.map((x,i)=>cell(ri+2,i,x[2](c)||'',c.huy?3:2)).join('')+'</row>').join('');
+  const last=sxCol(SX_COLS.length-1)+(rows.length+1),N='http://schemas.openxmlformats.org/',X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const sheet=X+'<worksheet xmlns="'+N+'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+
+    SX_COLS.map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+data+'</sheetData><autoFilter ref="A1:'+last+'"/></worksheet>';
+  const styles=X+'<styleSheet xmlns="'+N+'spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><strike/><sz val="11"/><color rgb="FF94A3B8"/><name val="Calibri"/></font></fonts>'+
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'+
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const R=N+'officeDocument/2006/relationships';
+  return sxZip([['[Content_Types].xml',X+'<Types xmlns="'+N+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels',X+'<Relationships xmlns="'+N+'package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',X+'<workbook xmlns="'+N+'spreadsheetml/2006/main" xmlns:r="'+R+'"><sheets><sheet name="Sổ phẫu thuật" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'Sổ phẫu thuật\'!$A$1:$'+last.replace(/(\d+)$/,'$$$1')+'</definedName></definedNames></workbook>'],
+    ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="'+N+'package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml',sheet],['xl/styles.xml',styles]])}
+function sxXlsx(list,f,t){const b=sxXlsxBlob(list),a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='So_phau_thuat_'+(f===t?f:f+'_den_'+t)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},4000)}
+
 </script>
 </body>
 </html>
