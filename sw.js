@@ -5,9 +5,10 @@
  *   Chưa có bản lưu (lần đầu) → chờ mạng như cũ.
  * - trang/*.html, ảnh, icon: dùng bản đã lưu ngay (mở tức thì), đồng thời tải bản mới ngầm cho lần sau.
  * - KHÔNG BAO GIỜ lưu/đụng tới lệnh gọi máy chủ (script.google.com, googleusercontent.com): luôn đi thẳng mạng.
+ * - Thông báo điện thoại (19/12): nhận tin nhắc điền Sổ PT (push) → hiện thông báo; bấm → mở/đưa app lên, chuyển tới Sổ PT.
  * - Đổi bản: sửa VERSION → bộ nhớ đệm cũ bị xoá, app đang mở tự tải lại 1 lần (index.html – controllerchange).
  * ========================================================================== */
-var VERSION = '2026-12-15d';
+var VERSION = '2026-12-19a';
 var CACHE = 'dascap-' + VERSION;
 var CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 var PG_FILES = ['trang/MoTim.html', 'trang/GayTeVung.html', 'trang/SieuAmHoiSuc.html', 'trang/GayMeBeoPhi.html', 'trang/DatNKQKho.html'];
@@ -104,3 +105,31 @@ function staleWhileRevalidate(req, key, e) {
     });
   });
 }
+
+/* ----- Thông báo điện thoại (19/12/2026): nhắc điền Sổ PT lúc 16h ----- */
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
+  var title = String(d.title || 'DASCAP').slice(0, 80);
+  e.waitUntil(self.registration.showNotification(title, {
+    body: String(d.body || '').slice(0, 300),
+    icon: 'icon-192.png', badge: 'icon-192.png',
+    tag: String(d.tag || 'dascap'), renotify: true,
+    data: { url: typeof d.url === 'string' && /^\.\/\?tab=[a-z]+$/.test(d.url) ? d.url : './' }
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || './';
+  var tab = (/[?&]tab=([a-z]+)/.exec(url) || [])[1] || '';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) {
+      var w = cs[i];
+      if (w.url.indexOf(self.registration.scope) === 0 && 'focus' in w) {
+        try { if (tab) w.postMessage({ t: 'dascap-tab', tab: tab }); } catch (x) {}
+        return w.focus();
+      }
+    }
+    return self.clients.openWindow(new URL(url, self.registration.scope).href);
+  }));
+});

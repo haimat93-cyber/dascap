@@ -3322,6 +3322,17 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 #vasPt .vp-ends{font-size:clamp(15px,2vw,20px);font-weight:800}
 @media (orientation:landscape) and (max-height:520px){#vasPt .vp-q{font-size:26px}#vasPt .vp-b{gap:4px}#vasPt .vp-b b{font-size:24px}#vasPt .vp-b svg{width:min(64px,90%)}#vasPt .vp-b span{font-size:15px}#vasPt .vp-ends{font-size:15px}}
 @media (orientation:portrait){#vasPt .vp-q{font-size:29px}#vasPt .vp-b{gap:12px;padding:0 12px}#vasPt .vp-b b{font-size:26px;width:34px}#vasPt .vp-b svg{width:50px}#vasPt .vp-b span{font-size:21px}}
+/* Thông báo điện thoại (13q) */
+#pushBar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;max-width:440px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #99d5cf;border-left:4px solid #0f766e;border-radius:12px;
+  box-shadow:0 6px 22px rgba(15,118,110,.18);padding:9px 10px 9px 12px;font-size:14px;line-height:1.35}
+#pushBar .pb-t{flex:1;color:#134e4a}#pushBar .pb-t b{display:block;font-size:14px}#pushBar .pb-t small{color:#64748b;font-size:12.5px}
+#pushBar .pb-on{background:#0f766e;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+#pushBar .pb-x{background:none;border:0;color:#94a3b8;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer}
+@media(min-width:900px){#pushBar{bottom:20px;right:20px;left:auto;width:400px}}
+.acct-push{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;font-size:13.5px}
+.acct-push span{flex:1}.acct-push button{border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer}
+.acct-push button.on{background:#0f766e;color:#fff}
 </style>
 </head>
 <body>
@@ -8595,6 +8606,62 @@ vpFace=function(v){const K='#1e293b',W='stroke="'+K+'" stroke-width="3" stroke-l
   else if(v===9){mouth=`<rect x="18" y="40" width="28" height="10" rx="4" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M25 40v10M32 40v10M39 40v10" stroke="${K}" stroke-width="1.8"/>`}
   else{mouth=`<path d="M21 50q11-16 22 0z" fill="#7f1d1d" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;extra=`<path d="M15 31q-3 6 0 9q3-3 0-9zM49 31q-3 6 0 9q3-3 0-9z" fill="#38bdf8"/>`}
   return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${fill}" stroke="${K}" stroke-width="3"/>${brows}${eyes}${extra}${mouth}</svg>`};
+/* 13p: có lượt theo dõi (hoặc đã sang ngày sau) mà còn Chưa pha / Đã pha / Đã lắp → tự chọn Chuyển khoa */
+const GD_EARLY=['Chưa pha thuốc','Đã pha','Đã lắp'];
+function gdAutoMove(){const st=$('gd_tinhTrang'),bd=$('gd_batDau');if(!st)return false;const cur=st.value||'Chưa pha thuốc';if(!GD_EARLY.includes(cur))return false;
+  if(!(LOGS.length||(bd&&bd.value&&bd.value<todayStr())))return false;
+  st.value='Chuyển khoa';document.querySelectorAll('#gdStatusBtns .opt').forEach(b=>b.classList.toggle('sel',(b.dataset.v||b.textContent.trim())==='Chuyển khoa'));try{gdSum()}catch(e){}return true}
+{const _al=addDayLog;addDayLog=function(){const n=LOGS.length,r=_al.apply(this,arguments);if(LOGS.length>n&&gdAutoMove())showToast('Đã chuyển trạng thái sang Chuyển khoa');return r}}
+{const _oe=openGdEdit;openGdEdit=function(){const r=_oe.apply(this,arguments);try{gdAutoMove()}catch(e){}return r}}
+/* ----- Thông báo điện thoại (13q, 19/12): nhắc phụ mê điền Sổ PT lúc 16h -----
+   Máy chủ chưa cài xong (chưa có khoá công khai) hoặc máy không hỗ trợ → không hiện gì. */
+const PUSH={pub:'',busy:false};
+function pushOk(){try{return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext!==false}catch(e){return false}}
+function pushKey(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function pushReg(){return Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(new Error('sw')),6000))])}
+async function pushSub(){try{const r=await pushReg();return await r.pushManager.getSubscription()}catch(e){return null}}
+function pushMe(){return APP&&APP.user&&APP.user.email||''}
+async function pushInit(){
+  if(GUEST||!pushMe()||!getToken()||!pushOk())return;
+  const s=await pushSub(),me=pushMe();
+  if(s){const d=todayStr()+'|'+me;if(LS.getItem('DASCAP_PUSH_D')!==d){try{await call('waPushSub',s.toJSON(),getToken());LS.setItem('DASCAP_PUSH_D',d)}catch(e){}}return}
+  if(Notification.permission==='denied'||LS.getItem('DASCAP_PUSH_X')==='1')return;
+  try{const c=await call('waPushCfg',getToken());PUSH.pub=c&&c.pub||''}catch(e){return}
+  if(PUSH.pub)pushBar(true)}
+function pushBar(on){let b=$('pushBar');
+  if(!on){if(b)b.remove();return}
+  if(b)return;b=document.createElement('div');b.id='pushBar';b.setAttribute('role','dialog');
+  b.innerHTML='<div class="pb-t"><b>Bật thông báo trên máy này</b><small>Nhắc điền Sổ PT lúc 16h nếu ca còn thiếu người thực hiện hoặc giờ.</small></div><button class="pb-on" onclick="pushOn()">Bật</button><button class="pb-x" aria-label="Đóng" onclick="pushLater()">×</button>';
+  document.body.appendChild(b)}
+function pushLater(){LS.setItem('DASCAP_PUSH_X','1');pushBar(false)}
+async function pushOn(){if(PUSH.busy)return;PUSH.busy=true;
+  try{
+    if(!PUSH.pub){const c=await call('waPushCfg',getToken());PUSH.pub=c&&c.pub||''}
+    if(!PUSH.pub)throw new Error('cfg');
+    const p=await Notification.requestPermission();
+    if(p!=='granted'){pushLater();showToast('Máy chưa cho phép thông báo. Có thể bật lại trong cài đặt của máy.');return}
+    const r=await pushReg();let s=await r.pushManager.getSubscription();
+    if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey(PUSH.pub)});
+    await call('waPushSub',s.toJSON(),getToken());LS.setItem('DASCAP_PUSH_D',todayStr()+'|'+pushMe());LS.removeItem('DASCAP_PUSH_X');
+    pushBar(false);showToast('Đã bật thông báo trên máy này');pushAcctFill()}
+  catch(e){showToast('Chưa bật được thông báo trên máy này')}
+  finally{PUSH.busy=false}}
+async function pushOff(){if(PUSH.busy)return;PUSH.busy=true;
+  try{const s=await pushSub();if(s){try{await call('waPushUnsub',s.endpoint,getToken())}catch(e){}try{await s.unsubscribe()}catch(e){}}
+    LS.removeItem('DASCAP_PUSH_D');LS.setItem('DASCAP_PUSH_X','1');showToast('Đã tắt thông báo trên máy này');pushAcctFill()}
+  finally{PUSH.busy=false}}
+async function pushAcctFill(){if(GUEST||!pushOk())return;let el=$('acctPush');
+  if(!el){const h=document.querySelector('#modalAcct .acct-h');if(!h)return;el=document.createElement('div');el.id='acctPush';el.className='acct-push';(($('acctPc')||h)).after(el)}
+  const s=await pushSub();
+  el.innerHTML=s?'<span>🔔 Nhắc điền Sổ PT lúc 16h: <b>đang bật</b></span><button onclick="pushOff()">Tắt</button>':'<span>🔔 Nhắc điền Sổ PT lúc 16h</span><button class="on" onclick="pushOn()">Bật</button>'}
+/* Bấm thông báo khi app đang mở → chuyển tới Sổ PT; mở app từ thông báo (?tab=spt) → vào thẳng Sổ PT */
+try{if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{const d=ev.data;if(d&&d.t==='dascap-tab'&&TABS.includes(d.tab)){try{switchTab(d.tab)}catch(e){}}})}catch(e){}
+window.__TABQ=((location.search.match(/[?&]tab=([a-z]+)/)||[])[1])||'';
+(function(){if(typeof renderAll!=='function')return;const _r=renderAll;renderAll=function(){const x=_r.apply(this,arguments);
+  try{if(APP&&APP.user&&!GUEST&&getToken()){
+    if(window.__TABQ){const t=window.__TABQ;window.__TABQ='';try{history.replaceState(history.state,'',location.pathname)}catch(e){}if(TABS.includes(t)&&canView(t)&&TAB!==t)setTimeout(()=>{try{switchTab(t)}catch(e){}},0)}
+    if(!window.__PUSH0){window.__PUSH0=1;setTimeout(()=>{pushInit().catch(()=>{})},2500)}}}catch(e){}return x}})();
+(function(){if(typeof openAcct!=='function')return;const _o=openAcct;openAcct=function(){const x=_o.apply(this,arguments);try{pushAcctFill()}catch(e){}return x}})();
 </script>
 </body>
 </html>
