@@ -3282,7 +3282,7 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 #vasPt .vp-done .r div{border-radius:16px;padding:14px 22px;font-size:17px;font-weight:600}
 #vasPt .vp-done .r b{display:block;font-size:44px}
 #vasPt .vp-b{box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)}
-@media (orientation:landscape){#vasPt .vp-sc{max-height:460px;margin:auto 0;width:100%}}
+@media (orientation:landscape){#vasPt .vp-sc{max-height:460px;margin:auto 0 0;width:100%}#vasPt .vp-ends{margin-bottom:auto}}
 #vasPt .vp-b.on{transform:scale(1.06);box-shadow:0 0 0 4px #0f766e,0 10px 24px rgba(15,23,42,.18);z-index:1}
 #vasPt .vp-b.dim{opacity:.45}
 #vasPt .vp-bar{height:10px;border-radius:99px;margin:10px 4px 0;background:linear-gradient(90deg,#86efac,#fde047,#fb923c,#f43f5e)}
@@ -3300,6 +3300,28 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 #gdLogs .lg-i.tap:hover{border-color:#99d5cc;background:#fbfefd}
 #gdLogs .lg-i .who{font-size:11.5px;color:var(--muted);white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
 #gdLogs .lg-i .go{color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
+#vasPt .vp-q{font-size:clamp(26px,4.8vw,46px)}
+#vasPt .vp-s{font-size:clamp(16px,2.4vw,22px)}
+#vasPt .vp-b b{font-size:clamp(32px,5.2vw,60px)}
+#vasPt .vp-b svg{width:clamp(46px,7.2vw,88px)}
+#vasPt .vp-b span{font-size:clamp(13px,1.9vw,19px);font-weight:700}
+#vasPt .vp-ends{font-size:clamp(14px,1.8vw,18px)}
+#vasPt .vp-step{font-size:15px}
+@media (orientation:landscape) and (max-height:520px){#vasPt{padding:6px 10px}#vasPt .vp-q{font-size:24px;margin:0 0 6px}#vasPt .vp-sc{gap:4px}
+ #vasPt .vp-b{padding:4px 1px;gap:6px}#vasPt .vp-b b{font-size:40px}#vasPt .vp-b svg{width:min(56px,88%)}#vasPt .vp-b span{font-size:13.5px;line-height:1.15}
+ #vasPt .vp-bar{height:8px;margin-top:5px}#vasPt .vp-ends{font-size:13px;margin-top:2px}#vasPt .vp-top{min-height:30px}}
+@media (orientation:portrait){#vasPt .vp-q{font-size:27px}#vasPt .vp-s{font-size:16px}#vasPt .vp-sc{gap:6px}
+ #vasPt .vp-b{gap:16px;padding:0 18px}#vasPt .vp-b b{font-size:34px;width:46px}#vasPt .vp-b svg{width:46px}#vasPt .vp-b span{font-size:18px}}
+#vasPt .vp-done .t{font-size:clamp(30px,6vw,48px)}#vasPt .vp-done .r div{font-size:19px}#vasPt .vp-done .r b{font-size:56px}
+#vasPt .vp-ft button{height:52px;font-size:18px;padding:0 26px}
+#vasPt .vp-b b{font-size:clamp(24px,3.4vw,42px);font-weight:800;opacity:.85}
+#vasPt .vp-b svg{width:clamp(58px,9vw,116px);max-width:92%;height:auto}
+@media (orientation:landscape){#vasPt .vp-sc{grid-template-columns:repeat(11,minmax(0,1fr))}#vasPt .vp-b{min-width:0;overflow:hidden}}
+#vasPt .vp-b span{font-size:clamp(15px,2.3vw,24px);font-weight:800;line-height:1.15}
+#vasPt .vp-q{font-size:clamp(28px,5.2vw,50px)}
+#vasPt .vp-ends{font-size:clamp(15px,2vw,20px);font-weight:800}
+@media (orientation:landscape) and (max-height:520px){#vasPt .vp-q{font-size:26px}#vasPt .vp-b{gap:4px}#vasPt .vp-b b{font-size:24px}#vasPt .vp-b svg{width:min(64px,90%)}#vasPt .vp-b span{font-size:15px}#vasPt .vp-ends{font-size:15px}}
+@media (orientation:portrait){#vasPt .vp-q{font-size:29px}#vasPt .vp-b{gap:12px;padding:0 12px}#vasPt .vp-b b{font-size:26px;width:34px}#vasPt .vp-b svg{width:50px}#vasPt .vp-b span{font-size:21px}}
 </style>
 </head>
 <body>
@@ -8557,6 +8579,22 @@ function gdLvClose(){const m=$('modalLogV');if(m)m.classList.remove('open');if(!
     if(l.nurse){const w=document.createElement('span');w.className='who';w.textContent=l.nurse;row.insertBefore(w,x)}
     if(!gdLogMine(l)){const g=document.createElement('span');g.className='go';g.textContent='›';x.replaceWith(g)}});
   return r}}
+/* 13o: hình mặt mới – mỗi mức đau một nét mặt rõ ràng (tự vẽ) */
+vpFace=function(v){const K='#1e293b',W='stroke="'+K+'" stroke-width="3" stroke-linecap="round" fill="none"';
+  const fill=['#fef9c3','#fef9c3','#fef3c7','#fef3c7','#ffedd5','#ffedd5','#fee2e2','#fee2e2','#fecaca','#fecaca','#fca5a5'][v];
+  let eyes,brows='',mouth,extra='';
+  if(v<=2)eyes=`<path d="M17 25q4-5 8 0M39 25q4-5 8 0" ${W}/>`;
+  else if(v<=5)eyes=`<circle cx="21" cy="25" r="3.2" fill="${K}"/><circle cx="43" cy="25" r="3.2" fill="${K}"/>`;
+  else if(v<=7)eyes=`<ellipse cx="21" cy="26" rx="3.4" ry="2.4" fill="${K}"/><ellipse cx="43" cy="26" rx="3.4" ry="2.4" fill="${K}"/>`;
+  else eyes=`<path d="M16 24l8 3l-8 3M48 24l-8 3l8 3" ${W}/>`;
+  if(v>=5){const t=Math.min(v-4,5)*1.1;brows=`<path d="M14 ${17+t*0.2}L26 ${17-t}M50 ${17+t*0.2}L38 ${17-t}" ${W}/>`}
+  if(v===0)mouth=`<path d="M17 37q15 17 30 0z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M19 39h26" stroke="${K}" stroke-width="1.5"/>`;
+  else if(v<=4){const c=[0,13,10,6,3][v];mouth=`<path d="M19 ${41-c/3}q13 ${c} 26 0" ${W}/>`}
+  else if(v===5)mouth=`<path d="M20 43h24" ${W}/>`;
+  else if(v<=8){const c=[0,0,0,0,0,0,4,7,10][v];mouth=`<path d="M19 ${45+c/4}q13 -${c} 26 0" ${W}/>`}
+  else if(v===9){mouth=`<rect x="18" y="40" width="28" height="10" rx="4" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M25 40v10M32 40v10M39 40v10" stroke="${K}" stroke-width="1.8"/>`}
+  else{mouth=`<path d="M21 50q11-16 22 0z" fill="#7f1d1d" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;extra=`<path d="M15 31q-3 6 0 9q3-3 0-9zM49 31q-3 6 0 9q3-3 0-9z" fill="#38bdf8"/>`}
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${fill}" stroke="${K}" stroke-width="3"/>${brows}${eyes}${extra}${mouth}</svg>`};
 </script>
 </body>
 </html>
