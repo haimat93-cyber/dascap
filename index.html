@@ -3333,6 +3333,13 @@ input[data-t24]{font-variant-numeric:tabular-nums}
 .acct-push{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;font-size:13.5px}
 .acct-push span{flex:1}.acct-push button{border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer}
 .acct-push button.on{background:#0f766e;color:#fff}
+/* Người dùng app (13s) */
+.us-sum{display:flex;gap:8px;margin:0 0 10px}.us-sum div{flex:1;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:8px 10px;text-align:center}
+.us-sum b{display:block;font-size:20px;color:#0f766e}.us-sum span{font-size:12px;color:#64748b}
+.us-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #f1f5f9}
+.us-row .us-n{flex:1;min-width:0}.us-row .us-n b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.us-row .us-n small{color:#64748b;font-size:12px}.us-row .us-p{font-size:12px;white-space:nowrap;border-radius:999px;padding:3px 8px;background:#f1f5f9;color:#64748b}
+.us-row .us-p.on{background:#ccfbf1;color:#0f766e;font-weight:700}
 </style>
 </head>
 <body>
@@ -8626,9 +8633,10 @@ async function pushInit(){
   const s=await pushSub(),me=pushMe();
   if(s){const d=todayStr()+'|'+me;if(LS.getItem('DASCAP_PUSH_D')!==d){try{await call('waPushSub',s.toJSON(),getToken());LS.setItem('DASCAP_PUSH_D',d)}catch(e){}}return}
   if(Notification.permission==='denied'||LS.getItem('DASCAP_PUSH_X')==='1')return;
-  if(!(await pushIsPm()))return;   // chỉ hỏi người hôm nay làm phụ mê (lần đầu có thể nhận nhắc)
-  try{const c=await call('waPushCfg',getToken());PUSH.pub=c&&c.pub||''}catch(e){return}
-  if(PUSH.pub)pushBar(true)}
+  let c=null;try{c=await call('waPushCfg',getToken());PUSH.pub=c&&c.pub||''}catch(e){return}
+  if(!PUSH.pub)return;
+  // chỉ hỏi bác sĩ (nhận báo VAS > 5) và người hôm nay làm phụ mê (nhận nhắc điền Sổ PT)
+  if(c.dr||await pushIsPm())pushBar(true)}
 /* Người đang đăng nhập hôm nay làm phụ mê: có tên phụ mê ở bàn trong phân công, hoặc có tên phụ mê trong một ca Sổ PT hôm nay */
 async function pushIsPm(){try{const p=myPcPre();if(p)await p}catch(e){}
   const me=pushMe(),L=MYPC&&MYPC.u===me&&MYPC.d===todayStr()&&MYPC.list||[];
@@ -8662,12 +8670,40 @@ async function pushAcctFill(){if(GUEST||!pushOk())return;let el=$('acctPush');
   const s=await pushSub();
   el.innerHTML=s?'<span>🔔 Nhắc điền Sổ PT lúc 16h: <b>đang bật</b></span><button onclick="pushOff()">Tắt</button>':'<span>🔔 Nhắc điền Sổ PT lúc 16h</span><button class="on" onclick="pushOn()">Bật</button>'}
 /* Bấm thông báo khi app đang mở → chuyển tới Sổ PT; mở app từ thông báo (?tab=spt) → vào thẳng Sổ PT */
-try{if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{const d=ev.data;if(d&&d.t==='dascap-tab'&&TABS.includes(d.tab)){try{switchTab(d.tab)}catch(e){}}})}catch(e){}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{const d=ev.data;if(d&&d.t==='dascap-tab'&&TABS.includes(d.tab)){try{switchTab(d.tab);if(d.gd)pushOpenGd(d.gd)}catch(e){}}})}catch(e){}
 window.__TABQ=((location.search.match(/[?&]tab=([a-z]+)/)||[])[1])||'';
+window.__GDQ=((location.search.match(/[?&]gd=([A-Za-z0-9_-]{1,40})/)||[])[1])||'';
+/* Bấm thông báo VAS > 5 → mở phần theo dõi của hồ sơ giảm đau đó (chờ dữ liệu tải xong, tối đa 20 giây) */
+function pushOpenGd(id,n){n=n||0;try{const L=APP.gd||[],i=L.findIndex(g=>g&&String(g.id)===String(id));
+  if(i>-1){if(TAB!=='gd')switchTab('gd');setTimeout(()=>{try{openGdLogs(i)}catch(e){}},50);return}
+  if(n<40)setTimeout(()=>pushOpenGd(id,n+1),500)}catch(e){}}
 (function(){if(typeof renderAll!=='function')return;const _r=renderAll;renderAll=function(){const x=_r.apply(this,arguments);
   try{if(APP&&APP.user&&!GUEST&&getToken()){
-    if(window.__TABQ){const t=window.__TABQ;window.__TABQ='';try{history.replaceState(history.state,'',location.pathname)}catch(e){}if(TABS.includes(t)&&canView(t)&&TAB!==t)setTimeout(()=>{try{switchTab(t)}catch(e){}},0)}
+    if(window.__TABQ){const t=window.__TABQ,g=window.__GDQ;window.__TABQ='';window.__GDQ='';try{history.replaceState(history.state,'',location.pathname)}catch(e){}if(TABS.includes(t)&&canView(t)&&TAB!==t)setTimeout(()=>{try{switchTab(t)}catch(e){}},0);if(g&&t==='gd')setTimeout(()=>pushOpenGd(g),100)}
     if(!window.__PUSH0){window.__PUSH0=1;setTimeout(()=>{pushInit().catch(()=>{})},2500)}}}catch(e){}return x}})();
+/* ----- Ai đang dùng app (13s, 19/12): ghi lần mở app; quản trị xem danh sách ----- */
+function seenDev(){let d=/iphone|ipad/i.test(navigator.userAgent)?'iPhone':/android/i.test(navigator.userAgent)?'Android':'Máy tính';
+  try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)d+=' · đã cài app'}catch(e){}return d}
+function seenPing(){try{if(GUEST||!APP||!APP.user||!APP.user.email||APP.user.tv||!getToken())return;
+  const k='DASCAP_SEEN',v=LS.getItem(k)||'',me=APP.user.email,now=Date.now(),p=v.split('|');
+  if(p[0]===me&&now-(+p[1]||0)<18e5)return;LS.setItem(k,me+'|'+now);call('waSeen',getToken(),seenDev()).catch(()=>{})}catch(e){}}
+(function(){if(typeof renderAll!=='function')return;const _r=renderAll;renderAll=function(){const x=_r.apply(this,arguments);try{if(!window.__SEEN0&&APP&&APP.user&&!GUEST&&getToken()){window.__SEEN0=1;setTimeout(seenPing,3500)}}catch(e){}return x}})();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')seenPing()});
+function usAgo(t,now){if(!t)return 'chưa ghi nhận';const m=Math.round((now-t)/6e4);if(m<2)return 'vừa xong';if(m<60)return m+' phút trước';const h=Math.round(m/60);if(h<24)return h+' giờ trước';const d=Math.round(h/24);return d<=30?d+' ngày trước':new Date(t).toLocaleDateString('vi-VN')}
+async function openUsers(){let el=$('drawerUsers');
+  if(!el){el=document.createElement('div');el.className='drawer';el.id='drawerUsers';
+    el.innerHTML='<div class="dhead"><div><h3 style="margin:0">Người dùng app</h3><div class="msub" style="margin:0">Lần cuối mở app và đã bật thông báo chưa. Chỉ quản trị thấy.</div></div><button class="xbtn" onclick="closeAll()">&times;</button></div><div class="dbody" id="usBody"></div>';
+    ($('drawerPerm')||document.body).after(el)}
+  openEl('drawerUsers');$('usBody').innerHTML='<div class="sk"></div><div class="sk"></div>';
+  try{const r=await call('waAdminUsers',getToken()),L=r&&r.list||[],now=r&&r.now||Date.now();
+    const d7=L.filter(x=>x.last&&now-x.last<7*864e5).length,pn=L.filter(x=>x.push).length;
+    $('usBody').innerHTML=`<div class="us-sum"><div><b>${d7}</b><span>mở app 7 ngày qua</span></div><div><b>${pn}</b><span>bật thông báo</span></div><div><b>${L.length}</b><span>tổng</span></div></div>`+
+      (L.length?L.map(x=>`<div class="us-row"><div class="us-n"><b>${esc(x.name)}</b><small>${esc(usAgo(x.last,now))}${x.dev?' · '+esc(x.dev):''}</small></div><span class="us-p${x.push?' on':''}">${x.push?'🔔 Đã bật'+(x.push>1?' ('+x.push+' máy)':''):'Chưa bật'}</span></div>`).join(''):'<p class="msub">Chưa có ai mở app từ khi cập nhật bản này.</p>')}
+  catch(e){$('usBody').innerHTML='<p class="msub">Chưa tải được danh sách. Thử lại sau.</p>'}}
+(function(){if(typeof openAcct!=='function')return;const _o=openAcct;openAcct=function(){const x=_o.apply(this,arguments);
+  try{let b=$('btnUsers');const pa=$('btnPermAdmin');
+    if(!b&&pa){b=document.createElement('button');b.id='btnUsers';b.className='btn ghost block';b.style.marginTop='8px';b.textContent='👥 Người dùng app';b.onclick=()=>{closeAll();openUsers()};(pa.parentElement||pa).after(b)}
+    if(b)b.classList.toggle('hidden',!(APP.user&&APP.user.isAdmin))}catch(e){}return x}})();
 </script>
 </body>
 </html>
