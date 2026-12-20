@@ -3520,6 +3520,25 @@ body.tv:not(.tv-top) .topbar{transform:translateY(-110%)!important;opacity:0!imp
 .rad .eq{display:none;gap:3px;align-items:flex-end;height:18px}.rad.on .eq{display:flex}.rad .eq i{width:3px;background:#5eead4;border-radius:2px;animation:radEq .9s ease-in-out infinite}
 .rad .eq i:nth-child(2){animation-delay:.2s}.rad .eq i:nth-child(3){animation-delay:.4s}.rad .eq i:nth-child(4){animation-delay:.1s}
 @keyframes radEq{0%,100%{height:4px}50%{height:18px}}
+/* 13au: radio */
+.kps{position:relative}.kps .kprad{grid-column:1/-1;order:1;position:relative;margin:2px 0 0}
+.kps>.kp:nth-child(n+3){order:2}
+.kps .kprad::before{content:'';position:absolute;top:-7px;left:var(--ax,25%);margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#0f766e}
+.rad{margin:0}
+.ss-bar .ss-rad{flex:none;height:34px;padding:0 10px;font-size:13px;gap:5px;white-space:nowrap}
+.ss-bar .ss-rad.on,#radTop.on{background:#0f766e!important;color:#fff!important;border-color:#0f766e!important}
+#radTop{display:none;align-items:center;gap:4px;height:34px;padding:0 10px;border-radius:999px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-weight:700;font-size:13px;cursor:pointer;flex:none}
+@media(max-width:760px){
+  body[data-tab=lich] #radTop{display:inline-flex}
+  body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar .tab[data-tab=thuoc],body[data-tab=lich] .topbar .tab[data-tab=kt]{display:none!important}
+  .ss-bar .ss-rad{display:none}
+}
+body.tv #radTop,body.tv .ss-rad{display:none!important}
+/* 13av */
+@media(max-width:560px){
+  #gdSeg .seg{height:48px!important;flex-direction:column!important;justify-content:center!important;gap:2px!important}
+  #gdSeg .seg b{position:static!important;margin:0!important;font-size:10.5px!important;line-height:15px!important;padding:0 6px!important}
+}
 </style>
 </head>
 <body>
@@ -3565,7 +3584,7 @@ body.tv:not(.tv-top) .topbar{transform:translateY(-110%)!important;opacity:0!imp
     <button class="today-btn hidden" id="btnToday" onclick="goToday()">Hôm nay</button>
   </div>
   <div class="acct-corner">
-    <button class="ubtn hidden" id="userBtn" onclick="LOGIN_PENDING?showToast('Đang đăng nhập…'):GUEST?requireLogin():openAcct()" title="Tài khoản"></button>
+    <button type="button" id="radTop" onclick="radToggleLich()" title="Nghe lịch mổ bằng tiếng Anh">🎧 Listen</button><button class="ubtn hidden" id="userBtn" onclick="LOGIN_PENDING?showToast('Đang đăng nhập…'):GUEST?requireLogin():openAcct()" title="Tài khoản"></button>
     <button class="logout-btn hidden" id="btnLogout" onclick="doLogout()" title="Đăng xuất"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Đăng xuất</span></button>
   </div>
 </header>
@@ -3613,7 +3632,7 @@ body.tv:not(.tv-top) .topbar{transform:translateY(-110%)!important;opacity:0!imp
       <button class="ss-sbtn" onclick="this.parentElement.classList.toggle('srch');setTimeout(()=>$('searchLich').focus(),30)" title="Tìm kiếm"><span data-ic="search" data-s="17"></span></button>
       <div class="search-box"><span data-ic="search"></span><input class="search" id="searchLich" placeholder="Tìm BN, chẩn đoán, PTV…" oninput="renderLich()"></div>
       <div class="ss-total"><small>Total</small><b id="ssTotal">0 cases</b></div>
-      <button class="btn ghost ss-lta hidden" id="btnLichAnh" onclick="ltaPick()" title="Chụp / chọn ảnh lịch mổ của khoa để thêm tạm vào lịch">📷<span> Ảnh lịch</span></button><button class="btn ghost ss-tvb" onclick="tvToggle()" title="Chiếu lịch lên TV / màn hình lớn: chữ to; động chuột là hiện menu để chuyển sang mục khác"><span data-ic="monitor"></span><span>Chiếu TV</span></button><div class="tv-ctl"><b class="tv-clk" id="tvClk"></b><button type="button" onclick="tvZoom(-1)" title="Chữ nhỏ hơn">A−</button><button type="button" onclick="tvZoom(1)" title="Chữ to hơn">A+</button><button type="button" id="tvScr" onclick="tvScroll()" title="Tự cuộn chậm xuống cuối lịch rồi quay lại đầu">Tự cuộn</button><button type="button" id="tvAuto" onclick="tvAuto()" title="Bật: mở app trên máy này là vào thẳng chế độ chiếu">Máy này tự chiếu</button><button type="button" class="tv-x" onclick="tvToggle(false)">✕ Thoát</button></div><button class="btn ghost ss-pr" onclick="printLich()" title="In lịch"><span data-ic="print"></span><span id="ssPrint">In lịch</span></button>
+      <button class="btn ghost ss-rad" id="ssRad" onclick="radToggleLich()" title="Nghe lịch mổ bằng tiếng Anh">🎧<span> Listen Radio</span></button><button class="btn ghost ss-lta hidden" id="btnLichAnh" onclick="ltaPick()" title="Chụp / chọn ảnh lịch mổ của khoa để thêm tạm vào lịch">📷<span> Ảnh lịch</span></button><button class="btn ghost ss-tvb" onclick="tvToggle()" title="Chiếu lịch lên TV / màn hình lớn: chữ to; động chuột là hiện menu để chuyển sang mục khác"><span data-ic="monitor"></span><span>Chiếu TV</span></button><div class="tv-ctl"><b class="tv-clk" id="tvClk"></b><button type="button" onclick="tvZoom(-1)" title="Chữ nhỏ hơn">A−</button><button type="button" onclick="tvZoom(1)" title="Chữ to hơn">A+</button><button type="button" id="tvScr" onclick="tvScroll()" title="Tự cuộn chậm xuống cuối lịch rồi quay lại đầu">Tự cuộn</button><button type="button" id="tvAuto" onclick="tvAuto()" title="Bật: mở app trên máy này là vào thẳng chế độ chiếu">Máy này tự chiếu</button><button type="button" class="tv-x" onclick="tvToggle(false)">✕ Thoát</button></div><button class="btn ghost ss-pr" onclick="printLich()" title="In lịch"><span data-ic="print"></span><span id="ssPrint">In lịch</span></button>
     </div>
     <div id="ssWarn"></div>
     <div id="lichBody"></div>
@@ -9360,6 +9379,52 @@ radToggle=async function(){if(RAD)return radStop();const me=RAD={};radUi('Đang 
       if(gem){if(i+1<S.length)next=tts(i+1).catch(()=>null);radUi((r.n?r.n+' ca · ':'')+fmtVN(r.d)+' · đang đọc');await radPlay(b,me)}
       else{if(!('speechSynthesis' in window))throw new Error('Máy này không hỗ trợ đọc giọng nói');await radSay(S[i])}}}
   catch(e){showToast(errMsg(e))}if(RAD===me)radStop()};
+
+/* ----- 13au: Radio ----- */
+const RAD_BUF={};let RAD_PF=0;
+function radScriptFor(d,L){const t=todayStr(),ds=new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),h=new Date().getHours();
+  const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening',S=[],rel=d===t?'today, ':d===addDays(t,1)?'tomorrow, ':'';
+  L=(L||[]).filter(c=>!c.huy);
+  if(!L.length){S.push(hi+'. There are no surgeries on the schedule for '+rel+ds+'.');return {S,d,n:0}}
+  const G={};L.forEach(c=>{const k=c.khoa||'Other';(G[k]=G[k]||[]).push(c)});const ks=Object.keys(G),cc=L.filter(c=>/cấp cứu/i.test(c.loaiPT||'')).length;
+  const nm=k=>radEn(deptEn(k)).toLowerCase().replace(/\s*dept\b/,'').replace(/(^|\s)(ent|icu)(?=\s|$)/g,m=>m.toUpperCase()).trim();
+  S.push(hi+'. Here is the surgical schedule for '+rel+ds+'. We have '+L.length+(L.length>1?' patients':' patient')+' across '+ks.length+(ks.length>1?' departments':' department')+(cc?', and '+cc+(cc>1?' of them are emergencies':' of them is an emergency'):'')+'.');
+  const lead=['Let\'s start with','Next up,','Moving on to','Now over to','Then we have'];
+  ks.forEach((k,j)=>{const A=G[k].slice().sort((a,b)=>cmpRoom(roomOf(a),roomOf(b))||((+a.stt||99)-(+b.stt||99)));
+    let x=(j===0?lead[0]:j===ks.length-1&&ks.length>2?'And finally,':lead[1+((j-1)%4)])+' '+nm(k)+', with '+A.length+(A.length>1?' cases.':' case.');
+    A.forEach((c,i)=>{const dg=radEn(c.diagEn),pr=radEn(c.procEn),sg=radEn(c.ptvEn),rm=c.phongMo?String(c.phongMo).replace(/\D+/g,' ').trim():'';
+      x+=' '+(A.length>1?(i===0?'First, ':i===A.length-1?'And last, ':'Then, '):'')+radWho(c)+(rm?' in OR '+rm:'')+(dg?', with '+dg.replace(/\.$/,'')+',':'')+(pr?' for '+pr.replace(/\.$/,''):'')+(sg?', with '+sg:'')+'.';
+      if(/cấp cứu/i.test(c.loaiPT||''))x+=' Please note, this one is an emergency.'});
+    S.push(x)});
+  S.push('And that\'s the schedule. Have a safe and smooth day in the operating room.');return {S,d,n:L.length}}
+function radHomeDate(){const D=(typeof DASH!=='undefined'&&DASH)||{},t=D.today||todayStr();return new Date().getHours()<15?t:(D.tomorrow||addDays(t,1))}
+async function radHomeScript(){const D=(typeof DASH!=='undefined'&&DASH)||{};let d=radHomeDate(),L=(await radCases(d)).filter(c=>!c.huy);
+  if(!L.length&&D.sumDate&&D.sumDate!==d&&D.sumDate>d){d=D.sumDate;L=(await radCases(d)).filter(c=>!c.huy)}return radScriptFor(d,L)}
+radScript=radHomeScript;
+function radVoiceName(){try{return LS.getItem('DASCAP_RADV')||'Kore'}catch(e){return 'Kore'}}
+function radGet(t){const k=radVoiceName()+'|'+t;if(!RAD_BUF[k])RAD_BUF[k]=call('waRadioTts',t,radVoiceName(),getToken()).then(x=>radWav(x.data,x.mime)).catch(e=>{delete RAD_BUF[k];throw e});return RAD_BUF[k]}
+async function radPrefetch(fn){try{if(GUEST||!APP.user||!canView('lich')||document.hidden||!navigator.onLine)return;const r=await fn();if(!r||!r.S)return;
+  for(const t of r.S.slice(0,2)){await radGet(t).catch(()=>{})}}catch(e){}}
+function radPrefetchSoon(fn){clearTimeout(RAD_PF);RAD_PF=setTimeout(()=>radPrefetch(fn),2500)}
+radUi=function(msg){const on=!!RAD;const b=$('radBox');if(b){b.classList.toggle('on',on);const p=b.querySelector('.rb');if(p)p.textContent=on?'■':'▶';const s=b.querySelector('small');if(s&&msg!=null)s.textContent=msg}
+  ['ssRad','radTop'].forEach(id=>{const e=$(id);if(e){e.classList.toggle('on',on&&RAD&&RAD.src==='lich');}});const rt=$('radTop');if(rt)rt.textContent=(RAD&&RAD.src==='lich')?'■ Stop':'🎧 Listen'};
+async function radRun(src,fn){if(RAD){const was=RAD.src;radStop();if(was===src)return}const me=RAD={src};radUi('Đang chuẩn bị…');
+  try{const r=await fn();if(RAD!==me)return;const S=r.S;let gem=true,next=radGet(S[0]).catch(()=>null);const lab=(r.n?r.n+' ca · ':'')+fmtVN(r.d);radUi(lab+' · đang chuẩn bị giọng đọc');
+    for(let i=0;i<S.length;i++){if(RAD!==me)return;const b=gem?await next:null;if(RAD!==me)return;
+      if(gem&&!b){gem=false;radUi(lab+' · giọng của máy')}
+      if(gem){if(i+1<S.length)next=radGet(S[i+1]).catch(()=>null);radUi(lab+' · đang đọc');await radPlay(b,me)}
+      else{if(!('speechSynthesis' in window))throw new Error('Máy này không hỗ trợ đọc giọng nói');await radSay(S[i])}}}
+  catch(e){showToast(errMsg(e))}if(RAD===me)radStop()}
+radToggle=function(){return radRun('home',radHomeScript)};
+function radLichScript(){return radCases(curDate()).then(L=>radScriptFor(curDate(),L))}
+function radToggleLich(){return radRun('lich',radLichScript)}
+radStop=function(){const r=RAD;RAD=null;try{speechSynthesis.cancel()}catch(e){}try{if(r&&r.a)r.a.pause()}catch(e){}radUi('Bấm ▶ để nghe lịch mổ đọc bằng tiếng Anh')};
+function radPlace(){try{const box=$('radBox'),k=document.querySelector('#homeBody .kps');if(!box||!k)return;if(box.parentNode!==k){box.classList.add('kprad');k.appendChild(box)}
+  const tiles=[...k.querySelectorAll(':scope>.kp')],i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1,t=tiles[i];if(!t)return;
+  box.style.setProperty('--ax',(t.offsetLeft+t.offsetWidth/2)+'px');const s=box.querySelector('b');if(s)s.textContent='📻 Radio · '+(i?'ca mổ ngày mai':'ca mổ hôm nay')+' (English)'}catch(e){}}
+{const _h=renderHome;renderHome=function(){const x=_h.apply(this,arguments);radPlace();radUi();radPrefetchSoon(radHomeScript);return x}}
+window.addEventListener('resize',()=>{if(TAB==='home')radPlace()});
+{const _rl=renderLich;renderLich=function(){const x=_rl.apply(this,arguments);try{const b=$('ssRad');if(b)b.classList.toggle('hidden',GUEST||!APP.user)}catch(e){}if(TAB==='lich')radPrefetchSoon(radLichScript);return x}}
 
 </script>
 </body>
