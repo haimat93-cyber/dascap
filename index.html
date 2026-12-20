@@ -3557,6 +3557,15 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 .ss-bar .ss-day span{font-size:10.5px;font-weight:600}#dateLabel .dl-rel{font-size:9px;font-weight:600}
 .badge.zalo{font-size:9.5px;font-weight:600;padding:0 5px;line-height:15px;border-radius:999px;vertical-align:1px;letter-spacing:0}
 .ss-row .mt-hb,.lc-mt{font-size:10px;padding:1px 5px}
+/* 13bc */
+@media(max-width:520px){.kps .rad.kprad{padding:3px 10px 3px 3px}.kps .rad.kprad .rt{display:block}.kps .rad.kprad.on{padding-right:8px}}
+.kps .rad.kprad{white-space:nowrap}.kps .rad.kprad .eq{flex:none;width:16px;overflow:hidden}
+.ss-c{position:relative}
+.ss-c .r1 .badge.zalo{position:absolute;top:-8px;right:10px;margin:0;font-size:9px;line-height:14px;padding:0 6px;border-radius:999px;box-shadow:0 0 0 2px #fff;z-index:1}
+.mt-hb.mt-dx{margin-left:6px;vertical-align:1px}
+#mtWrap.mt-ro #mtBody input,#mtWrap.mt-ro #mtBody select,#mtWrap.mt-ro #mtBody textarea,#mtWrap.mt-ro #mtPt input,#mtWrap.mt-ro #mtPt select{background:#f8fafc!important;color:#334155}
+#mtWrap.mt-ro::after{content:'👁 Chỉ xem';position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;background:#334155;color:#fff;font:600 12px/1 system-ui;padding:6px 12px;border-radius:999px;opacity:.85;pointer-events:none}
+#acctAdm{display:contents}
 </style>
 </head>
 <body>
@@ -3757,7 +3766,7 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
   <button class="btn primary block hidden" id="btnWho" style="margin-top:12px" onclick="closeAll();whoAsk(true)">👋 Chọn tên của bạn trong danh bạ</button>
   <button class="btn ghost block" style="margin-top:12px" onclick="qrApproveType()">💻 Đăng nhập web bằng mã</button>
   <div class="msub hidden" id="acctSpeed"></div>
-  <div class="g2" style="margin-top:8px"><button class="btn ghost block hidden" id="btnPermAdmin" onclick="closeAll();openPermAdmin()">🔐 Phân quyền</button><button class="btn ghost block" style="color:var(--red)" onclick="doLogout()">Đăng xuất</button></div>
+  <div class="g2" style="margin-top:8px"><button class="btn ghost block hidden" id="btnPermAdmin" onclick="closeAll();openPermAdmin()">🔐 Phân quyền</button><button class="btn ghost block hidden" id="btnAdmAi" onclick="admAiBu('ai',this)">🤖 Phân tích AI bù</button><button class="btn ghost block hidden" id="btnAdmDich" onclick="admAiBu('dich',this)">🔤 Dịch AI bù</button><button class="btn ghost block" style="color:var(--red)" onclick="doLogout()">Đăng xuất</button></div>
 </div>
 <div class="drawer" id="drawerPerm">
   <div class="dhead"><div><h3 style="margin:0">Phân quyền</h3><div class="msub" style="margin:0">Ai được xem / sửa mục nào. Chỉ quản trị thấy trang này.</div></div><button class="xbtn" onclick="closeAll()">&times;</button></div>
@@ -9482,6 +9491,95 @@ function radBgStop(){if(!RBG||!RBG.on)return;RBG.on=false;clearInterval(RBG.t);R
 /* ----- 13bb ----- */
 {const _am=aiMobile;aiMobile=function(h){return /data-ai4=/.test(String(h).slice(0,300))?h:_am(h)}}
 
+/* ----- 13bc ----- */
+/* Radio: nút neo góc phải dưới của ô, rộng ra phía trái khi phát → không tràn */
+radPlace=function(){try{const box=$('radBox'),k=document.querySelector('#homeBody .kps');if(!box||!k)return;if(box.parentNode!==k){box.classList.add('kprad');k.appendChild(box)}
+  const tiles=[...k.querySelectorAll(':scope>.kp')],i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1,t=tiles[i];const s=box.querySelector('b');if(s)s.textContent='Radio';
+  box.title='Nghe lịch mổ '+(i?'ngày mai':'hôm nay')+' đọc bằng tiếng Anh';if(!t)return;const bh=box.offsetHeight||32;
+  box.style.left='auto';box.style.marginLeft='';box.style.right=Math.max(0,k.clientWidth-(t.offsetLeft+t.offsetWidth)+10)+'px';box.style.top=Math.max(0,t.offsetTop+t.offsetHeight-bh-10)+'px'}catch(e){}};
+/* Nhạc nền: hợp âm ấm hơn, tiếng gảy nhẹ có vang, to hơn */
+const RBG_CH2=[[48,55,59,62,64],[45,52,55,59,60],[41,48,52,55,57],[43,50,55,57,59]];
+radBgPrime=(function(_p){return function(){_p();try{if(RBG&&!RBG.dl){const ac=RBG.ac,dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.36;fb.gain.value=.33;wet.gain.value=.38;
+  RBG.f.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(RBG.g);RBG.dl=dl;RBG.f.frequency.value=2200}}catch(e){}}})(radBgPrime);
+radBgChord=function(){if(!RBG)return;const ac=RBG.ac,f=RBG.f,n=RBG_CH2[RBG.k++%RBG_CH2.length],t0=ac.currentTime,D=8.4,hz=m=>440*Math.pow(2,(m-69)/12);
+  n.forEach((m,j)=>{[0,1].forEach(z=>{const o=ac.createOscillator(),e=ac.createGain();o.type=z?'triangle':'sine';o.frequency.value=hz(m);o.detune.value=z?7:-5;
+    const a=(j?.11:.16)*(z?.45:1);e.gain.setValueAtTime(0,t0);e.gain.linearRampToValueAtTime(a,t0+2.2);e.gain.setValueAtTime(a,t0+D-2.4);e.gain.linearRampToValueAtTime(0,t0+D);o.connect(e);e.connect(f);o.start(t0);o.stop(t0+D+.1)})});
+  const arp=[n[1],n[2],n[3],n[4],n[3]+12,n[4],n[2]+12,n[3]];arp.forEach((m,q)=>{const ts=t0+.5+q*1,o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=hz(m+12);
+    e.gain.setValueAtTime(0,ts);e.gain.linearRampToValueAtTime(.085,ts+.02);e.gain.exponentialRampToValueAtTime(.0008,ts+1.4);o.connect(e);e.connect(f);o.start(ts);o.stop(ts+1.5)})};
+radBgStart=function(){radBgPrime();if(!RBG||RBG.on)return;RBG.on=true;const ac=RBG.ac,g=RBG.g,t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(.13,t+2.5);
+  radBgChord();RBG.t=setInterval(radBgChord,8000)};
+/* Âm chuyển khoa: tiếng chuông nhẹ hai nốt */
+function radChime(){return new Promise(res=>{try{radBgPrime();if(!RBG){res();return}const ac=RBG.ac,t=ac.currentTime+.05;
+  [[1318.5,0],[987.8,.18],[1975.5,.18]].forEach(([f,d],j)=>{const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f;e.gain.setValueAtTime(0,t+d);e.gain.linearRampToValueAtTime(j===2?.05:.2,t+d+.015);
+    e.gain.exponentialRampToValueAtTime(.0008,t+d+1.6);o.connect(e);e.connect(ac.destination);if(RBG.dl)e.connect(RBG.dl);o.start(t+d);o.stop(t+d+1.7)});setTimeout(res,850)}catch(e){res()}})}
+{const _p2=radPlay;radPlay=async function(b,me){const r=me||RAD;if(r){r._seg=(r._seg||0)+1;if(r._seg>2)await radChime();if(RAD!==r)return}return _p2.apply(this,arguments)}}
+{const _y2=radSay;radSay=async function(){const r=RAD;if(r){r._seg=(r._seg||0)+1;if(r._seg>2)await radChime();if(RAD!==r)return}return _y2.apply(this,arguments)}}
+/* Radio: ca chưa có bản tiếng Anh → máy chủ dịch nhanh (Gemini, lỗi thì Google Dịch) */
+{const _rc=radCases;radCases=async function(d){const L=await _rc.apply(this,arguments);try{if(GUEST||!L||!L.length)return L;const need=[];
+  L.forEach(c=>{if(c.huy)return;if(c.chanDoan&&!radEn(c.diagEn))need.push(c.chanDoan);if(c.ppPT&&!radEn(c.procEn))need.push(c.ppPT)});const u=[...new Set(need)];if(!u.length)return L;
+  const r=await call('waRadioDich',u,getToken()),m={};u.forEach((t,i)=>{if(r&&r[i])m[t]=r[i]});
+  return L.map(c=>{const x=Object.assign({},c);if(!radEn(x.diagEn)&&m[x.chanDoan])x.diagEn=m[x.chanDoan];if(!radEn(x.procEn)&&m[x.ppPT])x.procEn=m[x.ppPT];return x})}catch(e){return L}}}
+/* Admin: chạy bù AI gợi ý / dịch */
+{const _oa=openAcct;openAcct=function(){const x=_oa.apply(this,arguments);try{const a=!!(APP&&APP.user&&APP.user.isAdmin);['btnAdmAi','btnAdmDich'].forEach(id=>{const b=$(id);if(b)b.classList.toggle('hidden',!a)})}catch(e){}return x}}
+async function admAiBu(kind,btn){const t0=btn.textContent;btn.disabled=true;btn.textContent=kind==='ai'?'🤖 Đang phân tích…':'🔤 Đang dịch…';
+  try{const r=await call('waAdminAiBu',kind,getToken());showToast(r&&r.message||'Đã chạy xong');if(kind==='dich'&&r&&r.done){FORCE_NEXT=true;try{loadData()}catch(e){}}}
+  catch(e){showToast(errMsg(e))}finally{btn.disabled=false;btn.textContent=t0}}
+/* Lịch PT: 🫀 Mổ tim đặt cạnh chẩn đoán (bảng + thẻ điện thoại), không đặt cạnh tên */
+{const _c3=ccTag;ccTag=function(){return String(_c3.apply(this,arguments)).replace(/<button class="mt-hb"[^>]*>🫀 Mổ tim<\/button>/g,'')}}
+function lichHearts(){const B=$('lichBody');if(!B||typeof mtIsHeart!=='function')return;const cards=[...B.querySelectorAll('.ss-c[id^="ssc-"]')],rows=[...B.querySelectorAll('tr.ss-row')];
+  cards.forEach((cd,k)=>{const i=+cd.id.slice(4),c=(APP.cases||[])[i];if(!c||c.huy||!mtIsHeart(c))return;
+    const btn='<button class="mt-hb mt-dx" onclick="event.stopPropagation();mtOpen('+i+')" title="Mổ tim – checklist &amp; liều">🫀 Mổ tim</button>';
+    const dg=cd.querySelector('.r2 .dg');if(dg)dg.insertAdjacentHTML('beforeend',btn);const kv=cd.querySelector('.ss-kv > div');if(kv)kv.insertAdjacentHTML('beforeend',btn);
+    const tr=rows[k];if(tr&&tr.children[7])tr.children[7].insertAdjacentHTML('beforeend',btn)})}
+{const _rl=renderLich;renderLich=function(){const x=_rl.apply(this,arguments);try{lichHearts()}catch(e){}return x}}
+/* Mổ tim: bác sĩ, BS nội trú, phụ mê (và quản trị) được sửa; người khác chỉ xem */
+function mtCanEdit(){try{const u=APP&&APP.user;if(!u)return false;if(u.isAdmin)return true;return ['bs','noiTru','phuMe'].includes(dirGroup(u.name))}catch(e){return false}}
+let MT_RO_B=false,MT_RO_T=0;
+function mtRoToast(){if(Date.now()-MT_RO_T<2500)return;MT_RO_T=Date.now();showToast('Chỉ bác sĩ, BS nội trú và phụ mê được sửa phiếu Mổ tim – bạn đang ở chế độ xem')}
+function mtRoBind(){const w=$('mtWrap');if(!w||MT_RO_B)return;MT_RO_B=true;
+  const ok=el=>{const a=(el.getAttribute('onclick')||'')+(el.getAttribute('onchange')||'');return /MT\.(tab|kind|ph|jump|flt|print|close|load|pick|hsQ|tnSub|cdMode|pmHl)\(/.test(a)||el.classList.contains('mt-q')};
+  const block=e=>{if(!w.classList.contains('mt-ro'))return;const el=e.target&&e.target.closest&&e.target.closest('button,input,select,textarea,[onclick],[onchange],[oninput]');if(!el||!w.contains(el)||ok(el))return;
+    e.preventDefault();e.stopPropagation();if(e.type==='focusin'&&el.blur)el.blur();if(e.type==='click'||e.type==='focusin')mtRoToast()};
+  ['click','focusin','input','change','keydown','pointerdown'].forEach(t=>w.addEventListener(t,block,true))}
+{const _mo=mtOpen;mtOpen=async function(){const x=await _mo.apply(this,arguments);try{const w=$('mtWrap');if(w){w.classList.toggle('mt-ro',!mtCanEdit());mtRoBind()}}catch(e){}return x}}
+
+/* ----- 13bd · radio ----- */
+var RAD_VN=[];
+function radSgKey(c){return radPtvVi(c.ptv).replace(/^(Associate Professor|Professor|Doctor)\s+/,'').toLowerCase().replace(/\s+/g,' ').trim()}
+radScriptFor=function(d,L){const t=todayStr(),ds=new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),h=new Date().getHours();
+  const hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening',S=[],rel=d===t?'today, ':d===addDays(t,1)?'tomorrow, ':'';
+  L=(L||[]).filter(c=>!c.huy);RAD_VN=[];
+  if(!L.length){S.push(hi+'. There are no surgeries on the schedule for '+rel+ds+'.');return {S,d,n:0}}
+  const G={};L.forEach(c=>{const k=c.khoa||'Other';(G[k]=G[k]||[]).push(c)});const ks=Object.keys(G),cc=L.filter(c=>/cấp cứu/i.test(c.loaiPT||'')).length;
+  const nm=k=>radEn(deptEn(k)).toLowerCase().replace(/\s*dept\b/,'').replace(/(^|\s)(ent|icu)(?=\s|$)/g,m=>m.toUpperCase()).trim();
+  const sgOf=c=>{const v=radPtvVi(c.ptv)||radEn(c.ptvEn);if(v){const n=v.replace(/^(Associate Professor|Professor|Doctor)\s+/,'');if(n&&/[^\x00-\x7f]/.test(n)&&RAD_VN.indexOf(n)<0)RAD_VN.push(n)}return v};
+  const rmOf=c=>c.phongMo?String(c.phongMo).replace(/\D+/g,' ').trim():'';
+  const em=c=>/cấp cứu/i.test(c.loaiPT||'')?' Please note, this one is an emergency.':'';
+  const body=c=>{const dg=radEn(c.diagEn),pr=radEn(c.procEn),rm=rmOf(c);return radWho(c)+(rm?' in OR '+rm:'')+(dg?', with '+dg.replace(/\.$/,'')+',':'')+(pr?' for '+pr.replace(/\.$/,''):'')};
+  const ord=(i,n)=>n>1?(i===0?'First, ':i===n-1?'And last, ':'Then, '):'';
+  S.push(hi+'. Here is the surgical schedule for '+rel+ds+'. We have '+L.length+(L.length>1?' patients':' patient')+' across '+ks.length+(ks.length>1?' departments':' department')+(cc?', and '+cc+(cc>1?' of them are emergencies':' of them is an emergency'):'')+'.');
+  const lead=['Let\'s start with','Next up,','Moving on to','Now over to','Then we have'],num=['','one','two','three','four','five','six','seven','eight','nine','ten'];
+  ks.forEach((k,j)=>{const A=G[k].slice().sort((a,b)=>cmpRoom(roomOf(a),roomOf(b))||((+a.stt||99)-(+b.stt||99)));
+    let x=(j===0?lead[0]:j===ks.length-1&&ks.length>2?'And finally,':lead[1+((j-1)%4)])+' '+nm(k)+', with '+A.length+(A.length>1?' cases.':' case.');
+    const B=[],bk={};A.forEach(c=>{const q=radSgKey(c)||('#'+B.length);if(!bk[q]){bk[q]={c:[]};B.push(bk[q])}bk[q].c.push(c)});
+    if(B.every(b=>b.c.length<2)){A.forEach((c,i)=>{const sg=sgOf(c);x+=' '+ord(i,A.length)+body(c)+(sg?', with '+sg:'')+'.'+em(c)})}
+    else B.forEach((b,bi)=>{const n=b.c.length,sg=sgOf(b.c[0]);
+      if(n<2){x+=' '+(bi?'Also, ':'')+body(b.c[0])+(sg?', with '+sg:'')+'.'+em(b.c[0]);return}
+      const rs=[...new Set(b.c.map(rmOf).filter(Boolean))],rl=rs.length>1?rs.slice(0,-1).join(', ')+' and '+rs[rs.length-1]:rs[0];
+      x+=' '+(sg||'One surgeon')+' has '+(num[n]||n)+' cases'+(rs.length>1?', running in parallel in OR '+rl:rs.length?', back to back in OR '+rl:'')+'.';
+      b.c.forEach((c,i)=>{const r=rmOf(c),dg=radEn(c.diagEn),pr=radEn(c.procEn);x+=' '+ord(i,n)+radWho(c)+(rs.length>1&&r?' in OR '+r:'')+(dg?', with '+dg.replace(/\.$/,'')+',':'')+(pr?' for '+pr.replace(/\.$/,''):'')+'.'+em(c)})});
+    S.push(x)});
+  S.push('And that\'s the schedule. Have a safe and smooth day in the operating room.');return {S,d,n:L.length}};
+function radViVoice(){try{return speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))||null}catch(e){return null}}
+function radSpeak1(t,vi){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);if(vi){u.lang='vi-VN';u.voice=vi;u.rate=.92}else{u.lang='en-US';const v=radVoice();if(v)u.voice=v;u.rate=.96}u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})}
+{const _y3=radSay;radSay=async function(t){const vi=radViVoice(),N=(RAD_VN||[]).filter(n=>String(t||'').indexOf(n)>-1);
+  if(!vi||!N.length)return _y3.apply(this,arguments);
+  const re=new RegExp('('+N.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')'),P=String(t).split(re).filter(s=>s.trim());
+  const r=RAD;await _y3.call(this,P[0]);for(let i=1;i<P.length;i++){if(RAD!==r)return;await radSpeak1(P[i],N.indexOf(P[i])>-1?vi:null)}}}
+radLichScript=function(){return radCases(curDate()).then(L=>radScriptFor(curDate(),L))};
+radHomeScript=async function(){const D=(typeof DASH!=='undefined'&&DASH)||{};let d=radHomeDate(),L=(await radCases(d)).filter(c=>!c.huy);
+  if(!L.length&&D.sumDate&&D.sumDate!==d&&D.sumDate>d){d=D.sumDate;L=(await radCases(d)).filter(c=>!c.huy)}return radScriptFor(d,L)};
+radScript=radHomeScript;
 </script>
 </body>
 </html>
