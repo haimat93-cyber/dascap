@@ -9479,6 +9479,9 @@ function radBgStop(){if(!RBG||!RBG.on)return;RBG.on=false;clearInterval(RBG.t);R
 {const _y=radSay;radSay=function(){radBgStart();return _y.apply(this,arguments)}}
 {const _s=radStop;radStop=function(){radBgStop();return _s.apply(this,arguments)}}
 
+/* ----- 13bb ----- */
+{const _am=aiMobile;aiMobile=function(h){return /data-ai4=/.test(String(h).slice(0,300))?h:_am(h)}}
+
 </script>
 </body>
 </html>
