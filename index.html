@@ -3456,6 +3456,29 @@ body:not([data-tab="spt"]) #fabSpt,#fabSpt.hidden{display:none}
 .sx-nav span{font-weight:700;font-size:14px;color:#0f172a;text-align:center}
 .sx-a{display:flex;gap:8px}.sx-a .btn{flex:1;justify-content:center}
 .sx-m{min-height:16px;margin-top:8px;font-size:12px;color:#64748b;text-align:center}.sx-m.err{color:#b91c1c}
+/* 13aj */
+@media(max-width:760px){
+  body[data-tab=pc].pcm-lt .topbar{display:none!important}
+  body[data-tab=pc].pcm-lt #view-pc #dutyCard{position:sticky;top:0;z-index:31;background:var(--bg,#f8fafc);padding-top:calc(6px + env(safe-area-inset-top,0px));margin-top:-6px}
+  body[data-tab=pc].pcm-role #view-pc #dutyCard{display:none!important}
+}
+#gdSeg .seg .gs{display:none}
+@media(max-width:560px){
+  #gdSeg{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+  #gdSeg .seg{height:40px!important;padding:0 3px!important;font-size:11.5px!important;gap:1px!important;flex-direction:column;justify-content:center;align-items:center;line-height:1.15;text-align:center;white-space:nowrap}
+  #gdSeg .seg .ic{display:none!important}#gdSeg .seg .gl{display:none}#gdSeg .seg .gs{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #gdSeg .seg b{margin:0!important;font-size:10.5px;min-width:0;padding:0 5px;line-height:15px}
+}
+/* 13ak: thước VAS */
+.asf .as-vas .vas.vas11{position:relative;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:0;margin:2px 0 0;padding:0 4px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.asf .as-vas .vas.vas11::before{content:'';position:absolute;left:calc(4px + (100% - 8px)/22);right:calc(4px + (100% - 8px)/22);top:12px;height:8px;border-radius:99px;background:linear-gradient(90deg,#10b981,#84cc16 28%,#f59e0b 52%,#f97316 72%,#ef4444);pointer-events:none}
+.asf .as-vas .vas.vas11 button{position:relative;height:50px;min-width:0;border:none!important;background:none!important;box-shadow:none;border-radius:0;padding:28px 0 0;font-size:13px;font-weight:700;color:#64748b;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.asf .as-vas .vas.vas11 button::before{content:'';position:absolute;left:50%;top:9px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.95);box-shadow:0 0 0 .5px rgba(15,23,42,.08)}
+.asf .as-vas .vas.vas11 button.sel{font-size:15px;font-weight:800}
+.asf .as-vas .vas.vas11 button.sel.lo{color:#059669!important}.asf .as-vas .vas.vas11 button.sel.mid{color:#d97706!important}.asf .as-vas .vas.vas11 button.sel.hi{color:#dc2626!important}
+.asf .as-vas .vas.vas11 button.sel::after{content:'';position:absolute;left:50%;top:4px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid currentColor;box-sizing:border-box;box-shadow:0 2px 6px rgba(15,23,42,.25)}
+.asf .as-vas .vas.vas11::after{content:'0: không đau · 10: đau nhất';grid-column:1/-1;font-size:10.5px;color:#94a3b8;text-align:center;margin-top:-1px}
+.asf .as-vas .vas.vas11[id$=_vasM]::after{content:none}
 </style>
 </head>
 <body>
@@ -9114,6 +9137,24 @@ function sxXlsxBlob(list){const rows=list.slice().sort((a,b)=>String(a.ngayMo).l
     ['xl/worksheets/sheet1.xml',sheet],['xl/styles.xml',styles]])}
 function sxXlsx(list,f,t){const b=sxXlsxBlob(list),a=document.createElement('a');a.href=URL.createObjectURL(b);
   a.download='So_phau_thuat_'+(f===t?f:f+'_den_'+t)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},4000)}
+
+/* ----- 13aj: Lịch trực tháng → kíp trực hôm nay ở trên cùng; Theo nhân sự → ẩn kíp trực (thẻ từng nhóm đã có dòng Trực) ----- */
+(function(){const _m=dutyMin;dutyMin=function(){const x=_m.apply(this,arguments);try{document.body.classList.toggle('pcm-lt',PC_MODE==='lt');document.body.classList.toggle('pcm-role',PC_MODE==='role')}catch(e){}return x}})();
+/* ----- 13aj: Giảm đau – 4 nút lọc gọn 1 hàng trên điện thoại (tên ngắn) ----- */
+(function(){const S={'Đang thực hiện':'Đang làm','Chưa pha thuốc':'Chưa pha','Kết thúc hôm nay':'Hết hôm nay','Đã kết thúc':'Đã xong'};
+  const _r=renderGdSeg;renderGdSeg=function(){const x=_r.apply(this,arguments);try{$('gdSeg').querySelectorAll('.seg').forEach(b=>{[...b.childNodes].forEach(n=>{const f=n.nodeType===3?n.textContent.trim():'';if(!S[f])return;
+    const a=document.createElement('span');a.className='gl';a.textContent=f;const c=document.createElement('span');c.className='gs';c.textContent=S[f];b.replaceChild(a,n);a.after(c);b.title=f})})}catch(e){}return x}})();
+
+/* ----- 13ak: kéo dọc thước VAS để chọn điểm (bấm vẫn như cũ) ----- */
+(function(){let D=null;
+  const at=(el,x)=>{const r=el.getBoundingClientRect(),w=r.width-8;if(w<=0)return null;return Math.max(0,Math.min(10,Math.floor((x-r.left-4)/w*11)))};
+  const set=(el,v)=>{const m=String(el.id).match(/^(.*)_(vasR|vasM)$/);if(!m||v==null||AS[m[2]]===v)return;AS[m[2]]=null;asVas(m[1],m[2],v)};
+  document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.asf .as-vas .vas.vas11');if(!el)return;D={el,x:e.clientX,moved:false}},true);
+  document.addEventListener('pointermove',e=>{if(!D)return;if(!D.moved&&Math.abs(e.clientX-D.x)<6)return;D.moved=true;set(D.el,at(D.el,e.clientX))},true);
+  const end=()=>{if(D&&D.moved){const el=D.el;el.dataset.drag='1';setTimeout(()=>{delete el.dataset.drag},350)}D=null};
+  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',()=>{D=null},true);
+  document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.asf .as-vas .vas.vas11');if(el&&el.dataset.drag){e.stopPropagation();e.preventDefault();delete el.dataset.drag}},true);
+})();
 
 </script>
 </body>
