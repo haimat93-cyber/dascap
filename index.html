@@ -3566,6 +3566,30 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 #mtWrap.mt-ro #mtBody input,#mtWrap.mt-ro #mtBody select,#mtWrap.mt-ro #mtBody textarea,#mtWrap.mt-ro #mtPt input,#mtWrap.mt-ro #mtPt select{background:#f8fafc!important;color:#334155}
 #mtWrap.mt-ro::after{content:'👁 Chỉ xem';position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;background:#334155;color:#fff;font:600 12px/1 system-ui;padding:6px 12px;border-radius:999px;opacity:.85;pointer-events:none}
 #acctAdm{display:contents}
+
+.capyw{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 12px 18px}
+.capyw h3{margin:0 0 6px;font-size:15.5px;color:#0f766e;line-height:1.5}.capyw p{margin:0 auto;font-size:13px;color:#64748b;font-style:italic;max-width:320px;line-height:1.5}
+.cpl{width:14em;height:10em;position:relative;--cc:rgb(204,125,45);--cc2:rgb(83,56,28);transform:scale(.62);margin:-22px auto -10px}
+.cpl .cb{width:100%;height:7.5em;position:relative}.cpl .cl{width:100%;height:2.5em;position:relative;overflow:hidden}
+.cpl .cy{width:85%;height:100%;background:linear-gradient(var(--cc),90%,var(--cc2));border-radius:45%;position:relative;animation:cpmb 1s linear infinite}
+.cpl .ch{width:7.5em;height:7em;bottom:0;right:0;position:absolute;background:var(--cc);z-index:3;border-radius:3.5em;box-shadow:-1em 0 var(--cc2);animation:cpmb 1s linear infinite}
+.cpl .ce{width:2em;height:2em;background:linear-gradient(-45deg,var(--cc),90%,var(--cc2));top:0;left:0;border-radius:100%;position:absolute;overflow:hidden;z-index:3}
+.cpl .ce:nth-child(2){left:5em;background:linear-gradient(25deg,var(--cc),90%,var(--cc2))}
+.cpl .ce2{width:100%;height:1em;background:var(--cc2);bottom:0;left:.5em;border-radius:100%;position:absolute;transform:rotate(-45deg)}
+.cpl .cm{width:3.5em;height:2em;background:var(--cc2);position:absolute;bottom:0;left:2.5em;border-radius:50%;display:flex;justify-content:space-around;align-items:center;padding:.5em;box-sizing:border-box}
+.cpl .cli{width:.25em;height:.75em;border-radius:100%;transform:rotate(-45deg);background:var(--cc)}.cpl .cli:nth-child(2){transform:rotate(45deg)}
+.cpl .cey{width:2em;height:.5em;background:var(--cc2);position:absolute;bottom:3.5em;left:1.5em;border-radius:5em;transform:rotate(45deg)}.cpl .cey:nth-child(4){transform:rotate(-45deg);left:5.5em;width:1.75em}
+.cpl .cg{width:6em;height:5em;bottom:0;left:0;position:absolute;background:linear-gradient(var(--cc),95%,var(--cc2));z-index:2;border-radius:2em;animation:cpmb 1s linear infinite}
+.cpl .cg2{width:1.75em;height:3em;bottom:0;left:3.25em;position:absolute;background:linear-gradient(var(--cc),80%,var(--cc2));z-index:2;border-radius:.75em;box-shadow:inset 0 -.5em var(--cc2);animation:cpml 1s linear infinite}
+.cpl .cg2:nth-child(3){width:1.25em;left:.5em;height:2em;animation:cpml2 1s linear infinite .075s}
+.cpl .cln{width:50em;height:.5em;border-top:.5em dashed var(--cc2);animation:cpln 10s linear infinite}
+@keyframes cpml{0%{transform:rotate(-45deg) translateX(-5%)}50%{transform:rotate(45deg) translateX(5%)}100%{transform:rotate(-45deg) translateX(-5%)}}
+@keyframes cpml2{0%{transform:rotate(45deg)}50%{transform:rotate(-45deg)}100%{transform:rotate(45deg)}}
+@keyframes cpmb{0%{transform:translateX(0)}50%{transform:translateX(2%)}100%{transform:translateX(0)}}
+@keyframes cpln{0%{transform:translateX(0);opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0;transform:translateX(-70%)}}
+@media(max-width:860px){.qls.has-wl{grid-template-columns:repeat(5,minmax(0,1fr))}.qls.has-wl .ql span{font-size:11px}
+ .ql.ql-wl{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;text-align:left;padding:8px 10px;border:1px solid #ccfbf1;background:#f0fdfa;border-radius:12px;margin-top:4px}
+ .ql.ql-wl i{flex:none;margin:0}.ql.ql-wl span{flex:1;text-align:left;font-size:13px!important;font-weight:600;color:#0f766e;line-height:1.3}.ql.ql-wl span small{display:block;font-weight:400;color:#64748b;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -5099,7 +5123,7 @@ function aiState(html){$('aiState').innerHTML=html;$('aiState').classList.remove
 async function openAi(i,generate){
   const c=APP.cases[i];if(!c)return;AI_CTX={i,date:curDate()};
   $('aiTitle').textContent='🤖 Phác đồ AI · BN '+c.hoTen.toUpperCase();openEl('aiModal');
-  aiState(`<div class="spin"></div><div>${generate?'AI đang phân tích':'Đang lấy gợi ý AI'} cho <b>${esc(c.hoTen)}</b>…<br><small>${generate?'Phân tích đầy đủ mất khoảng 30–90 giây, vui lòng chờ.':'Nếu chưa có sẵn, AI sẽ tự phân tích (30–90 giây).'}</small></div>`);
+  aiState(capyHtml(c.hoTen,generate));
   try{
     const r=await call('waGetAi',curDate(),c.row,c.hoTen,!!generate,getToken());
     if(!AI_CTX||AI_CTX.i!==i)return;
@@ -9580,6 +9604,19 @@ radLichScript=function(){return radCases(curDate()).then(L=>radScriptFor(curDate
 radHomeScript=async function(){const D=(typeof DASH!=='undefined'&&DASH)||{};let d=radHomeDate(),L=(await radCases(d)).filter(c=>!c.huy);
   if(!L.length&&D.sumDate&&D.sumDate!==d&&D.sumDate>d){d=D.sumDate;L=(await radCases(d)).filter(c=>!c.huy)}return radScriptFor(d,L)};
 radScript=radHomeScript;
+/* ----- 13be ----- */
+function capyHtml(ten,gen){return '<div class="capyw"><div class="cpl"><div class="cb"><div class="cy"></div><div class="ch"><div class="ce"><div class="ce2"></div></div><div class="ce"><div class="ce2"></div></div><div class="cey"></div><div class="cey"></div><div class="cm"><div class="cli"></div><div class="cli"></div></div></div><div class="cg"></div><div class="cg2"></div><div class="cg2"></div></div><div class="cl"><div class="cln"></div></div></div>'+
+  '<h3>Capy đang '+(gen?'soạn phác đồ':'lật lại hồ sơ')+' cho BN <b>'+esc(ten||'')+'</b>…</h3><p>Bác sĩ vươn vai thư giãn một chút nhé! Sắp xong rồi ạ 🍵🌱</p></div>'}
+/* Tiếng chuyển khoa: 3 nốt gảy nhẹ đi lên, êm, không chói */
+radChime=function(){return new Promise(res=>{try{radBgPrime();if(!RBG){res();return}const ac=RBG.ac,t=ac.currentTime+.05,lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;lp.connect(ac.destination);if(RBG.dl)lp.connect(RBG.dl);
+  [[523.25,0],[659.25,.11],[783.99,.22]].forEach(([f,d])=>{const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=f;e.gain.setValueAtTime(0,t+d);e.gain.linearRampToValueAtTime(.075,t+d+.03);
+    e.gain.exponentialRampToValueAtTime(.0006,t+d+1.1);o.connect(e);e.connect(lp);o.start(t+d);o.stop(t+d+1.2)});setTimeout(res,700)}catch(e){res()}})};
+/* Radio đặt ngang dòng số ca (bên phải số), không che chữ dưới ô */
+radPlace=function(){try{const box=$('radBox'),k=document.querySelector('#homeBody .kps');if(!box||!k)return;if(box.parentNode!==k){box.classList.add('kprad');k.appendChild(box)}
+  const tiles=[...k.querySelectorAll(':scope>.kp')],i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1,t=tiles[i];const s=box.querySelector('b');if(s)s.textContent='Radio';
+  box.title='Nghe lịch mổ '+(i?'ngày mai':'hôm nay')+' đọc bằng tiếng Anh';if(!t)return;const bh=box.offsetHeight||32,nb=t.querySelector('b')||t;
+  box.style.left='auto';box.style.marginLeft='';box.style.right=Math.max(0,k.clientWidth-(t.offsetLeft+t.offsetWidth)+10)+'px';box.style.top=Math.max(0,t.offsetTop+nb.offsetTop+(nb.offsetHeight-bh)/2)+'px'}catch(e){}};
+{const _h5=renderHome;renderHome=function(){const x=_h5.apply(this,arguments);try{const w=document.querySelector('#homeBody .ql-wl span');if(w&&!w.querySelector('small'))w.innerHTML='Đăng nhập web bằng mã<small>Nhập mã đang hiện trên máy tính để mở DASCAP ở đó</small>'}catch(e){}return x}}
 </script>
 </body>
 </html>
