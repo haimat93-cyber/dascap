@@ -3479,6 +3479,20 @@ body:not([data-tab="spt"]) #fabSpt,#fabSpt.hidden{display:none}
 .asf .as-vas .vas.vas11 button.sel::after{content:'';position:absolute;left:50%;top:4px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid currentColor;box-sizing:border-box;box-shadow:0 2px 6px rgba(15,23,42,.25)}
 .asf .as-vas .vas.vas11::after{content:'0: không đau · 10: đau nhất';grid-column:1/-1;font-size:10.5px;color:#94a3b8;text-align:center;margin-top:-1px}
 .asf .as-vas .vas.vas11[id$=_vasM]::after{content:none}
+/* 13al: lịch tạm từ ảnh */
+.ss-bar .ss-lta{flex:none;height:34px;padding:0 10px;font-size:13px;gap:5px;white-space:nowrap}
+body.tv .ss-lta{display:none!important}
+@media(max-width:560px){.ss-bar .ss-lta span{display:none}.ss-bar .ss-lta{padding:0 9px;font-size:16px}}
+.badge.tam{background:#fef3c7;color:#92400e;border:1px dashed #f59e0b;cursor:pointer;margin-left:4px}
+.sx.lta{width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column}
+.lta-f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.lta-f label{font-size:12px;color:#475569;font-weight:600;display:flex;flex-direction:column;gap:3px;flex:1 1 150px}
+.lta-f input,.lta-f select{height:36px;border:1px solid #cbd5e1;border-radius:8px;padding:0 8px;font:inherit;font-size:14px;background:#fff;min-width:0}
+.lta-w{overflow:auto;border:1px solid #e2e8f0;border-radius:10px;flex:1;min-height:80px}
+.lta-t{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.lta-t th{position:sticky;top:0;background:#0f766e;color:#fff;font-weight:700;text-align:left;padding:6px;font-size:12px}
+.lta-t td{border-top:1px solid #e2e8f0;padding:2px}.lta-t input{width:100%;border:none;background:transparent;font:inherit;font-size:13px;padding:5px 4px;box-sizing:border-box}
+.lta-t input:focus{outline:2px solid #5eead4;border-radius:5px;background:#fff}.lta-t .x{width:28px;text-align:center}.lta-t .x button{border:none;background:none;color:#94a3b8;font-size:17px;cursor:pointer}
+.lta-n{font-size:11.5px;color:#64748b;margin:8px 0}.lta-add{border:none;background:none;color:#0f766e;font-weight:700;font-size:13px;cursor:pointer;padding:6px 2px}
 </style>
 </head>
 <body>
@@ -3572,7 +3586,7 @@ body:not([data-tab="spt"]) #fabSpt,#fabSpt.hidden{display:none}
       <button class="ss-sbtn" onclick="this.parentElement.classList.toggle('srch');setTimeout(()=>$('searchLich').focus(),30)" title="Tìm kiếm"><span data-ic="search" data-s="17"></span></button>
       <div class="search-box"><span data-ic="search"></span><input class="search" id="searchLich" placeholder="Tìm BN, chẩn đoán, PTV…" oninput="renderLich()"></div>
       <div class="ss-total"><small>Total</small><b id="ssTotal">0 cases</b></div>
-      <button class="btn ghost ss-tvb" onclick="tvToggle()" title="Chiếu lịch lên TV / màn hình lớn: chữ to; động chuột là hiện menu để chuyển sang mục khác"><span data-ic="monitor"></span><span>Chiếu TV</span></button><div class="tv-ctl"><b class="tv-clk" id="tvClk"></b><button type="button" onclick="tvZoom(-1)" title="Chữ nhỏ hơn">A−</button><button type="button" onclick="tvZoom(1)" title="Chữ to hơn">A+</button><button type="button" id="tvScr" onclick="tvScroll()" title="Tự cuộn chậm xuống cuối lịch rồi quay lại đầu">Tự cuộn</button><button type="button" id="tvAuto" onclick="tvAuto()" title="Bật: mở app trên máy này là vào thẳng chế độ chiếu">Máy này tự chiếu</button><button type="button" class="tv-x" onclick="tvToggle(false)">✕ Thoát</button></div><button class="btn ghost ss-pr" onclick="printLich()" title="In lịch"><span data-ic="print"></span><span id="ssPrint">In lịch</span></button>
+      <button class="btn ghost ss-lta hidden" id="btnLichAnh" onclick="ltaPick()" title="Chụp / chọn ảnh lịch mổ của khoa để thêm tạm vào lịch">📷<span> Ảnh lịch</span></button><button class="btn ghost ss-tvb" onclick="tvToggle()" title="Chiếu lịch lên TV / màn hình lớn: chữ to; động chuột là hiện menu để chuyển sang mục khác"><span data-ic="monitor"></span><span>Chiếu TV</span></button><div class="tv-ctl"><b class="tv-clk" id="tvClk"></b><button type="button" onclick="tvZoom(-1)" title="Chữ nhỏ hơn">A−</button><button type="button" onclick="tvZoom(1)" title="Chữ to hơn">A+</button><button type="button" id="tvScr" onclick="tvScroll()" title="Tự cuộn chậm xuống cuối lịch rồi quay lại đầu">Tự cuộn</button><button type="button" id="tvAuto" onclick="tvAuto()" title="Bật: mở app trên máy này là vào thẳng chế độ chiếu">Máy này tự chiếu</button><button type="button" class="tv-x" onclick="tvToggle(false)">✕ Thoát</button></div><button class="btn ghost ss-pr" onclick="printLich()" title="In lịch"><span data-ic="print"></span><span id="ssPrint">In lịch</span></button>
     </div>
     <div id="ssWarn"></div>
     <div id="lichBody"></div>
@@ -9155,6 +9169,46 @@ function sxXlsx(list,f,t){const b=sxXlsxBlob(list),a=document.createElement('a')
   document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',()=>{D=null},true);
   document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.asf .as-vas .vas.vas11');if(el&&el.dataset.drag){e.stopPropagation();e.preventDefault();delete el.dataset.drag}},true);
 })();
+
+/* ----- 13al: Lịch tạm từ ảnh ----- */
+{const _rl=renderLich;renderLich=function(){const r=_rl.apply(this,arguments);try{$('btnLichAnh').classList.toggle('hidden',!lichEditable())}catch(e){}return r}}
+{const _cc=ccTag;ccTag=function(c,tv){const x=_cc.apply(this,arguments);if(!c||!c.tam)return x;
+  return x+(tv?'<em class="tvb-cc" style="background:#f59e0b">Tạm</em>':'<span class="badge tam" title="Lịch tạm từ ảnh – tự mất khi khoa gửi lịch qua form" onclick="event.stopPropagation();ltaDel('+c._i+')">Tạm</span>')}}
+async function ltaDel(i){const c=APP.cases[i];if(!c||!c.tam)return;
+  if(!lichEditable())return showToast('Lịch tạm từ ảnh, tự mất khi khoa gửi lịch qua form');
+  if(!await ask('Xoá ca tạm "'+c.hoTen+'" khỏi lịch? (Lịch tạm cũng tự mất khi khoa gửi lịch qua form)',{ok:'Xoá',danger:true}))return;
+  try{const r=await call('waLichTamDel',c.tamId,getToken());showToast(r.message||'Đã xoá');ltaReload()}catch(e){showToast(errMsg(e))}}
+function ltaReload(){try{FORCE_NEXT=true;DASH_AT=0;window.__DFORCE=1;loadData()}catch(e){}}
+function ltaPick(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{if(f.files&&f.files[0])ltaRead(f.files[0])};f.click()}
+function ltaShrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error('Không đọc được ảnh'));fr.onload=()=>{const im=new Image();
+  im.onload=()=>{const M=2000,k=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.88))};
+  im.onerror=()=>rej(new Error('Tệp không phải ảnh'));im.src=fr.result};fr.readAsDataURL(file)})}
+function ltaBox(html){let o=$('ltaOv');if(!o){o=document.createElement('div');o.className='sx-ov';o.id='ltaOv';document.body.appendChild(o)}o.innerHTML='<div class="sx lta">'+html+'</div>';return o}
+function ltaClose(){const o=$('ltaOv');if(o)o.remove()}
+async function ltaRead(file){ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh</b><button class="sx-x" onclick="ltaClose()">&times;</button></div><div class="sx-m" style="padding:18px 0">Đang đọc ảnh lịch mổ… (khoảng 10–20 giây)</div>');
+  try{const d=await ltaShrink(file),r=await call('waLichAnh',d,getToken());if(!$('ltaOv'))return;ltaPreview(r||{})}
+  catch(e){if(!$('ltaOv'))return;const m=errMsg(e);ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh</b><button class="sx-x" onclick="ltaClose()">&times;</button></div><div class="sx-m err" style="padding:14px 0">'+esc(/waLichAnh|không (được phép|có hàm)|not (allowed|found)/i.test(m)?'Máy chủ chưa cập nhật bản mới (WebApp.gs)':m)+'</div>')}}
+function ltaNorm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^khoa\s+/,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function ltaKhoa(k){const L=APP.khoaList||[],n=ltaNorm(k);if(!n)return'';const w=n.split(' ');let best='',sc=0;
+  L.forEach(x=>{const m=ltaNorm(x);if(m===n){best=x;sc=99;return}const s=m.split(' ').filter(t=>w.includes(t)).length;if(s>sc){sc=s;best=x}});return sc>=2||sc===99?best:''}
+const LTA_C=[['hoTen','Họ tên',160],['gioi','Giới',54],['tuoi','Tuổi',50],['chanDoan','Chẩn đoán',190],['ppPT','PTTT dự kiến',190],['ptv','PTV',110],['ghiChu','Ghi chú',100]];
+function ltaRow(x){return '<tr>'+LTA_C.map(([k,,w])=>'<td style="min-width:'+w+'px"><input data-k="'+k+'" value="'+esc(x[k]||'')+'"></td>').join('')+'<td class="x"><button type="button" title="Bỏ dòng" onclick="this.closest(\'tr\').remove()">&times;</button></td></tr>'}
+function ltaPreview(r){const rows=r.rows||[],kh=ltaKhoa(r.khoa);
+  ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh · '+rows.length+' ca</b><button class="sx-x" onclick="ltaClose()">&times;</button></div>'+
+    '<div class="lta-f"><label>Ngày mổ<input type="date" id="ltaD" value="'+esc(r.ngay||curDate())+'"></label><label style="flex:2 1 220px">Khoa'+
+    '<select id="ltaK"><option value=""></option>'+(APP.khoaList||[]).map(k=>'<option'+(k===kh?' selected':'')+'>'+esc(k)+'</option>').join('')+(r.khoa&&!kh?'<option selected>'+esc(r.khoa)+'</option>':'')+'</select></label></div>'+
+    '<div class="lta-w"><table class="lta-t"><thead><tr>'+LTA_C.map(c=>'<th>'+c[1]+'</th>').join('')+'<th></th></tr></thead><tbody id="ltaB">'+rows.map(ltaRow).join('')+'</tbody></table></div>'+
+    '<button type="button" class="lta-add" onclick="$(\'ltaB\').insertAdjacentHTML(\'beforeend\',ltaRow({}))">+ Thêm dòng</button>'+
+    '<div class="lta-n">Xem lại chữ AI đọc được rồi bấm Thêm. Ca tạm hiện nhãn "Tạm" trong lịch và tự mất khi khoa gửi lịch qua form (trùng tên BN cùng ngày).</div>'+
+    '<div class="sx-a"><button class="btn ghost" onclick="ltaClose()">Hủy</button><button class="btn primary" id="ltaOk" onclick="ltaSave()">Thêm vào lịch</button></div><div class="sx-m" id="ltaMsg"></div>')}
+async function ltaSave(){const d=$('ltaD').value,k=$('ltaK').value,b=$('ltaOk'),m=$('ltaMsg');
+  const rows=[...document.querySelectorAll('#ltaB tr')].map((tr,i)=>{const o={stt:String(i+1)};tr.querySelectorAll('input').forEach(x=>o[x.dataset.k]=x.value.trim());return o}).filter(o=>o.hoTen);
+  if(!d){m.textContent='Chọn ngày mổ';m.classList.add('err');return}if(!rows.length){m.textContent='Chưa có bệnh nhân nào';m.classList.add('err');return}
+  b.disabled=true;m.classList.remove('err');m.textContent='Đang lưu…';
+  try{const r=await call('waLichTamSave',d,k,rows,getToken());ltaClose();showToast(r.message||'Đã thêm vào lịch tạm');if(d===curDate())ltaReload()}
+  catch(e){b.disabled=false;m.textContent=errMsg(e);m.classList.add('err')}}
+{const _sd=sxData;sxData=async function(f,t){const L=await _sd.apply(this,arguments);return (L||[]).filter(c=>!c.tam)}}
 
 </script>
 </body>
