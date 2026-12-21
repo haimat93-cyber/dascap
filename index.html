@@ -3619,6 +3619,9 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 .kps .rad.kprad.on .eq{display:inline-flex;height:18px;margin-left:auto;flex:none}.kps .rad.kprad.on .eq i{width:3px}
 @keyframes radIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .chips .chip.bad[title*="vẫn lưu được"]{border-color:#fbbf24!important;background:#fffbeb!important}
+@media(max-width:600px){.kps .rad.kprad.on{padding:8px 10px;gap:9px;border-radius:12px}.kps .rad.kprad.on .rb{width:30px;height:30px}
+ .kps .rad.kprad.on .rt b{font-size:13px}.kps .rad.kprad.on .rt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.3}
+ .kps .rad.kprad.on .eq{height:14px}}
 </style>
 </head>
 <body>
@@ -9684,6 +9687,8 @@ const PC_NURSE_G=['phuMe','dungCu','hoiTinh','hoLy'];
 {const _ce=chipErr;chipErr=function(dl,j,t,name){const e=_ce.apply(this,arguments);return e&&PC_NURSE_G.includes(dirGroup(name))?e+' (vẫn lưu được)':e}}
 pcRoleErrors=function(){const out=[];(PC_DRAFT||[]).forEach(r=>{const t=pcType(r);PC_NAME_KEYS.forEach(k=>{const dl=pcFieldDl(r,k);if(!dl)return;const a=pcVals(r,k);
   a.forEach((n,j)=>{const e=chipErr(dl,j,t,n,a);if(e&&!PC_NURSE_G.includes(dirGroup(n)))out.push(r.khuVuc+': '+e)})})});return out};
+/* ----- 13bk ----- */
+{const _k11=radKps;radKps=function(){const k=document.querySelector('#homeBody .kps');if(k&&k.clientWidth&&k.clientWidth<=600){try{const on=!!RAD&&RAD.src!=='lich';k.style.removeProperty('grid-template-columns');k.dataset.rk=String(on);const b=$('radBox'),s=b&&b.querySelector('b');if(s)s.textContent='Radio'}catch(e){}return}return _k11.apply(this,arguments)}}
 </script>
 </body>
 </html>
