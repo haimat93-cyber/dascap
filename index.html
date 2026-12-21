@@ -3609,6 +3609,16 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 .kps .rad.kprad.on .rb{background:#fff;color:#0f766e;animation:radpl 2s ease-out infinite}
 @keyframes radpl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .kps .kp.rad-big{box-shadow:none}
+.kps{transition:grid-template-columns .5s cubic-bezier(.22,.8,.24,1)}
+.kps .rad.kprad{position:absolute;top:50%;right:10px;left:auto;bottom:auto;transform:translateY(-50%);margin:0;z-index:3}
+.kps .rad.kprad.on{top:0;right:0;bottom:0;left:0;transform:none;height:auto;border-radius:14px;padding:10px 14px;gap:12px;align-items:center;cursor:pointer;animation:radIn .4s cubic-bezier(.22,.8,.24,1)}
+.kps .rad.kprad.on .rb{width:36px;height:36px;flex:none}
+.kps .rad.kprad.on .rt{display:block!important;flex:1;min-width:0}
+.kps .rad.kprad.on .rt b{display:block;font-size:14px;font-weight:700;letter-spacing:.02em}
+.kps .rad.kprad.on .rt small{display:block;max-width:none;font-size:12px;margin-top:2px}
+.kps .rad.kprad.on .eq{display:inline-flex;height:18px;margin-left:auto;flex:none}.kps .rad.kprad.on .eq i{width:3px}
+@keyframes radIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.chips .chip.bad[title*="vẫn lưu được"]{border-color:#fbbf24!important;background:#fffbeb!important}
 </style>
 </head>
 <body>
@@ -9660,6 +9670,20 @@ const RAD_IC={p:'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1
 {const _u10=radUi;radUi=function(){const r=_u10.apply(this,arguments);try{const b=$('radBox'),p=b&&b.querySelector('.rb');if(p){const h=RAD?RAD_IC.s:RAD_IC.p;if(p.innerHTML!==h)p.innerHTML=h}}catch(e){}return r}}
 {const _rl10=renderLich;renderLich=function(){const r=_rl10.apply(this,arguments);try{document.querySelectorAll('.ss-c > .ss-cn2').forEach(n=>{const r3=n.parentNode.querySelector('.r3');if(r3){const pt=r3.querySelector('.pt');pt?r3.insertBefore(n,pt):r3.appendChild(n)}})}catch(e){}return r}}
 {const _rp10=radPlace;radPlace=function(){const r=_rp10.apply(this,arguments);try{radUi()}catch(e){}return r}}
+/* ----- 13bj ----- */
+radPlace=function(){try{const box=$('radBox'),k=document.querySelector('#homeBody .kps');if(!box||!k)return;if(box.parentNode!==k){box.classList.add('kprad');k.appendChild(box)}
+  const i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1,s=box.querySelector('b');if(s)s.textContent=RAD?'Radio · '+(i?'Ngày mai':'Hôm nay'):'Radio';
+  box.title='Nghe lịch mổ '+(i?'ngày mai':'hôm nay')+' đọc bằng tiếng Anh';box.style.top=box.style.right=box.style.left=box.style.marginLeft='';box.style.gridColumn=(i+1)+' / '+(i+2);box.style.gridRow='1 / 2';
+  if(!box.dataset.rk){box.dataset.rk='1';box.addEventListener('click',e=>{if(RAD&&!e.target.closest('.rb'))radToggle()})}}catch(e){}};
+radKps=function(){try{const k=document.querySelector('#homeBody .kps');if(!k)return;const on=!!RAD&&RAD.src!=='lich';if(k.dataset.rk===String(on))return;k.dataset.rk=String(on);
+  k.style.removeProperty('grid-template-columns');const n=getComputedStyle(k).gridTemplateColumns.split(' ').filter(Boolean).length,i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1;
+  if(on&&n>=2){const c=Array(n).fill('minmax(0,1fr)');c[i]='minmax(0,1.85fr)';k.style.setProperty('grid-template-columns',c.join(' '),'important')}
+  const b=$('radBox'),s=b&&b.querySelector('b');if(s)s.textContent=on?'Radio · '+(i?'Ngày mai':'Hôm nay'):'Radio'}catch(e){}};
+/* ----- 13bj2 ----- */
+const PC_NURSE_G=['phuMe','dungCu','hoiTinh','hoLy'];
+{const _ce=chipErr;chipErr=function(dl,j,t,name){const e=_ce.apply(this,arguments);return e&&PC_NURSE_G.includes(dirGroup(name))?e+' (vẫn lưu được)':e}}
+pcRoleErrors=function(){const out=[];(PC_DRAFT||[]).forEach(r=>{const t=pcType(r);PC_NAME_KEYS.forEach(k=>{const dl=pcFieldDl(r,k);if(!dl)return;const a=pcVals(r,k);
+  a.forEach((n,j)=>{const e=chipErr(dl,j,t,n,a);if(e&&!PC_NURSE_G.includes(dirGroup(n)))out.push(r.khuVuc+': '+e)})})});return out};
 </script>
 </body>
 </html>
