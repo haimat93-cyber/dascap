@@ -3598,6 +3598,17 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 .ss-c .ss-cn2{margin:3px 0 0;font-size:12.5px;font-style:italic;color:#64748b;line-height:1.4;overflow-wrap:anywhere}
 @media(max-width:860px){#view-gd .gr-row{grid-template-areas:"no who day" "inf inf act"}}
 @media(max-width:560px){#view-gd .gr-row{grid-template-areas:"no nm nm" "inf inf inf" "day day act"}}
+.ss-c .r3 .ss-cn2{flex:0 0 100%;order:1;margin:1px 0 0;font-size:12.5px}.ss-c .r3 .pt{order:2}
+.kps .rad.kprad{height:30px;gap:7px;padding:3px 12px 3px 3px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(15,118,110,.16);box-shadow:0 3px 10px -4px rgba(15,118,110,.35);transition:background .25s,color .25s,box-shadow .25s}
+.kps .rad.kprad .rb{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;display:grid;place-items:center;font-size:0;line-height:0;padding:0;border:0;box-shadow:none}
+.kps .rad.kprad .rb svg{display:block}
+.kps .rad.kprad .rt b{font-size:12px;font-weight:600;letter-spacing:.03em;color:#0f766e}
+.kps .rad.kprad .eq{gap:2px;align-items:flex-end}.kps .rad.kprad .eq i{width:2px;border-radius:1px}
+.kps .rad.kprad.on{background:linear-gradient(135deg,#0f766e,#115e59);border-color:transparent;box-shadow:0 4px 14px -4px rgba(15,118,110,.6)}
+.kps .rad.kprad.on .rt b{color:#fff}.kps .rad.kprad.on .rt small{color:#ccfbf1;opacity:1}.kps .rad.kprad.on .eq i{background:#99f6e4}
+.kps .rad.kprad.on .rb{background:#fff;color:#0f766e;animation:radpl 2s ease-out infinite}
+@keyframes radpl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.kps .kp.rad-big{box-shadow:none}
 </style>
 </head>
 <body>
@@ -9644,6 +9655,11 @@ function radDuck(v,s){try{if(!RBG||!RBG.on)return;const g=RBG.g,t=RBG.ac.current
 {const _p9=radPlay;radPlay=async function(){radDuck(.1,.5);try{return await _p9.apply(this,arguments)}finally{if(RAD)radDuck(.22,1)}}}
 {const _s9=radSay;radSay=async function(){radDuck(.1,.5);try{return await _s9.apply(this,arguments)}finally{if(RAD)radDuck(.22,1)}}}
 {const _rl8=renderLich;renderLich=function(){const r=_rl8.apply(this,arguments);try{document.querySelectorAll('.ss-c .r2 .ss-cn').forEach(n=>{const c=n.closest('.ss-c'),r3=c&&c.querySelector('.r3');if(!r3)return;const d=document.createElement('div');d.className='ss-cn2';d.innerHTML=n.innerHTML;r3.after(d);n.remove()})}catch(e){}return r}}
+/* ----- 13bi ----- */
+const RAD_IC={p:'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.2v7.6L8.8 5z" fill="currentColor"/></svg>',s:'<svg width="9" height="9" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1.4" fill="currentColor"/></svg>'};
+{const _u10=radUi;radUi=function(){const r=_u10.apply(this,arguments);try{const b=$('radBox'),p=b&&b.querySelector('.rb');if(p){const h=RAD?RAD_IC.s:RAD_IC.p;if(p.innerHTML!==h)p.innerHTML=h}}catch(e){}return r}}
+{const _rl10=renderLich;renderLich=function(){const r=_rl10.apply(this,arguments);try{document.querySelectorAll('.ss-c > .ss-cn2').forEach(n=>{const r3=n.parentNode.querySelector('.r3');if(r3){const pt=r3.querySelector('.pt');pt?r3.insertBefore(n,pt):r3.appendChild(n)}})}catch(e){}return r}}
+{const _rp10=radPlace;radPlace=function(){const r=_rp10.apply(this,arguments);try{radUi()}catch(e){}return r}}
 </script>
 </body>
 </html>
