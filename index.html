@@ -3622,6 +3622,18 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 @media(max-width:600px){.kps .rad.kprad.on{padding:8px 10px;gap:9px;border-radius:12px}.kps .rad.kprad.on .rb{width:30px;height:30px}
  .kps .rad.kprad.on .rt b{font-size:13px}.kps .rad.kprad.on .rt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.3}
  .kps .rad.kprad.on .eq{height:14px}}
+#radTop,.ss-bar .ss-rad{align-items:center;gap:6px;height:30px!important;padding:0 11px 0 3px!important;border-radius:999px!important;border:1px solid rgba(15,118,110,.18)!important;background:rgba(255,255,255,.92)!important;color:#0f766e!important;font-size:12px!important;font-weight:600!important;box-shadow:0 2px 8px -3px rgba(15,118,110,.35);white-space:nowrap;transition:background .25s,color .25s}
+.ss-bar .ss-rad{display:inline-flex}
+#radTop .lr-ic,.ss-rad .lr-ic{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;display:grid;place-items:center;flex:none;font-style:normal}
+#radTop .lr-ic svg,.ss-rad .lr-ic svg{display:block}
+#radTop .lr-eq,.ss-rad .lr-eq{display:none;gap:2px;align-items:flex-end;height:12px}
+#radTop .lr-eq i,.ss-rad .lr-eq i{width:2px;height:100%;background:#99f6e4;border-radius:1px;animation:lreq .9s ease-in-out infinite;transform-origin:bottom}
+#radTop .lr-eq i:nth-child(2),.ss-rad .lr-eq i:nth-child(2){animation-delay:.2s}#radTop .lr-eq i:nth-child(3),.ss-rad .lr-eq i:nth-child(3){animation-delay:.4s}
+@keyframes lreq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+#radTop.on,.ss-bar .ss-rad.on{background:linear-gradient(135deg,#0f766e,#115e59)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 12px -4px rgba(15,118,110,.6)}
+#radTop.on .lr-ic,.ss-bar .ss-rad.on .lr-ic{background:#fff;color:#0f766e;animation:radpl 2s ease-out infinite}
+#radTop.on .lr-eq,.ss-bar .ss-rad.on .lr-eq{display:inline-flex}
+@media(max-width:860px){.ss-bar .ss-rad{display:none}}
 </style>
 </head>
 <body>
@@ -9689,6 +9701,11 @@ pcRoleErrors=function(){const out=[];(PC_DRAFT||[]).forEach(r=>{const t=pcType(r
   a.forEach((n,j)=>{const e=chipErr(dl,j,t,n,a);if(e&&!PC_NURSE_G.includes(dirGroup(n)))out.push(r.khuVuc+': '+e)})})});return out};
 /* ----- 13bk ----- */
 {const _k11=radKps;radKps=function(){const k=document.querySelector('#homeBody .kps');if(k&&k.clientWidth&&k.clientWidth<=600){try{const on=!!RAD&&RAD.src!=='lich';k.style.removeProperty('grid-template-columns');k.dataset.rk=String(on);const b=$('radBox'),s=b&&b.querySelector('b');if(s)s.textContent='Radio'}catch(e){}return}return _k11.apply(this,arguments)}}
+/* ----- 13bl ----- */
+{const _u11=radUi;radUi=function(){const r=_u11.apply(this,arguments);try{const on=!!RAD&&RAD.src==='lich';
+  const h='<i class="lr-ic">'+(on?RAD_IC.s:RAD_IC.p)+'</i><span class="lr-t">'+(on?L_('Playing','Đang phát'):'Radio')+'</span><span class="lr-eq"><i></i><i></i><i></i></span>';
+  ['radTop','ssRad'].forEach(id=>{const e=$(id);if(e&&e.innerHTML!==h)e.innerHTML=h})}catch(e){}return r}}
+{const _rl12=renderLich;renderLich=function(){const r=_rl12.apply(this,arguments);try{radUi()}catch(e){}return r}}
 </script>
 </body>
 </html>
