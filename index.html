@@ -3634,6 +3634,46 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 #radTop.on .lr-ic,.ss-bar .ss-rad.on .lr-ic{background:#fff;color:#0f766e;animation:radpl 2s ease-out infinite}
 #radTop.on .lr-eq,.ss-bar .ss-rad.on .lr-eq{display:inline-flex}
 @media(max-width:860px){.ss-bar .ss-rad{display:none}}
+/* 13bm · Gây mê ngoài phòng mổ */
+#view-gmn{max-width:1100px;margin:0 auto}
+.gm-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px}
+.gm-top h2{font-size:17px;margin:0 auto 0 0;color:#0f172a;display:flex;align-items:center;gap:7px}.gm-top h2 .ic{color:#0f766e}
+.gm-act{display:flex;gap:6px}
+.gm-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.gm-btn.pri{background:#0f766e;border-color:#0f766e;color:#fff}.gm-btn.cam{border-color:#99f6e4;background:#f0fdfa;color:#0f766e}
+.gm-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.gm-nav .nb{width:32px;height:32px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;font-size:17px;cursor:pointer;color:#334155}
+.gm-nav input[type=date]{height:32px;border:1px solid #e2e8f0;border-radius:9px;padding:0 8px;font:inherit;font-size:13px;background:#fff}
+.gm-seg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;margin-left:auto}
+.gm-seg button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#64748b;padding:5px 11px;border-radius:8px;cursor:pointer}.gm-seg button.on{background:#fff;color:#0f766e;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.gm-st{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.gm-st span{background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:3px 11px;font-size:12.5px;color:#475569}.gm-st b{color:#0f172a}
+.gm-team{font-size:12.5px;color:#475569;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:7px 11px;margin-bottom:10px}.gm-team b{color:#0f766e}
+.gm-dh{font-size:12.5px;font-weight:700;color:#0f766e;margin:12px 2px 6px;text-transform:uppercase;letter-spacing:.03em}
+.gm-list{display:grid;gap:8px}@media(min-width:900px){.gm-list{grid-template-columns:1fr 1fr}}
+.gm-c{display:flex;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}
+.gm-c:hover{border-color:#99f6e4}
+.gm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#f1f5f9;color:#475569;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.gm-b{flex:1;min-width:0}
+.gm-l1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.gm-l1 b{font-size:14.5px}.gm-m{font-size:12.5px;color:#64748b}
+.gm-tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}.gm-tag.bh{background:#dbeafe;color:#1d4ed8}.gm-tag.dv{background:#fef3c7;color:#b45309}
+.gm-h{margin-left:auto;font-size:12.5px;font-weight:600;color:#0f766e}
+.gm-l2{font-size:13px;margin-top:2px;color:#0f172a}.gm-l2 span{color:#64748b}
+.gm-l3{font-size:12.5px;color:#475569;margin-top:2px}
+.gm-nt{font-size:12.5px;font-style:italic;color:#64748b;margin-top:2px}
+.gm-empty{text-align:center;color:#64748b;padding:26px 10px;background:#fff;border:1px dashed #cbd5e1;border-radius:12px}
+#modalGmn{width:min(620px,96vw)}
+#modalGmn .gm-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 10px}
+#modalGmn .gm-f{grid-column:span 6}#modalGmn .gm-f.h{grid-column:span 3}#modalGmn .gm-f.t{grid-column:span 2}
+#modalGmn .gm-f label{display:block;font-size:12px;font-weight:600;color:#64748b;margin-bottom:3px}
+#modalGmn .gm-f input{width:100%;box-sizing:border-box;height:36px;border:1px solid #cbd5e1;border-radius:9px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+#modalGmn .gm-pick{display:flex;gap:6px}#modalGmn .gm-pick button{flex:1;height:36px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font:inherit;font-size:13px;cursor:pointer}
+#modalGmn .gm-pick button.on{border-color:#0f766e;background:#f0fdfa;color:#0f766e;font-weight:700}
+#modalGmn .gm-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}#modalGmn .gm-chips button{border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;font:inherit;font-size:12px;padding:3px 9px;cursor:pointer;color:#334155}
+#modalGmn .gm-ai{width:100%;justify-content:center;margin-bottom:10px}
+#modalGmn .gm-foot{display:flex;gap:8px;margin-top:14px}#modalGmn .gm-foot .sp{flex:1}
+#modalGmn .gm-del{border-color:#fecaca;color:#b91c1c}
+@media(max-width:560px){#modalGmn .gm-f.h,#modalGmn .gm-f.t{grid-column:span 3}#modalGmn .gm-f.t.w{grid-column:span 6}.gm-seg{margin-left:0}.gm-top h2{font-size:16px}.gm-btn{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -3662,6 +3702,7 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
     <button class="tab" data-tab="lich" title="Lịch phẫu thuật" onclick="switchTab('lich')"><span data-ic="cal" data-s="18"></span><span class="tl-f">Lịch phẫu thuật</span><span class="tl-s">Lịch PT</span></button>
     <button class="tab" data-tab="spt" title="Sổ phẫu thuật" onclick="switchTab('spt')"><span data-ic="list" data-s="18"></span><span class="tl-f">Sổ phẫu thuật</span><span class="tl-s">Sổ PT</span></button>
     <button class="tab" data-tab="gd" title="Giảm đau" onclick="switchTab('gd')"><span data-ic="pulse" data-s="18"></span>Giảm đau</button>
+    <button class="tab" data-tab="gmn" title="Gây mê ngoài phòng mổ" onclick="switchTab('gmn')"><span data-ic="stetho" data-s="18"></span><span class="tl-f">Ngoài PM</span><span class="tl-s">Ngoài PM</span></button>
     <button class="tab" data-tab="pc" title="Phân công" onclick="switchTab('pc')"><span data-ic="users" data-s="18"></span>Phân công</button>
     <button class="tab" data-tab="thuoc" title="Tra liều / Phác đồ" onclick="switchTab('thuoc')"><span data-ic="pill" data-s="18"></span><span class="tl-f">Tra liều / Phác đồ</span><span class="tl-s">Tra liều/P. đồ</span></button>
     <button class="tab" data-tab="kt" title="Kiểm thuốc & vật tư" onclick="switchTab('kt')"><span data-ic="kt" data-s="18"></span><span class="tl-f">Kiểm thuốc</span><span class="tl-s">Kiểm thuốc</span></button>
@@ -3788,6 +3829,8 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
     <div class="chip-f" id="dbChips"></div>
     <div id="dbBody"><div class="sk"></div></div>
   </section>
+  <!-- GÂY MÊ NGOÀI PHÒNG MỔ (13bm) -->
+  <section id="view-gmn" class="hidden"><div id="gmnBody"><div class="sk"></div></div></section>
 </main>
 
 <button class="gd-fab hidden" id="gdFab" onclick="openGdNew()" title="Thêm bệnh nhân giảm đau" aria-label="Thêm bệnh nhân giảm đau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M19 8v6M16 11h6"/></svg><span class="gfab-t">Thêm BN</span></button>
@@ -3845,6 +3888,7 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
   <div class="more-grid">
     <button class="qtile" onclick="closeAll();switchTab('thuoc')"><i class="mi" style="--mc:#0277bd;--mb:#e0f2fe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></svg></i>Tra liều/P. đồ</button>
     <button class="qtile hidden" id="moreKt" onclick="closeAll();switchTab('kt')"><i class="mi" style="--mc:#0f766e;--mb:#ccfbf1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1"/><path d="m9 13 2 2 4-4"/></svg></i>Kiểm thuốc</button>
+    <button class="qtile hidden" id="moreGmn" onclick="closeAll();switchTab('gmn')"><i class="mi" style="--mc:#0f766e;--mb:#ccfbf1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></i><span>Gây mê ngoài PM</span></button>
     <button class="qtile" onclick="closeAll();switchTab('db')"><i class="mi" style="--mc:#be185d;--mb:#fce7f3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Danh bạ</button>
     <button class="qtile" onclick="closeAll();PC_MODE='lt';switchTab('pc');switchPcMode('lt')"><i class="mi" style="--mc:#15803d;--mb:#dcfce7"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></svg></i>Lịch trực</button>
     <button class="qtile" onclick="closeAll();setTimeout(openSlideGB,60)"><i class="mi" style="--mc:#c2410c;--mb:#ffedd5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10 8.5v4l3.5-2z"/></svg></i>Slide GB</button>
@@ -9415,7 +9459,7 @@ ltaSave=async function(){const d=$('ltaD').value,k=$('ltaK').value,b=$('ltaOk'),
 let RAD=null;
 function radVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
   return V.find(v=>/natural/i.test(v.name)&&/en-US/i.test(v.lang))||V.find(v=>/natural/i.test(v.name))||V.find(v=>/Google US English/i.test(v.name))||V.find(v=>/en-US/i.test(v.lang)&&/Samantha|Aria|Jenny|Zira/i.test(v.name))||V.find(v=>/en-US/i.test(v.lang))||V[0]||null}catch(e){return null}}
-function radSay(t){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=radVoice();if(v)u.voice=v;u.rate=.96;u.pitch=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})}
+function radSay(t){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=radVoice();if(v)u.voice=v;u.rate=RAD_RATE*.98;u.pitch=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})}
 function radEn(s){return String(s||'').replace(/\u200b/g,'').replace(/\s+/g,' ').trim()}
 function radWho(c){const a=parseInt(c.tuoi,10),f=/n[ữu]/i.test(c.gioi||'');if(isNaN(a))return f?'a female patient':'a male patient';
   if(a<1)return 'an infant';if(a<16)return 'a '+a+'-year-old '+(f?'girl':'boy');return 'a '+a+'-year-old '+(f?'woman':'man')}
@@ -9464,7 +9508,7 @@ function radWav(b64,mime){const bin=atob(b64),n=bin.length,pcm=new Uint8Array(n)
   const rate=+((String(mime).match(/rate=(\d+)/)||[])[1]||24000),h=new DataView(new ArrayBuffer(44)),w=(o,s)=>{for(let i=0;i<s.length;i++)h.setUint8(o+i,s.charCodeAt(i))};
   w(0,'RIFF');h.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,n,true);
   return new Blob([h.buffer,pcm],{type:'audio/wav'})}
-function radPlay(blob,me){return new Promise(res=>{const a=new Audio(URL.createObjectURL(blob));me.a=a;a.onended=a.onerror=()=>{try{URL.revokeObjectURL(a.src)}catch(e){}res()};a.play().catch(()=>res())})}
+function radPlay(blob,me){return new Promise(res=>{const a=new Audio(URL.createObjectURL(blob));me.a=a;try{a.preservesPitch=true;a.playbackRate=RAD_RATE}catch(e){}a.onended=a.onerror=()=>{try{URL.revokeObjectURL(a.src)}catch(e){}res()};a.play().catch(()=>res())})}
 radStop=function(){const r=RAD;RAD=null;try{speechSynthesis.cancel()}catch(e){}try{if(r&&r.a){r.a.pause()}}catch(e){}radUi('Bấm ▶ để nghe lịch mổ đọc bằng tiếng Anh')};
 radToggle=async function(){if(RAD)return radStop();const me=RAD={};radUi('Đang chuẩn bị…');
   try{const r=await radScript();if(RAD!==me)return;const S=r.S,tts=i=>call('waRadioTts',S[i],LS.getItem('DASCAP_RADV')||'Kore',getToken()).then(x=>radWav(x.data,x.mime));
@@ -9668,7 +9712,7 @@ const AI7CSS=`:root{--bg:#eef2f5;--t:#0f766e;--tl:#f0fdfa;--td:#115e59}body{back
 {const _rl9=renderLich;renderLich=function(){const r=_rl9.apply(this,arguments);try{const t=L_('🫀 Cardiac surg.','🫀 Mổ tim');document.querySelectorAll('.mt-hb').forEach(b=>{if(b.textContent!==t)b.textContent=t})}catch(e){}return r}}
 {const _a8=aiMobile;aiMobile=function(h){h=_a8(h);return /data-ai4=/.test(String(h).slice(0,300))?String(h).replace('</head>','<style>.ds{color:inherit!important;background:none!important;padding:0!important;font-weight:inherit!important;border-radius:0!important}</style></head>'):h}}
 /* ----- 13bh ----- */
-let RAD_KON=null;function radKps(){try{const k=document.querySelector('#homeBody .kps');if(!k)return;const on=!!RAD&&RAD.src!=='lich';if(on===RAD_KON&&k.dataset.rk===String(on))return;RAD_KON=on;k.dataset.rk=String(on);
+let RAD_KON=null;function radKps(){try{const k=document.querySelector('#homeBody .kps');if(!k)return;const on=!!RAD;if(on===RAD_KON&&k.dataset.rk===String(on))return;RAD_KON=on;k.dataset.rk=String(on);
   k.style.removeProperty('grid-template-columns');const n=getComputedStyle(k).gridTemplateColumns.split(' ').filter(Boolean).length,i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1;
   const tiles=[...k.querySelectorAll(':scope>.kp')];tiles.forEach((t,j)=>t.classList.toggle('rad-big',on&&j===i));
   if(on&&n>=2){const c=Array(n).fill('minmax(0,1fr)');c[i]='minmax(0,1.85fr)';k.style.setProperty('grid-template-columns',c.join(' '),'important')}
@@ -9690,7 +9734,7 @@ radPlace=function(){try{const box=$('radBox'),k=document.querySelector('#homeBod
   const i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1,s=box.querySelector('b');if(s)s.textContent=RAD?'Radio · '+(i?'Ngày mai':'Hôm nay'):'Radio';
   box.title='Nghe lịch mổ '+(i?'ngày mai':'hôm nay')+' đọc bằng tiếng Anh';box.style.top=box.style.right=box.style.left=box.style.marginLeft='';box.style.gridColumn=(i+1)+' / '+(i+2);box.style.gridRow='1 / 2';
   if(!box.dataset.rk){box.dataset.rk='1';box.addEventListener('click',e=>{if(RAD&&!e.target.closest('.rb'))radToggle()})}}catch(e){}};
-radKps=function(){try{const k=document.querySelector('#homeBody .kps');if(!k)return;const on=!!RAD&&RAD.src!=='lich';if(k.dataset.rk===String(on))return;k.dataset.rk=String(on);
+radKps=function(){try{const k=document.querySelector('#homeBody .kps');if(!k)return;const on=!!RAD;if(k.dataset.rk===String(on))return;k.dataset.rk=String(on);
   k.style.removeProperty('grid-template-columns');const n=getComputedStyle(k).gridTemplateColumns.split(' ').filter(Boolean).length,i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1;
   if(on&&n>=2){const c=Array(n).fill('minmax(0,1fr)');c[i]='minmax(0,1.85fr)';k.style.setProperty('grid-template-columns',c.join(' '),'important')}
   const b=$('radBox'),s=b&&b.querySelector('b');if(s)s.textContent=on?'Radio · '+(i?'Ngày mai':'Hôm nay'):'Radio'}catch(e){}};
@@ -9700,12 +9744,102 @@ const PC_NURSE_G=['phuMe','dungCu','hoiTinh','hoLy'];
 pcRoleErrors=function(){const out=[];(PC_DRAFT||[]).forEach(r=>{const t=pcType(r);PC_NAME_KEYS.forEach(k=>{const dl=pcFieldDl(r,k);if(!dl)return;const a=pcVals(r,k);
   a.forEach((n,j)=>{const e=chipErr(dl,j,t,n,a);if(e&&!PC_NURSE_G.includes(dirGroup(n)))out.push(r.khuVuc+': '+e)})})});return out};
 /* ----- 13bk ----- */
-{const _k11=radKps;radKps=function(){const k=document.querySelector('#homeBody .kps');if(k&&k.clientWidth&&k.clientWidth<=600){try{const on=!!RAD&&RAD.src!=='lich';k.style.removeProperty('grid-template-columns');k.dataset.rk=String(on);const b=$('radBox'),s=b&&b.querySelector('b');if(s)s.textContent='Radio'}catch(e){}return}return _k11.apply(this,arguments)}}
+{const _k11=radKps;radKps=function(){const k=document.querySelector('#homeBody .kps');if(k&&k.clientWidth&&k.clientWidth<=600){try{const on=!!RAD;k.style.removeProperty('grid-template-columns');k.dataset.rk=String(on);const b=$('radBox'),s=b&&b.querySelector('b');if(s)s.textContent='Radio'}catch(e){}return}return _k11.apply(this,arguments)}}
 /* ----- 13bl ----- */
 {const _u11=radUi;radUi=function(){const r=_u11.apply(this,arguments);try{const on=!!RAD&&RAD.src==='lich';
   const h='<i class="lr-ic">'+(on?RAD_IC.s:RAD_IC.p)+'</i><span class="lr-t">'+(on?L_('Playing','Đang phát'):'Radio')+'</span><span class="lr-eq"><i></i><i></i><i></i></span>';
   ['radTop','ssRad'].forEach(id=>{const e=$(id);if(e&&e.innerHTML!==h)e.innerHTML=h})}catch(e){}return r}}
 {const _rl12=renderLich;renderLich=function(){const r=_rl12.apply(this,arguments);try{radUi()}catch(e){}return r}}
+/* ----- 13bm · Gây mê ngoài phòng mổ ----- */
+TABS.push('gmn');NO_DATE_TABS.push('gmn');
+const GMN={d:todayStr(),mode:'day',list:[],def:null,sug:{ct:[],cd:[]},stat:null,can:false,loading:false,cur:null,ai:false};
+{const _cv=canView;canView=function(t){if(t==='gmn')return !GUEST&&!!APP.user&&(_cv('spt')||_cv('lich'));return _cv.apply(this,arguments)}}
+function gmnCan(){try{if(GMN.can)return true;if(APP.user&&APP.user.isAdmin)return true;if(canEdit('spt')||canEdit('lich')||canEdit('gd'))return true;return ['bs','noiTru','phuMe','dungCu','hoiTinh'].includes(dirGroup(APP.user&&APP.user.name))}catch(e){return false}}
+{const _sw=switchTab;switchTab=function(t){const r=_sw.apply(this,arguments);try{$('tabMore').classList.toggle('active',['thuoc','kt','db','gmn'].includes(TAB));if(t==='gmn'&&TAB==='gmn')gmnLoad()}catch(e){}return r}}
+{const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{const b=$('moreGmn');if(b)b.classList.toggle('hidden',!canView('gmn'))}catch(e){}return r}}
+function gmnRange(){const d=GMN.d;if(GMN.mode==='week'){const w=(new Date(d+'T00:00:00').getDay()+6)%7,a=addDays(d,-w);return [a,addDays(a,6)]}
+  if(GMN.mode==='month'){const y=+d.slice(0,4),m=+d.slice(5,7),n=new Date(y,m,0).getDate();return [d.slice(0,8)+'01',d.slice(0,8)+String(n).padStart(2,'0')]}return [d,d]}
+async function gmnLoad(){const [a,b]=gmnRange(),k=a+b+GMN.mode;GMN.loading=k;gmnRender();
+  try{const r=await call('waGmnList',a,b,getToken(),GMN.mode);if(GMN.loading!==k)return;GMN.list=r.list||[];GMN.def=r.def||null;GMN.sug=r.sug||{ct:[],cd:[]};GMN.stat=r.stat||null;GMN.can=!!r.can}
+  catch(e){if(GMN.loading===k)showToast(errMsg(e))}if(GMN.loading===k){GMN.loading=false;gmnRender()}}
+function gmnShift(n){if(GMN.mode==='day')GMN.d=addDays(GMN.d,n);else if(GMN.mode==='week')GMN.d=addDays(GMN.d,7*n);else{const x=new Date(+GMN.d.slice(0,4),+GMN.d.slice(5,7)-1+n,1);GMN.d=ymd(x)}gmnLoad()}
+function gmnMode(m){GMN.mode=m;gmnLoad()}
+function gmnDow(d){return ['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date(d+'T00:00:00').getDay()]}
+function gmnCard(x,i){const bh=/bhyt/i.test(x.doiTuong),dv=/dịch\s*vụ|\bdv\b/i.test(x.doiTuong),j=GMN.list.indexOf(x);
+  return `<div class="gm-c" onclick="gmnForm(${j})"><span class="gm-n">${i+1}</span><div class="gm-b">
+    <div class="gm-l1"><b>${esc(nameCase(x.hoTen))}</b><span class="gm-m">${esc([x.tuoi?x.tuoi+(/^\d+$/.test(x.tuoi)?'t':''):'',x.gioi].filter(Boolean).join(' · '))}</span>${bh?'<span class="gm-tag bh">BHYT</span>':dv?'<span class="gm-tag dv">Dịch vụ</span>':''}${x.gio?`<span class="gm-h">${esc(x.gio)}</span>`:''}</div>
+    ${x.canThiep||x.chanDoan?`<div class="gm-l2">${esc(x.canThiep||'')}${x.chanDoan&&x.chanDoan!==x.canThiep?`<span>${x.canThiep?' · ':''}${esc(x.chanDoan)}</span>`:''}</div>`:''}
+    ${x.bs||x.dd?`<div class="gm-l3">${esc([x.bs,x.dd].filter(Boolean).join(' · '))}</div>`:''}${x.ghiChu?`<div class="gm-nt">${esc(x.ghiChu)}</div>`:''}</div></div>`}
+function gmnRender(){const B=$('gmnBody');if(!B)return;const can=gmnCan(),[a,b]=gmnRange(),L=GMN.list.slice();
+  const lab=GMN.mode==='day'?`${gmnDow(a)}, ${fmtVN(a)}`:GMN.mode==='week'?`${fmtVN(a).slice(0,5)} – ${fmtVN(b)}`:`Tháng ${+a.slice(5,7)}/${a.slice(0,4)}`;
+  let body='';
+  if(GMN.loading&&!L.length)body='<div class="sk"></div>';
+  else if(!L.length)body=`<div class="gm-empty">Chưa có ca nào ${GMN.mode==='day'?'trong ngày này':GMN.mode==='week'?'trong tuần này':'trong tháng này'}.${can?'<br><br><button class="gm-btn pri" onclick="gmnForm()">+ Thêm ca</button>':''}</div>`;
+  else if(GMN.mode==='day')body='<div class="gm-list">'+L.map((x,i)=>gmnCard(x,i)).join('')+'</div>';
+  else{const G={};L.forEach(x=>{const k=x.ngay||'';(G[k]=G[k]||[]).push(x)});body=Object.keys(G).sort().map(k=>`<div class="gm-dh">${k?gmnDow(k)+', '+fmtVN(k):'Chưa rõ ngày'} · ${G[k].length} ca</div><div class="gm-list">${G[k].map((x,i)=>gmnCard(x,i)).join('')}</div>`).join('')}
+  const st=GMN.stat,nb=L.filter(x=>/bhyt/i.test(x.doiTuong)).length,nd=L.filter(x=>/dịch\s*vụ|\bdv\b/i.test(x.doiTuong)).length;
+  const team=GMN.mode==='day'&&GMN.def&&(GMN.def.bs||GMN.def.dd)?`<div class="gm-team">Phân công: <b>${esc(GMN.def.bs||'—')}</b> · <b>${esc(GMN.def.dd||'—')}</b></div>`:'';
+  B.innerHTML=`<div class="gm-top"><h2>${ic('stetho',18)}Gây mê ngoài phòng mổ</h2>${can?`<div class="gm-act"><button class="gm-btn cam" onclick="gmnPhoto()">📷 Chụp bệnh án</button><button class="gm-btn pri" onclick="gmnForm()">+ Thêm ca</button></div>`:''}</div>
+    <div class="gm-nav"><button class="nb" onclick="gmnShift(-1)" aria-label="Trước">‹</button><input type="date" value="${GMN.d}" onchange="if(this.value){GMN.d=this.value;gmnLoad()}"><button class="nb" onclick="gmnShift(1)" aria-label="Sau">›</button>
+      <button class="gm-btn" style="height:32px" onclick="GMN.d=todayStr();gmnLoad()">Hôm nay</button>
+      <div class="gm-seg">${[['day','Ngày'],['week','Tuần'],['month','Tháng']].map(([k,t])=>`<button class="${GMN.mode===k?'on':''}" onclick="gmnMode('${k}')">${t}</button>`).join('')}</div></div>
+    <div class="gm-st"><span>${esc(lab)}: <b>${L.length}</b> ca</span>${nb?`<span>BHYT <b>${nb}</b></span>`:''}${nd?`<span>Dịch vụ <b>${nd}</b></span>`:''}${st&&GMN.mode!=='month'?`<span>Cả tháng: <b>${st.thang}</b> ca</span>`:''}</div>
+    ${team}${body}`}
+/* ---- Form thêm / sửa ---- */
+function gmnBox(){let m=$('modalGmn');if(m)return m;m=document.createElement('div');m.className='modal';m.id='modalGmn';document.body.appendChild(m);return m}
+function gmnF(k){const e=$('gm_'+k);return e?e.value.trim():''}
+function gmnPick(k,v){const e=$('gm_'+k);if(!e)return;gmnSet(k,e.value===v?'':v)}
+function gmnSet(k,v){const e=$('gm_'+k);if(!e)return;e.value=v||'';const w=$('gmp_'+k);if(w)w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',!!v&&b.dataset.v===v))}
+function gmnForm(j,pre){const x=j!=null&&j>=0?GMN.list[j]:null,can=gmnCan(),m=gmnBox();GMN.cur=x;
+  const v=x||Object.assign({ngay:GMN.mode==='day'?GMN.d:todayStr(),gio:new Date().toTimeString().slice(0,5),bs:'',dd:''},pre||{});
+  const inp=(k,l,cls,attr)=>`<div class="gm-f ${cls||''}"><label>${l}</label><input id="gm_${k}" value="${esc(v[k]||'')}" ${attr||''} ${can?'':'readonly'}></div>`;
+  const pick=(k,l,opts,cls)=>`<div class="gm-f ${cls||''}"><label>${l}</label><div class="gm-pick" id="gmp_${k}">${opts.map(o=>`<button type="button" data-v="${o}" class="${v[k]===o||(k==='doiTuong'&&o==='BHYT'&&/bhyt/i.test(v[k]||''))||(k==='doiTuong'&&o==='Dịch vụ'&&/dịch/i.test(v[k]||''))?'on':''}" ${can?`onclick="gmnPick('${k}','${o}')"`:''}>${o}</button>`).join('')}</div><input type="hidden" id="gm_${k}" value="${esc(v[k]||'')}"></div>`;
+  const chips=(k,arr)=>can&&arr&&arr.length?`<div class="gm-chips">${arr.slice(0,8).map(t=>`<button type="button" onclick="$('gm_${k}').value=this.textContent">${esc(t)}</button>`).join('')}</div>`:'';
+  m.innerHTML=`<h3>${x?'Ca gây mê ngoài PM':'Thêm ca gây mê ngoài PM'}</h3><div class="msub">${x?'Sửa rồi bấm Lưu':'Nhập tay hoặc chụp bệnh án để AI điền giúp'}</div>
+    ${can?`<button type="button" class="gm-btn cam gm-ai" onclick="gmnPhoto(true)">📷 Chụp / chọn ảnh bệnh án để AI điền</button>`:''}
+    <div class="gm-g">${inp('ngay','Ngày','h','type="date" onchange="gmnDefFor(this.value)"')}${inp('gio','Giờ','h','data-t24 inputmode="numeric" placeholder="hh:mm" maxlength="5"')}
+      ${inp('hoTen','Họ tên bệnh nhân','','autocapitalize="words"')}
+      ${inp('tuoi','Tuổi','t','inputmode="numeric"')}${pick('gioi','Giới',['Nam','Nữ'],'t')}${inp('maBA','Mã BA','t w')}
+      ${pick('doiTuong','Đối tượng',['BHYT','Dịch vụ'])}
+      <div class="gm-f">${'<label>Can thiệp / thủ thuật</label>'}<input id="gm_canThiep" list="gmDlCt" value="${esc(v.canThiep||'')}" ${can?'':'readonly'}>${chips('canThiep',GMN.sug.ct)}</div>
+      <div class="gm-f"><label>Chẩn đoán</label><input id="gm_chanDoan" list="gmDlCd" value="${esc(v.chanDoan||'')}" ${can?'':'readonly'}></div>
+      ${inp('bs','BS gây mê','h','list="dl_bs"')}${inp('dd','ĐD gây mê','h','list="dl_pm"')}
+      ${inp('ghiChu','Ghi chú')}</div>
+    <datalist id="gmDlCt">${(GMN.sug.ct||[]).map(t=>`<option value="${esc(t)}">`).join('')}</datalist><datalist id="gmDlCd">${(GMN.sug.cd||[]).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+    <div class="gm-foot">${x&&can?'<button class="gm-btn gm-del" id="gmDel" onclick="gmnDel()">Xoá</button>':''}<span class="sp"></span><button class="gm-btn" onclick="closeAll()">${can?'Huỷ':'Đóng'}</button>${can?'<button class="gm-btn pri" id="gmSave" onclick="gmnSave()">Lưu</button>':''}</div>`;
+  openEl('modalGmn');
+  if(!x&&can&&!(pre&&(pre.bs||pre.dd)))gmnDefFor(v.ngay)}
+async function gmnDefFor(d){if(!d||GMN.cur)return;try{let df=GMN.mode==='day'&&d===GMN.d&&GMN.def?GMN.def:await call('waGmnDef',d,getToken());
+  if(!df)return;const b=$('gm_bs'),e=$('gm_dd');if(b&&!b.dataset.t&&df.bs)b.value=df.bs;if(e&&!e.dataset.t&&df.dd)e.value=df.dd}catch(e){}}
+document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='gm_bs'||t.id==='gm_dd'))t.dataset.t='1'});
+async function gmnSave(){const b=$('gmSave');if(!b||b.disabled)return;const keys=['ngay','gio','hoTen','tuoi','gioi','maBA','doiTuong','canThiep','chanDoan','bs','dd','ghiChu'],o={};keys.forEach(k=>o[k]=gmnF(k));
+  if(!o.hoTen)return showToast('Chưa nhập họ tên bệnh nhân');if(!o.ngay)return showToast('Chưa chọn ngày');
+  if(GMN.cur){o.row=GMN.cur.row;o.oldTen=GMN.cur.hoTen}
+  b.disabled=true;b.textContent='Đang lưu…';try{const r=await call('waGmnSave',o,getToken());showToast(r.message||'Đã lưu');closeAll();if(GMN.mode==='day'&&o.ngay!==GMN.d)GMN.d=o.ngay;gmnLoad()}
+  catch(e){showToast(errMsg(e));b.disabled=false;b.textContent='Lưu'}}
+let GMN_DEL=0;async function gmnDel(){const b=$('gmDel');if(!GMN.cur||!b)return;if(Date.now()-GMN_DEL>3000){GMN_DEL=Date.now();b.textContent='Bấm lần nữa để xoá';return}
+  b.disabled=true;try{const r=await call('waGmnDel',GMN.cur.row,GMN.cur.hoTen,getToken());showToast(r.message||'Đã xoá');closeAll();gmnLoad()}catch(e){showToast(errMsg(e));b.disabled=false}}
+/* ---- Chụp bệnh án → AI điền ---- */
+function gmnPhoto(inForm){if(GMN.ai)return;const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{if(f.files&&f.files[0])gmnRead(f.files[0],inForm)};f.click()}
+async function gmnRead(file,inForm){GMN.ai=true;showToast('Đang đọc ảnh bệnh án… (khoảng 10–20 giây)');const btn=document.querySelector('#modalGmn .gm-ai');if(btn){btn.disabled=true;btn.textContent='Đang đọc ảnh…'}
+  try{const du=await ltaShrink(file),r=await call('waGmnAnh',du,getToken());
+    const fill={hoTen:r.hoTen?nameCase(r.hoTen):'',tuoi:r.tuoi,gioi:r.gioi,maBA:r.maBA,doiTuong:r.doiTuong,chanDoan:r.chanDoan,canThiep:r.canThiep};if(r.gio)fill.gio=r.gio;
+    const open=$('modalGmn')&&$('modalGmn').classList.contains('open');
+    if(inForm&&open){Object.keys(fill).forEach(k=>{if(fill[k])gmnSet(k,fill[k])})}else gmnForm(null,fill);
+    showToast(r.hoTen?'AI đã điền thông tin, anh xem lại rồi bấm Lưu':'Không đọc được tên bệnh nhân, anh kiểm tra lại ảnh')}
+  catch(e){showToast(errMsg(e))}GMN.ai=false;const b2=document.querySelector('#modalGmn .gm-ai');if(b2){b2.disabled=false;b2.textContent='📷 Chụp / chọn ảnh bệnh án để AI điền'}}
+/* ----- 13bn ----- */
+var RAD_RATE=.9;
+function radOrder(L){L=(L||[]).slice();const first={},done={},st=c=>{try{return c._st||caseStatus(c)}catch(e){return ''}};
+  L.forEach((c,i)=>{const k=c.khoa||'Khác',r=c.row||100000+i;if(!(k in first)||r<first[k])first[k]=r;const x=st(c);done[k]=(k in done?done[k]:true)&&(x==='done'||x==='pacu')});
+  const ks=Object.keys(first).sort((a,b)=>((done[a]?1:0)-(done[b]?1:0))||(first[a]-first[b])),G={};L.forEach(c=>{(G[c.khoa||'Khác']=G[c.khoa||'Khác']||[]).push(c)});
+  return [].concat(...ks.map(k=>G[k]||[]))}
+{const _sf13=radScriptFor;radScriptFor=function(d,L){return _sf13.call(this,d,radOrder(L))}}
+radToggle=function(){if(RAD){radStop();return}return radRun('home',radHomeScript)};
+radToggleLich=function(){if(RAD){radStop();return}return radRun('lich',radLichScript)};
+{const _u13=radUi;radUi=function(){const r=_u13.apply(this,arguments);try{const on=!!RAD;
+  const h='<i class="lr-ic">'+(on?RAD_IC.s:RAD_IC.p)+'</i><span class="lr-t">'+(on?L_('Playing','Đang phát'):'Radio')+'</span><span class="lr-eq"><i></i><i></i><i></i></span>';
+  ['radTop','ssRad'].forEach(id=>{const e=$(id);if(e){e.classList.toggle('on',on);if(e.innerHTML!==h)e.innerHTML=h}})}catch(e){}return r}}
 </script>
 </body>
 </html>
