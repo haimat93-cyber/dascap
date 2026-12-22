@@ -3737,6 +3737,21 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 #modalGmn .g2-more{display:none;margin-top:10px}#modalGmn .g2-more.open{display:block}
 #modalGmn .gm-foot{display:flex;gap:8px;margin-top:14px}#modalGmn .gm-foot .sp{flex:1}#modalGmn .gm-foot .gm-btn{height:40px}
 #modalGmn .gm-foot .pri{min-width:110px;justify-content:center}
+/* 13bp · thanh ngày Gây mê ngoài PM + nút nổi */
+#gmnLab{display:flex;flex-direction:column;align-items:center;line-height:1.1}#gmnLab small{font-size:9.5px;font-weight:600;color:var(--primary)}#gmnLab .wd{color:var(--muted,#64748b)}
+@media(min-width:1780px){#gmnLab{flex-direction:row;align-items:baseline;gap:8px;font-size:14.5px}#gmnLab small{font-size:12px}}
+.gmn-mode{position:relative;display:flex;align-items:center;height:38px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);padding:0 22px 0 10px;cursor:pointer}
+.gmn-mode select{-webkit-appearance:none;appearance:none;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:700;color:var(--text,#0f172a);cursor:pointer;padding:0;height:100%;outline:none}
+.gmn-mode [data-ic]{position:absolute;right:6px;pointer-events:none;display:flex}
+@media(max-width:860px){#gmnCtl{margin-left:auto}#gmnCtl[style*="none"]+.acct-corner{margin-left:auto}.gmn-mode{height:34px;padding:0 20px 0 8px}.gmn-mode select{font-size:12.5px}}
+.date-ctl[style*="none"]+#gmnCtl[style*="none"]+.acct-corner{margin-left:auto}
+body[data-tab="gmn"] .date-ctl#dateCtl+#gmnCtl{margin-left:auto}
+.g2-fab{position:fixed;right:18px;bottom:28px;z-index:34;width:56px;height:56px;border-radius:50%;border:0;background:#0f766e;color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.35),0 2px 4px rgba(0,0,0,.12);display:grid;place-items:center;cursor:pointer}
+.g2-fab:active{transform:scale(.95)}.g2-fab svg{width:26px;height:26px}
+@media(max-width:860px){.g2-fab{bottom:calc(78px + env(safe-area-inset-bottom));right:16px}}
+body:not([data-tab="gmn"]) .g2-fab{display:none}
+#view-gmn{padding-bottom:84px}
+.g2-act2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}@media(min-width:700px){.g2-act2{display:flex;justify-content:flex-end}.g2-act2 .g2-b{min-width:130px}}
 </style>
 </head>
 <body>
@@ -3781,6 +3796,14 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
       <input type="date" id="datePicker" onchange="AUTO_OFF=true;loadData()"></label>
     <button class="nav-btn" onclick="shiftDate(1)" aria-label="Ngày sau"><span data-ic="chev" data-s="20"></span></button>
     <button class="today-btn hidden" id="btnToday" onclick="goToday()">Hôm nay</button>
+  </div>
+  <div class="date-ctl" id="gmnCtl" style="display:none">
+    <button class="nav-btn" onclick="gmnShift(-1)" aria-label="Trước"><span data-ic="chevL" data-s="20"></span></button>
+    <label class="date-pill"><span data-ic="cal" data-s="18"></span><span id="gmnLab">--/--</span><span data-ic="chevD"></span>
+      <input type="date" id="gmnPick" onchange="if(this.value){GMN.d=this.value;gmnLoad()}"></label>
+    <button class="nav-btn" onclick="gmnShift(1)" aria-label="Sau"><span data-ic="chev" data-s="20"></span></button>
+    <label class="gmn-mode"><select id="gmnModeSel" onchange="gmnMode(this.value)" aria-label="Kiểu xem"><option value="day">Ngày</option><option value="week">Tuần</option><option value="month">Tháng</option><option value="year">Năm</option></select><span data-ic="chevD"></span></label>
+    <button class="today-btn hidden" id="gmnToday" onclick="GMN.d=todayStr();gmnLoad()">Hôm nay</button>
   </div>
   <div class="acct-corner">
     <button type="button" id="radTop" onclick="radToggleLich()" title="Nghe lịch mổ bằng tiếng Anh">🎧 Listen</button><button class="ubtn hidden" id="userBtn" onclick="LOGIN_PENDING?showToast('Đang đăng nhập…'):GUEST?requireLogin():openAcct()" title="Tài khoản"></button>
@@ -10018,6 +10041,28 @@ async function gmnRead(file,inForm){GMN.ai=true;showToast('Đang đọc ảnh…
     if(inForm&&open){Object.keys(fill).forEach(k=>{if(!fill[k])return;if(k==='canThiep'){const c=gmnCtKey(fill[k]);gmnCtSet(c);if(c==='k'){$('gm_canThiep').value=fill[k];$('gm_ctO').value=fill[k]}}else gmnSet(k,fill[k])});gmnMeta()}else gmnForm(null,fill);
     showToast(r.hoTen?'Đã điền thông tin, anh xem lại rồi bấm Lưu':'Không đọc được tên bệnh nhân, anh kiểm tra lại ảnh')}
   catch(e){showToast(errMsg(e))}GMN.ai=false;bs.forEach(b=>b.disabled=false);const b1=document.querySelector('#modalGmn .gm-ai');if(b1&&t0)b1.innerHTML=t0}
+
+/* ----- 13bp ----- */
+NO_DATE_TABS.includes('gmn')||NO_DATE_TABS.push('gmn');
+{const _sw=switchTab;switchTab=function(t){const r=_sw.apply(this,arguments);try{const on=TAB==='gmn';$('gmnCtl').style.display=on?'':'none';let f=$('gmnFab');
+  if(on&&!f&&gmnCan()){f=document.createElement('button');f.id='gmnFab';f.className='g2-fab';f.setAttribute('aria-label','Thêm ca');f.title='Thêm ca';f.innerHTML=GMN_IC.add;f.onclick=()=>gmnForm();document.body.appendChild(f)}
+  if(f)f.style.display=on&&gmnCan()?'':'none';if(on)gmnCtlUi()}catch(e){}return r}}
+function gmnRange(){const d=GMN.d;if(GMN.mode==='week'){const w=(new Date(d+'T00:00:00').getDay()+6)%7,a=addDays(d,-w);return [a,addDays(a,6)]}
+  if(GMN.mode==='month'){const y=+d.slice(0,4),m=+d.slice(5,7),n=new Date(y,m,0).getDate();return [d.slice(0,8)+'01',d.slice(0,8)+String(n).padStart(2,'0')]}
+  if(GMN.mode==='year')return [d.slice(0,4)+'-01-01',d.slice(0,4)+'-12-31'];return [d,d]}
+function gmnShift(n){if(GMN.mode==='day')GMN.d=addDays(GMN.d,n);else if(GMN.mode==='week')GMN.d=addDays(GMN.d,7*n);else if(GMN.mode==='year')GMN.d=(+GMN.d.slice(0,4)+n)+GMN.d.slice(4);else{const x=new Date(+GMN.d.slice(0,4),+GMN.d.slice(5,7)-1+n,1);GMN.d=ymd(x)}gmnLoad()}
+function gmnCtlUi(){const L=$('gmnLab');if(!L)return;const [a,b]=gmnRange(),td=todayStr(),p=a.split('-');let h;
+  if(GMN.mode==='day'){const wd=gmnDow(a),rel=a===td?'Hôm nay':a===addDays(td,1)?'Ngày mai':a===addDays(td,-1)?'Hôm qua':'';h=`<small class="wd">${wd}</small><b>${p[2]}/${p[1]}</b>${rel?`<small>${rel}</small>`:''}`}
+  else if(GMN.mode==='week')h=`<small class="wd">Tuần</small><b>${fmtVN(a).slice(0,5)}–${fmtVN(b).slice(0,5)}</b>${td>=a&&td<=b?'<small>Tuần này</small>':''}`;
+  else if(GMN.mode==='month')h=`<small class="wd">Tháng</small><b>${+p[1]}/${p[0]}</b>`;else h=`<small class="wd">Năm</small><b>${p[0]}</b>`;
+  L.innerHTML=h;const pk=$('gmnPick');if(pk&&pk.value!==GMN.d)pk.value=GMN.d;const sel=$('gmnModeSel');if(sel&&sel.value!==GMN.mode)sel.value=GMN.mode;
+  const inR=td>=a&&td<=b;$('gmnToday').classList.toggle('hidden',inR)}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnCtlUi();const B=$('gmnBody');
+  const bar=B.querySelector('.g2-bar');if(bar)bar.remove();const sg=B.querySelector('.g2-row .g2-seg');if(sg&&!sg.querySelector('[title]'))sg.remove();
+  const act=B.querySelector('.g2-act');if(act){act.className='g2-act2';const pr=act.querySelector('.pri');if(pr)pr.remove()}
+  const em=B.querySelector('.gm-empty');if(em&&GMN.mode==='year')em.textContent='Chưa có ca nào trong năm này.';
+  if(GMN.mode==='year'){const lab=B.querySelector('.g2-sum');if(lab&&!/năm/.test(lab.textContent))lab.insertAdjacentHTML('afterbegin','Năm '+GMN.d.slice(0,4)+': ')}
+  const f=$('gmnFab');if(f)f.style.display=TAB==='gmn'&&gmnCan()?'':'none'}catch(e){}return r}}
 
 </script>
 </body>
