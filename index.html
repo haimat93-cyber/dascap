@@ -3801,6 +3801,33 @@ body:not([data-tab="gmn"]) .g2-fab{display:none}
 @media(max-width:860px){.g2-fab2{bottom:calc(146px + env(safe-area-inset-bottom));right:22px}}
 body:not([data-tab="gmn"]) .g2-fab2{display:none}
 #view-gmn{padding-bottom:140px}
+/* 13bt */
+@media(max-width:860px){body[data-tab="gmn"] .acct-corner{display:none!important}body[data-tab="gmn"] #gmnCtl{margin-left:auto}}
+#gmnCtl .gmn-mode{order:-1;margin-right:2px}
+.g3-top{display:block!important;margin:2px 0 10px}
+.g4-add{display:grid;grid-template-columns:1.25fr 1fr 1fr;border:1px solid #14b8a6;border-radius:12px;overflow:hidden;background:#fff;height:44px;box-shadow:0 1px 2px rgba(15,118,110,.08)}
+@media(min-width:700px){.g4-add{max-width:460px}}
+.g4-add button{border:0;border-left:1px solid #ccfbf1;background:#fff;color:#0f766e;font:inherit;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 6px;min-width:0}
+.g4-add button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g4-add button:first-child{border-left:0}.g4-add button.a1{background:#0f766e;color:#fff}
+.g4-add button:active{filter:brightness(.95)}.g4-add button:disabled{opacity:.55}
+.g4-add svg{flex:none;width:17px;height:17px}
+.g4-stb{display:flex;align-items:center;gap:8px;width:100%;height:38px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#0f766e;font:inherit;font-size:13px;font-weight:600;padding:0 12px;cursor:pointer;margin:0 0 10px}
+.g4-stb span{flex:1;text-align:left}.g4-stb .cv{color:#64748b;transition:transform .2s}.g4-stb.on{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;border-bottom-color:transparent}.g4-stb.on .cv{transform:rotate(180deg)}
+.g4-stb.on+.g3-st{border-top-left-radius:0;border-top-right-radius:0;border-top:0}
+.g3-st{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 12px 6px;margin:0 0 12px}
+.g3-st h4{margin:0 0 8px;font-size:12px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.03em}
+.g3-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.g3-kp div{background:#f8fafc;border-radius:9px;padding:7px 8px;text-align:center}.g3-kp b{display:block;font-size:20px;color:#0f172a;line-height:1.1}.g3-kp span{font-size:11.5px;color:#64748b}
+.g3-gr{display:grid;gap:12px}@media(min-width:760px){.g3-gr{grid-template-columns:1fr 1fr}}
+.g3-br{display:grid;grid-template-columns:minmax(70px,38%) 1fr 34px;align-items:center;gap:8px;font-size:12.5px;color:#334155;margin-bottom:5px}
+.g3-br .lb{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.g3-br .bar{height:8px;border-radius:4px;background:#f1f5f9;overflow:hidden}.g3-br .bar i{display:block;height:100%;background:#14b8a6;border-radius:4px}
+.g3-br .n{text-align:right;font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums}
+.g3-day{display:flex;align-items:flex-end;gap:2px;height:84px;padding-top:4px;margin-bottom:2px}
+.g3-day div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.g3-day i{display:block;width:100%;max-width:18px;background:#14b8a6;border-radius:3px 3px 0 0;min-height:1px}.g3-day i.z{background:#e2e8f0}
+.g3-day span{font-size:9.5px;color:#94a3b8;margin-top:3px;height:12px}
+.g3-top .g3-sb.st.on{background:#f0fdfa;border-color:#14b8a6;color:#0f766e}
 </style>
 </head>
 <body>
@@ -10081,7 +10108,7 @@ function gmnMeta(){const e=$('gmMeta');if(!e)return;const d=gmnF('ngay'),bs=gmnF
 {const _df=gmnDefFor;gmnDefFor=async function(d){const r=await _df.apply(this,arguments);gmnMeta();return r}}
 function gmnPhoto(inForm,how){if(GMN.ai)return;const f=document.createElement('input');f.type='file';f.accept='image/*';if(how==='cam')f.setAttribute('capture','environment');
   f.onchange=()=>{if(f.files&&f.files[0])gmnRead(f.files[0],inForm)};f.click()}
-async function gmnRead(file,inForm){GMN.ai=true;showToast('Đang đọc ảnh… (khoảng 10–20 giây)');const bs=[...document.querySelectorAll('#modalGmn .gm-ai,#modalGmn .gm-ai2,.g2-act .g2-b:not(.pri)')];bs.forEach(b=>b.disabled=true);
+async function gmnRead(file,inForm){GMN.ai=true;showToast('Đang đọc ảnh… (khoảng 10–20 giây)');const bs=[...document.querySelectorAll('#modalGmn .gm-ai,#modalGmn .gm-ai2,.g4-add button:not(.a1),#gmnFab2')];bs.forEach(b=>b.disabled=true);
   const b0=document.querySelector('#modalGmn .gm-ai');const t0=b0&&b0.innerHTML;if(b0)b0.textContent='Đang đọc ảnh…';
   try{const du=await ltaShrink(file),r=await call('waGmnAnh',du,getToken());
     const fill={hoTen:r.hoTen?nameCase(r.hoTen):'',tuoi:r.tuoi,gioi:/n[ữu]/i.test(r.gioi||'')?'Nữ':/nam/i.test(r.gioi||'')?'Nam':'',maBA:r.maBA,doiTuong:/bhyt|bảo hiểm/i.test(r.doiTuong||'')?'BHYT':'',chanDoan:r.chanDoan};
@@ -10206,7 +10233,7 @@ GMN_IC.card='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke=
 GMN_IC.tbl='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg>';
 function gmnSw(tb){return `<div class="g3-sw${tb?' tb':''}" role="tablist" aria-label="Kiểu hiển thị"><i class="th"></i><button role="tab" class="${tb?'':'on'}" onclick="gmnSetView('card')">${GMN_IC.card}Thẻ</button><button role="tab" class="${tb?'on':''}" onclick="gmnSetView('tbl')">${GMN_IC.tbl}Bảng</button></div>`}
 {const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{const B=$('gmnBody'),top=B.querySelector('.g3-top'),sg=top&&top.querySelector('.g2-seg'),can=gmnCan();if(sg)sg.remove();
-  if(top){top.innerHTML=can?`<button class="g2-b g3-sb" onclick="gmnPhoto(0,'cam')">${GMN_IC.cam}Chụp</button><button class="g2-b g3-sb" onclick="gmnPhoto(0,'img')">${GMN_IC.img}Chọn ảnh</button><button class="g2-b g3-sb pri" onclick="gmnForm()">${GMN_IC.add}Thêm ca</button>`:'';top.style.display=can?'':'none'}
+  if(top){top.innerHTML=can?`<div class="g4-add" role="group" aria-label="Thêm ca"><button class="a1" onclick="gmnForm()">${GMN_IC.add}<span>Thêm ca</span></button><button onclick="gmnPhoto(0,'cam')">${GMN_IC.cam}<span>Chụp</span></button><button onclick="gmnPhoto(0,'img')">${GMN_IC.img}<span>Chọn ảnh</span></button></div>`:'';top.style.display=can?'':'none'}
   const sum=B.querySelector('.g3-sum'),cur=GMN.view==='tbl',from=GMN.swFrom!=null?GMN.swFrom==='tbl':cur;GMN.swFrom=null;
   if(sum){sum.insertAdjacentHTML('beforeend',gmnSw(from));if(from!==cur){const w=sum.querySelector('.g3-sw');requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.toggle('tb',cur);w.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',(i===1)===cur))}))}}
   gmnFab2()}catch(e){}return r}}
@@ -10214,6 +10241,33 @@ gmnSetView=function(v){if(GMN.view===v)return;GMN.swFrom=GMN.view;GMN.view=v;LS.
 function gmnFab2(){let f=$('gmnFab2');const on=TAB==='gmn'&&gmnCan();if(!f&&on){f=document.createElement('button');f.id='gmnFab2';f.className='g2-fab2';f.title='Chụp bệnh án';f.setAttribute('aria-label','Chụp bệnh án');f.innerHTML=GMN_IC.cam;f.onclick=()=>gmnPhoto(0,'cam');document.body.appendChild(f)}
   if(f)f.style.display=on?'':'none'}
 {const _sw=switchTab;switchTab=function(){const r=_sw.apply(this,arguments);try{gmnFab2()}catch(e){}return r}}
+
+/* ----- 13bt ----- */
+GMN.stOpen=false;
+{const c=$('gmnCtl'),md=c&&c.querySelector('.gmn-mode');if(c&&md)c.insertBefore(md,c.firstElementChild)}
+GMN_IC.st='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>';
+function gmnSplit(v){return String(v||'').split(/\s*(?:\n|,|;|\+|\s-\s)\s*/).map(t=>t.trim()).filter(Boolean)}
+function gmnCount(L,f){const m={};L.forEach(x=>{(f(x)||[]).forEach(k=>{if(!k)return;const n=k.replace(/\s+/g,' ').trim(),key=gmnKeyN(n);if(!key)return;(m[key]=m[key]||{l:n,n:0}).n++})});return Object.values(m).sort((a,b)=>b.n-a.n)}
+function gmnBars(arr,max){max=max||Math.max(1,...arr.map(x=>x.n));return arr.map(x=>`<div class="g3-br"><span class="lb" title="${esc(x.l)}">${esc(x.l)}</span><span class="bar"><i style="width:${Math.round(x.n/max*100)}%"></i></span><span class="n">${x.n}</span></div>`).join('')}
+function gmnStats(){const L=GMN.list,[a,b]=gmnRange();if(!L.length)return '<div class="g3-st"><div class="gm-empty" style="border:0;padding:12px">Chưa có ca nào để thống kê.</div></div>';
+  const nb=L.filter(x=>/bhyt/i.test(x.doiTuong)).length,ct={0:0,1:0},kh=[];L.forEach(x=>{const k=gmnCtKey(x.canThiep);if(k===0||k===1)ct[k]++;else kh.push(x)});
+  const ctA=[{l:'Soi dạ dày',n:ct[0]},{l:'Soi dạ dày, đại tràng',n:ct[1]}].concat(gmnCount(kh,x=>[x.canThiep?gmnShort(x.canThiep):'Chưa ghi'])).filter(x=>x.n);
+  const bs=gmnCount(L,x=>gmnSplit(x.bs)),dd=gmnCount(L,x=>gmnSplit(x.dd));
+  const ag={'Dưới 16':0,'16–60':0,'Trên 60':0,'Chưa ghi':0};L.forEach(x=>{const t=parseInt(x.tuoi,10);if(isNaN(t))ag['Chưa ghi']++;else if(t<16)ag['Dưới 16']++;else if(t<=60)ag['16–60']++;else ag['Trên 60']++});
+  const agA=Object.keys(ag).map(k=>({l:k,n:ag[k]})).filter(x=>x.n);
+  let tl='',tt='';if(GMN.mode==='year'){tt='Theo tháng';const c=Array(12).fill(0);L.forEach(x=>{if(x.ngay)c[+x.ngay.slice(5,7)-1]++});const mx=Math.max(1,...c);
+      tl=`<div class="g3-day">${c.map((n,i)=>`<div title="Tháng ${i+1}: ${n} ca"><i class="${n?'':'z'}" style="height:${Math.round(n/mx*100)}%"></i><span>${i+1}</span></div>`).join('')}</div>`}
+    else{tt='Theo ngày';const ds=[];for(let d=a;d<=b;d=addDays(d,1))ds.push(d);const c=ds.map(d=>L.filter(x=>x.ngay===d).length),mx=Math.max(1,...c),many=ds.length>10;
+      tl=`<div class="g3-day">${ds.map((d,i)=>`<div title="${fmtVN(d)}: ${c[i]} ca"><i class="${c[i]?'':'z'}" style="height:${Math.round(c[i]/mx*100)}%"></i><span>${!many||+d.slice(8)%5===0||i===0?+d.slice(8):''}</span></div>`).join('')}</div>`}
+  const days=new Set(L.map(x=>x.ngay).filter(Boolean)).size;
+  return `<div class="g3-st"><div class="g3-kp"><div><b>${L.length}</b><span>Tổng ca</span></div><div><b>${L.length-nb}</b><span>Dịch vụ</span></div><div><b>${nb}</b><span>BHYT</span></div></div>
+    <h4>${tt}${days?` · TB ${(L.length/days).toFixed(1).replace('.',',')} ca/ngày làm`:''}</h4>${tl}
+    <div class="g3-gr" style="margin-top:12px"><div><h4>Can thiệp</h4>${gmnBars(ctA)}</div><div><h4>Tuổi</h4>${gmnBars(agA)}</div>
+      ${bs.length?`<div><h4>Bác sĩ</h4>${gmnBars(bs.slice(0,8))}</div>`:''}${dd.length?`<div><h4>Phụ mê / ĐD</h4>${gmnBars(dd.slice(0,8))}</div>`:''}</div></div>`}
+function gmnStToggle(){GMN.stOpen=!GMN.stOpen;gmnRender();if(GMN.stOpen){const e=document.querySelector('#gmnBody .g3-st');if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{const B=$('gmnBody'),top=B.querySelector('.g3-top'),multi=GMN.mode!=='day';
+  const sum=B.querySelector('.g3-sum');if(multi&&sum&&!GMN.loading){const lab=({week:'tuần',month:'tháng '+(+GMN.d.slice(5,7))+'/'+GMN.d.slice(0,4),year:'năm '+GMN.d.slice(0,4)})[GMN.mode]||'';
+    sum.insertAdjacentHTML('afterend',`<button class="g4-stb${GMN.stOpen?' on':''}" onclick="gmnStToggle()" aria-expanded="${GMN.stOpen}">${GMN_IC.st}<span>Thống kê ${esc(lab)}</span><svg class="cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`+(GMN.stOpen?gmnStats():''))}}catch(e){}return r}}
 
 </script>
 </body>
