@@ -3780,6 +3780,9 @@ body:not([data-tab="gmn"]) .g2-fab{display:none}
 .g3-d .ld i{width:14px;height:14px;border:2px solid #99f6e4;border-top-color:#0f766e;border-radius:50%;animation:g3s 1s linear infinite}
 @keyframes g3s{to{transform:rotate(360deg)}}
 #modalGmnB .gm-foot{display:flex;gap:8px;margin-top:12px}#modalGmnB .gm-foot .sp{flex:1}
+/* 13br */
+#modalGmn .g3-ai{margin:-2px 0 12px;padding:8px 11px;border-radius:9px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;font-size:12.5px;line-height:1.4}
+#modalGmn .gm-foot .gm-no{min-width:96px;justify-content:center}
 </style>
 </head>
 <body>
@@ -10171,6 +10174,14 @@ async function gmnBSave(){const b=$('gmBSave');if(!b||b.disabled)return;const L=
     try{await call('waGmnSave',o,getToken());n++;it.ok=false;it.saved=1}catch(e){showToast(errMsg(e));break}}
   Object.keys(GMN_DAY).forEach(k=>delete GMN_DAY[k]);showToast(`Đã lưu ${n} ca`);if(n===L.length)closeAll();else{b.disabled=false;gmnBRender()}
   if(GMN.mode==='day'&&GMN.d!==GMB.d)GMN.d=GMB.d;gmnLoad()}
+
+/* ----- 13br ----- */
+{const _f=gmnForm;gmnForm=function(j,pre){const r=_f.apply(this,arguments);try{const m=$('modalGmn'),x=j!=null&&j>=0?GMN.list[j]:null,can=gmnCan(),ft=m&&m.querySelector('.gm-foot');
+  if(ft)ft.innerHTML=(x&&can?'<button class="gm-btn gm-del" id="gmDel" onclick="gmnDel()">Xoá</button>':'')+'<span class="sp"></span>'+(can?'<button class="gm-btn gm-no" onclick="closeAll()">Không lưu</button><button class="gm-btn pri" id="gmSave" onclick="gmnSave()">Lưu</button>':'<button class="gm-btn" onclick="closeAll()">Đóng</button>');
+  if(m&&!x&&pre&&pre.hoTen!==undefined){const h=m.querySelector('.g2-ph');const d=document.createElement('div');d.className='g3-ai';d.id='gmAiNote';d.textContent='AI đã đọc ảnh và điền sẵn. Ca này chưa lưu: anh kiểm tra, điền nốt rồi bấm Lưu, hoặc Không lưu để bỏ.';(h||m.querySelector('.g2-h')).after(d)}}catch(e){}return r}}
+{const _rd=gmnRead;gmnRead=async function(file,inForm){const r=await _rd.apply(this,arguments);try{const m=$('modalGmn');if(m&&m.classList.contains('open')&&!GMN.cur&&!$('gmAiNote')){const h=m.querySelector('.g2-ph');const d=document.createElement('div');d.className='g3-ai';d.id='gmAiNote';d.textContent='AI đã đọc ảnh và điền sẵn. Ca này chưa lưu: anh kiểm tra, điền nốt rồi bấm Lưu, hoặc Không lưu để bỏ.';(h||m.querySelector('.g2-h')).after(d)}}catch(e){}return r}}
+{const _b=gmnBRender;gmnBRender=function(){const r=_b.apply(this,arguments);try{const f=document.querySelector('#modalGmnB .gm-foot .gm-btn:not(.pri)');if(f&&!GMB.busy)f.textContent='Không lưu';
+  const p=document.querySelector('#modalGmnB .g3-p');if(p&&!GMB.busy&&!/chưa lưu/.test(p.textContent))p.insertAdjacentText('beforeend',' Các ca này chưa lưu cho đến khi anh bấm Lưu.')}catch(e){}return r}}
 
 </script>
 </body>
