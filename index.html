@@ -3783,6 +3783,24 @@ body:not([data-tab="gmn"]) .g2-fab{display:none}
 /* 13br */
 #modalGmn .g3-ai{margin:-2px 0 12px;padding:8px 11px;border-radius:9px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;font-size:12.5px;line-height:1.4}
 #modalGmn .gm-foot .gm-no{min-width:96px;justify-content:center}
+/* 13bs · nút trượt Thẻ/Bảng, nút nhỏ, máy ảnh nổi */
+.g3-sw{position:relative;flex:none;margin-left:auto;display:inline-grid;grid-template-columns:1fr 1fr;background:#e2e8f0;border-radius:10px;padding:3px;height:34px;box-sizing:border-box;user-select:none}
+.g3-sw .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.18);transition:transform .22s cubic-bezier(.3,.7,.2,1)}
+.g3-sw.tb .th{transform:translateX(100%)}
+.g3-sw button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#64748b;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;cursor:pointer;transition:color .2s}
+.g3-sw button.on{color:#0f766e}.g3-sw svg{flex:none}
+.g3-top{gap:6px;margin:2px 0 6px}
+.g3-top .g3-sb{flex:none;max-width:none;height:32px;padding:0 10px;font-size:12.5px;gap:5px;border-radius:9px}
+.g3-top .g3-sb svg{width:15px;height:15px}
+.g3-top .g3-sb.pri{background:#0f766e;border-color:#0f766e;color:#fff}
+.g3-sum{align-items:center;flex-wrap:nowrap;gap:8px}.g3-sum>span:first-child{flex:none}
+.g3-sum .tm{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.g3-sum .tm svg{vertical-align:-2px;margin-right:4px}
+.g2-fab2{position:fixed;right:24px;bottom:96px;z-index:34;width:44px;height:44px;border-radius:50%;border:1px solid #99f6e4;background:#fff;color:#0f766e;box-shadow:0 4px 12px rgba(15,23,42,.16);display:grid;place-items:center;cursor:pointer}
+.g2-fab2 svg{width:21px;height:21px}.g2-fab2:active{transform:scale(.95)}
+@media(max-width:860px){.g2-fab2{bottom:calc(146px + env(safe-area-inset-bottom));right:22px}}
+body:not([data-tab="gmn"]) .g2-fab2{display:none}
+#view-gmn{padding-bottom:140px}
 </style>
 </head>
 <body>
@@ -10182,6 +10200,20 @@ async function gmnBSave(){const b=$('gmBSave');if(!b||b.disabled)return;const L=
 {const _rd=gmnRead;gmnRead=async function(file,inForm){const r=await _rd.apply(this,arguments);try{const m=$('modalGmn');if(m&&m.classList.contains('open')&&!GMN.cur&&!$('gmAiNote')){const h=m.querySelector('.g2-ph');const d=document.createElement('div');d.className='g3-ai';d.id='gmAiNote';d.textContent='AI đã đọc ảnh và điền sẵn. Ca này chưa lưu: anh kiểm tra, điền nốt rồi bấm Lưu, hoặc Không lưu để bỏ.';(h||m.querySelector('.g2-h')).after(d)}}catch(e){}return r}}
 {const _b=gmnBRender;gmnBRender=function(){const r=_b.apply(this,arguments);try{const f=document.querySelector('#modalGmnB .gm-foot .gm-btn:not(.pri)');if(f&&!GMB.busy)f.textContent='Không lưu';
   const p=document.querySelector('#modalGmnB .g3-p');if(p&&!GMB.busy&&!/chưa lưu/.test(p.textContent))p.insertAdjacentText('beforeend',' Các ca này chưa lưu cho đến khi anh bấm Lưu.')}catch(e){}return r}}
+
+/* ----- 13bs ----- */
+GMN_IC.card='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h6M7 16.5h6"/></svg>';
+GMN_IC.tbl='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg>';
+function gmnSw(tb){return `<div class="g3-sw${tb?' tb':''}" role="tablist" aria-label="Kiểu hiển thị"><i class="th"></i><button role="tab" class="${tb?'':'on'}" onclick="gmnSetView('card')">${GMN_IC.card}Thẻ</button><button role="tab" class="${tb?'on':''}" onclick="gmnSetView('tbl')">${GMN_IC.tbl}Bảng</button></div>`}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{const B=$('gmnBody'),top=B.querySelector('.g3-top'),sg=top&&top.querySelector('.g2-seg'),can=gmnCan();if(sg)sg.remove();
+  if(top){top.innerHTML=can?`<button class="g2-b g3-sb" onclick="gmnPhoto(0,'cam')">${GMN_IC.cam}Chụp</button><button class="g2-b g3-sb" onclick="gmnPhoto(0,'img')">${GMN_IC.img}Chọn ảnh</button><button class="g2-b g3-sb pri" onclick="gmnForm()">${GMN_IC.add}Thêm ca</button>`:'';top.style.display=can?'':'none'}
+  const sum=B.querySelector('.g3-sum'),cur=GMN.view==='tbl',from=GMN.swFrom!=null?GMN.swFrom==='tbl':cur;GMN.swFrom=null;
+  if(sum){sum.insertAdjacentHTML('beforeend',gmnSw(from));if(from!==cur){const w=sum.querySelector('.g3-sw');requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.toggle('tb',cur);w.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',(i===1)===cur))}))}}
+  gmnFab2()}catch(e){}return r}}
+gmnSetView=function(v){if(GMN.view===v)return;GMN.swFrom=GMN.view;GMN.view=v;LS.setItem('gmnView',v);gmnRender()};
+function gmnFab2(){let f=$('gmnFab2');const on=TAB==='gmn'&&gmnCan();if(!f&&on){f=document.createElement('button');f.id='gmnFab2';f.className='g2-fab2';f.title='Chụp bệnh án';f.setAttribute('aria-label','Chụp bệnh án');f.innerHTML=GMN_IC.cam;f.onclick=()=>gmnPhoto(0,'cam');document.body.appendChild(f)}
+  if(f)f.style.display=on?'':'none'}
+{const _sw=switchTab;switchTab=function(){const r=_sw.apply(this,arguments);try{gmnFab2()}catch(e){}return r}}
 
 </script>
 </body>
