@@ -3752,6 +3752,34 @@ body[data-tab="gmn"] .date-ctl#dateCtl+#gmnCtl{margin-left:auto}
 body:not([data-tab="gmn"]) .g2-fab{display:none}
 #view-gmn{padding-bottom:84px}
 .g2-act2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}@media(min-width:700px){.g2-act2{display:flex;justify-content:flex-end}.g2-act2 .g2-b{min-width:130px}}
+/* 13bq · Gây mê ngoài PM gọn + nhiều ảnh + trùng */
+.g3-top{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+.g3-top .g2-b{flex:1;max-width:170px;height:36px;font-size:13px}
+.g3-top .g2-seg{margin-left:auto}
+.g3-sum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12.5px;color:#64748b;margin:0 2px 10px}
+.g3-sum b{color:#0f172a;font-size:14px}.g3-sum .tm{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.g3-sum .tm svg{color:#0f766e;flex:none}
+.g2-c .dup,.g3-d .dup{font-size:10.5px;font-weight:700;color:#b45309;background:#fef3c7;border-radius:5px;padding:0 5px}
+.g2-c.isdup{border-color:#fcd34d}
+#gmDup{display:none;margin:-4px 0 10px;padding:7px 10px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12.5px}
+#gmDup.on{display:block}
+.g2-t tr.isdup td.n{background:#fef3c7;color:#92400e}
+/* duyệt nhiều ảnh */
+#modalGmnB{width:min(560px,96vw)}
+#modalGmnB .g3-p{font-size:12.5px;color:#64748b;margin:-4px 0 10px}
+#modalGmnB .g3-bar{height:4px;border-radius:2px;background:#e2e8f0;overflow:hidden;margin-bottom:10px}#modalGmnB .g3-bar i{display:block;height:100%;background:#0f766e;transition:width .3s}
+.g3-d{border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px;margin-bottom:8px;background:#fff}
+.g3-d.off{opacity:.55}.g3-d.err{border-color:#fecaca;background:#fef2f2}
+.g3-d .r1{display:flex;align-items:center;gap:8px}
+.g3-d .r1 input[type=checkbox]{width:18px;height:18px;accent-color:#0f766e;flex:none}
+.g3-d .r1 .nm{flex:1;min-width:0;height:34px;border:1px solid #e2e8f0;border-radius:8px;padding:0 8px;font:inherit;font-size:14px;font-weight:600}
+.g3-d .r2{display:grid;grid-template-columns:56px 74px 1fr;gap:6px;margin-top:6px}
+.g3-d .r2 input,.g3-d .r2 select,.g3-d .r3 select,.g3-d .r3 input{height:32px;border:1px solid #e2e8f0;border-radius:8px;padding:0 7px;font:inherit;font-size:13px;background:#fff;min-width:0;width:100%;box-sizing:border-box}
+.g3-d .r3{display:grid;grid-template-columns:1fr 104px;gap:6px;margin-top:6px}
+.g3-d .nt{font-size:12px;color:#92400e;margin-top:5px}.g3-d .ld{font-size:12.5px;color:#64748b;display:flex;align-items:center;gap:8px}
+.g3-d .ld i{width:14px;height:14px;border:2px solid #99f6e4;border-top-color:#0f766e;border-radius:50%;animation:g3s 1s linear infinite}
+@keyframes g3s{to{transform:rotate(360deg)}}
+#modalGmnB .gm-foot{display:flex;gap:8px;margin-top:12px}#modalGmnB .gm-foot .sp{flex:1}
 </style>
 </head>
 <body>
@@ -10063,6 +10091,86 @@ function gmnCtlUi(){const L=$('gmnLab');if(!L)return;const [a,b]=gmnRange(),td=t
   const em=B.querySelector('.gm-empty');if(em&&GMN.mode==='year')em.textContent='Chưa có ca nào trong năm này.';
   if(GMN.mode==='year'){const lab=B.querySelector('.g2-sum');if(lab&&!/năm/.test(lab.textContent))lab.insertAdjacentHTML('afterbegin','Năm '+GMN.d.slice(0,4)+': ')}
   const f=$('gmnFab');if(f)f.style.display=TAB==='gmn'&&gmnCan()?'':'none'}catch(e){}return r}}
+
+/* ----- 13bq ----- */
+function gmnKeyN(s){return stripVN(String(s||'')).toLowerCase().replace(/[^a-z0-9]/g,'')}
+function gmnIsDup(a,b){if(!a||!b||a===b)return false;if(a.row&&b.row&&a.row===b.row)return false;const ma=gmnKeyN(a.maBA),mb=gmnKeyN(b.maBA);if(ma&&mb)return ma===mb;const na=gmnKeyN(a.hoTen);return !!na&&na===gmnKeyN(b.hoTen)}
+function gmnDupIn(o,L){return (L||[]).find(x=>gmnIsDup(o,x))||null}
+const GMN_DAY={};
+async function gmnDayList(d){if(!d)return [];const [a,b]=gmnRange();if(d>=a&&d<=b&&!GMN.loading)return GMN.list.filter(x=>x.ngay===d);
+  if(GMN_DAY[d]&&Date.now()-GMN_DAY[d].t<60000)return GMN_DAY[d].l;try{const r=await call('waGmnList',d,d,getToken(),'day');GMN_DAY[d]={t:Date.now(),l:r.list||[]};return GMN_DAY[d].l}catch(e){return []}}
+function gmnDupTxt(x){return `${nameCase(x.hoTen)}${x.maBA?' · '+x.maBA:''}${x.gio?' · '+x.gio:''}`}
+function gmnRender(){const B=$('gmnBody');if(!B)return;const can=gmnCan(),L=GMN.list.slice(),tb=GMN.view==='tbl';
+  let body='';
+  if(GMN.loading&&!L.length)body='<div class="sk"></div>';
+  else if(tb)body=gmnTable(L,can);
+  else if(!L.length)body=`<div class="gm-empty">Chưa có ca nào ${({day:'trong ngày này',week:'trong tuần này',month:'trong tháng này',year:'trong năm này'})[GMN.mode]||''}.${can?'<br>Bấm nút + ở góc dưới để thêm ca.':''}</div>`;
+  else{const G={};L.forEach(x=>{const k=x.ngay||'';(G[k]=G[k]||[]).push(x)});const ks=Object.keys(G).sort();
+    body=ks.map(k=>`${GMN.mode==='day'?'':`<div class="gm-dh">${k?gmnDow(k)+', '+fmtVN(k):'Chưa rõ ngày'} · ${G[k].length} ca</div>`}<div class="gm-list">${G[k].map((x,i)=>gmnCard(x,i,G[k])).join('')}</div>`).join('')}
+  const nb=L.filter(x=>/bhyt/i.test(x.doiTuong)).length,nd=L.length-nb,df=GMN.def;
+  const team=GMN.mode==='day'&&df&&(df.bs||df.dd)?`<span class="tm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.2.1 3.8 1.5 4.5 4.4"/></svg>${esc([df.bs,df.dd].filter(Boolean).join(' · '))}</span>`:'';
+  const yr=GMN.mode==='year'?`Năm ${GMN.d.slice(0,4)}: `:'';
+  B.innerHTML=`<div class="g3-top">${can?`<button class="g2-b" onclick="gmnPhoto(0,'cam')">${GMN_IC.cam}Chụp</button><button class="g2-b" onclick="gmnPhoto(0,'img')">${GMN_IC.img}Chọn ảnh</button>`:''}
+      <div class="g2-seg"><button class="${tb?'':'on'}" onclick="gmnSetView('card')" title="Dạng thẻ">${GMN_IC.card}</button><button class="${tb?'on':''}" onclick="gmnSetView('tbl')" title="Dạng bảng">${GMN_IC.tbl}Bảng</button></div></div>
+    <div class="g3-sum"><span>${yr}<b>${L.length}</b> ca${L.length?` · Dịch vụ ${nd} · BHYT ${nb}`:''}</span>${team}</div>
+    ${body}`;
+  const T=$('gmnTbl');if(T){T.addEventListener('change',gmnCell);T.addEventListener('keydown',gmnKey);gmnMarkTblDup()}}
+function gmnCard(x,i,grp){const bh=/bhyt/i.test(x.doiTuong),j=GMN.list.indexOf(x),df=GMN.def||{},dp=gmnDupIn(x,grp||GMN.list.filter(y=>y.ngay===x.ngay)),
+    who=[x.bs!==df.bs||GMN.mode!=='day'?x.bs:'',x.dd!==df.dd||GMN.mode!=='day'?x.dd:''].filter(Boolean).join(' · '),meta=[x.tuoi?x.tuoi+(/^\d+$/.test(x.tuoi)?' tuổi':''):'',x.gioi].filter(Boolean).join(', ');
+  return `<div class="g2-c${dp?' isdup':''}" onclick="gmnForm(${j})"><span class="gm-n">${i+1}</span><div class="gm-b">
+    <div class="l1"><b>${esc(nameCase(x.hoTen))}</b>${meta?`<span class="m">${esc(meta)}</span>`:''}${bh?'<span class="bh">BHYT</span>':''}${dp?`<span class="dup" title="Trùng với ${esc(gmnDupTxt(dp))}">Trùng</span>`:''}${x.gio?`<span class="t">${esc(x.gio)}</span>`:''}</div>
+    ${x.canThiep||x.chanDoan?`<div class="l2">${esc(gmnShort(x.canThiep))}${x.chanDoan&&waNo(x.chanDoan)!==waNo(x.canThiep)?` <span class="m">· ${esc(x.chanDoan)}</span>`:''}</div>`:''}
+    ${who?`<div class="l3">${esc(who)}</div>`:''}${x.ghiChu?`<div class="nt">${esc(x.ghiChu)}</div>`:''}</div></div>`}
+function gmnMarkTblDup(){document.querySelectorAll('#gmnTbl tbody tr').forEach(tr=>{const j=+tr.dataset.j,x=j>=0?GMN.list[j]:null;if(!x)return;const d=gmnDupIn(x,GMN.list.filter(y=>y.ngay===x.ngay));tr.classList.toggle('isdup',!!d);const n=tr.querySelector('td.n');if(n)n.title=d?'Trùng với '+gmnDupTxt(d):'Mở ca'})}
+{const _c=gmnCell;gmnCell=function(e){const t=e.target,tr=t&&t.closest&&t.closest('tr');const isNew=tr&&+tr.dataset.j<0&&!tr.dataset.row;const r=_c.apply(this,arguments);
+  if(tr&&t.dataset&&/^(hoTen|maBA)$/.test(t.dataset.k||''))GMN_Q=GMN_Q.then(()=>{const j=+tr.dataset.j,x=j>=0?GMN.list[j]:null;if(!x)return;const d=gmnDupIn(x,GMN.list.filter(y=>y.ngay===x.ngay));gmnMarkTblDup();if(d)showToast('Cảnh báo: trùng với ca '+gmnDupTxt(d)+' trong cùng ngày')});return r}}
+/* ---- cảnh báo trùng trong form ---- */
+async function gmnDupCheck(){const w=$('gmDup');if(!w)return null;const o={row:GMN.cur&&GMN.cur.row,hoTen:gmnF('hoTen'),maBA:gmnF('maBA')},d=gmnF('ngay');
+  if(!o.hoTen&&!o.maBA){w.classList.remove('on');return null}const L=await gmnDayList(d),x=gmnDupIn(o,L);
+  if(x){w.innerHTML=`Có thể trùng với ca đã có ngày ${esc(fmtVN(d).slice(0,5))}: <b>${esc(gmnDupTxt(x))}</b>`;w.classList.add('on')}else w.classList.remove('on');return x}
+{const _f=gmnForm;gmnForm=function(){const r=_f.apply(this,arguments);try{GMN.dupOk=false;const h=$('gm_hoTen');if(h&&!$('gmDup')){const d=document.createElement('div');d.id='gmDup';h.closest('.g2-f').after(d)}
+  ['gm_hoTen','gm_maBA','gm_ngay'].forEach(id=>{const e=$(id);if(e)e.addEventListener('change',()=>{GMN.dupOk=false;const b=$('gmSave');if(b)b.textContent='Lưu';gmnDupCheck()})});if(h&&h.value)gmnDupCheck()}catch(e){}return r}}
+{const _s=gmnSave;gmnSave=async function(){const b=$('gmSave');if(!b||b.disabled)return;if(!GMN.dupOk&&gmnF('hoTen')){const x=await gmnDupCheck();if(x){GMN.dupOk=true;b.textContent='Vẫn lưu';showToast('Ca này có thể đã nhập rồi, bấm Vẫn lưu nếu đúng là ca khác');return}}
+  Object.keys(GMN_DAY).forEach(k=>delete GMN_DAY[k]);return _s.apply(this,arguments)}}
+/* ---- chọn nhiều ảnh ---- */
+function gmnPhoto(inForm,how){if(GMN.ai)return;const f=document.createElement('input');f.type='file';f.accept='image/*';if(how==='cam')f.setAttribute('capture','environment');else f.multiple=true;
+  f.onchange=()=>{const fs=[...(f.files||[])];if(!fs.length)return;if(fs.length===1)gmnRead(fs[0],inForm);else gmnBatch(fs)};f.click()}
+const GMB={items:[],busy:false};
+function gmnBBox(){let m=$('modalGmnB');if(m)return m;m=document.createElement('div');m.className='modal';m.id='modalGmnB';document.body.appendChild(m);return m}
+function gmnCtOf(v){const k=gmnCtKey(v);return k===0||k===1?GMN_CT[k]:(v||GMN_CT[0])}
+async function gmnBatch(files){if(GMB.busy)return;closeAll();GMB.busy=true;GMN.ai=true;const d=GMN.mode==='day'?GMN.d:todayStr();
+  GMB.d=d;GMB.items=files.map((f,i)=>({i,st:'wait',ok:true,o:null}));GMB.n=files.length;GMB.done=0;gmnBRender();openEl('modalGmnB');
+  let df={};try{df=(GMN.mode==='day'&&GMN.def)?GMN.def:await call('waGmnDef',d,getToken())||{}}catch(e){}GMB.df=df;
+  let k=0;const one=async()=>{while(k<files.length){const i=k++,it=GMB.items[i];it.st='run';gmnBRender();
+      try{const du=await ltaShrink(files[i]),r=await call('waGmnAnh',du,getToken());
+        it.o={hoTen:r.hoTen?nameCase(r.hoTen):'',tuoi:r.tuoi||'',gioi:r.gioi||'',maBA:r.maBA||'',doiTuong:/bhyt/i.test(r.doiTuong||'')?'BHYT':'',canThiep:r.canThiep?gmnCtOf(r.canThiep):'',chanDoan:r.chanDoan||'',gio:r.gio||''};it.st='ok';if(!it.o.hoTen)it.ok=false}
+      catch(e){it.st='err';it.msg=errMsg(e);it.ok=false}GMB.done++;gmnBMerge();gmnBRender()}};
+  await Promise.all([one(),one()]);GMB.busy=false;GMN.ai=false;await gmnBDup();gmnBRender()}
+function gmnBMerge(){const L=GMB.items.filter(x=>x.st==='ok'&&!x.mergedInto);L.forEach((a,ai)=>{if(a.mergedInto)return;L.slice(ai+1).forEach(b=>{if(b.mergedInto||!gmnIsDup(a.o,b.o))return;
+  Object.keys(b.o).forEach(k=>{if(!a.o[k]&&b.o[k])a.o[k]=b.o[k]});if(b.o.doiTuong==='BHYT')a.o.doiTuong='BHYT';b.mergedInto=a.i;b.ok=false})})}
+async function gmnBDup(){const L=await gmnDayList(GMB.d);GMB.items.forEach(it=>{if(it.st!=='ok'||it.mergedInto!=null)return;if(!it.o.doiTuong)it.o.doiTuong='Dịch vụ';if(!it.o.canThiep)it.o.canThiep=GMN_CT[0];const x=gmnDupIn(it.o,L);it.dup=x;if(x&&!it.touched)it.ok=false})}
+function gmnBSet(i,k,v){const it=GMB.items[i];if(!it)return;if(k==='ok'){it.ok=v;it.touched=1}else{it.o[k]=v;if(k==='hoTen'||k==='maBA'){it.dup=null;gmnDayList(GMB.d).then(L=>{it.dup=gmnDupIn(it.o,L);gmnBRender()})}}const s=$('gmBSave');if(s)s.textContent=gmnBLab()}
+function gmnBLab(){const n=GMB.items.filter(x=>x.ok&&x.st==='ok'&&x.mergedInto==null).length;return n?`Lưu ${n} ca`:'Lưu'}
+function gmnBRender(){const m=gmnBBox();const its=GMB.items,pc=GMB.n?Math.round(GMB.done/GMB.n*100):0;
+  const card=it=>{if(it.mergedInto!=null)return '';if(it.st==='wait'||it.st==='run')return `<div class="g3-d"><div class="ld">${it.st==='run'?'<i></i>Đang đọc':'Chờ đọc'} ảnh ${it.i+1}…</div></div>`;
+    if(it.st==='err')return `<div class="g3-d err"><div class="ld">Ảnh ${it.i+1}: ${esc(it.msg||'không đọc được')}</div></div>`;
+    const o=it.o,i=it.i,mg=its.filter(x=>x.mergedInto===i).length;
+    return `<div class="g3-d${it.ok?'':' off'}"><div class="r1"><input type="checkbox" ${it.ok?'checked':''} onchange="gmnBSet(${i},'ok',this.checked);this.closest('.g3-d').classList.toggle('off',!this.checked)" aria-label="Lưu ca này"><input class="nm" value="${esc(o.hoTen)}" placeholder="Họ tên (AI không đọc được)" onchange="gmnBSet(${i},'hoTen',this.value.trim())"></div>
+      <div class="r2"><input value="${esc(o.tuoi)}" inputmode="numeric" placeholder="Tuổi" onchange="gmnBSet(${i},'tuoi',this.value.trim())"><select onchange="gmnBSet(${i},'gioi',this.value)">${['','Nam','Nữ'].map(g=>`<option${g===o.gioi?' selected':''} value="${g}">${g||'Giới'}</option>`).join('')}</select><input value="${esc(o.maBA)}" placeholder="Mã BA" onchange="gmnBSet(${i},'maBA',this.value.trim())"></div>
+      <div class="r3"><select onchange="gmnBSet(${i},'canThiep',this.value)">${GMN_CT.concat(GMN_CT.includes(o.canThiep)?[]:[o.canThiep]).map(c=>`<option${c===o.canThiep?' selected':''}>${esc(c)}</option>`).join('')}</select><select onchange="gmnBSet(${i},'doiTuong',this.value)">${['Dịch vụ','BHYT'].map(c=>`<option${c===o.doiTuong?' selected':''}>${c}</option>`).join('')}</select></div>
+      ${mg?`<div class="nt" style="color:#0f766e">Gộp ${mg+1} ảnh của cùng bệnh nhân</div>`:''}${it.dup?`<div class="nt">Có thể trùng với ca đã nhập: ${esc(gmnDupTxt(it.dup))}</div>`:''}${!o.hoTen?'<div class="nt">AI không đọc được tên, anh ghi giúp</div>':''}</div>`};
+  const run=GMB.busy;
+  m.innerHTML=`<div class="g2-h" style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><h3 style="margin:0;flex:1;font-size:16px">${run?`Đang đọc ${GMB.done}/${GMB.n} ảnh`:`Duyệt ${its.filter(x=>x.st==='ok'&&x.mergedInto==null).length} ca từ ${GMB.n} ảnh`}</h3></div>
+    <div class="g3-p">Ngày ${esc(fmtVN(GMB.d))} · BS, ĐD theo phân công${GMB.df&&(GMB.df.bs||GMB.df.dd)?': '+esc([GMB.df.bs,GMB.df.dd].filter(Boolean).join(', ')):''}. Bỏ tích ca không muốn lưu.</div>
+    ${run?`<div class="g3-bar"><i style="width:${pc}%"></i></div>`:''}${its.map(card).join('')}
+    <div class="gm-foot"><button class="gm-btn" onclick="gmnBClose()">${run?'Dừng':'Huỷ'}</button><span class="sp"></span>${run?'':`<button class="gm-btn pri" id="gmBSave" onclick="gmnBSave()">${gmnBLab()}</button>`}</div>`}
+function gmnBClose(){if(GMB.busy){GMB.items.forEach(x=>{if(x.st==='wait'){x.st='err';x.msg='đã dừng'}})}closeAll()}
+async function gmnBSave(){const b=$('gmBSave');if(!b||b.disabled)return;const L=GMB.items.filter(x=>x.ok&&x.st==='ok'&&x.mergedInto==null);if(!L.length)return showToast('Chưa chọn ca nào');
+  if(L.some(x=>!x.o.hoTen))return showToast('Còn ca chưa có họ tên');b.disabled=true;let n=0;
+  for(const it of L){b.textContent=`Đang lưu ${n+1}/${L.length}…`;const o=Object.assign({ngay:GMB.d,bs:(GMB.df||{}).bs||'',dd:(GMB.df||{}).dd||'',ghiChu:''},it.o);
+    try{await call('waGmnSave',o,getToken());n++;it.ok=false;it.saved=1}catch(e){showToast(errMsg(e));break}}
+  Object.keys(GMN_DAY).forEach(k=>delete GMN_DAY[k]);showToast(`Đã lưu ${n} ca`);if(n===L.length)closeAll();else{b.disabled=false;gmnBRender()}
+  if(GMN.mode==='day'&&GMN.d!==GMB.d)GMN.d=GMB.d;gmnLoad()}
 
 </script>
 </body>
