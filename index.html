@@ -3877,6 +3877,21 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #modalGmn .g4-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #modalGmn .g3-ai{margin:0 0 10px;padding:6px 10px;font-size:12px}
 #modalGmn .gm-foot{margin-top:10px}
+/* 13bx */
+.hdr-gd{display:none}
+@media(max-width:860px){
+  body[data-tab="gd"] .topbar{gap:8px!important;padding:0 8px 0 10px!important}
+  body[data-tab="gd"] .topbar .bcol,body[data-tab="gd"] .topbar .acct-corner,body[data-tab="gd"] .topbar .hdr-add{display:none!important}
+  body[data-tab="gd"] .hdr-gd{display:block;flex:1;min-width:0}
+  .hdr-gd #gdSeg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;margin:0!important;padding:3px!important;background:#f1f5f9!important;border-radius:11px;width:100%;box-sizing:border-box}
+  .hdr-gd #gdSeg .seg{height:42px!important;padding:0 2px!important;font-size:11px!important;flex-direction:column;justify-content:center;align-items:center;gap:1px!important;line-height:1.1;white-space:nowrap;border-radius:8px;min-width:0}
+  .hdr-gd #gdSeg .seg .ic{display:none!important}.hdr-gd #gdSeg .seg .gl{display:none!important}.hdr-gd #gdSeg .seg .gs{display:block!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .hdr-gd #gdSeg .seg b{margin:0!important;font-size:10.5px;padding:0 5px;line-height:15px;min-width:0}
+  .gd-fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:34;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;box-shadow:0 6px 18px rgba(234,88,12,.35);display:grid;place-items:center;cursor:pointer}
+  .gd-fab svg{width:26px;height:26px}
+  body:not([data-tab="gd"]) .gd-fab{display:none!important}
+  body[data-tab="gd"] #view-gd{padding-bottom:84px}}
+@media(min-width:861px){.gd-fab{display:none!important}}
 </style>
 </head>
 <body>
@@ -10371,6 +10386,19 @@ function radViParts(t){t=String(t||'');const N=(RAD_VN||[]).filter(n=>n&&t.index
   const ct=m.querySelectorAll('#gmCt button');const L=['Soi dạ dày','Dạ dày + đại tràng','Khác'];ct.forEach((b,i)=>{if(L[i]){b.title=i<2?GMN_CT[i]:'Can thiệp khác';b.innerHTML='<i></i>'+L[i]}});
   const cd=$('gm_chanDoan'),gc=$('gm_ghiChu');if(cd&&gc){const a=cd.closest('.g2-f'),b=gc.closest('.g2-f');if(a&&b&&!a.parentNode.classList.contains('g4-two')){const w=document.createElement('div');w.className='g4-two';a.before(w);w.append(a,b)}}
   const ai=$('gmAiNote');if(ai)ai.textContent='AI đã điền sẵn, ca chưa lưu. Kiểm tra rồi bấm Lưu.'}catch(e){}return r}}
+
+/* ----- 13bx ----- */
+{const br=document.querySelector('.topbar .brand');if(br&&!$('hdrGd')){const d=document.createElement('div');d.className='hdr-gd';d.id='hdrGd';br.after(d)}
+  const sg=$('gdSeg');if(sg&&!$('gdSegHome')){const m=document.createElement('span');m.id='gdSegHome';m.hidden=true;sg.before(m)}}
+const GD_MQ=window.matchMedia?matchMedia('(max-width:860px)'):{matches:false};
+function gdSegPlace(){try{const sg=$('gdSeg'),h=$('hdrGd'),home=$('gdSegHome');if(!sg||!h||!home)return;const up=GD_MQ.matches&&TAB==='gd';
+  if(up&&sg.parentNode!==h)h.appendChild(sg);else if(!up&&sg.parentNode===h)home.after(sg);
+  let f=$('gdFab');const can=canEdit('gd');if(!f&&can){f=document.createElement('button');f.id='gdFab';f.className='gd-fab';f.title='Thêm bệnh nhân giảm đau';f.setAttribute('aria-label','Thêm bệnh nhân giảm đau');
+    f.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';f.onclick=()=>openGdNew();document.body.appendChild(f)}
+  if(f)f.style.display=can?'':'none'}catch(e){}}
+{const _sw=switchTab;switchTab=function(){const r=_sw.apply(this,arguments);gdSegPlace();return r}}
+{const _rs=renderGdSeg;renderGdSeg=function(){const r=_rs.apply(this,arguments);gdSegPlace();return r}}
+try{GD_MQ.addEventListener?GD_MQ.addEventListener('change',gdSegPlace):GD_MQ.addListener(gdSegPlace)}catch(e){}
 
 </script>
 </body>
