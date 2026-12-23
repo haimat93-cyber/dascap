@@ -4106,6 +4106,7 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl.gm-m.v2 td.v-x button{width:36px;height:52px;border:0;background:none;color:#64748b;display:grid;place-items:center;cursor:pointer;padding:0}
 #gmnTbl.gm-m.v2 td.v-x svg{transition:transform .15s}#gmnTbl.gm-m.v2 tr.open td.v-x svg{transform:rotate(180deg)}
 #gmnTbl.gm-m.v2 tbody tr td.v-s{grid-column:2/-1;padding:1px 10px 2px 0!important;font-size:12.5px;line-height:1.4;color:#64748b;cursor:pointer;overflow-wrap:anywhere}
+#gmnTbl.gm-m.v2 td.v-s b{font-weight:600;color:#334155}#gmnTbl.gm-m.v2 td.v-s b.mis{color:#b45309}
 #gmnTbl.gm-m.v2 tbody tr td.v-s:empty,#gmnTbl.gm-m.v2 tbody tr.open td.v-s,#gmnTbl.gm-m.v2 tbody tr td.v-d{display:none}
 #gmnTbl.gm-m.v2 tbody tr.open td.v-d{display:grid;grid-column:2/-1;grid-template-columns:72px minmax(0,1fr);gap:6px 8px;align-items:center;padding:6px 10px 5px 0!important;font-size:13px;color:#64748b}
 #gmnTbl.gm-m.v2 td.v-d input{width:100%;height:34px;line-height:32px;font-size:14px;font-weight:400;background:#fff;border:1px solid #cbd5e1!important;border-radius:8px;padding:0 9px}
@@ -10996,12 +10997,11 @@ const GMN_PPL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
   t.addEventListener('change',e=>{const s=e.target;if(s&&s.dataset&&s.dataset.k==='doiTuong')s.classList.toggle('bh',/bhyt/i.test(s.value))})}}catch(e){}return r}}
 
 /* ----- 13cp · bảng điện thoại gọn: 2 dòng/ca; chẩn đoán, mã BA, ghi chú, kíp, xoá nằm trong phần mở rộng ----- */
-const GMN_OPN=new Set();let GMN_DF0=null;
+const GMN_OPN=new Set();
 const GMN_CHV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-/* dòng tóm tắt: chỉ hiện thứ đã điền; kíp chỉ hiện khi khác kíp ghi ở đầu trang */
-function gmnSumTxt(x){if(!x)return '';const k=gmnKipTxt(x),same=GMN.mode==='day'&&waNo(k)===waNo(gmnKipTxt(GMN_DF0||GMN.def||{}));
-  return [x.chanDoan,x.maBA?'BA '+x.maBA:'',x.ghiChu,same?'':k].filter(Boolean).join(' · ')}
-{const _t=gmnTable;gmnTable=function(){GMN_DF0=GMN.def;return _t.apply(this,arguments)}}
+/* dòng dưới mỗi ca: BS - ĐD luôn hiện, sau đó là chẩn đoán, mã BA, ghi chú nếu đã điền */
+function gmnSumHtml(x){if(!x)return '';const k=gmnKipTxt(x);
+  return [k?'<b>'+esc(k)+'</b>':'<b class="mis">Chưa có BS</b>',x.chanDoan?esc(x.chanDoan):'',x.maBA?'BA '+esc(x.maBA):'',x.ghiChu?esc(x.ghiChu):''].filter(Boolean).join(' · ')}
 gmnTableM=function(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN.def||{};
   const nw={ngay:GMN.d,gio:'',hoTen:'',tuoi:'',gioi:'',doiTuong:'Dịch vụ',maBA:'',canThiep:GMN_CT[0],chanDoan:'',bs:df.bs||'',dd:df.dd||'',ghiChu:''};
   const opt=(arr,v)=>arr.map(([val,lab])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(lab)}</option>`).join('');
@@ -11015,7 +11015,7 @@ gmnTableM=function(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN
       <td class="v-t"><select data-k="canThiep" aria-label="Thủ thuật" ${ro}>${opt(more(v.canThiep?ct:[['','Chọn…']].concat(ct),v.canThiep),v.canThiep||'')}<option value="__khac">Khác…</option></select>
         <div class="l2">${day?'':`<input class="d" data-k="ngay" value="${esc(v.ngay?fmtVN(v.ngay).slice(0,5):'')}" placeholder="dd/mm" aria-label="Ngày" ${ro}><i>·</i>`}<input class="g" data-k="gio" value="${esc(v.gio||'')}" placeholder="+ giờ" aria-label="Giờ" inputmode="numeric" data-t24 ${ro}></div></td>
       <td class="v-x"><button type="button" data-a="tg" aria-label="Chi tiết ca">${GMN_CHV}</button></td>
-      <td class="v-s" data-a="tg">${esc(gmnSumTxt(x))}</td>
+      <td class="v-s" data-a="tg">${gmnSumHtml(x)}</td>
       <td class="v-d"><span>Chẩn đoán</span><input data-k="chanDoan" value="${esc(v.chanDoan||'')}" aria-label="Chẩn đoán" ${ro}><span>Mã BA</span><input data-k="maBA" value="${esc(v.maBA||'')}" aria-label="Mã BA" ${ro}><span>Ghi chú</span><input data-k="ghiChu" value="${esc(v.ghiChu||'')}" aria-label="Ghi chú" ${ro}><span>BS - ĐD</span><span class="kp">${esc(gmnKipTxt(v)||'Chưa có')}</span>
         <input type="hidden" data-k="bs" value="${esc(v.bs||'')}"><input type="hidden" data-k="dd" value="${esc(v.dd||'')}">
         ${can?'<div class="ac"><button type="button" data-a="ed">Đổi BS, ĐD</button><button type="button" class="rm" data-a="rm">Xoá ca</button></div>':''}</td></tr>`};
@@ -11033,7 +11033,7 @@ function gmnTblV2(){const t=$('gmnTbl'),on=!!(t&&t.classList.contains('v2'));doc
     const nx=e.target.closest('tr').nextElementSibling;e.target.blur();if(!nx)return;const f=nx.querySelector('[data-k="'+k+'"]');if(f&&f.offsetParent)f.focus();else if(nx.classList.contains('new'))nx.querySelector('.nm').focus()},true);
   t.addEventListener('change',e=>{const s=e.target,k=s.dataset&&s.dataset.k,tr=s.closest('tr');if(!k||!tr)return;
     if(k==='gioi')s.classList.toggle('mis',!s.value);if(k==='doiTuong')s.classList.toggle('bh',/bhyt/i.test(s.value));
-    GMN_Q=GMN_Q.then(()=>{const x=X(tr),c=tr.querySelector('.v-s');if(x&&c){c.textContent=gmnSumTxt(x);if(tr.classList.contains('open')&&x.row)GMN_OPN.add(x.row)}})});
+    GMN_Q=GMN_Q.then(()=>{const x=X(tr),c=tr.querySelector('.v-s');if(x&&c){c.innerHTML=gmnSumHtml(x);if(tr.classList.contains('open')&&x.row)GMN_OPN.add(x.row)}})});
   t.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const tr=b.closest('tr'),x=X(tr),a=b.dataset.a;
     if(a==='tg'){const o=tr.classList.toggle('open');if(x&&x.row){if(o)GMN_OPN.add(x.row);else GMN_OPN.delete(x.row)}return}
     if(!x)return;if(a==='ed')return gmnForm(+tr.dataset.j);
