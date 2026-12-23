@@ -10653,6 +10653,14 @@ document.addEventListener('focusin',e=>{const i=e.target;if(!gmnPickCtx(i)||i.di
   i.setAttribute('placeholder',i.value||i.dataset.pkS);i.value=''},true);
 document.addEventListener('focusout',e=>{const i=e.target;if(!gmnPickCtx(i)||i.dataset.pk==null)return;if(i.value==='')i.value=i.dataset.pk;i.setAttribute('placeholder',i.dataset.pkS);if(!i.dataset.pkS)i.removeAttribute('placeholder');delete i.dataset.pk;delete i.dataset.pkS},true);
 
+/* ----- 13ci · tải sẵn ngày lân cận ----- */
+let GMN_PF=0;
+function gmnPrefetch(){clearTimeout(GMN_PF);if(GMN.mode!=='day'||document.hidden||!navigator.onLine)return;const d0=GMN.d;
+  GMN_PF=setTimeout(async()=>{for(const d of [addDays(d0,-1),addDays(d0,1)]){if(GMN.mode!=='day'||GMN.d!==d0)return;const k='day|'+d+'|'+d,A=gmnCacheAll();if(A[k]&&Date.now()-(A[k].t||0)<5*60e3)continue;
+    try{const r=await call('waGmnList',d,d,getToken(),'day');const B=gmnCacheAll();B[k]={t:Date.now(),list:r.list||[],def:r.def||null,sug:r.sug||GMN.sug,stat:r.stat||null,can:!!r.can};
+      const ks=Object.keys(B).sort((x,y)=>(B[y].t||0)-(B[x].t||0));ks.slice(12).forEach(x=>delete B[x]);LS.setItem(GMN_CK,JSON.stringify(B))}catch(e){}}},1500)}
+{const _l=gmnLoad;gmnLoad=async function(){const r=await _l.apply(this,arguments);try{gmnPrefetch()}catch(e){}return r}}
+
 </script>
 </body>
 </html>
