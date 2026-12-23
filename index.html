@@ -3892,6 +3892,15 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
   body:not([data-tab="gd"]) .gd-fab{display:none!important}
   body[data-tab="gd"] #view-gd{padding-bottom:84px}}
 @media(min-width:861px){.gd-fab{display:none!important}}
+/* 13by */
+#gmnCtl .gmn-mid{display:flex;align-items:center;gap:4px}
+.tabs-desk .tab.nv-ov{display:none!important}
+.tabs-desk .tab.nv-more{display:none}.tabs-desk .tab.nv-more.on{display:inline-flex}
+.nv-menu{position:fixed;z-index:60;min-width:200px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:6px;display:none}
+.nv-menu.open{display:block}
+.nv-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#334155;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}
+.nv-menu button:hover{background:#f1f5f9}.nv-menu button.active{background:#f0fdfa;color:#0f766e}
+.nv-menu svg{width:20px;height:20px;flex:none}.nv-menu svg.ic{display:none}
 </style>
 </head>
 <body>
@@ -10372,7 +10381,8 @@ function gmnMoreAct(){try{const on=document.body.classList.contains('gmn-duty');
 function radViParts(t){t=String(t||'');const N=(RAD_VN||[]).filter(n=>n&&t.indexOf(n)>-1);if(!N.length)return null;
   const re=new RegExp('('+N.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')');
   return t.split(re).map(x=>x.trim()).filter(x=>x&&!/^[,.;:]+$/.test(x))}
-{const _g=radGet;radGet=function(t){const P=radViParts(t);if(!P||P.length<2)return _g.apply(this,arguments);return Promise.all(P.map(p=>_g.call(this,p))).then(a=>{a.parts=1;return a})}}
+var RAD_VI_SPLIT=false;
+{const _g=radGet;radGet=function(t){const P=RAD_VI_SPLIT?radViParts(t):null;if(!P||P.length<2)return _g.apply(this,arguments);return Promise.all(P.map(p=>_g.call(this,p))).then(a=>{a.parts=1;return a})}}
 {const _p=radPlay;radPlay=async function(b,me){if(Array.isArray(b)){for(const x of b){if(RAD!==me)return;await _p.call(this,x,me)}return}return _p.apply(this,arguments)}}
 /* Khung Radio trang chủ: đang phát thì không hiện chữ hướng dẫn */
 {const _u=radUi;radUi=function(msg){const r=_u.apply(this,arguments);try{const b=$('radBox'),s=b&&b.querySelector('small');if(s&&RAD){const m=msg!=null?String(msg):'';s.textContent=/chuẩn bị/.test(m)?'Đang chuẩn bị…':/giọng của máy/.test(m)?'Đang phát (giọng của máy) · chạm để dừng':'Đang phát · chạm để dừng'}}catch(e){}return r}}
@@ -10399,6 +10409,31 @@ function gdSegPlace(){try{const sg=$('gdSeg'),h=$('hdrGd'),home=$('gdSegHome');i
 {const _sw=switchTab;switchTab=function(){const r=_sw.apply(this,arguments);gdSegPlace();return r}}
 {const _rs=renderGdSeg;renderGdSeg=function(){const r=_rs.apply(this,arguments);gdSegPlace();return r}}
 try{GD_MQ.addEventListener?GD_MQ.addEventListener('change',gdSegPlace):GD_MQ.addListener(gdSegPlace)}catch(e){}
+
+/* ----- 13by ----- */
+NAV_TONE.gmn=['#4338ca','#e0e7ff','#a5b4fc'];
+NAV_TPL.gmn=(c,f,a)=>`<path d="M5 3.5v5.5a4.5 4.5 0 0 0 9 0V3.5z" fill="${f}"/><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6.5 3H5v6a4.5 4.5 0 0 0 9 0V3h-1.5"/><path d="M9.5 13.5v1a5 5 0 0 0 10 0v-.9"/></g><circle cx="19.5" cy="11.6" r="2.4" fill="${a}" stroke="${c}" stroke-width="1.8"/>`;
+NAV_COLOR.gmn=NAV_TPL.gmn(...NAV_TONE.gmn);
+setTimeout(()=>{try{paintIcons()}catch(e){}try{paintNavColor()}catch(e){}navFit()},0);
+const NAV_OV_ORDER=['db','kt','thuoc','pc','gmn','gd','spt','lich'];
+function navMoreBtn(){const nav=document.querySelector('.tabs-desk');if(!nav)return null;let b=nav.querySelector('.nv-more');if(b)return b;
+  b=document.createElement('button');b.type='button';b.className='tab nv-more';b.title='Các mục khác';
+  b.innerHTML='<svg class="icc" width="18" height="18" viewBox="0 0 24 24"><g fill="#f1f5f9" stroke="#475569" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></g></svg><span>Khác</span>';
+  b.onclick=e=>{e.stopPropagation();navMenu(b)};nav.appendChild(b);return b}
+function navFit(){try{const nav=document.querySelector('.tabs-desk');if(!nav||!nav.offsetParent){return}const more=navMoreBtn();
+  nav.querySelectorAll('.tab.nv-ov').forEach(t=>t.classList.remove('nv-ov'));more.classList.remove('on');
+  const fits=()=>nav.scrollWidth<=nav.clientWidth+1;if(fits())return;more.classList.add('on');
+  for(const k of NAV_OV_ORDER){if(fits())break;const t=nav.querySelector('.tab[data-tab="'+k+'"]');if(!t||t.classList.contains('hidden')||k===TAB)continue;t.classList.add('nv-ov')}
+  more.classList.toggle('active',false)}catch(e){}}
+function navMenu(btn){let m=$('nvMenu');if(!m){m=document.createElement('div');m.id='nvMenu';m.className='nv-menu';document.body.appendChild(m);document.addEventListener('click',()=>m.classList.remove('open'))}
+  if(m.classList.contains('open')){m.classList.remove('open');return}
+  const L=[...document.querySelectorAll('.tabs-desk .tab.nv-ov[data-tab]')];if(!L.length)return;
+  m.innerHTML=L.map(t=>{const c=t.cloneNode(true);c.querySelectorAll('.tl-s').forEach(x=>x.remove());const name=(t.getAttribute('title')||c.textContent).trim();const ic=t.querySelector('svg.icc')||t.querySelector('svg.ic');
+    return `<button type="button" class="${t.dataset.tab===TAB?'active':''}" onclick="document.getElementById('nvMenu').classList.remove('open');switchTab('${t.dataset.tab}')">${ic?ic.outerHTML.replace('class="ic"','class="ic2"'):''}<span>${esc(name)}</span></button>`}).join('');
+  const r=btn.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-220))+'px';m.classList.add('open')}
+{const _sw=switchTab;switchTab=function(){const r=_sw.apply(this,arguments);try{navFit()}catch(e){}return r}}
+{const _ap=applyPerms;applyPerms=function(){const r=_ap.apply(this,arguments);try{paintNavColor();navFit()}catch(e){}return r}}
+let NAV_RT=0;addEventListener('resize',()=>{clearTimeout(NAV_RT);NAV_RT=setTimeout(navFit,120)});
 
 </script>
 </body>
