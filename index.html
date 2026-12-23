@@ -4083,7 +4083,7 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl.gm-m.v2 tbody tr{border-bottom:1px solid #e8edf3;padding:7px 0;background:#fff}
 #gmnTbl.gm-m.v2 tbody tr:last-child{border-bottom:0;border-radius:0 0 12px 12px}
 #gmnTbl.gm-m.v2 tbody tr td{display:block;border:0;padding:0!important;background:none!important;min-width:0;height:auto}
-#gmnTbl.gm-m.v2 tbody tr:nth-child(even){background:#f3f6f9}
+#gmnTbl.gm-m.v2 tbody tr:nth-child(even){background:#fffbea}
 #gmnTbl.gm-m.v2 tbody tr.open{box-shadow:inset 3px 0 0 #0f766e}
 #gmnTbl.gm-m.v2 td.n{text-align:center;color:#64748b;font-size:13px;font-weight:600;line-height:28px;cursor:pointer}
 #gmnTbl.gm-m.v2 tr.isdup td.n{color:#b45309}
@@ -4106,9 +4106,10 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl.gm-m.v2 td.v-x button{width:36px;height:52px;border:0;background:none;color:#64748b;display:grid;place-items:center;cursor:pointer;padding:0}
 #gmnTbl.gm-m.v2 td.v-x svg{transition:transform .15s}#gmnTbl.gm-m.v2 tr.open td.v-x svg{transform:rotate(180deg)}
 #gmnTbl.gm-m.v2 tbody tr td.v-s{grid-column:2/-1;padding:1px 10px 2px 0!important;font-size:12.5px;line-height:1.4;color:#64748b;cursor:pointer;overflow-wrap:anywhere}
-#gmnTbl.gm-m.v2 tbody tr td.v-k{grid-column:2/-1;display:flex;gap:8px;padding:2px 10px 2px 0!important}
-#gmnTbl.gm-m.v2 td.v-k select{flex:0 1 auto;width:auto;max-width:50%;height:32px;line-height:30px;field-sizing:content;font-size:13px;font-weight:600;color:#334155;border:1px solid #dbe3ea!important;border-radius:8px;padding:0 24px 0 9px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center}
-#gmnTbl.gm-m.v2 td.v-k select.mis{color:#b45309}#gmnTbl.gm-m.v2 td.v-k select:disabled{border-color:transparent!important;padding:0!important;background:none;opacity:1}
+#gmnTbl.gm-m.v2 tbody tr td.v-k{grid-column:2/-1;display:flex;align-items:center;font-size:13px}
+#gmnTbl.gm-m.v2 td.v-k i{font-style:normal;color:#94a3b8;padding:0 4px}
+#gmnTbl.gm-m.v2 td.v-k select{flex:0 1 auto;width:auto;max-width:48%;height:24px;line-height:24px;font-size:13px;font-weight:400;color:#475569;field-sizing:content}
+#gmnTbl.gm-m.v2 td.v-k select.mis{color:#b45309;font-weight:500}
 #gmnTbl.gm-m.v2 tbody tr.new:not(.open) td.v-k{display:none}
 #gmnTbl.gm-m.v2 tbody tr td.v-s:empty,#gmnTbl.gm-m.v2 tbody tr.open td.v-s,#gmnTbl.gm-m.v2 tbody tr td.v-d{display:none}
 #gmnTbl.gm-m.v2 tbody tr.open td.v-d{display:grid;grid-column:2/-1;grid-template-columns:72px minmax(0,1fr);gap:6px 8px;align-items:center;padding:6px 10px 5px 0!important;font-size:13px;color:#64748b}
@@ -10219,9 +10220,9 @@ function gmnCan(){try{if(GMN.can)return true;if(APP.user&&APP.user.isAdmin)retur
 {const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{const b=$('moreGmn');if(b)b.classList.toggle('hidden',!canView('gmn'))}catch(e){}return r}}
 function gmnRange(){const d=GMN.d;if(GMN.mode==='week'){const w=(new Date(d+'T00:00:00').getDay()+6)%7,a=addDays(d,-w);return [a,addDays(a,6)]}
   if(GMN.mode==='month'){const y=+d.slice(0,4),m=+d.slice(5,7),n=new Date(y,m,0).getDate();return [d.slice(0,8)+'01',d.slice(0,8)+String(n).padStart(2,'0')]}return [d,d]}
-async function gmnLoad(){const [a,b]=gmnRange(),k=a+b+GMN.mode;GMN.loading=k;gmnRender();
-  try{const r=await call('waGmnList',a,b,getToken(),GMN.mode);if(GMN.loading!==k)return;GMN.list=r.list||[];GMN.def=r.def||null;GMN.sug=r.sug||{ct:[],cd:[]};GMN.stat=r.stat||null;GMN.can=!!r.can}
-  catch(e){if(GMN.loading===k)showToast(errMsg(e))}if(GMN.loading===k){GMN.loading=false;gmnRender()}}
+async function gmnLoad(){const [a,b]=gmnRange(),k=a+b+GMN.mode,sq=GMN.sq=(GMN.sq||0)+1,t0=Date.now();GMN.loading=k;gmnRender();
+  try{const r=await call('waGmnList',a,b,getToken(),GMN.mode);if(GMN.loading!==k||GMN.sq!==sq)return;gmnOvPurge(t0);GMN.list=r.list||[];GMN.def=r.def||null;GMN.sug=r.sug||{ct:[],cd:[]};GMN.stat=r.stat||null;GMN.can=!!r.can}
+  catch(e){if(GMN.sq===sq)showToast(errMsg(e))}if(GMN.loading===k&&GMN.sq===sq){GMN.loading=false;gmnRender()}}
 function gmnShift(n){if(GMN.mode==='day')GMN.d=addDays(GMN.d,n);else if(GMN.mode==='week')GMN.d=addDays(GMN.d,7*n);else{const x=new Date(+GMN.d.slice(0,4),+GMN.d.slice(5,7)-1+n,1);GMN.d=ymd(x)}gmnLoad()}
 function gmnMode(m){GMN.mode=m;gmnLoad()}
 function gmnDow(d){return ['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date(d+'T00:00:00').getDay()]}
@@ -10247,7 +10248,8 @@ function gmnRender(){const B=$('gmnBody');if(!B)return;const can=gmnCan(),[a,b]=
     ${team}${body}`}
 /* ---- Form thêm / sửa ---- */
 function gmnBox(){let m=$('modalGmn');if(m)return m;m=document.createElement('div');m.className='modal';m.id='modalGmn';document.body.appendChild(m);return m}
-function gmnF(k){const e=$('gm_'+k);return e?e.value.trim():''}
+function gmnF(k){const e=$('gm_'+k);return e?(k==='hoTen'?nameCase(e.value):e.value.trim()):''}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='gm_hoTen')e.target.value=nameCase(e.target.value)});
 function gmnPick(k,v){const e=$('gm_'+k);if(!e)return;gmnSet(k,e.value===v?'':v)}
 function gmnSet(k,v){const e=$('gm_'+k);if(!e)return;e.value=v||'';const w=$('gmp_'+k);if(w)w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',!!v&&b.dataset.v===v))}
 function gmnForm(j,pre){const x=j!=null&&j>=0?GMN.list[j]:null,can=gmnCan(),m=gmnBox();GMN.cur=x;
@@ -10357,18 +10359,21 @@ function gmnKey(e){const t=e.target;if(e.key!=='Enter'||!t.matches('input'))retu
 let GMN_Q=Promise.resolve();
 function gmnIsoOf(s){s=String(s||'').trim();if(!s)return '';let m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?$/);if(!m)return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:'';
   const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):GMN.d.slice(0,4);return y+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0')}
-function gmnCell(e){const t=e.target;if(!t||!t.dataset||!t.dataset.k)return;const tr=t.closest('tr'),j=+tr.dataset.j,x=j>=0?GMN.list[j]:null;
+function gmnCell(e){const t=e.target;if(!t||!t.dataset||!t.dataset.k)return;const tr=t.closest('tr'),j=gmnSync(tr);if(j===-2){showToast('Ca này vừa bị xoá ở máy khác');GMN._df=1;t.blur();return}const x=j>=0?GMN.list[j]:null;
   if(t.dataset.k==='gio'){const m=String(t.value).replace(/\D/g,'');if(m.length>=3)t.value=m.padStart(4,'0').replace(/^(\d\d)(\d\d).*/,'$1:$2')}
+  if(t.dataset.k==='hoTen')t.value=nameCase(t.value);
   const o={};tr.querySelectorAll('[data-k]').forEach(f=>o[f.dataset.k]=String(f.value||'').trim());
   o.ngay=GMN.mode==='day'?(x&&x.ngay||GMN.d):gmnIsoOf(o.ngay)||(x&&x.ngay)||GMN.d;
   if(!x&&!o.hoTen)return;if(x&&!o.hoTen){showToast('Họ tên không được để trống');t.value=x.hoTen;return}
   const td=t.closest('td');td.classList.remove('ok','er');
-  GMN_Q=GMN_Q.then(async()=>{const q=Object.assign({},o);if(x){q.row=x.row;q.oldTen=x.hoTen}else if(tr.dataset.row){q.row=+tr.dataset.row;q.oldTen=tr.dataset.ten}
-    try{const r=await call('waGmnSave',q,getToken());td.classList.add('ok');setTimeout(()=>td.classList.remove('ok'),900);
+  const ov=x&&x.row?gmnOvPut(x,o):null,isN=!x&&!tr.dataset.row&&!tr._ns;if(isN){tr._ns=1;GMN._ns=(GMN._ns||0)+1}if(t.tagName==='SELECT')t.blur();
+  GMN_Q=GMN_Q.then(async()=>{const q=Object.assign({},o);if(x){q.row=x.row;q.oldTen=ov?ov.ten:x.hoTen}else if(tr.dataset.row){q.row=+tr.dataset.row;q.oldTen=tr.dataset.ten}
+    try{const r=await gmnSend('waGmnSave',[q]);gmnOvDone(ov,q,r.row);td.classList.add('ok');setTimeout(()=>td.classList.remove('ok'),900);
       if(x)Object.assign(x,o);else if(!tr.dataset.row){tr.dataset.row=r.row;tr.dataset.ten=o.hoTen;const nx={row:r.row};Object.assign(nx,o);GMN.list.push(nx);tr.dataset.j=GMN.list.length-1;tr.classList.remove('new');
         const n=tr.querySelector('td.n');if(n){n.textContent=GMN.list.length;n.setAttribute('onclick','gmnForm('+(GMN.list.length-1)+')')}gmnAddBlank();showToast('Đã thêm ca')}
       else tr.dataset.ten=o.hoTen}
-    catch(er){td.classList.add('er');showToast(errMsg(er))}})}
+    catch(er){gmnOvFail(ov);td.classList.add('er');gmnErr('Chưa lưu được ca '+nameCase(o.hoTen),er)}
+    finally{if(isN){tr._ns=0;GMN._ns--;gmnFlush()}}})}
 function gmnAddBlank(){const tb=document.querySelector('#gmnTbl tbody');if(!tb||tb.querySelector('tr.new'))return;const tmp=document.createElement('tbody');
   const h=gmnTable([],true).match(/<tbody>([\s\S]*?)<\/tbody>/);if(!h)return;tmp.innerHTML=h[1];const r=tmp.querySelector('tr.new');if(r)tb.appendChild(r)}
 /* ---- Form gọn ---- */
@@ -10513,7 +10518,7 @@ function gmnBRender(){const m=gmnBBox();const its=GMB.items,pc=GMB.n?Math.round(
 function gmnBClose(){if(GMB.busy){GMB.items.forEach(x=>{if(x.st==='wait'){x.st='err';x.msg='đã dừng'}})}closeAll()}
 async function gmnBSave(){const b=$('gmBSave');if(!b||b.disabled)return;const L=GMB.items.filter(x=>x.ok&&x.st==='ok'&&x.mergedInto==null);if(!L.length)return showToast('Chưa chọn ca nào');
   if(L.some(x=>!x.o.hoTen))return showToast('Còn ca chưa có họ tên');b.disabled=true;let n=0;
-  for(const it of L){b.textContent=`Đang lưu ${n+1}/${L.length}…`;const o=Object.assign({ngay:GMB.d,bs:(GMB.df||{}).bs||'',dd:(GMB.df||{}).dd||'',ghiChu:''},it.o);
+  for(const it of L){b.textContent=`Đang lưu ${n+1}/${L.length}…`;const o=Object.assign({ngay:GMB.d,bs:(GMB.df||{}).bs||'',dd:(GMB.df||{}).dd||'',ghiChu:''},it.o);o.hoTen=nameCase(o.hoTen);
     try{await call('waGmnSave',o,getToken());n++;it.ok=false;it.saved=1}catch(e){showToast(errMsg(e));break}}
   Object.keys(GMN_DAY).forEach(k=>delete GMN_DAY[k]);showToast(`Đã lưu ${n} ca`);if(n===L.length)closeAll();else{b.disabled=false;gmnBRender()}
   if(GMN.mode==='day'&&GMN.d!==GMB.d)GMN.d=GMB.d;gmnLoad()}
@@ -10753,8 +10758,8 @@ function radBgKick(){try{if(LS.getItem('DASCAP_RAD_BG')==='0')return;radBgPrime(
 
 /* ----- 13cd · xoá ca Ngoài PM ----- */
 const GMN_TR='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-async function gmnDelRow(x){if(!x||!x.row)return;const i=GMN.list.indexOf(x);if(i>-1)GMN.list.splice(i,1);try{gmnRender()}catch(e){}showToast('Đã xoá ca '+(x.hoTen?nameCase(x.hoTen):''));
-  try{await call('waGmnDel',x.row,x.hoTen,getToken())}catch(e){GMN.list.splice(Math.min(i<0?GMN.list.length:i,GMN.list.length),0,x);try{gmnRender()}catch(_){}showToast('Chưa xoá được: '+errMsg(e))}}
+async function gmnDelRow(x){if(!x||!x.row)return;const ov=gmnOvPut(x,null),nm=x.hoTen?nameCase(x.hoTen):'';const a=document.activeElement;if(a&&a.closest&&a.closest('#gmnTbl'))a.blur();try{gmnRender()}catch(e){}showToast('Đã xoá ca '+nm);
+  GMN_Q=GMN_Q.then(async()=>{try{await gmnSend('waGmnDel',[x.row,ov.ten]);gmnOvDone(ov,null)}catch(e){gmnOvFail(ov);gmnErr('Chưa xoá được ca '+nm,e);gmnLoad()}});return GMN_Q}
 gmnDel=function(){const b=$('gmDel');if(!GMN.cur||!b)return;if(Date.now()-GMN_DEL>3000){GMN_DEL=Date.now();b.textContent='Bấm lần nữa để xoá';return}
   GMN_DEL=0;const x=GMN.cur;closeAll();gmnDelRow(x)};
 function gmnTblDel(){const t=$('gmnTbl');if(!t||t.dataset.dl||!gmnCan())return;t.dataset.dl='1';const h=t.querySelector('thead tr');if(h)h.insertAdjacentHTML('beforeend','<th class="dl"></th>');
@@ -10770,7 +10775,7 @@ const GMN_CK='DASCAP_C_GMN';
 function gmnCacheAll(){try{return JSON.parse(LS.getItem(GMN_CK)||'{}')||{}}catch(e){return {}}}
 function gmnCacheKey(){const [a,b]=gmnRange();return GMN.mode+'|'+a+'|'+b}
 {const _l=gmnLoad;gmnLoad=async function(){const k=gmnCacheKey(),C=gmnCacheAll(),c=C[k];
-  if(c){GMN.list=c.list||[];GMN.def=c.def||null;GMN.sug=c.sug||GMN.sug||{ct:[],cd:[]};GMN.stat=c.stat||null;GMN.can=!!c.can;GMN.fromCache=1}else if(GMN._lk!==k){GMN.list=[];GMN.stat=null;GMN.fromCache=0}GMN._lk=k;
+  if(GMN._lk===k){/* đang xem đúng ngày này: giữ dữ liệu trên màn hình, không hiện lại bản nhớ tạm cũ */}else if(c){GMN.list=c.list||[];GMN.def=c.def||null;GMN.sug=c.sug||GMN.sug||{ct:[],cd:[]};GMN.stat=c.stat||null;GMN.can=!!c.can;GMN.fromCache=1}else{GMN.list=[];GMN.stat=null;GMN.fromCache=0}GMN._lk=k;
   const r=await _l.apply(this,arguments);
   try{if(gmnCacheKey()===k&&!GMN.loading){const A=gmnCacheAll();A[k]={t:Date.now(),list:GMN.list.filter(x=>!x._pend),def:GMN.def&&!GMN.def.ovr?GMN.def:(c&&c.def)||GMN.def,sug:GMN.sug,stat:GMN.stat,can:GMN.can};
     const ks=Object.keys(A).sort((x,y)=>(A[y].t||0)-(A[x].t||0));ks.slice(12).forEach(x=>delete A[x]);try{LS.setItem(GMN_CK,JSON.stringify(A))}catch(e){try{LS.removeItem(GMN_CK)}catch(_){}}GMN.fromCache=0}}catch(e){}
@@ -11007,8 +11012,8 @@ function gmnSumHtml(x){return x?[x.chanDoan,x.maBA?'BA '+x.maBA:'',x.ghiChu].fil
 function gmnKipOpts(k,v){v=String(v||'').trim();const dl=k==='bs'?'dl_bs':'dl_pm',pf=k==='bs'?'BS ':'ĐD ',dir=((APP.staff&&APP.staff.dir)||[]).filter(x=>x.n),
     lab=n=>{const t=shortNames(n);return /^(BS|ĐD|PM)\b/i.test(t)||/^ĐD/i.test(t)?t:pf+t},key=v?nameKey(v,dl):'';let hit=false;
   const grp=g=>dir.filter(x=>x.g===g).map(x=>{const n=String(x.n).trim(),on=!hit&&!!key&&n.replace(/\s+/g,' ').toLowerCase()===key;if(on)hit=true;return `<option value="${esc(on?v:n)}"${on?' selected':''}>${esc(lab(n))}</option>`}).join('');
-  const nt=k==='bs'?grp('noiTru'):'',L=grp(k==='bs'?'bs':'phuMe');
-  return `<option value=""${v?'':' selected'}>${k==='bs'?'Chọn BS':'Chọn ĐD'}</option>${v&&!hit?`<option value="${esc(v)}" selected>${esc(lab(v))}</option>`:''}${L}${nt?`<optgroup label="BS nội trú">${nt}</optgroup>`:''}<option value="__khac">Khác…</option>`}
+  const L=grp(k==='bs'?'bs':'phuMe');
+  return `<option value=""${v?'':' selected'}>${k==='bs'?'Chọn BS':'Chọn ĐD'}</option>${v&&!hit?`<option value="${esc(v)}" selected>${esc(lab(v))}</option>`:''}${L}<option value="__khac">Khác…</option>`}
 function gmnKipSel(k,v,ro){return `<select class="kp${v?'':' mis'}" data-k="${k}" aria-label="${k==='bs'?'Bác sĩ':'Điều dưỡng'}" ${ro}>${gmnKipOpts(k,v)}</select>`}
 {const _f=fillDatalists;fillDatalists=function(){const r=_f.apply(this,arguments);try{document.querySelectorAll('#gmnTbl select.kp').forEach(q=>{if(q!==document.activeElement&&q.value!=='__khac'){const v=q.value;q.innerHTML=gmnKipOpts(q.dataset.k,v)}})}catch(e){}return r}}
 /* Bảng là kiểu xem mặc định (đặt lại 1 lần cho máy đã lưu dạng Thẻ; sau đó tự chọn thì vẫn nhớ) */
@@ -11021,12 +11026,12 @@ gmnTableM=function(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN
   const tr=(x,i)=>{const v=x||nw,j=x?GMN.list.indexOf(x):-1,nm=x?nameCase(v.hoTen):'',bh=/bhyt/i.test(v.doiTuong);
     return `<tr data-j="${j}" class="${x?(x.row&&GMN_OPN.has(x.row)?'open':''):'new'}">
       <td class="n"${x?` onclick="gmnForm(${j})" title="Mở ca"`:''}>${x?i+1:'+'}</td>
-      <td class="v-p"><input class="nm" data-k="hoTen" value="${esc(nm)}" placeholder="${x?'Họ tên':'Thêm ca: nhập họ tên'}" aria-label="Họ tên" ${ro}>
+      <td class="v-p"><input class="nm" autocapitalize="words" data-k="hoTen" value="${esc(nm)}" placeholder="${x?'Họ tên':'Thêm ca: nhập họ tên'}" aria-label="Họ tên" ${ro}>
         <div class="l2"><input class="y" data-k="tuoi" value="${esc(v.tuoi||'')}" placeholder="Năm sinh?" aria-label="Năm sinh" inputmode="numeric" ${ro}><i>·</i><select data-k="gioi" class="${v.gioi?'':'mis'}" aria-label="Giới" ${ro}>${opt(more([['','Giới?'],['Nam','Nam'],['Nữ','Nữ']],v.gioi),v.gioi||'')}</select><i>·</i><select data-k="doiTuong" class="${bh?'bh':''}" aria-label="Đối tượng" ${ro}>${opt(more([['Dịch vụ','DV'],['BHYT','BHYT']],v.doiTuong),v.doiTuong||'Dịch vụ')}</select><span class="dupt">Trùng</span></div></td>
       <td class="v-t"><select data-k="canThiep" aria-label="Thủ thuật" ${ro}>${opt(more(v.canThiep?ct:[['','Chọn…']].concat(ct),v.canThiep),v.canThiep||'')}<option value="__khac">Khác…</option></select>
         <div class="l2">${day?'':`<input class="d" data-k="ngay" value="${esc(v.ngay?fmtVN(v.ngay).slice(0,5):'')}" placeholder="dd/mm" aria-label="Ngày" ${ro}><i>·</i>`}<input class="g" data-k="gio" value="${esc(v.gio||'')}" placeholder="+ giờ" aria-label="Giờ" inputmode="numeric" data-t24 ${ro}></div></td>
       <td class="v-x"><button type="button" data-a="tg" aria-label="Chi tiết ca">${GMN_CHV}</button></td>
-      <td class="v-k">${gmnKipSel('bs',v.bs,ro)}${gmnKipSel('dd',v.dd,ro)}</td>
+      <td class="v-k">${gmnKipSel('bs',v.bs,ro)}<i>·</i>${gmnKipSel('dd',v.dd,ro)}</td>
       <td class="v-s" data-a="tg">${gmnSumHtml(x)}</td>
       <td class="v-d"><span>Chẩn đoán</span><input data-k="chanDoan" value="${esc(v.chanDoan||'')}" aria-label="Chẩn đoán" ${ro}><span>Mã BA</span><input data-k="maBA" value="${esc(v.maBA||'')}" aria-label="Mã BA" ${ro}><span>Ghi chú</span><input data-k="ghiChu" value="${esc(v.ghiChu||'')}" aria-label="Ghi chú" ${ro}>
         ${can?'<div class="ac"><button type="button" data-a="ed">Mở cả ca</button><button type="button" class="rm" data-a="rm">Xoá ca</button></div>':''}</td></tr>`};
@@ -11035,9 +11040,10 @@ gmnTableM=function(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN
     <tbody>${L.map((x,i)=>tr(x,i)).join('')}${can?tr(null):''}</tbody></table></div>
     ${can?'<div class="g2-hint">Chạm vào chữ để sửa, kể cả tên BS, ĐD. Sửa xong tự lưu. Bấm mũi tên để ghi chẩn đoán, mã BA, ghi chú hoặc xoá ca.</div>':''}`};
 function gmnTblV2(){const t=$('gmnTbl'),on=!!(t&&t.classList.contains('v2'));document.body.classList.toggle('gmn-tb2',on&&gmnCan());if(!on||t.dataset.v2)return;t.dataset.v2='1';
-  const X=tr=>GMN.list[+tr.dataset.j];
+  const X=tr=>{const j=gmnSync(tr);return j>=0?GMN.list[j]:null};
+  t.addEventListener('click',e=>{const n=e.target.closest('td.n');if(!n)return;e.stopPropagation();const x=X(n.closest('tr'));if(x)gmnForm(GMN.list.indexOf(x))},true);
   /* tên dài hơn 1 dòng: đổi sang ô 2 dòng để không bị cắt tên bệnh nhân */
-  t.querySelectorAll('input.nm').forEach(i=>{if(!i.value||i.scrollWidth<=i.clientWidth+1)return;const a=document.createElement('textarea');a.className='nm';a.rows=2;a.dataset.k='hoTen';a.value=i.value;a.disabled=i.disabled;a.setAttribute('aria-label','Họ tên');i.replaceWith(a)});
+  t.querySelectorAll('input.nm').forEach(i=>{if(!i.value||i.scrollWidth<=i.clientWidth+1)return;const a=document.createElement('textarea');a.className='nm';a.rows=2;a.dataset.k='hoTen';a.setAttribute('autocapitalize','words');a.value=i.value;a.disabled=i.disabled;a.setAttribute('aria-label','Họ tên');i.replaceWith(a)});
   t.addEventListener('focusin',e=>{const tr=e.target.closest('tr.new');if(tr)tr.classList.add('open')});
   /* BS / ĐD ngoài danh sách: gõ tay */
   t.addEventListener('change',async e=>{const q=e.target,k=q.dataset&&q.dataset.k;if(!(k==='bs'||k==='dd')||q.value!=='__khac')return;e.stopImmediatePropagation();
@@ -11055,6 +11061,34 @@ function gmnTblV2(){const t=$('gmnTbl'),on=!!(t&&t.classList.contains('v2'));doc
     if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Bấm lần nữa để xoá';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='Xoá ca'},3000);return}
     clearTimeout(b._t);GMN_OPN.delete(x.row);tr.classList.add('gone');gmnDelRow(x)})}
 {const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnTblV2()}catch(e){}return r}}
+
+/* ----- 13cq · Ngoài PM: nhập / xoá không bị bật lại -----
+   GMN_OV giữ thay đổi vừa làm (theo dòng trong sổ) cho tới khi có danh sách mới lấy SAU lúc máy chủ ghi xong,
+   nên bản tải về chậm hoặc bản nhớ tạm cũ không đè lên màn hình. */
+const GMN_OV={};
+function gmnOvPut(x,o){let v=GMN_OV[x.row];if(!v)v=GMN_OV[x.row]={row:x.row,ten:x.hoTen,n:0,end:0};v.n++;v.f=o?Object.assign({},o):null;v.del=!o;return v}
+function gmnOvDone(v,q,row){if(!v){/* ca mới */if(!q||!row)return;delete GMN_OV[row];v=GMN_OV[row]={row,n:1,f:Object.assign({},q),nw:1};delete v.f.row;delete v.f.oldTen}
+  v.n--;v.end=Date.now();if(q)v.ten=q.hoTen;gmnCkPatch(v)}
+function gmnOvFail(v){if(!v)return;v.n--;if(v.n<=0&&GMN_OV[v.row]===v)delete GMN_OV[v.row]}
+function gmnOvPurge(t0){Object.keys(GMN_OV).forEach(k=>{const v=GMN_OV[k];if(v.n<=0&&v.end<t0)delete GMN_OV[k]})}
+function gmnOvApply(L,a,b){Object.keys(GMN_OV).forEach(k=>{const v=GMN_OV[k],i=L.findIndex(x=>x.row===v.row);
+  if(v.del){if(i>-1)L.splice(i,1)}else if(i>-1)Object.assign(L[i],v.f);else if(v.nw&&v.f.ngay>=a&&v.f.ngay<=b)L.push(Object.assign({},v.f,{row:v.row}))});
+  const seen={};for(let i=0;i<L.length;i++){const w=L[i].row;if(!w)continue;if(seen[w])L.splice(i--,1);else seen[w]=1}return L}
+/* sửa luôn bản nhớ tạm trên máy của mọi ngày / tuần đang giữ */
+function gmnCkPatch(v){try{const A=gmnCacheAll();Object.keys(A).forEach(k=>{const [,a,b]=k.split('|'),L=A[k].list||[],i=L.findIndex(x=>x.row===v.row);
+  if(v.del){if(i>-1)L.splice(i,1)}else if(i>-1)Object.assign(L[i],v.f);else if(v.nw&&v.f.ngay>=a&&v.f.ngay<=b)L.push(Object.assign({},v.f,{row:v.row}));A[k].list=L});LS.setItem(GMN_CK,JSON.stringify(A))}catch(e){}}
+/* gửi lên sổ, mạng chập chờn thì tự gửi lại; cùng mã qid nên máy chủ không ghi trùng */
+async function gmnSend(fn,args){const qid=obId();for(let n=0;;n++){try{return await api({fn,args:args.concat([getToken()]),qid},60000).then(unwrap)}catch(e){if(n>=4||!isNetErr(e))throw e;await new Promise(z=>setTimeout(z,1200*Math.pow(2,n)))}}}
+function gmnErr(t,e){showToast(isNetErr(e)?t+'. Mạng yếu, anh/chị thử lại':t+': '+errMsg(e))}
+/* dòng trên màn hình ↔ ca trong danh sách, đi theo số dòng trong sổ chứ không theo thứ tự (-1: dòng thêm mới, -2: ca không còn) */
+function gmnSync(tr){const w=+tr.dataset.row||(tr._x&&tr._x.row)||0;if(!w&&!tr._x)return -1;let i=w?GMN.list.findIndex(x=>x.row===w):GMN.list.indexOf(tr._x);if(i<0)return tr.dataset.row&&!tr._x?-1:-2;tr.dataset.j=i;return i}
+/* đang gõ trong bảng hoặc đang gửi ca mới: hoãn vẽ lại, xong mới cập nhật */
+function gmnBusy(){const a=document.activeElement;return !!(GMN._ns||(a&&a.dataset&&a.dataset.k&&a.closest('#gmnTbl')))}
+function gmnFlush(){if(GMN._ft)clearTimeout(GMN._ft);GMN._ft=setTimeout(()=>{if(GMN._df&&!gmnBusy()&&TAB==='gmn')gmnRender()},300)}
+document.addEventListener('focusout',e=>{if(e.target&&e.target.closest&&e.target.closest('#gmnTbl'))gmnFlush()});
+{const _r=gmnRender;gmnRender=function(){const [a,b]=gmnRange(),sg=[GMN.mode,a,b,GMN.view,GMN_MQ6.matches].join('|');gmnOvApply(GMN.list,a,b);
+  if($('gmnTbl')&&GMN._sg===sg&&gmnBusy()){GMN._df=1;return}
+  GMN._sg=sg;GMN._df=0;const r=_r.apply(this,arguments);document.querySelectorAll('#gmnTbl tbody tr').forEach(tr=>{const j=+tr.dataset.j;if(j>=0)tr._x=GMN.list[j]});return r}}
 
 </script>
 </body>
