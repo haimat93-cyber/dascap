@@ -4106,11 +4106,13 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl.gm-m.v2 td.v-x button{width:36px;height:52px;border:0;background:none;color:#64748b;display:grid;place-items:center;cursor:pointer;padding:0}
 #gmnTbl.gm-m.v2 td.v-x svg{transition:transform .15s}#gmnTbl.gm-m.v2 tr.open td.v-x svg{transform:rotate(180deg)}
 #gmnTbl.gm-m.v2 tbody tr td.v-s{grid-column:2/-1;padding:1px 10px 2px 0!important;font-size:12.5px;line-height:1.4;color:#64748b;cursor:pointer;overflow-wrap:anywhere}
-#gmnTbl.gm-m.v2 td.v-s b{font-weight:600;color:#334155}#gmnTbl.gm-m.v2 td.v-s b.mis{color:#b45309}
+#gmnTbl.gm-m.v2 tbody tr td.v-k{grid-column:2/-1;display:flex;gap:8px;padding:2px 10px 2px 0!important}
+#gmnTbl.gm-m.v2 td.v-k select{flex:0 1 auto;width:auto;max-width:50%;height:32px;line-height:30px;field-sizing:content;font-size:13px;font-weight:600;color:#334155;border:1px solid #dbe3ea!important;border-radius:8px;padding:0 24px 0 9px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center}
+#gmnTbl.gm-m.v2 td.v-k select.mis{color:#b45309}#gmnTbl.gm-m.v2 td.v-k select:disabled{border-color:transparent!important;padding:0!important;background:none;opacity:1}
+#gmnTbl.gm-m.v2 tbody tr.new:not(.open) td.v-k{display:none}
 #gmnTbl.gm-m.v2 tbody tr td.v-s:empty,#gmnTbl.gm-m.v2 tbody tr.open td.v-s,#gmnTbl.gm-m.v2 tbody tr td.v-d{display:none}
 #gmnTbl.gm-m.v2 tbody tr.open td.v-d{display:grid;grid-column:2/-1;grid-template-columns:72px minmax(0,1fr);gap:6px 8px;align-items:center;padding:6px 10px 5px 0!important;font-size:13px;color:#64748b}
 #gmnTbl.gm-m.v2 td.v-d input{width:100%;height:34px;line-height:32px;font-size:14px;font-weight:400;background:#fff;border:1px solid #cbd5e1!important;border-radius:8px;padding:0 9px}
-#gmnTbl.gm-m.v2 td.v-d .kp{color:#0f172a;line-height:1.35}
 #gmnTbl.gm-m.v2 td.v-d .ac{grid-column:1/-1;display:flex;gap:8px;margin-top:2px}
 #gmnTbl.gm-m.v2 td.v-d .ac button{height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#334155;cursor:pointer}
 #gmnTbl.gm-m.v2 td.v-d .ac .rm{margin-left:auto;color:#b91c1c}#gmnTbl.gm-m.v2 td.v-d .ac .rm.arm{background:#dc2626;border-color:#dc2626;color:#fff}
@@ -10696,7 +10698,7 @@ function gmnShortCells(){document.querySelectorAll('#gmnTbl:not(.gm-m) input[dat
 {const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnShortCells();gmnTeamChip()}catch(e){}return r}}
 {const _c=gmnCell;gmnCell=function(e){const tr=e&&e.target&&e.target.closest&&e.target.closest('tr');const sw=[];
   if(tr)tr.querySelectorAll('input[data-k="bs"],input[data-k="dd"]').forEach(i=>{if(i.dataset.full!=null&&i.value===i.dataset.short){sw.push(i);i.value=i.dataset.full}});
-  try{return _c.apply(this,arguments)}finally{sw.forEach(i=>{i.value=i.dataset.short});if(e&&e.target&&/^(bs|dd)$/.test(e.target.dataset.k||'')){const i=e.target;i.dataset.full=i.value;i.dataset.short=shortNames(i.value);i.value=i.dataset.short}}}}
+  try{return _c.apply(this,arguments)}finally{sw.forEach(i=>{i.value=i.dataset.short});if(e&&e.target&&e.target.tagName==='INPUT'&&/^(bs|dd)$/.test(e.target.dataset.k||'')){const i=e.target;i.dataset.full=i.value;i.dataset.short=shortNames(i.value);i.value=i.dataset.short}}}}
 /* ----- Ngoài PM: sửa kíp BS/ĐD ----- */
 function gmnOvAll(){try{return JSON.parse(LS.getItem('gmnTeam')||'{}')||{}}catch(e){return {}}}
 function gmnOv(d){return gmnOvAll()[d]||null}
@@ -10886,7 +10888,7 @@ async function verPoll(){clearTimeout(VER_T);VER_T=setTimeout(verPoll,VER_BAD>2?
   if(document.hidden||GUEST||!getToken()||!APP||!APP.user||navigator.onLine===false||Date.now()-LAST_ACT>15*60e3)return;
   let v;try{v=await callT(8000,'waVerNow')}catch(e){if(!isNetErr(e))VER_BAD++;return}VER_BAD=0;
   if(v==null||!/^\d+$/.test(String(v)))return;v=String(v);if(VER_SEEN==null||OB.length){VER_SEEN=v;return}if(v===VER_SEEN)return;VER_SEEN=v;
-  if(PC_EDIT||document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.df.editing,tr.editing,#gmnTbl input:focus'))return;
+  if(PC_EDIT||document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.df.editing,tr.editing,#gmnTbl input:focus,#gmnTbl select:focus,#gmnTbl textarea:focus'))return;
   try{Object.keys(DCACHE).forEach(k=>delete DCACHE[k]);loadData(true)}catch(e){}try{if(TAB==='gmn')gmnLoad()}catch(e){}}
 if(!/jsdom/i.test(navigator.userAgent||''))setTimeout(verPoll,8000);
 
@@ -10999,9 +11001,18 @@ const GMN_PPL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 /* ----- 13cp · bảng điện thoại gọn: 2 dòng/ca; chẩn đoán, mã BA, ghi chú, kíp, xoá nằm trong phần mở rộng ----- */
 const GMN_OPN=new Set();
 const GMN_CHV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-/* dòng dưới mỗi ca: BS - ĐD luôn hiện, sau đó là chẩn đoán, mã BA, ghi chú nếu đã điền */
-function gmnSumHtml(x){if(!x)return '';const k=gmnKipTxt(x);
-  return [k?'<b>'+esc(k)+'</b>':'<b class="mis">Chưa có BS</b>',x.chanDoan?esc(x.chanDoan):'',x.maBA?'BA '+esc(x.maBA):'',x.ghiChu?esc(x.ghiChu):''].filter(Boolean).join(' · ')}
+/* dòng phụ: chẩn đoán, mã BA, ghi chú nếu đã điền */
+function gmnSumHtml(x){return x?[x.chanDoan,x.maBA?'BA '+x.maBA:'',x.ghiChu].filter(Boolean).map(esc).join(' · '):''}
+/* BS / ĐD chọn thẳng trong bảng: danh sách lấy từ danh bạ, đúng nhóm nhiệm vụ; giữ nguyên giá trị đang lưu nếu không có trong danh bạ */
+function gmnKipOpts(k,v){v=String(v||'').trim();const dl=k==='bs'?'dl_bs':'dl_pm',pf=k==='bs'?'BS ':'ĐD ',dir=((APP.staff&&APP.staff.dir)||[]).filter(x=>x.n),
+    lab=n=>{const t=shortNames(n);return /^(BS|ĐD|PM)\b/i.test(t)||/^ĐD/i.test(t)?t:pf+t},key=v?nameKey(v,dl):'';let hit=false;
+  const grp=g=>dir.filter(x=>x.g===g).map(x=>{const n=String(x.n).trim(),on=!hit&&!!key&&n.replace(/\s+/g,' ').toLowerCase()===key;if(on)hit=true;return `<option value="${esc(on?v:n)}"${on?' selected':''}>${esc(lab(n))}</option>`}).join('');
+  const nt=k==='bs'?grp('noiTru'):'',L=grp(k==='bs'?'bs':'phuMe');
+  return `<option value=""${v?'':' selected'}>${k==='bs'?'Chọn BS':'Chọn ĐD'}</option>${v&&!hit?`<option value="${esc(v)}" selected>${esc(lab(v))}</option>`:''}${L}${nt?`<optgroup label="BS nội trú">${nt}</optgroup>`:''}<option value="__khac">Khác…</option>`}
+function gmnKipSel(k,v,ro){return `<select class="kp${v?'':' mis'}" data-k="${k}" aria-label="${k==='bs'?'Bác sĩ':'Điều dưỡng'}" ${ro}>${gmnKipOpts(k,v)}</select>`}
+{const _f=fillDatalists;fillDatalists=function(){const r=_f.apply(this,arguments);try{document.querySelectorAll('#gmnTbl select.kp').forEach(q=>{if(q!==document.activeElement&&q.value!=='__khac'){const v=q.value;q.innerHTML=gmnKipOpts(q.dataset.k,v)}})}catch(e){}return r}}
+/* Bảng là kiểu xem mặc định (đặt lại 1 lần cho máy đã lưu dạng Thẻ; sau đó tự chọn thì vẫn nhớ) */
+if(!LS.getItem('gmnViewD')){LS.setItem('gmnViewD','1');LS.setItem('gmnView','tbl');GMN.view='tbl'}
 gmnTableM=function(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN.def||{};
   const nw={ngay:GMN.d,gio:'',hoTen:'',tuoi:'',gioi:'',doiTuong:'Dịch vụ',maBA:'',canThiep:GMN_CT[0],chanDoan:'',bs:df.bs||'',dd:df.dd||'',ghiChu:''};
   const opt=(arr,v)=>arr.map(([val,lab])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(lab)}</option>`).join('');
@@ -11015,24 +11026,28 @@ gmnTableM=function(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN
       <td class="v-t"><select data-k="canThiep" aria-label="Thủ thuật" ${ro}>${opt(more(v.canThiep?ct:[['','Chọn…']].concat(ct),v.canThiep),v.canThiep||'')}<option value="__khac">Khác…</option></select>
         <div class="l2">${day?'':`<input class="d" data-k="ngay" value="${esc(v.ngay?fmtVN(v.ngay).slice(0,5):'')}" placeholder="dd/mm" aria-label="Ngày" ${ro}><i>·</i>`}<input class="g" data-k="gio" value="${esc(v.gio||'')}" placeholder="+ giờ" aria-label="Giờ" inputmode="numeric" data-t24 ${ro}></div></td>
       <td class="v-x"><button type="button" data-a="tg" aria-label="Chi tiết ca">${GMN_CHV}</button></td>
+      <td class="v-k">${gmnKipSel('bs',v.bs,ro)}${gmnKipSel('dd',v.dd,ro)}</td>
       <td class="v-s" data-a="tg">${gmnSumHtml(x)}</td>
-      <td class="v-d"><span>Chẩn đoán</span><input data-k="chanDoan" value="${esc(v.chanDoan||'')}" aria-label="Chẩn đoán" ${ro}><span>Mã BA</span><input data-k="maBA" value="${esc(v.maBA||'')}" aria-label="Mã BA" ${ro}><span>Ghi chú</span><input data-k="ghiChu" value="${esc(v.ghiChu||'')}" aria-label="Ghi chú" ${ro}><span>BS - ĐD</span><span class="kp">${esc(gmnKipTxt(v)||'Chưa có')}</span>
-        <input type="hidden" data-k="bs" value="${esc(v.bs||'')}"><input type="hidden" data-k="dd" value="${esc(v.dd||'')}">
-        ${can?'<div class="ac"><button type="button" data-a="ed">Đổi BS, ĐD</button><button type="button" class="rm" data-a="rm">Xoá ca</button></div>':''}</td></tr>`};
+      <td class="v-d"><span>Chẩn đoán</span><input data-k="chanDoan" value="${esc(v.chanDoan||'')}" aria-label="Chẩn đoán" ${ro}><span>Mã BA</span><input data-k="maBA" value="${esc(v.maBA||'')}" aria-label="Mã BA" ${ro}><span>Ghi chú</span><input data-k="ghiChu" value="${esc(v.ghiChu||'')}" aria-label="Ghi chú" ${ro}>
+        ${can?'<div class="ac"><button type="button" data-a="ed">Mở cả ca</button><button type="button" class="rm" data-a="rm">Xoá ca</button></div>':''}</td></tr>`};
   return `<div class="g2-tw gm-mw"><table class="g2-t gm-m v2" id="gmnTbl" data-dl="1" data-mb="1" data-lc="1">
     <thead><tr><th>#</th><th>Bệnh nhân</th><th>Thủ thuật</th><th></th></tr></thead>
     <tbody>${L.map((x,i)=>tr(x,i)).join('')}${can?tr(null):''}</tbody></table></div>
-    ${can?'<div class="g2-hint">Chạm vào chữ để sửa, sửa xong tự lưu. Bấm mũi tên để ghi chẩn đoán, mã BA, ghi chú hoặc xoá ca.</div>':''}`};
+    ${can?'<div class="g2-hint">Chạm vào chữ để sửa, kể cả tên BS, ĐD. Sửa xong tự lưu. Bấm mũi tên để ghi chẩn đoán, mã BA, ghi chú hoặc xoá ca.</div>':''}`};
 function gmnTblV2(){const t=$('gmnTbl'),on=!!(t&&t.classList.contains('v2'));document.body.classList.toggle('gmn-tb2',on&&gmnCan());if(!on||t.dataset.v2)return;t.dataset.v2='1';
   const X=tr=>GMN.list[+tr.dataset.j];
   /* tên dài hơn 1 dòng: đổi sang ô 2 dòng để không bị cắt tên bệnh nhân */
   t.querySelectorAll('input.nm').forEach(i=>{if(!i.value||i.scrollWidth<=i.clientWidth+1)return;const a=document.createElement('textarea');a.className='nm';a.rows=2;a.dataset.k='hoTen';a.value=i.value;a.disabled=i.disabled;a.setAttribute('aria-label','Họ tên');i.replaceWith(a)});
   t.addEventListener('focusin',e=>{const tr=e.target.closest('tr.new');if(tr)tr.classList.add('open')});
+  /* BS / ĐD ngoài danh sách: gõ tay */
+  t.addEventListener('change',async e=>{const q=e.target,k=q.dataset&&q.dataset.k;if(!(k==='bs'||k==='dd')||q.value!=='__khac')return;e.stopImmediatePropagation();
+    const x=X(q.closest('tr')),old=x?x[k]||'':(GMN.def||{})[k]||'',v=((await askText(k==='bs'?'Bác sĩ':'Điều dưỡng','Gõ tên. Nhiều người thì cách nhau bằng dấu -','',old))||'').trim();
+    q.innerHTML=gmnKipOpts(k,v||old);if(v&&v!==old)q.dispatchEvent(new Event('change',{bubbles:true}))},true);
   /* Enter: xuống đúng ô cùng loại ở ca dưới */
   t.addEventListener('keydown',e=>{const k=e.target.dataset&&e.target.dataset.k;if(e.key!=='Enter'||!k||!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;e.preventDefault();e.stopImmediatePropagation();
     const nx=e.target.closest('tr').nextElementSibling;e.target.blur();if(!nx)return;const f=nx.querySelector('[data-k="'+k+'"]');if(f&&f.offsetParent)f.focus();else if(nx.classList.contains('new'))nx.querySelector('.nm').focus()},true);
   t.addEventListener('change',e=>{const s=e.target,k=s.dataset&&s.dataset.k,tr=s.closest('tr');if(!k||!tr)return;
-    if(k==='gioi')s.classList.toggle('mis',!s.value);if(k==='doiTuong')s.classList.toggle('bh',/bhyt/i.test(s.value));
+    if(k==='gioi'||k==='bs'||k==='dd')s.classList.toggle('mis',!s.value);if(k==='doiTuong')s.classList.toggle('bh',/bhyt/i.test(s.value));
     GMN_Q=GMN_Q.then(()=>{const x=X(tr),c=tr.querySelector('.v-s');if(x&&c){c.innerHTML=gmnSumHtml(x);if(tr.classList.contains('open')&&x.row)GMN_OPN.add(x.row)}})});
   t.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const tr=b.closest('tr'),x=X(tr),a=b.dataset.a;
     if(a==='tg'){const o=tr.classList.toggle('open');if(x&&x.row){if(o)GMN_OPN.add(x.row);else GMN_OPN.delete(x.row)}return}
