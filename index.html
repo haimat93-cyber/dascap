@@ -3938,6 +3938,27 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl td.dl button{border:0;background:none;color:#94a3b8;cursor:pointer;height:30px;min-width:30px;border-radius:7px;font:inherit;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
 #gmnTbl td.dl button:hover{background:#fee2e2;color:#dc2626}#gmnTbl td.dl button.arm{background:#dc2626;color:#fff;padding:0 7px}
 #gmnTbl tr.gone{opacity:.35;pointer-events:none}
+/* 13cg */
+@media(max-width:600px){
+  #gmnBody .g2-tw{overflow:visible;max-height:none;border-radius:12px}
+  #gmnBody #gmnTbl,#gmnBody #gmnTbl tbody{display:block;width:100%;min-width:0;table-layout:auto}
+  #gmnBody #gmnTbl thead{display:none}
+  #gmnBody #gmnTbl tr{display:flex;flex-wrap:wrap;position:relative;padding:4px 4px 6px 26px;border-bottom:1px solid #e2e8f0;background:#fff}
+  #gmnBody #gmnTbl tr:last-child{border-bottom:0}#gmnBody #gmnTbl tr.new{background:#f8fffd}
+  #gmnBody #gmnTbl td{display:block;border:0!important;height:auto;min-width:0!important;width:auto;box-sizing:border-box;padding:1px!important;background:transparent!important}
+  #gmnBody #gmnTbl td.n{position:absolute;left:0;top:0;bottom:0;width:22px;display:flex;align-items:flex-start;justify-content:center;padding-top:10px!important;background:#f8fafc!important;font-size:11px;border-right:1px solid #e2e8f0!important}
+  #gmnBody #gmnTbl tr.isdup td.n{background:#fef3c7!important}
+  #gmnBody #gmnTbl input,#gmnBody #gmnTbl select{height:28px;font-size:12.5px;padding:0 5px;border-radius:6px;background:#f8fafc}
+  #gmnBody #gmnTbl input:focus,#gmnBody #gmnTbl select:focus{background:#f0fdfa}
+  #gmnBody #gmnTbl td.ok input,#gmnBody #gmnTbl td.ok select{background:#ecfdf5}#gmnBody #gmnTbl td.er input{background:#fef2f2}
+  #gmnBody #gmnTbl td.c-hoTen input{font-weight:600;font-size:13.5px;background:transparent}
+  #gmnBody #gmnTbl td.c-ngay{order:0;flex:0 0 15%}#gmnBody #gmnTbl td.c-gio{order:1;flex:0 0 17%}#gmnBody #gmnTbl td.c-hoTen{order:2;flex:1 1 0}
+  #gmnBody #gmnTbl td.c-tuoi{order:3;flex:0 0 12%}#gmnBody #gmnTbl td.c-gioi{order:4;flex:0 0 15%}#gmnBody #gmnTbl td.dl{order:5;flex:0 0 32px;width:32px;min-width:32px}
+  #gmnBody #gmnTbl td.c-doiTuong{order:10;flex:0 0 25%}#gmnBody #gmnTbl td.c-canThiep{order:11;flex:0 0 42%}#gmnBody #gmnTbl td.c-chanDoan{order:12;flex:1 1 0}
+  #gmnBody #gmnTbl td.c-maBA{order:20;flex:0 0 22%}#gmnBody #gmnTbl td.c-bs{order:21;flex:0 0 22%}#gmnBody #gmnTbl td.c-dd{order:22;flex:0 0 20%}#gmnBody #gmnTbl td.c-ghiChu{order:23;flex:1 1 0}
+  #gmnBody #gmnTbl .brk{order:9;flex-basis:100%;height:0;padding:0!important}#gmnBody #gmnTbl .brk2{order:19}
+  #gmnBody #gmnTbl tr.new td.dl{display:block}
+}
 </style>
 </head>
 <body>
@@ -10589,6 +10610,14 @@ function gmnCacheKey(){const [a,b]=gmnRange();return GMN.mode+'|'+a+'|'+b}
   try{if(gmnCacheKey()===k&&!GMN.loading){const A=gmnCacheAll();A[k]={t:Date.now(),list:GMN.list,def:GMN.def&&!GMN.def.ovr?GMN.def:(c&&c.def)||GMN.def,sug:GMN.sug,stat:GMN.stat,can:GMN.can};
     const ks=Object.keys(A).sort((x,y)=>(A[y].t||0)-(A[x].t||0));ks.slice(12).forEach(x=>delete A[x]);try{LS.setItem(GMN_CK,JSON.stringify(A))}catch(e){try{LS.removeItem(GMN_CK)}catch(_){}}GMN.fromCache=0}}catch(e){}
   return r}}
+
+/* ----- 13cg · bảng Ngoài PM trên điện thoại ----- */
+const GMN_PH={maBA:'Mã BA',chanDoan:'Chẩn đoán',ghiChu:'Ghi chú',bs:'BS',dd:'ĐD',tuoi:'Tuổi',hoTen:'Họ tên',canThiep:'Can thiệp'};
+function gmnTblMobile(){const t=$('gmnTbl');if(!t||t.dataset.mb)return;t.dataset.mb='1';
+  t.querySelectorAll('tbody tr').forEach(r=>{r.querySelectorAll('td').forEach(td=>{const i=td.querySelector('[data-k]');if(!i)return;const k=i.dataset.k;td.classList.add('c-'+k);if(GMN_PH[k]&&!i.getAttribute('placeholder')&&i.tagName==='INPUT')i.setAttribute('placeholder',GMN_PH[k])});
+    if(!r.querySelector('td.dl'))r.insertAdjacentHTML('beforeend','<td class="dl"></td>');
+    r.insertAdjacentHTML('beforeend','<td class="brk"></td><td class="brk brk2"></td>')})}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnTblMobile()}catch(e){}return r}}
 
 </script>
 </body>
