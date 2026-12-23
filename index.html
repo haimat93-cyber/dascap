@@ -4011,6 +4011,29 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnBody .g2-c .l3x{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px;font-size:12px;color:#475569}
 #gmnBody .g2-c .l3x .dv{color:#0f766e;font-weight:600}#gmnBody .g2-c .l3x .bhx{color:#1d4ed8;font-weight:700}
 #gmnBody .g2-c .l3x .ma{font-variant-numeric:tabular-nums}
+/* 13cm */
+#gmnBody .g2-c.c2{padding:7px 10px;gap:8px;align-items:center}
+#gmnBody .g2-c.c2 .gm-n{flex:none}
+#gmnBody .g2-c.c2 .gm-b{min-width:0;flex:1}
+#gmnBody .g2-c.c2 .r1{display:flex;align-items:baseline;gap:6px;min-width:0}
+#gmnBody .g2-c.c2 .r1 b{font-size:14.5px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#gmnBody .g2-c.c2 .r1 .m{font-size:12px;color:#64748b;white-space:nowrap}
+#gmnBody .g2-c.c2 .r1 .od{font-size:11px;font-weight:700;border-radius:5px;padding:0 5px;white-space:nowrap}
+#gmnBody .g2-c.c2 .r1 .od.v{background:#ccfbf1;color:#0f766e}#gmnBody .g2-c.c2 .r1 .od.b{background:#dbeafe;color:#1d4ed8}
+#gmnBody .g2-c.c2 .r1 .t{margin-left:auto;font-size:12.5px;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gmnBody .g2-c.c2 .r2{font-size:12.5px;color:#334155;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gmnBody .g2-c.c2 .r2 .k{color:#64748b}#gmnBody .g2-c.c2 .r2 .nt2{color:#b45309;font-style:italic}
+@media(max-width:600px){#gmnBody .g2-c.c2 .r2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* bảng điện thoại 3 dòng: bỏ cột BS-ĐD, đưa vào dòng 3 */
+#gmnTbl.gm-m col.c4{width:0}#gmnTbl.gm-m th:nth-child(4),#gmnTbl.gm-m td.gmk{display:none}
+#gmnTbl.gm-m .r1x{display:flex;align-items:baseline;gap:6px;flex-wrap:nowrap}
+#gmnTbl.gm-m .r1x .gmh-n{flex:1 1 0;min-width:110px}
+#gmnTbl.gm-m .r1x .gmh-n input{font-size:14px;font-weight:700;text-overflow:ellipsis}
+#gmnTbl.gm-m .r1x .sub{margin:0;flex:none;gap:3px}#gmnTbl.gm-m .r1x .sub input{width:34px;font-size:11.5px}#gmnTbl.gm-m .r1x .sub select{font-size:11.5px}#gmnTbl.gm-m .r1x .sub>*+*{padding-left:3px}
+#gmnTbl.gm-m .chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:4px}
+#gmnTbl.gm-m .chips select.chip,#gmnTbl.gm-m .chips .cd{grid-column:auto}
+#gmnTbl.gm-m .r3x{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px;margin-top:4px;align-items:center}
+#gmnTbl.gm-m .r3x .kipx{font-size:11.5px;font-weight:400;text-transform:none;letter-spacing:0;color:#475569;cursor:pointer;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 </style>
 </head>
 <body>
@@ -10792,7 +10815,7 @@ const GMN_CT_OPT=[['Gây mê soi dạ dày','Soi dạ dày'],['Gây mê soi đ�
 function gmnTableM(L,can){const day=GMN.mode==='day',ro=can?'':'disabled',df=GMN.def||{};
   const nw={ngay:GMN.d,gio:'',hoTen:'',tuoi:'',gioi:'',doiTuong:'Dịch vụ',maBA:'',canThiep:GMN_CT[0],chanDoan:'',bs:df.bs||'',dd:df.dd||'',ghiChu:''};
   const opt=(arr,v)=>arr.map(([val,lab])=>`<option value="${esc(val)}"${val===v?' selected':''}>${esc(lab)}</option>`).join('');
-  const ctSel=v=>{const has=GMN_CT_OPT.some(o=>o[0]===v);return `<select class="chip" data-k="canThiep" ${ro}>${opt(GMN_CT_OPT,v)}${!has&&v?`<option value="${esc(v)}" selected>${esc(v)}</option>`:''}<option value="__khac">Khác…</option></select>`};
+  const ctSel=v=>{const has=GMN_CT_OPT.some(o=>o[0]===v);return `<select class="chip" data-k="canThiep" ${ro}>${opt(GMN_CT_OPT.map(o=>[o[0],o[0]==='Gây mê soi dạ dày, đại tràng'?'DD + đại tràng':o[1]]),v)}${!has&&v?`<option value="${esc(v)}" selected>${esc(v)}</option>`:''}<option value="__khac">Khác…</option></select>`};
   const kip=x=>{const b=x.bs?shortNames(x.bs):'',d=x.dd?shortNames(x.dd):'';return [b?(/^BS/i.test(b)?b:'BS '+b):'',d?(/^(ĐD|PM)/i.test(d)?d:'ĐD '+d):''].filter(Boolean).join(' - ')};
   const tr=(x,i)=>{const v=x||nw,j=x?GMN.list.indexOf(x):-1;
     return `<tr data-j="${j}"${x?'':' class="new"'}>
@@ -10834,6 +10857,23 @@ gmnCard=function(x,i,grp){const bh=/bhyt/i.test(x.doiTuong),j=GMN.list.indexOf(x
     ${ct||x.chanDoan?`<div class="l2">${esc(ct)}${x.chanDoan&&waNo(x.chanDoan)!==waNo(x.canThiep)?` <span class="m">· ${esc(x.chanDoan)}</span>`:''}</div>`:''}
     <div class="l3x">${bh?'<span class="bhx">BHYT</span>':`<span class="dv">${esc(x.doiTuong||'Dịch vụ')}</span>`}${x.maBA?`<span class="ma">Mã BA ${esc(x.maBA)}</span>`:''}${kip?`<span>${esc(kip)}</span>`:''}${GMN.mode!=='day'&&x.ngay?`<span>${esc(fmtVN(x.ngay).slice(0,5))}</span>`:''}</div>
     ${x.ghiChu?`<div class="nt">${esc(x.ghiChu)}</div>`:''}</div></div>`};
+
+/* ----- 13cm · thẻ 2 dòng ----- */
+gmnCard=function(x,i,grp){const bh=/bhyt/i.test(x.doiTuong),j=GMN.list.indexOf(x),dp=gmnDupIn(x,grp||GMN.list.filter(y=>y.ngay===x.ngay)),
+    meta=[gmnAgeTxt(x.tuoi),x.gioi].filter(Boolean).join(' · '),ct=((GMN_CT_OPT.find(o=>o[0]===x.canThiep)||[])[1])||x.canThiep||'',kip=gmnKipTxt(x);
+  const r2=[ct?esc(ct):'',x.chanDoan&&waNo(x.chanDoan)!==waNo(x.canThiep)?esc(x.chanDoan):'',x.maBA?'<span class="k">BA '+esc(x.maBA)+'</span>':'',kip?'<span class="k">'+esc(kip)+'</span>':'',x.ghiChu?'<span class="nt2">'+esc(x.ghiChu)+'</span>':''].filter(Boolean).join(' · ');
+  return `<div class="g2-c c2${dp?' isdup':''}" data-j="${j}" onclick="gmnForm(${j})"><span class="gm-n">${i+1}</span><div class="gm-b">
+    <div class="r1"><b>${esc(nameCase(x.hoTen))}</b>${meta?`<span class="m">${esc(meta)}</span>`:''}<span class="od ${bh?'b':'v'}">${bh?'BHYT':'DV'}</span>${dp?`<span class="dup" title="Trùng với ${esc(gmnDupTxt(dp))}">Trùng</span>`:''}${GMN.mode!=='day'&&x.ngay?`<span class="t">${esc(fmtVN(x.ngay).slice(0,5))}${x.gio?' '+esc(x.gio):''}</span>`:x.gio?`<span class="t">${esc(x.gio)}</span>`:''}</div>
+    ${r2?`<div class="r2">${r2}</div>`:''}</div></div>`};
+/* ----- 13cm · bảng điện thoại 3 dòng ----- */
+{const _tm=gmnTableM;gmnTableM=function(L,can){const h=_tm.apply(this,arguments),box=document.createElement('div');box.innerHTML=h;
+  box.querySelectorAll('#gmnTbl tbody tr').forEach(tr=>{const td=tr.querySelector('td.gmh');if(!td)return;const nm=td.querySelector(':scope>input[data-k="hoTen"]'),sub=td.querySelector('.sub'),ch=td.querySelector('.chips'),kp=tr.querySelector('td.gmk');
+    const r1=document.createElement('div');r1.className='r1x';const w=document.createElement('div');w.className='gmh-n';if(nm)w.appendChild(nm);r1.appendChild(w);if(sub)r1.appendChild(sub);td.insertBefore(r1,td.firstChild);
+    const ma=ch&&ch.querySelector('.ma'),gc=ch&&ch.querySelector('.gc'),r3=document.createElement('div');r3.className='r3x';if(ma)r3.appendChild(ma);if(gc)r3.appendChild(gc);
+    const k=document.createElement('div');k.className='kipx';k.textContent=kp?kp.textContent:'';if(kp&&kp.getAttribute('onclick'))k.setAttribute('onclick',kp.getAttribute('onclick'));k.title='Bấm để mở ca, đổi người';r3.appendChild(k);
+    if(ch)ch.after(r3)});
+  const th=box.querySelector('#gmnTbl thead th:nth-child(3) .s');if(th)th.innerHTML='<span>Họ tên · Năm sinh</span><span>Thủ thuật · Chẩn đoán</span>';
+  return box.innerHTML}}
 
 </script>
 </body>
