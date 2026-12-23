@@ -3918,9 +3918,21 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
   #gmnBody .g2-t{table-layout:auto;width:100%}
   #gmnBody .g2-t .w-l{min-width:150px}#gmnBody .g2-t .w-t{min-width:170px}#gmnBody .g2-t .w-m{min-width:84px}#gmnBody .g2-t .w-s{min-width:64px}
   #gmnBody .g2-t td.w-l,#gmnBody .g2-t th.w-l{width:18%}
-  #gmnFab,#gmnFab2{display:none!important}
+  #gmnFab2{display:none!important}
   #gmnBody .g4-stb{max-width:none}
 }
+/* 13cb */
+#gmnBody .g3-sum .tm{cursor:pointer;border-radius:999px}#gmnBody .g3-sum .tm:hover{background:#ccfbf1}
+#gmnBody .g3-sum .tm .ed{margin-left:4px;opacity:.6;font-size:11px}
+#modalGmnT{width:min(420px,94vw)}#modalGmnT h3{margin:0 0 4px;font-size:16px}#modalGmnT .msub{font-size:12.5px;color:#64748b;margin-bottom:12px}
+#modalGmnT .g2-f{margin-bottom:10px}#modalGmnT label{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-bottom:3px}
+#modalGmnT input{width:100%;box-sizing:border-box;height:38px;border:1px solid #e2e8f0;border-radius:9px;padding:0 10px;font:inherit;font-size:14px}
+#modalGmnT .acts{display:grid;gap:8px;margin-top:12px}#modalGmnT .acts button{height:40px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid #cbd5e1;background:#fff}
+#modalGmnT .acts .pri{background:#0f766e;border-color:#0f766e;color:#fff}#modalGmnT .acts small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
+#modalGmnT .acts .pri,#modalGmnT .acts .sec{height:auto;padding:8px 10px}
+@media(max-width:860px){.hdr-gd #gdSeg .seg{white-space:normal!important;height:44px!important;font-size:10.5px!important;line-height:1.12!important}
+  .hdr-gd #gdSeg .seg .gs{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+  .hdr-gd #gdSeg .seg b{font-size:10px!important;line-height:13px!important}}
 </style>
 </head>
 <body>
@@ -10402,6 +10414,21 @@ function radViParts(t){t=String(t||'');const N=(RAD_VN||[]).filter(n=>n&&t.index
   const re=new RegExp('('+N.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')');
   return t.split(re).map(x=>x.trim()).filter(x=>x&&!/^[,.;:]+$/.test(x))}
 var RAD_VI_SPLIT=false;
+/* Radio chống đơ: hẹn giờ cho mọi bước chờ, nhớ bản dịch */
+function radTmo(p,ms,v){let t;return Promise.race([Promise.resolve(p).finally(()=>clearTimeout(t)),new Promise((res,rej)=>{t=setTimeout(()=>v===undefined?rej(new Error('Radio chờ quá lâu, anh bấm lại thử')):res(v),ms)})])}
+const RAD_DC=(()=>{try{return JSON.parse(LS.getItem('radDich')||'{}')||{}}catch(e){return {}}})();
+function radDichC(base,self,args){const u=args[1],miss=u.filter(t=>!RAD_DC[t]),done=()=>u.map(t=>RAD_DC[t]||'');if(!miss.length)return Promise.resolve(done());
+  const A=[].slice.call(args);A[1]=miss;return radTmo(Promise.resolve(base.apply(self,A)).then(r=>{miss.forEach((t,i)=>{if(r&&r[i])RAD_DC[t]=r[i]});const k=Object.keys(RAD_DC);if(k.length>500)k.slice(0,k.length-500).forEach(x=>delete RAD_DC[x]);try{LS.setItem('radDich',JSON.stringify(RAD_DC))}catch(e){}return done()}),15000,null).then(r=>r||done())}
+{const _c=call;call=function(fn,u){if(fn==='waRadioDich'&&Array.isArray(u))return radDichC(_c,this,arguments);return _c.apply(this,arguments)}}
+{const _rc2=radCases;radCases=function(d){return radTmo(_rc2.apply(this,arguments),30000)}}
+{const _g=radGet;radGet=function(t){return radTmo(_g.apply(this,arguments),30000)}}
+{const _p=radPlay;radPlay=function(b,me){const r=me||RAD;let t;return new Promise(res=>{const end=()=>{clearTimeout(t);res()};
+  const arm=ms=>{clearTimeout(t);t=setTimeout(()=>{try{if(r&&r.a)r.a.pause()}catch(e){}end()},ms)};arm(90000);
+  setTimeout(()=>{try{const a=r&&r.a;if(a){const f=()=>{if(isFinite(a.duration)&&a.duration>0)arm((a.duration/(a.playbackRate||1))*1000+4000)};a.duration?f():a.addEventListener('loadedmetadata',f,{once:true})}}catch(e){}},50);
+  Promise.resolve(_p.apply(this,[b,me])).then(end,end)})}}
+{const _s=radSay;radSay=function(t){let k,to;const n=String(t||'').length;return new Promise(res=>{const end=()=>{clearInterval(k);clearTimeout(to);res()};
+  k=setInterval(()=>{try{if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();speechSynthesis.resume()}}catch(e){}},9000);
+  to=setTimeout(()=>{try{speechSynthesis.cancel()}catch(e){}end()},n*110+6000);Promise.resolve(_s.apply(this,arguments)).then(end,end)})}}
 {const _g=radGet;radGet=function(t){const P=RAD_VI_SPLIT?radViParts(t):null;if(!P||P.length<2)return _g.apply(this,arguments);return Promise.all(P.map(p=>_g.call(this,p))).then(a=>{a.parts=1;return a})}}
 {const _p=radPlay;radPlay=async function(b,me){if(Array.isArray(b)){for(const x of b){if(RAD!==me)return;await _p.call(this,x,me)}return}return _p.apply(this,arguments)}}
 /* Khung Radio trang chủ: đang phát thì không hiện chữ hướng dẫn */
@@ -10471,6 +10498,58 @@ if(!LS.getItem('gmnView')&&GMN_DK.matches)GMN.view='tbl';
   top.classList.add('dk');top.style.display='';if(sum)top.insertBefore(sum,top.firstChild);const vw=top.querySelector('.g3-vw'),add=top.querySelector('.g4-add');if(vw&&add)top.insertBefore(vw,add);
   if(add){const ls={sm0:'Chụp bệnh án',sm1:'Chọn ảnh'};add.querySelectorAll('button.sm').forEach((b,i)=>{const sp=b.querySelector('span');if(sp)sp.textContent=i?ls.sm1:ls.sm0})}}catch(e){}return r}}
 try{GMN_DK.addEventListener?GMN_DK.addEventListener('change',()=>{if(TAB==='gmn')gmnRender()}):GMN_DK.addListener(()=>{if(TAB==='gmn')gmnRender()})}catch(e){}
+
+/* ----- 13cb · Radio về như cũ ----- */
+RAD_VI_SPLIT=false;
+/* ----- Ngoài PM: bảng hiện tên ngắn ----- */
+{const _t=gmnTable;gmnTable=function(){return _t.apply(this,arguments)}}
+function gmnShortCells(){document.querySelectorAll('#gmnTbl input[data-k="bs"],#gmnTbl input[data-k="dd"]').forEach(i=>{if(i.dataset.full!=null)return;const f=i.value,sh=f?shortNames(f):'';i.dataset.full=f;i.dataset.short=sh;i.value=sh})}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnShortCells();gmnTeamChip()}catch(e){}return r}}
+{const _c=gmnCell;gmnCell=function(e){const tr=e&&e.target&&e.target.closest&&e.target.closest('tr');const sw=[];
+  if(tr)tr.querySelectorAll('input[data-k="bs"],input[data-k="dd"]').forEach(i=>{if(i.dataset.full!=null&&i.value===i.dataset.short){sw.push(i);i.value=i.dataset.full}});
+  try{return _c.apply(this,arguments)}finally{sw.forEach(i=>{i.value=i.dataset.short});if(e&&e.target&&/^(bs|dd)$/.test(e.target.dataset.k||'')){const i=e.target;i.dataset.full=i.value;i.dataset.short=shortNames(i.value);i.value=i.dataset.short}}}}
+/* ----- Ngoài PM: sửa kíp BS/ĐD ----- */
+function gmnOvAll(){try{return JSON.parse(LS.getItem('gmnTeam')||'{}')||{}}catch(e){return {}}}
+function gmnOv(d){return gmnOvAll()[d]||null}
+function gmnOvSet(d,o){const A=gmnOvAll();Object.keys(A).forEach(k=>{if(k<addDays(todayStr(),-30))delete A[k]});if(o)A[d]=o;else delete A[d];LS.setItem('gmnTeam',JSON.stringify(A))}
+{const _ta=gmnTeamAt;gmnTeamAt=function(df,gio){if(df&&df.ovr)return {bs:df.bs||'',dd:df.dd||'',tr:0};return _ta.apply(this,arguments)}}
+function gmnApplyOv(df,d){const o=gmnOv(d);return o?Object.assign({},df||{},{bs:o.bs,dd:o.dd,ovr:1}):df}
+{const _l=gmnLoad;gmnLoad=async function(){const r=await _l.apply(this,arguments);try{if(GMN.mode==='day'&&GMN.def&&gmnOv(GMN.d)&&!GMN.def.ovr){GMN.def=gmnApplyOv(GMN.def,GMN.d);gmnRender()}}catch(e){}return r}}
+{const _d=gmnDefFor;gmnDefFor=async function(d){const r=await _d.apply(this,arguments);try{if(GMN.formDf&&gmnOv(d)){GMN.formDf=gmnApplyOv(GMN.formDf,d);gmnTeamApply()}}catch(e){}return r}}
+{const _bs=gmnBSave;gmnBSave=function(){try{GMB.df=gmnApplyOv(GMB.df,GMB.d)}catch(e){}return _bs.apply(this,arguments)}}
+function gmnTeamChip(){const t=document.querySelector('#gmnBody .g3-sum .tm');if(!t||t.dataset.ed||!gmnCan()||GMN.mode!=='day')return;t.dataset.ed='1';t.title='Bấm để sửa BS, ĐD của ngày này';t.insertAdjacentHTML('beforeend','<span class="ed">✎</span>');t.onclick=gmnTeamEdit}
+function gmnTeamEdit(){const df=GMN.def||{},m=(()=>{let x=$('modalGmnT');if(!x){x=document.createElement('div');x.className='modal';x.id='modalGmnT';document.body.appendChild(x)}return x})();
+  const n=GMN.list.filter(x=>x.ngay===GMN.d).length;
+  m.innerHTML=`<h3>Kíp gây mê ngoài PM</h3><div class="msub">${gmnDow(GMN.d)}, ${fmtVN(GMN.d)}${df.ovr?' · đã sửa tay':' · theo phân công'}</div>
+    <div class="g2-f"><label>BS gây mê</label><input id="gmT_bs" list="dl_bs" value="${esc(df.bs||'')}"></div>
+    <div class="g2-f"><label>ĐD gây mê</label><input id="gmT_dd" list="dl_pm" value="${esc(df.dd||'')}"></div>
+    <div class="acts"><button class="pri" onclick="gmnTeamSave('all')">Sửa cả ngày<small>Đổi luôn ${n} ca đã nhập hôm nay và các ca thêm sau</small></button>
+      <button class="sec" onclick="gmnTeamSave('next')">Sửa từ ca tiếp theo<small>Giữ nguyên các ca đã nhập</small></button>
+      ${df.ovr?'<button onclick="gmnTeamSave(\'reset\')">Về theo phân công</button>':''}<button onclick="closeAll()">Huỷ</button></div>`;
+  openEl('modalGmnT')}
+async function gmnTeamSave(how){const d=GMN.d,bs=($('gmT_bs').value||'').trim(),dd=($('gmT_dd').value||'').trim(),old=GMN.def||{};
+  if(how==='reset'){gmnOvSet(d,null);closeAll();showToast('Kíp về theo phân công');gmnLoad();return}
+  gmnOvSet(d,{bs,dd});
+  if(how==='all'){const L=GMN.list.filter(x=>x.ngay===d&&((x.bs||'')!==bs||(x.dd||'')!==dd));let k=0;const btn=document.querySelector('#modalGmnT .pri');if(btn)btn.disabled=true;
+    for(const x of L){if(btn)btn.firstChild.textContent=`Đang sửa ${k+1}/${L.length}…`;const o={};['ngay','gio','hoTen','tuoi','gioi','maBA','doiTuong','canThiep','chanDoan','ghiChu'].forEach(f=>o[f]=x[f]||'');o.bs=bs;o.dd=dd;o.row=x.row;o.oldTen=x.hoTen;
+      try{await call('waGmnSave',o,getToken());k++}catch(e){showToast(errMsg(e));break}}
+    closeAll();showToast(L.length?`Đã sửa kíp cho ${k} ca`:'Đã sửa kíp')}
+  else{closeAll();showToast('Các ca thêm sau sẽ lấy kíp mới')}
+  GMN.def=Object.assign({},old,{bs,dd,ovr:1});gmnLoad()}
+/* ----- Thứ tự thẻ theo vai trò; Kiểm thuốc luôn trong Khác ----- */
+function navOrderList(){const me=APP.user&&APP.user.name,hs=dirGroup(me)==='hoiTinh',gm=document.body.classList.contains('gmn-duty');
+  if(gm)return ['home','pc','lich','gmn','spt','gd','thuoc','db','kt'];if(hs)return ['home','pc','lich','gd','spt','gmn','thuoc','db','kt'];return ['home','pc','lich','spt','gd','gmn','thuoc','db','kt']}
+function navApplyOrder(){try{const O=navOrderList();['.tabs-desk','.tabs-mobile'].forEach(sel=>{document.querySelectorAll(sel+' .tab[data-tab]').forEach(b=>{const i=O.indexOf(b.dataset.tab);b.style.order=i<0?50:i})});
+  const mm=document.querySelector('.tabs-mobile .mt-more');if(mm)mm.style.order=99;const nm=document.querySelector('.tabs-desk .nv-more');if(nm)nm.style.order=99;
+  NAV_OV_ORDER.length=0;['db','thuoc'].concat(O.filter(k=>!['home','db','thuoc','kt'].includes(k)).reverse()).forEach(k=>NAV_OV_ORDER.push(k))}catch(e){}}
+{const _nf=navFit;navFit=function(){try{navApplyOrder();const nav=document.querySelector('.tabs-desk');if(nav){const more=navMoreBtn();nav.querySelectorAll('.tab.nv-ov').forEach(t=>t.classList.remove('nv-ov'));
+    const kt=nav.querySelector('.tab[data-tab="kt"]');_nf.apply(this,arguments);if(kt&&!kt.classList.contains('hidden')&&TAB!=='kt'){kt.classList.add('nv-ov');more.classList.add('on');_nf2(nav,more)}return}}catch(e){}return _nf.apply(this,arguments)}}
+function _nf2(nav,more){const fits=()=>nav.scrollWidth<=nav.clientWidth+1;for(const k of NAV_OV_ORDER){if(fits())break;const t=nav.querySelector('.tab[data-tab="'+k+'"]');if(!t||t.classList.contains('hidden')||k===TAB)continue;t.classList.add('nv-ov')}}
+{const _ds=gmnDutySet;gmnDutySet=function(){const r=_ds.apply(this,arguments);try{navFit()}catch(e){}return r}}
+setTimeout(()=>{try{navFit()}catch(e){}},50);
+/* ----- Giảm đau điện thoại: ghi đủ chữ ----- */
+{const S2={'Đang thực hiện':'Đang thực hiện','Chưa pha thuốc':'Chưa pha','Kết thúc hôm nay':'Kết thúc h.nay','Đã kết thúc':'Đã kết thúc'};
+  const _rs=renderGdSeg;renderGdSeg=function(){const r=_rs.apply(this,arguments);try{$('gdSeg').querySelectorAll('.seg').forEach(b=>{const gl=b.querySelector('.gl'),gs=b.querySelector('.gs'),f=gl?gl.textContent.trim():(b.title||'');if(gs&&S2[f])gs.textContent=S2[f]})}catch(e){}return r}}
 
 </script>
 </body>
