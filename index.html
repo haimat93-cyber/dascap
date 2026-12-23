@@ -3849,6 +3849,34 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
   body[data-tab="gmn"] #gmnCtl .gmn-mode{padding:0 14px 0 7px!important;height:30px!important}body[data-tab="gmn"] #gmnCtl .gmn-mode svg{width:10px!important;height:10px!important}body[data-tab="gmn"] #gmnCtl .gmn-mode>*:last-child{right:3px}}
 @media(max-width:375px){body[data-tab="gmn"] #gmnCtl .gmn-mode{padding:0 11px 0 6px!important}body[data-tab="gmn"] #gmnCtl .gmn-mode select{font-size:11.5px}body[data-tab="gmn"] #gmnCtl .gmn-mid .nav-btn{width:22px}
   body[data-tab="gmn"] #gmnCtl #gmnToday{margin-left:auto;padding:0 7px;font-size:11.5px}}
+/* 13bw */
+@media(max-width:860px){
+  body[data-tab="gmn"] #gmnCtl{display:flex!important;align-items:center}
+  body[data-tab="gmn"] #gmnCtl .gmn-mid{position:static;transform:none;flex:1;justify-content:center;gap:2px}
+  body[data-tab="gmn"] #gmnCtl .gmn-mid .date-pill{padding:0 10px!important;gap:7px;min-width:0}
+  body[data-tab="gmn"] #gmnCtl .gmn-mid .date-pill>svg,body[data-tab="gmn"] #gmnCtl .gmn-mid .date-pill>[data-ic]{display:inline-flex!important}
+  body[data-tab="gmn"] #gmnCtl .gmn-mid .nav-btn{width:26px}
+  body[data-tab="gmn"] #gmnCtl #gmnToday{margin:0;width:32px;height:32px;padding:0!important;border-radius:9px;display:grid;place-items:center;font-size:0}
+  body[data-tab="gmn"] #gmnCtl #gmnToday.hidden{display:none!important}
+  body[data-tab="gmn"] #gmnCtl #gmnToday svg{width:17px;height:17px;display:block}}
+#gmnToday svg{display:none}
+.g3-vw{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.g3-vw>small{font-size:10.5px;color:#64748b;font-weight:600;line-height:1}
+.g3-top .g3-vw .g3-sw{height:30px;padding:3px;border-radius:8px}.g3-top .g3-vw .g3-sw .th{top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:6px}
+.g3-top .g3-vw .g3-sw button{padding:0 7px;font-size:11.5px;gap:3px}.g3-top .g3-vw .g3-sw svg{width:13px;height:13px}
+/* form gọn */
+#modalGmn .g2-h{margin-bottom:8px}#modalGmn .g2-h .ph{display:flex;gap:6px}
+#modalGmn .g2-h .ph button{height:32px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:9px;padding:0 9px;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+#modalGmn .g2-h .ph svg{width:16px;height:16px}
+#modalGmn .g2-f{margin-bottom:8px}#modalGmn .g2-f>label{font-size:11px;margin-bottom:3px}
+#modalGmn .g2-f input,#modalGmn .gm-pick{height:36px}#modalGmn .g2-f input{font-size:14px}
+#modalGmn .g2-ct{grid-template-columns:auto auto auto;gap:5px}
+#modalGmn .g2-ct button{height:34px;padding:0 10px;justify-content:center;font-size:12.5px;border-radius:999px;gap:0}
+#modalGmn .g2-ct button i{display:none}#modalGmn .g2-ct button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+#modalGmn .g2-ct input{grid-column:1/-1;height:36px}
+#modalGmn .g4-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#modalGmn .g3-ai{margin:0 0 10px;padding:6px 10px;font-size:12px}
+#modalGmn .gm-foot{margin-top:10px}
 </style>
 </head>
 <body>
@@ -10324,6 +10352,25 @@ function gmnMoreAct(){try{const on=document.body.classList.contains('gmn-duty');
 {const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{gmnDutyCheck()}catch(e){}return r}}
 {const _sw=switchTab;switchTab=function(){const r=_sw.apply(this,arguments);gmnMoreAct();return r}}
 {const _ap=applyPerms;applyPerms=function(){const r=_ap.apply(this,arguments);try{gmnDutyCheck()}catch(e){}return r}}
+
+/* ----- 13bw · Radio: tên tiếng Việt ----- */
+function radViParts(t){t=String(t||'');const N=(RAD_VN||[]).filter(n=>n&&t.indexOf(n)>-1);if(!N.length)return null;
+  const re=new RegExp('('+N.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')');
+  return t.split(re).map(x=>x.trim()).filter(x=>x&&!/^[,.;:]+$/.test(x))}
+{const _g=radGet;radGet=function(t){const P=radViParts(t);if(!P||P.length<2)return _g.apply(this,arguments);return Promise.all(P.map(p=>_g.call(this,p))).then(a=>{a.parts=1;return a})}}
+{const _p=radPlay;radPlay=async function(b,me){if(Array.isArray(b)){for(const x of b){if(RAD!==me)return;await _p.call(this,x,me)}return}return _p.apply(this,arguments)}}
+/* Khung Radio trang chủ: đang phát thì không hiện chữ hướng dẫn */
+{const _u=radUi;radUi=function(msg){const r=_u.apply(this,arguments);try{const b=$('radBox'),s=b&&b.querySelector('small');if(s&&RAD){const m=msg!=null?String(msg):'';s.textContent=/chuẩn bị/.test(m)?'Đang chuẩn bị…':/giọng của máy/.test(m)?'Đang phát (giọng của máy) · chạm để dừng':'Đang phát · chạm để dừng'}}catch(e){}return r}}
+{const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{if(RAD)radUi()}catch(e){}return r}}
+/* Gây mê ngoài PM: nút về hôm nay dạng icon, Thẻ/Bảng có chữ "Xem dạng" */
+{const t=$('gmnToday');if(t){t.title='Về hôm nay';t.setAttribute('aria-label','Về hôm nay');t.innerHTML='Hôm nay<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>'}}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{const sw=document.querySelector('#gmnBody .g3-top .g3-sw');if(sw&&!sw.parentNode.classList.contains('g3-vw')){const w=document.createElement('div');w.className='g3-vw';w.innerHTML='<small>Xem dạng</small>';sw.before(w);w.appendChild(sw)}}catch(e){}return r}}
+/* Form thêm ca gọn: nút chụp/chọn ảnh lên đầu, can thiệp dạng chip một hàng, chẩn đoán + ghi chú cạnh nhau */
+{const _f=gmnForm;gmnForm=function(j,pre){const r=_f.apply(this,arguments);try{const m=$('modalGmn');if(!m)return r;const ph=m.querySelector('.g2-ph'),h=m.querySelector('.g2-h');
+  if(ph&&h){const d=document.createElement('div');d.className='ph';ph.querySelectorAll('button').forEach(b=>{const lab=b.classList.contains('gm-ai')?'Chụp':'Ảnh';const sv=b.querySelector('svg');b.className=b.className.replace('g2-b','').trim();b.innerHTML=(sv?sv.outerHTML:'')+lab;d.appendChild(b)});h.insertBefore(d,h.querySelector('.x'));ph.remove()}
+  const ct=m.querySelectorAll('#gmCt button');const L=['Soi dạ dày','Dạ dày + đại tràng','Khác'];ct.forEach((b,i)=>{if(L[i]){b.title=i<2?GMN_CT[i]:'Can thiệp khác';b.innerHTML='<i></i>'+L[i]}});
+  const cd=$('gm_chanDoan'),gc=$('gm_ghiChu');if(cd&&gc){const a=cd.closest('.g2-f'),b=gc.closest('.g2-f');if(a&&b&&!a.parentNode.classList.contains('g4-two')){const w=document.createElement('div');w.className='g4-two';a.before(w);w.append(a,b)}}
+  const ai=$('gmAiNote');if(ai)ai.textContent='AI đã điền sẵn, ca chưa lưu. Kiểm tra rồi bấm Lưu.'}catch(e){}return r}}
 
 </script>
 </body>
