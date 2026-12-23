@@ -4034,6 +4034,28 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl.gm-m .chips select.chip,#gmnTbl.gm-m .chips .cd{grid-column:auto}
 #gmnTbl.gm-m .r3x{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px;margin-top:4px;align-items:center}
 #gmnTbl.gm-m .r3x .kipx{font-size:11.5px;font-weight:400;text-transform:none;letter-spacing:0;color:#475569;cursor:pointer;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* 13cn */
+#gmnTbl.gm-m tbody tr td{border-bottom:2px solid #cbd5e1}
+#gmnTbl.gm-m tbody tr:nth-child(even) td{background:#f8fafc}
+#gmnTbl.gm-m tbody tr:last-child td{border-bottom:0}
+#gmnTbl.gm-m tbody tr.new td{background:#f0fdfa!important}
+#gmnTbl.gm-m th .s{align-items:center}#gmnTbl.gm-m th .s span:last-child{text-align:right}
+#gmnTbl.gm-m .r1x{justify-content:space-between;align-items:center}
+#gmnTbl.gm-m .r1x .sub{gap:4px}
+#gmnTbl.gm-m .r1x .sub>*+*{border-left:0!important;padding-left:0!important}
+#gmnTbl.gm-m .r1x .sub input,#gmnTbl.gm-m .r1x .sub select{width:auto;border-radius:6px;padding:1px 6px!important;font-size:11.5px;font-weight:500;line-height:18px;height:20px;text-align:center}
+#gmnTbl.gm-m .r1x .sub input{width:44px;background:#f1f5f9;color:#334155}
+#gmnTbl.gm-m .r1x .sub select[data-k="gioi"]{background:#e0f2fe;color:#0369a1}
+#gmnTbl.gm-m .r1x .sub select[data-k="doiTuong"]{background:#dcfce7;color:#15803d}
+#gmnTbl.gm-m .chips select.chip{background:#ecfdf5;border-color:#a7f3d0!important;color:#047857}
+#gmnTbl.gm-m .chip{background:#fff}
+#gmnTbl.gm-m tbody tr:nth-child(even) .chip{background:#fff}
+#gmnTbl.gm-m .r3x{grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.25fr)}
+#gmnTbl.gm-m .r3x .kipx{display:flex!important;gap:4px;align-items:center;-webkit-line-clamp:unset;font-size:12px;color:#334155}
+#gmnTbl.gm-m .r3x .kipx svg{flex:none;color:#64748b}
+#gmnTbl.gm-m .r3x .kipx span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#gmnTbl.gm-m td.gmt input{text-align:left}
+#gmnTbl.gm-m tr.new td.n{font-size:0}#gmnTbl.gm-m tr.new td.n::before{content:'+';display:inline-flex;width:19px;height:19px;border-radius:50%;background:#0f766e;color:#fff;font-size:15px;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -10873,6 +10895,17 @@ gmnCard=function(x,i,grp){const bh=/bhyt/i.test(x.doiTuong),j=GMN.list.indexOf(x
     const k=document.createElement('div');k.className='kipx';k.textContent=kp?kp.textContent:'';if(kp&&kp.getAttribute('onclick'))k.setAttribute('onclick',kp.getAttribute('onclick'));k.title='Bấm để mở ca, đổi người';r3.appendChild(k);
     if(ch)ch.after(r3)});
   const th=box.querySelector('#gmnTbl thead th:nth-child(3) .s');if(th)th.innerHTML='<span>Họ tên · Năm sinh</span><span>Thủ thuật · Chẩn đoán</span>';
+  return box.innerHTML}}
+
+/* ----- 13cn ----- */
+const GMN_PPL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.2.1 3.8 1.5 4.5 4.4"/></svg>';
+{const _tm=gmnTableM;gmnTableM=function(L,can){const h=_tm.apply(this,arguments),box=document.createElement('div');box.innerHTML=h;
+  const th=box.querySelector('#gmnTbl thead th:nth-child(3) .s');if(th)th.innerHTML='<span>Bệnh nhân (Họ tên · Năm sinh)</span><span>Bác sĩ - Điều dưỡng</span>';
+  box.querySelectorAll('#gmnTbl tbody tr').forEach(tr=>{const nw=tr.classList.contains('new');
+    const set=(sel,ph)=>{const i=tr.querySelector(sel);if(i)i.setAttribute('placeholder',ph)};
+    set('input[data-k="chanDoan"]','Nhập chẩn đoán…');set('input[data-k="ghiChu"]','Nhập ghi chú…');set('input[data-k="maBA"]','Mã BA');set('input[data-k="tuoi"]','Năm s.');
+    if(nw)set('input[data-k="hoTen"]','Nhập họ tên (gõ để lưu…)');
+    const k=tr.querySelector('.kipx');if(k&&!k.querySelector('svg')){const t=k.textContent;k.innerHTML=GMN_PPL+'<span></span>';k.querySelector('span').textContent=t}});
   return box.innerHTML}}
 
 </script>
