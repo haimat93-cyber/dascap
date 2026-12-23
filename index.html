@@ -3970,6 +3970,12 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
   #gmnBody #gmnTbl input,#gmnBody #gmnTbl select{font-size:12px;padding:0 4px}
   #gmnBody .g2-note{display:none}
 }
+/* 13cj */
+.ob-pend{opacity:.62;pointer-events:none}.ob-pend .ob-tag,tr.ob-pend td:first-child::after{content:'';}
+.ob-tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;color:#0f766e;background:#ccfbf1;border-radius:999px;padding:0 6px;vertical-align:middle}
+#obPill{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;background:#0f172a;color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;cursor:pointer;max-width:70vw}
+#obPill.on{display:block}#obPill.bad{background:#b45309}
+@media(min-width:861px){#obPill{bottom:18px}}
 </style>
 </head>
 <body>
@@ -10618,7 +10624,7 @@ function gmnCacheKey(){const [a,b]=gmnRange();return GMN.mode+'|'+a+'|'+b}
 {const _l=gmnLoad;gmnLoad=async function(){const k=gmnCacheKey(),C=gmnCacheAll(),c=C[k];
   if(c){GMN.list=c.list||[];GMN.def=c.def||null;GMN.sug=c.sug||GMN.sug||{ct:[],cd:[]};GMN.stat=c.stat||null;GMN.can=!!c.can;GMN.fromCache=1}else{GMN.list=[];GMN.stat=null;GMN.fromCache=0}
   const r=await _l.apply(this,arguments);
-  try{if(gmnCacheKey()===k&&!GMN.loading){const A=gmnCacheAll();A[k]={t:Date.now(),list:GMN.list,def:GMN.def&&!GMN.def.ovr?GMN.def:(c&&c.def)||GMN.def,sug:GMN.sug,stat:GMN.stat,can:GMN.can};
+  try{if(gmnCacheKey()===k&&!GMN.loading){const A=gmnCacheAll();A[k]={t:Date.now(),list:GMN.list.filter(x=>!x._pend),def:GMN.def&&!GMN.def.ovr?GMN.def:(c&&c.def)||GMN.def,sug:GMN.sug,stat:GMN.stat,can:GMN.can};
     const ks=Object.keys(A).sort((x,y)=>(A[y].t||0)-(A[x].t||0));ks.slice(12).forEach(x=>delete A[x]);try{LS.setItem(GMN_CK,JSON.stringify(A))}catch(e){try{LS.removeItem(GMN_CK)}catch(_){}}GMN.fromCache=0}}catch(e){}
   return r}}
 
@@ -10660,6 +10666,83 @@ function gmnPrefetch(){clearTimeout(GMN_PF);if(GMN.mode!=='day'||document.hidden
     try{const r=await call('waGmnList',d,d,getToken(),'day');const B=gmnCacheAll();B[k]={t:Date.now(),list:r.list||[],def:r.def||null,sug:r.sug||GMN.sug,stat:r.stat||null,can:!!r.can};
       const ks=Object.keys(B).sort((x,y)=>(B[y].t||0)-(B[x].t||0));ks.slice(12).forEach(x=>delete B[x]);LS.setItem(GMN_CK,JSON.stringify(B))}catch(e){}}},1500)}
 {const _l=gmnLoad;gmnLoad=async function(){const r=await _l.apply(this,arguments);try{gmnPrefetch()}catch(e){}return r}}
+
+/* ----- 13cj · hiện ngay, lưu ngầm, tự gửi lại ----- */
+const OB_K='DASCAP_C_OB';
+let OB=(()=>{try{const a=JSON.parse(LS.getItem(OB_K)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})();
+let OB_RUN=false,OB_T=0,OB_CTX=null;
+function obSave(){try{LS.setItem(OB_K,JSON.stringify(OB))}catch(e){}}
+function obId(){return 'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function obPush(kind,fn,args,meta){const it={id:obId(),kind,fn,args,meta:meta||{},at:Date.now(),n:0};OB.push(it);obSave();obBadge();setTimeout(obRun,0);return it}
+function obBadge(){let p=$('obPill');if(!p){p=document.createElement('div');p.id='obPill';p.onclick=()=>{obRun();showToast(OB.length?'Đang gửi lại '+OB.length+' mục lên sổ':'Đã lưu hết')};document.body.appendChild(p)}
+  const n=OB.length,bad=OB.some(x=>x.n>0);p.classList.toggle('on',n>0);p.classList.toggle('bad',bad);
+  p.textContent=n?(bad?'Chưa gửi được '+n+' mục · sẽ tự gửi lại':'Đang lưu '+n+' mục…'):''}
+async function obRun(){if(OB_RUN)return;OB_RUN=true;clearTimeout(OB_T);
+  try{while(OB.length){const it=OB[0];if(!getToken()||navigator.onLine===false){OB_T=setTimeout(obRun,15000);break}
+      let r=null,err=null;try{r=await api({fn:it.fn,args:(it.args||[]).concat([getToken()]),qid:it.id},60000).then(unwrap)}catch(e){err=e}
+      if(err&&(isNetErr(err)||/đăng nhập|phiên/i.test(errMsg(err)))){it.n=(it.n||0)+1;it.err=errMsg(err);obSave();obBadge();OB_T=setTimeout(obRun,Math.min(60000,2500*Math.pow(2,Math.min(it.n,5))));break}
+      OB.shift();obSave();obBadge();try{obDone(it,r,err)}catch(e){}}}
+  finally{OB_RUN=false;obBadge()}}
+function obDone(it,r,err){const H=OB_I[it.fn];try{if(H&&H.done)H.done(it,r,err)}catch(e){}
+  if(err)showToast('Chưa lưu được'+(it.meta&&it.meta.label?' '+it.meta.label:'')+': '+errMsg(err))}
+function obWith(ctx,f){return async function(){const prev=OB_CTX;OB_CTX=ctx;try{return await f.apply(this,arguments)}finally{OB_CTX=prev}}}
+function obTake(fn,a){if(!OB_CTX)return null;const H=OB_I[fn];if(!H||H.ctx!==OB_CTX)return null;
+  const args=a.slice(0,-1),it=obPush(H.kind,fn,args,{});try{H.local(it)}catch(e){}return Promise.resolve(H.res(it))}
+const OB_I={
+  waGmnSave:{ctx:'gmn',kind:'gmn',
+    local(it){const o=it.args[0]||{};it.meta.label='ca '+nameCase(o.hoTen||'');
+      if(o.row){const x=GMN.list.find(y=>y.row===o.row);if(x)Object.assign(x,o,{_pend:1,_q:it.id})}
+      else GMN.list.push(Object.assign({},o,{row:0,_pend:1,_q:it.id}));
+      try{const A=gmnCacheAll();Object.keys(A).forEach(k=>delete A[k]);LS.setItem(GMN_CK,'{}')}catch(e){}obSave()},
+    res(it){const o=it.args[0]||{};return {ok:true,row:o.row||0,message:o.row?'Đã lưu':'Đã thêm ca'}},
+    done(it,r,err){const x=GMN.list.find(y=>y._q===it.id);if(x){if(err&&!x.row){GMN.list.splice(GMN.list.indexOf(x),1)}else{x._pend=0;if(r&&r.row)x.row=r.row}}
+      try{LS.setItem(GMN_CK,'{}')}catch(e){}if(TAB==='gmn'){try{gmnRender()}catch(e){}gmnLoad()}}},
+  waSaveCase:{ctx:'spt',kind:'spt',
+    local(it){const d=it.args[0],p=it.args[1]||{};it.meta.label='ca '+nameCase(p.hoTen||'');
+      if(p.row){const ht=p._origHoTen||p.hoTen,f={};Object.keys(p).forEach(k=>{if(!/^(row|_origHoTen)$/.test(k))f[k]=p[k]});
+        it.meta.ov=ovSet(p.row,ht,f);const c=(APP.cases||[]).find(x=>x.row===p.row&&String(x.hoTen||'')===String(ht||''));if(c)Object.assign(c,f)}
+      else if(APP&&(p.ngayMo||d)===curDate())(APP.cases=APP.cases||[]).push(Object.assign({huy:false,stt:''},p,{row:0,_pend:1,_q:it.id,ngayMo:p.ngayMo||d}));
+      obSave();quickRender()},
+    res(it){const p=it.args[1]||{};return {ok:true,message:p.row?'Đã lưu':'Đã thêm ca'}},
+    done(it,r,err){if(it.meta.ov){if(err)ovDel(it.meta.ov);else ovOk(it.meta.ov)}
+      if(APP&&APP.cases){const j=APP.cases.findIndex(x=>x._q===it.id);if(j>-1&&err)APP.cases.splice(j,1)}
+      Object.keys(DCACHE).forEach(k=>delete DCACHE[k]);FORCE_NEXT=true;try{quickRender()}catch(e){}loadData(true)}},
+  waGdLog:{ctx:'gdlog',kind:'gdlog',
+    local(it){const [key,ht,e]=it.args;it.meta.label='lượt theo dõi '+nameCase(ht||'');const g=(APP.gd||[]).find(x=>String(gdKey(x))===String(key));
+      if(g)g.logs=(g.logs||[]).concat([Object.assign({},e,{_pend:1,_q:it.id})]);obSave();quickRender()},
+    res(){return {ok:true}},
+    done(it,r,err){if(err)(APP.gd||[]).forEach(g=>{if(g.logs)g.logs=g.logs.filter(l=>l._q!==it.id)});try{quickRender()}catch(e){}loadData(true)}}
+};
+{const _c=call;call=function(fn,...a){const x=obTake(fn,a);return x||_c.apply(this,[fn,...a])}}
+{const _l=callL;callL=function(fn,...a){const x=obTake(fn,a);return x||_l.apply(this,[fn,...a])}}
+gmnSave=obWith('gmn',gmnSave);sptQuickSave=obWith('spt',sptQuickSave);submitCase=obWith('spt',submitCase);saveLog=obWith('gdlog',saveLog);
+/* tải lại từ máy chủ mà mục chưa lưu xong → vẫn giữ trên màn hình */
+{const _o=ovApply;ovApply=function(r){r=_o.apply(this,arguments);try{if(r&&Array.isArray(r.cases)){const d=r.date||curDate(),nk=t=>stripVN(String(t||'')).toLowerCase().replace(/\s+/g,' ').trim();
+  OB.forEach(it=>{if(it.kind!=='spt')return;const p=it.args[1]||{};if(p.row||(p.ngayMo||it.args[0])!==d)return;if(r.cases.some(x=>x._q===it.id||(nk(x.hoTen)===nk(p.hoTen)&&String(x.khoa||'')===String(p.khoa||''))))return;
+    r.cases.push(Object.assign({huy:false,stt:''},p,{row:0,_pend:1,_q:it.id,ngayMo:d}))})}}catch(e){}return r}}
+{const _m=gdMerge;gdMerge=function(){const r=_m.apply(this,arguments);try{OB.forEach(it=>{if(it.kind!=='gdlog')return;const [key,,e]=it.args;const g=(APP.gd||[]).find(x=>String(gdKey(x))===String(key));
+  if(g&&!(g.logs||[]).some(l=>l._q===it.id||(l.time&&l.time===e.time)))g.logs=(g.logs||[]).concat([Object.assign({},e,{_pend:1,_q:it.id})])})}catch(e){}return r}}
+function gmnObMerge(){try{if(!GMN||!Array.isArray(GMN.list))return;const [a,b]=gmnRange();
+  OB.forEach(it=>{if(it.kind!=='gmn')return;const o=it.args[0]||{};if(o.row){const x=GMN.list.find(y=>y.row===o.row);if(x&&!x._pend)Object.assign(x,o,{_pend:1,_q:it.id});return}
+    if(!o.ngay||o.ngay<a||o.ngay>b||GMN.list.some(y=>y._q===it.id))return;GMN.list.push(Object.assign({},o,{row:0,_pend:1,_q:it.id}))})}catch(e){}}
+{const _r=gmnRender;gmnRender=function(){gmnObMerge();const r=_r.apply(this,arguments);try{GMN.list.forEach((x,j)=>{if(!x._pend)return;document.querySelectorAll('#gmnBody [data-j="'+j+'"]').forEach(el=>el.classList.add('ob-pend'))})}catch(e){}return r}}
+/* đánh dấu ca đang lưu ở Sổ PT / Lịch PT */
+{const _ra=renderAll;renderAll=function(){const r=_ra.apply(this,arguments);try{(APP&&APP.cases||[]).forEach(c=>{if(!c._pend)return;['spt-'+c._i,'ssc-'+c._i].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('ob-pend')});
+  document.querySelectorAll('tr[data-i="'+c._i+'"]').forEach(e=>e.classList.add('ob-pend'))})}catch(e){}return r}}
+window.addEventListener('online',()=>setTimeout(obRun,800));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&OB.length)setTimeout(obRun,500)});
+{const _lo=doLogout;doLogout=async function(){if(OB.length&&!await ask('Còn '+OB.length+' mục chưa lưu lên sổ (mạng chưa ổn). Đăng xuất bây giờ thì các mục này sẽ mất. Vẫn đăng xuất?'))return;OB=[];obSave();obBadge();return _lo.apply(this,arguments)}}
+setTimeout(()=>{obBadge();if(OB.length)obRun()},2500);
+/* máy khác vừa lưu → máy này tải lại sau vài giây (hỏi số phiên bản dữ liệu, rất nhẹ) */
+let VER_SEEN=null,VER_T=0,VER_BAD=0,LAST_ACT=Date.now();
+['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,()=>{LAST_ACT=Date.now()},{passive:true,capture:true}));
+async function verPoll(){clearTimeout(VER_T);VER_T=setTimeout(verPoll,VER_BAD>2?300000:10000);
+  if(document.hidden||GUEST||!getToken()||!APP||!APP.user||navigator.onLine===false||Date.now()-LAST_ACT>15*60e3)return;
+  let v;try{v=await callT(8000,'waVerNow')}catch(e){if(!isNetErr(e))VER_BAD++;return}VER_BAD=0;
+  if(v==null||!/^\d+$/.test(String(v)))return;v=String(v);if(VER_SEEN==null||OB.length){VER_SEEN=v;return}if(v===VER_SEEN)return;VER_SEEN=v;
+  if(PC_EDIT||document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.df.editing,tr.editing,#gmnTbl input:focus'))return;
+  try{Object.keys(DCACHE).forEach(k=>delete DCACHE[k]);loadData(true)}catch(e){}try{if(TAB==='gmn'){LS.setItem(GMN_CK,'{}');gmnLoad()}}catch(e){}}
+if(!/jsdom/i.test(navigator.userAgent||''))setTimeout(verPoll,8000);
 
 </script>
 </body>
