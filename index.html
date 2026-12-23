@@ -3959,6 +3959,17 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
   #gmnBody #gmnTbl .brk{order:9;flex-basis:100%;height:0;padding:0!important}#gmnBody #gmnTbl .brk2{order:19}
   #gmnBody #gmnTbl tr.new td.dl{display:block}
 }
+/* 13ch */
+#gmnBody #gmnTbl td.brk{display:none}
+@media(max-width:600px){
+  #gmnBody #gmnTbl td.brk:not(.brk2){display:block!important}
+  #gmnBody #gmnTbl td.c-maBA,#gmnBody #gmnTbl td.c-ghiChu,#gmnBody #gmnTbl .brk2{display:none!important}
+  #gmnBody #gmnTbl td.c-ngay{flex:0 0 14%}#gmnBody #gmnTbl td.c-gio{flex:0 0 16%}#gmnBody #gmnTbl td.c-tuoi{flex:0 0 11%}#gmnBody #gmnTbl td.c-gioi{flex:0 0 13%}
+  #gmnBody #gmnTbl td.c-doiTuong{flex:0 0 19%}#gmnBody #gmnTbl td.c-canThiep{flex:0 0 26%}#gmnBody #gmnTbl td.c-chanDoan{flex:1 1 0;min-width:40px!important}
+  #gmnBody #gmnTbl td.c-bs{order:13;flex:0 0 auto}#gmnBody #gmnTbl td.c-dd{order:14;flex:0 0 auto}
+  #gmnBody #gmnTbl input,#gmnBody #gmnTbl select{font-size:12px;padding:0 4px}
+  #gmnBody .g2-note{display:none}
+}
 </style>
 </head>
 <body>
@@ -10612,12 +10623,35 @@ function gmnCacheKey(){const [a,b]=gmnRange();return GMN.mode+'|'+a+'|'+b}
   return r}}
 
 /* ----- 13cg · bảng Ngoài PM trên điện thoại ----- */
-const GMN_PH={maBA:'Mã BA',chanDoan:'Chẩn đoán',ghiChu:'Ghi chú',bs:'BS',dd:'ĐD',tuoi:'Tuổi',hoTen:'Họ tên',canThiep:'Can thiệp'};
+var GMN_MQ6=matchMedia('(max-width:600px)');const GMN_PH={maBA:'Mã BA',chanDoan:'Chẩn đoán',ghiChu:'Ghi chú',bs:'BS',dd:'ĐD',tuoi:'Tuổi',hoTen:'Họ tên',canThiep:'Can thiệp'};
 function gmnTblMobile(){const t=$('gmnTbl');if(!t||t.dataset.mb)return;t.dataset.mb='1';
-  t.querySelectorAll('tbody tr').forEach(r=>{r.querySelectorAll('td').forEach(td=>{const i=td.querySelector('[data-k]');if(!i)return;const k=i.dataset.k;td.classList.add('c-'+k);if(GMN_PH[k]&&!i.getAttribute('placeholder')&&i.tagName==='INPUT')i.setAttribute('placeholder',GMN_PH[k])});
+  t.querySelectorAll('tbody tr').forEach(r=>{r.querySelectorAll('td').forEach(td=>{const i=td.querySelector('[data-k]');if(!i)return;const k=i.dataset.k;td.classList.add('c-'+k);if(GMN_MQ6.matches&&GMN_PH[k]&&!i.getAttribute('placeholder')&&i.tagName==='INPUT')i.setAttribute('placeholder',GMN_PH[k])});
     if(!r.querySelector('td.dl'))r.insertAdjacentHTML('beforeend','<td class="dl"></td>');
     r.insertAdjacentHTML('beforeend','<td class="brk"></td><td class="brk brk2"></td>')})}
 {const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnTblMobile()}catch(e){}return r}}
+
+/* ----- 13ch ----- */
+const GMN_CT_S={'Gây mê soi dạ dày':'Soi dạ dày','Gây mê soi dạ dày, đại tràng':'DD + ĐT'};
+function gmnFitW(txt){return Math.ceil(String(txt||'').length*7.2+18)}
+function gmnTblNames(){const t=$('gmnTbl');if(!t)return;const mob=GMN_MQ6.matches;
+  if(mob)t.querySelectorAll('input[data-k="canThiep"]').forEach(i=>{if(i.dataset.full!=null)return;const f=i.value,sh=GMN_CT_S[f];if(!sh)return;i.dataset.full=f;i.dataset.short=sh;i.value=sh});
+  ['bs','dd'].forEach(k=>{let w=0;t.querySelectorAll('input[data-k="'+k+'"]').forEach(i=>{w=Math.max(w,gmnFitW(i.value))});w=Math.max(w,mob?46:96);
+    t.querySelectorAll('td.c-'+k+',th.c-'+k).forEach(td=>{if(mob){td.style.flexBasis=w+'px';td.style.width=w+'px'}else{td.style.minWidth=w+'px';td.style.width=w+'px'}});
+    const ix=[...(t.querySelector('tbody tr')||{children:[]}).children].findIndex(td=>td.classList.contains('c-'+k));const th=t.querySelectorAll('thead th')[ix];if(th&&!mob){th.style.minWidth=w+'px';th.style.width=w+'px'}})}
+{const _c=gmnCell;gmnCell=function(e){const tr=e&&e.target&&e.target.closest&&e.target.closest('tr');const sw=[];
+  if(tr)tr.querySelectorAll('input[data-k="canThiep"]').forEach(i=>{if(i.dataset.full!=null&&i.value===i.dataset.short){sw.push(i);i.value=i.dataset.full}});
+  try{return _c.apply(this,arguments)}finally{sw.forEach(i=>{i.value=i.dataset.short});const i=e&&e.target;if(i&&i.dataset&&i.dataset.k==='canThiep'){const sh=GMN_CT_S[i.value];if(sh&&GMN_MQ6.matches){i.dataset.full=i.value;i.dataset.short=sh;i.value=sh}else{delete i.dataset.full;delete i.dataset.short}}}}}
+/* dòng kíp: BS … - ĐD … (gọi tắt) */
+function gmnTeamLabel(){const s=document.querySelector('#gmnBody .g3-sum .tm');const df=GMN.def;if(!s||!df)return;
+  const txt=[df.bs?'BS '+shortNames(df.bs).replace(/^BS\.?\s+/i,''):'',df.dd?'ĐD '+shortNames(df.dd).replace(/^(ĐD|PM)\.?\s+/i,''):''].filter(Boolean).join(' - ');
+  [...s.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});const ed=s.querySelector('.ed');s.insertBefore(document.createTextNode(txt),ed||null);s.title=[df.bs,df.dd].filter(Boolean).join(' · ')+(ed?' · bấm để sửa':'')}
+{const _r=gmnRender;gmnRender=function(){const r=_r.apply(this,arguments);try{gmnTeamLabel();gmnTblNames()}catch(e){}return r}}
+GMN_MQ6.addEventListener&&GMN_MQ6.addEventListener('change',()=>{try{if(TAB==='gmn')gmnRender()}catch(e){}});
+/* bấm ô BS/ĐD: hiện cả danh sách để chọn */
+function gmnPickCtx(i){return i&&i.matches&&i.matches('input[list="dl_bs"],input[list="dl_pm"],input[list="dl_bs2"]')&&i.closest('#view-gmn,#modalGmn,#modalGmnB,#modalGmnT')}
+document.addEventListener('focusin',e=>{const i=e.target;if(!gmnPickCtx(i)||i.disabled||i.readOnly)return;if(i.dataset.pk)return;i.dataset.pk=i.value;i.dataset.pkS=i.getAttribute('placeholder')||'';
+  i.setAttribute('placeholder',i.value||i.dataset.pkS);i.value=''},true);
+document.addEventListener('focusout',e=>{const i=e.target;if(!gmnPickCtx(i)||i.dataset.pk==null)return;if(i.value==='')i.value=i.dataset.pk;i.setAttribute('placeholder',i.dataset.pkS);if(!i.dataset.pkS)i.removeAttribute('placeholder');delete i.dataset.pk;delete i.dataset.pkS},true);
 
 </script>
 </body>
