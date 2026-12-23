@@ -10551,6 +10551,15 @@ setTimeout(()=>{try{navFit()}catch(e){}},50);
 {const S2={'Đang thực hiện':'Đang thực hiện','Chưa pha thuốc':'Chưa pha','Kết thúc hôm nay':'Kết thúc h.nay','Đã kết thúc':'Đã kết thúc'};
   const _rs=renderGdSeg;renderGdSeg=function(){const r=_rs.apply(this,arguments);try{$('gdSeg').querySelectorAll('.seg').forEach(b=>{const gl=b.querySelector('.gl'),gs=b.querySelector('.gs'),f=gl?gl.textContent.trim():(b.title||'');if(gs&&S2[f])gs.textContent=S2[f]})}catch(e){}return r}}
 
+/* ----- 13cc · nhạc nền phát ngay ----- */
+function radBgKick(){try{if(LS.getItem('DASCAP_RAD_BG')==='0')return;radBgPrime();if(!RBG)return;const ac=RBG.ac;
+  if(ac.state!=='running'){try{ac.resume()}catch(e){}}
+  radBgStart();const g=RBG.g,t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(g.gain.value,.02),t);g.gain.linearRampToValueAtTime(.24,t+.6);
+  setTimeout(()=>{try{if(RAD&&RBG&&RBG.ac.state!=='running'){const old=RBG;try{clearInterval(old.t)}catch(e){}RBG=null;try{old.ac.close()}catch(e){}radBgPrime();if(RBG){RBG.ac.resume().catch(()=>{});radBgStart();radDuck(.24,.6)}}}catch(e){}},700)}catch(e){}}
+{const _t=radToggle;radToggle=function(){const on=!!RAD;if(!on)radBgKick();return _t.apply(this,arguments)}}
+{const _t=radToggleLich;radToggleLich=function(){const on=!!RAD;if(!on)radBgKick();return _t.apply(this,arguments)}}
+{const _u=radUi;radUi=function(msg){if(RAD&&msg!=null&&/chuẩn bị/.test(String(msg))&&!/nhạc/.test(String(msg)))msg=String(msg)+' · đang mở nhạc';return _u.call(this,msg)}}
+
 </script>
 </body>
 </html>
