@@ -7646,6 +7646,7 @@ function prefetchNow(){if(IDLE_DONE)return;IDLE_DONE=true;hydrateCaches();const 
   const day=d=>{if(d===curDate()||d in DCACHE)return;DCACHE[d]=null;call('waGetData',d,getToken(),false,false,true).then(r=>{if(r&&!r.needLogin){if(r.noGd)r.gd=GD_LIST||[];DCACHE[d]=r;DC_AT[d]=Date.now();if(d>=todayStr())snapAdd(d,r)}else delete DCACHE[d]}).catch(()=>{delete DCACHE[d]})};
   const after=(ms,f)=>{const t0=Date.now(),go=()=>{if(!ok())return;if(DASH_LOADING&&Date.now()-t0<ms+6000)return setTimeout(go,400);f()};setTimeout(go,ms)};
   after(300,()=>batched(()=>{[td,addDays(td,1),autoTarget('lich')].filter((d,i,a)=>a.indexOf(d)===i).forEach(day)}));
+  setTimeout(()=>{if(ok())gmnWarm()},700);
   after(DRUGS_DB&&PROTOS?6000:1800,()=>batched(()=>{
     if(!PR_LOADING)protoLoad(true).catch(()=>{});
     if(!DRUGS_P)DRUGS_P=call('waGetDrugs',getToken()).then(d=>{cacheLS('DR',d);DRUGS_DB=d;if(!DRUG_SEL)DRUG_SEL=LS.getItem('DASCAP_DRUG')||'Noradrenaline';if(TAB==='thuoc'&&!typingIn('thuocBody'))renderThuoc()}).catch(()=>{}).finally(()=>DRUGS_P=null);
@@ -10391,7 +10392,7 @@ function gmnCan(){try{if(GMN.can)return true;if(APP.user&&APP.user.isAdmin)retur
 {const _sw=switchTab;switchTab=function(t){const r=_sw.apply(this,arguments);try{$('tabMore').classList.toggle('active',['thuoc','kt','db','gmn'].includes(TAB));if(t==='gmn'&&TAB==='gmn')gmnLoad()}catch(e){}return r}}
 {const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{const b=$('moreGmn');if(b)b.classList.toggle('hidden',!canView('gmn'))}catch(e){}return r}}
 async function gmnLoad(){const [a,b]=gmnRange(),k=a+b+GMN.mode,sq=GMN.sq=(GMN.sq||0)+1,t0=Date.now();GMN.loading=k;gmnRender();
-  try{const r=await call('waGmnList',a,b,getToken(),GMN.mode);if(GMN.loading!==k||GMN.sq!==sq)return;gmnOvPurge(t0);GMN.list=r.list||[];GMN.def=r.def||null;GMN.sug=r.sug||{ct:[],cd:[]};GMN.stat=r.stat||null;GMN.can=!!r.can}
+  try{const wp=!GMN._opened&&GMN.mode==='day'?GMN_WP['day|'+a+'|'+b]:null;GMN._opened=1;const r=await(wp||call('waGmnList',a,b,getToken(),GMN.mode));if(GMN.loading!==k||GMN.sq!==sq)return;gmnOvPurge(t0);GMN.list=r.list||[];GMN.def=r.def||null;GMN.sug=r.sug||{ct:[],cd:[]};GMN.stat=r.stat||null;GMN.can=!!r.can}
   catch(e){if(GMN.sq===sq)showToast(errMsg(e))}if(GMN.loading===k&&GMN.sq===sq){GMN.loading=false;gmnRender()}}
 function gmnMode(m){GMN.mode=m;gmnLoad()}
 function gmnDow(d){return ['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'][new Date(d+'T00:00:00').getDay()]}
@@ -10923,6 +10924,10 @@ document.addEventListener('focusin',e=>{const i=e.target;if(!gmnPickCtx(i)||i.di
   i.setAttribute('placeholder',i.value||i.dataset.pkS);i.value=''},true);
 document.addEventListener('focusout',e=>{const i=e.target;if(!gmnPickCtx(i)||i.dataset.pk==null)return;if(i.value==='')i.value=i.dataset.pk;i.setAttribute('placeholder',i.dataset.pkS);if(!i.dataset.pkS)i.removeAttribute('placeholder');delete i.dataset.pk;delete i.dataset.pkS},true);
 
+/* 24/12: tải ngầm ca Ngoài PM hôm nay ngay sau khi vào app → mở tab lần đầu có sẵn, không phải chờ máy chủ 3–5 giây */
+const GMN_WP={};
+function gmnWarm(){try{const d=todayStr(),k='day|'+d+'|'+d;if(GUEST||!getToken()||!APP||!APP.user||!canView('gmn')||TAB==='gmn'||GMN_WP[k])return;const c=gmnCacheAll()[k];if(c&&Date.now()-(c.t||0)<60e3)return;
+  const sn=SESS_N;GMN_WP[k]=call('waGmnList',d,d,getToken(),'day').then(r=>{if(sn===SESS_N&&r&&TAB!=='gmn'){const B=gmnCacheAll();B[k]={t:Date.now(),list:r.list||[],def:r.def||null,sug:r.sug||GMN.sug,stat:r.stat||null,can:!!r.can};const ks=Object.keys(B).sort((x,y)=>(B[y].t||0)-(B[x].t||0));ks.slice(12).forEach(x=>delete B[x]);try{LS.setItem(GMN_CK,JSON.stringify(B))}catch(e){}}return r}).finally(()=>{delete GMN_WP[k]});GMN_WP[k].catch(()=>{})}catch(e){}}
 /* ----- 13ci · tải sẵn ngày lân cận ----- */
 let GMN_PF=0;
 function gmnPrefetch(){clearTimeout(GMN_PF);if(GMN.mode!=='day'||document.hidden||!navigator.onLine)return;const d0=GMN.d;
@@ -10998,13 +11003,13 @@ setTimeout(()=>{obBadge();if(OB.length)obRun()},2500);
 /* máy khác vừa lưu → máy này tải lại sau vài giây (hỏi số phiên bản dữ liệu, rất nhẹ) */
 let VER_SEEN=null,VER_T=0,VER_BAD=0,LAST_ACT=Date.now();
 ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,()=>{LAST_ACT=Date.now()},{passive:true,capture:true}));
-let VER_OK=0,VER_RUN=false;
+let VER_OK=0,VER_RUN=false,GMN_WD=todayStr(); /* sang ngày mới: tải sẵn lại Ngoài PM */
 /* Nhịp hỏi: đang dùng 5 giây · để yên 3–15 phút 10 giây · lâu hơn (màn hình treo) 20 giây */
 function verGap(){if(VER_BAD>2)return 60000;const q=Date.now()-LAST_ACT;return q<180e3?5000:q<900e3?10000:20000}
 async function verPoll(){clearTimeout(VER_T);VER_T=setTimeout(verPoll,verGap());
   if(VER_RUN||document.hidden||GUEST||!getToken()||!APP||!APP.user||navigator.onLine===false)return;
   VER_RUN=true;let v;try{v=await callT(8000,'waVerNow')}catch(e){if(!isNetErr(e))VER_BAD++;return}finally{VER_RUN=false}VER_BAD=0;
-  if(v==null||!/^\d+$/.test(String(v)))return;VER_OK=Date.now();v=String(v);if(VER_SEEN==null){VER_SEEN=v;return}if(v===VER_SEEN)return;
+  if(v==null||!/^\d+$/.test(String(v)))return;VER_OK=Date.now();v=String(v);if(VER_SEEN==null){VER_SEEN=v;return}if(v===VER_SEEN){if(GMN_WD!==todayStr()){GMN_WD=todayStr();gmnWarm()}return}
   /* đang nhập dở / đang gửi: chưa tải, giữ nguyên VER_SEEN để lần hỏi sau tải bù */
   if(OB.length||LOADING||PC_EDIT||document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.df.editing,tr.editing,#gmnTbl input:focus,#gmnTbl select:focus,#gmnTbl textarea:focus'))return;
   VER_SEEN=v;DASH_AT=0;GD_AT=0;Object.keys(GMN_DAY).forEach(k=>delete GMN_DAY[k]);
