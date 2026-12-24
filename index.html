@@ -3656,6 +3656,18 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 @media(max-width:600px){.kps .rad.kprad.on{padding:8px 10px;gap:9px;border-radius:12px}.kps .rad.kprad.on .rb{width:30px;height:30px}
  .kps .rad.kprad.on .rt b{font-size:13px}.kps .rad.kprad.on .rt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.3}
  .kps .rad.kprad.on .eq{height:14px}}
+.kps .rad.kprad .rx{display:none}.kps .rad.kprad.on .rx,.kps .rad.kprad.ps .rx{display:grid;place-items:center;flex:none;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;padding:0}.kps .rad.kprad.ps .rx{background:#e6f4f1;color:#0f766e;margin-right:-8px}
+/* nằm ngang hàng với con số: dòng tên ô và dòng ghi chú không bị che */
+.kps .rad.kprad:not(.on):not(.ps){top:var(--ry,50%)}
+@media(min-width:1301px){.kps .kp.rad-big{padding-right:calc(33.3% + 10px)!important}.kps .kp.rad-big .ks{white-space:normal}
+.kps .rad.kprad.on,.kps .rad.kprad.ps{top:8px;right:8px;bottom:8px;left:auto;transform:none;width:calc(33.3% - 8px);height:auto;border-radius:12px;padding:6px 6px;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;justify-items:center;gap:5px 8px;animation:none;cursor:pointer}
+.kps .rad.kprad.on .rb,.kps .rad.kprad.ps .rb{width:34px;height:34px}.kps .rad.kprad.on .eq{margin:0 12px 0 0;height:16px;width:auto;align-self:center}.kps .rad.kprad.ps .rb{grid-column:1/-1}
+.kps .rad.kprad.on .rt,.kps .rad.kprad.ps .rt{grid-row:2;grid-column:1/-1;text-align:center;max-width:100%}.kps .rad.kprad.on .rt b,.kps .rad.kprad.ps .rt small{display:none}.kps .rad.kprad.on .rt small{font-size:12px;margin:0}
+.kps .rad.kprad.on .rx,.kps .rad.kprad.ps .rx{position:absolute;top:4px;right:4px;width:20px;height:20px;margin:0}}
+@media(max-width:1300px){.kps>.kp>b{line-height:36px!important;min-height:36px;margin:0!important}.kps .rad.kprad.on,.kps .rad.kprad.ps{top:var(--ry,50%);right:8px;bottom:auto;left:auto;transform:translateY(-50%);width:auto;height:32px;border-radius:999px;padding:2px 3px;gap:8px;animation:none;cursor:pointer}
+.kps .rad.kprad.on .rt,.kps .rad.kprad.ps .rt{display:none!important}.kps .rad.kprad.on .rb,.kps .rad.kprad.ps .rb{width:28px;height:28px}.kps .rad.kprad.on .eq{margin:0;height:14px}.kps .rad.kprad.ps .rx{margin:0}
+.kps .rad.kprad:not(.on):not(.ps){height:30px;right:8px}}
+@media(max-width:900px){.kps .rad.kprad:not(.on):not(.ps){padding:3px;width:32px;height:32px;justify-content:center}.kps .rad.kprad:not(.on):not(.ps) .rt{display:none!important}.kps .rad.kprad.on .rb,.kps .rad.kprad.ps .rb{width:30px;height:30px}.kps .rad.kprad.on,.kps .rad.kprad.ps{height:34px}}
 #radTop,.ss-bar .ss-rad{align-items:center;gap:6px;height:30px!important;padding:0 11px 0 3px!important;border-radius:999px!important;border:1px solid rgba(15,118,110,.18)!important;background:rgba(255,255,255,.92)!important;color:#0f766e!important;font-size:12px!important;font-weight:600!important;box-shadow:0 2px 8px -3px rgba(15,118,110,.35);white-space:nowrap;transition:background .25s,color .25s}
 .ss-bar .ss-rad{display:inline-flex}
 #radTop .lr-ic,.ss-rad .lr-ic{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;display:grid;place-items:center;flex:none;font-style:normal}
@@ -10124,7 +10136,7 @@ function radWav(b64,mime){const bin=atob(b64),n=bin.length,pcm=new Uint8Array(n)
   const rate=+((String(mime).match(/rate=(\d+)/)||[])[1]||24000),h=new DataView(new ArrayBuffer(44)),w=(o,s)=>{for(let i=0;i<s.length;i++)h.setUint8(o+i,s.charCodeAt(i))};
   w(0,'RIFF');h.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,n,true);
   return new Blob([h.buffer,pcm],{type:'audio/wav'})}
-function radPlay(blob,me){return new Promise(res=>{const a=new Audio(URL.createObjectURL(blob));me.a=a;try{a.preservesPitch=true;a.playbackRate=RAD_RATE}catch(e){}a.onended=a.onerror=()=>{try{URL.revokeObjectURL(a.src)}catch(e){}res()};a.play().catch(()=>res())})}
+function radPlay(blob,me){return new Promise(res=>{const a=new Audio(URL.createObjectURL(blob));me.a=a;try{a.preservesPitch=true;a.playbackRate=RAD_RATE}catch(e){}a.onended=a.onerror=()=>{try{URL.revokeObjectURL(a.src)}catch(e){}res()};const sk=me.seek||0;me.seek=0;if(sk>0){const go=()=>{try{if(Math.abs(a.currentTime-sk)>.5)a.currentTime=sk}catch(e){}};if(a.readyState>0)go();else a.addEventListener('loadedmetadata',go,{once:true})}a.play().catch(()=>res())})}
 radStop=function(){const r=RAD;RAD=null;try{speechSynthesis.cancel()}catch(e){}try{if(r&&r.a){r.a.pause()}}catch(e){}radUi('Bấm ▶ để nghe lịch mổ đọc bằng tiếng Anh')};
 radToggle=async function(){if(RAD)return radStop();const me=RAD={};radUi('Đang chuẩn bị…');
   try{const r=await radScript();if(RAD!==me)return;const S=r.S,tts=i=>call('waRadioTts',S[i],LS.getItem('DASCAP_RADV')||'Kore',getToken()).then(x=>radWav(x.data,x.mime));
@@ -10163,13 +10175,23 @@ async function radPrefetch(fn){try{if(GUEST||!APP.user||!canView('lich')||docume
 function radPrefetchSoon(fn){clearTimeout(RAD_PF);RAD_PF=setTimeout(()=>radPrefetch(fn),2500)}
 radUi=function(msg){const on=!!RAD;const b=$('radBox');if(b){b.classList.toggle('on',on);const p=b.querySelector('.rb');if(p)p.textContent=on?'■':'▶';const s=b.querySelector('small');if(s&&msg!=null)s.textContent=msg}
   ['ssRad','radTop'].forEach(id=>{const e=$(id);if(e){e.classList.toggle('on',on&&RAD&&RAD.src==='lich');}});const rt=$('radTop');if(rt)rt.textContent=(RAD&&RAD.src==='lich')?'■ Stop':'🎧 Listen'};
-async function radRun(src,fn){if(RAD){const was=RAD.src;radStop();if(was===src)return}const me=RAD={src};radUi('Đang chuẩn bị…');
-  try{const r=await fn();if(RAD!==me)return;const S=r.S;let gem=true,next=radGet(S[0]).catch(()=>null);const lab=(r.n?r.n+' ca · ':'')+fmtVN(r.d);radUi(lab+' · đang chuẩn bị giọng đọc');
-    for(let i=0;i<S.length;i++){if(RAD!==me)return;const b=gem?await next:null;if(RAD!==me)return;
-      if(gem&&!b){gem=false;radUi(lab+' · giọng của máy')}
-      if(gem){if(i+1<S.length)next=radGet(S[i+1]).catch(()=>null);radUi(lab+' · đang đọc');await radPlay(b,me)}
-      else{if(!('speechSynthesis' in window))throw new Error('Máy này không hỗ trợ đọc giọng nói');await radSay(S[i])}}}
+/* bm = chỗ đã tạm dừng {r,i,k,t,q,gem}: phát tiếp đúng bản đọc, đoạn và giây đang dở */
+async function radRun(src,fn,bm){if(RAD){const was=RAD.src;radStop();if(was===src)return}const me=RAD={src,key:radKey(src)};RAD_PS=null;radUi('Đang chuẩn bị…');
+  try{const r=bm?bm.r:await fn();if(RAD!==me)return;const S=r.S;me.r=r;me.i=bm?bm.i:0;if(bm){me.sk=bm.k||0;me.seek=bm.t||0;me.q=bm.q||0;me._seg=1}
+    let gem=!bm||bm.gem!==false,next=gem?radGet(S[me.i]).catch(()=>null):null;const lab=(r.n?r.n+' ca · ':'')+fmtVN(r.d);if(!bm)radUi(lab+' · đang chuẩn bị giọng đọc');
+    for(let i=me.i;i<S.length;i++){if(RAD!==me)return;me.i=i;const b=gem?await next:null;if(RAD!==me)return;
+      if(gem&&!b){gem=false}me.gem=gem;
+      if(gem){if(i+1<S.length)next=radGet(S[i+1]).catch(()=>null);radUi(lab+' · đang đọc');await radPlay(b,me);if(RAD!==me)return;me.k=me.sk=me.seek=0}
+      else{if(!('speechSynthesis' in window))throw new Error('Máy này không hỗ trợ đọc giọng nói');radUi(lab+' · giọng của máy');
+        const Q=radSent(S[i]);for(let q=me.q||0;q<Q.length;q++){if(RAD!==me)return;me.q=q;const g=me._seg;if(q)me._seg=0;await radSay(Q[q]);if(q)me._seg=g}if(RAD!==me)return;me.q=0}}}
   catch(e){showToast(errMsg(e))}if(RAD===me)radStop()}
+let RAD_PS=null;
+function radKey(src){try{return src==='home'?radHomeDate():curDate()}catch(e){return ''}}
+function radSent(t){return String(t||'').replace(/([a-z0-9)]{3}[.!?]) +(?=[A-Z])/g,'$1\u0001').split('\u0001').filter(x=>x.trim())}
+/* Tạm dừng: nhớ chỗ đang đọc. Bấm lại (cùng ngày, trong 2 giờ) thì đọc tiếp, không đọc lại từ đầu */
+function radPause(){const m=RAD;if(!m)return;const a=m.a,bm=m.r?{src:m.src,key:m.key,r:m.r,i:m.i||0,k:m.k||0,q:m.q||0,gem:m.gem,t:a&&!a.ended?Math.max(0,(a.currentTime||0)-.4):0,at:Date.now()}:null;
+  radStop();try{if(a&&a.onended)a.onended()}catch(e){}RAD_PS=bm;radUi()}
+function radGo(src,fn){if(RAD){radPause();return}const p=RAD_PS;if(p&&p.key===radKey(src)&&Date.now()-p.at<72e5)return radRun(p.src,fn,p);return radRun(src,fn)}
 radToggle=function(){return radRun('home',radHomeScript)};
 function radLichScript(){return radCases(curDate()).then(L=>radScriptFor(curDate(),L))}
 function radToggleLich(){return radRun('lich',radLichScript)}
@@ -10336,7 +10358,7 @@ function radDuck(v,s){try{if(!RBG||!RBG.on)return;const g=RBG.g,t=RBG.ac.current
 {const _s9=radSay;radSay=async function(){radDuck(.1,.5);try{return await _s9.apply(this,arguments)}finally{if(RAD)radDuck(.22,1)}}}
 {const _rl8=renderLich;renderLich=function(){const r=_rl8.apply(this,arguments);try{document.querySelectorAll('.ss-c .r2 .ss-cn').forEach(n=>{const c=n.closest('.ss-c'),r3=c&&c.querySelector('.r3');if(!r3)return;const d=document.createElement('div');d.className='ss-cn2';d.innerHTML=n.innerHTML;r3.after(d);n.remove()})}catch(e){}return r}}
 /* ----- 13bi ----- */
-const RAD_IC={p:'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.2v7.6L8.8 5z" fill="currentColor"/></svg>',s:'<svg width="9" height="9" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1.4" fill="currentColor"/></svg>'};
+const RAD_IC={p:'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.2v7.6L8.8 5z" fill="currentColor"/></svg>',s:'<svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.8" y="1.3" width="2.3" height="7.4" rx=".7" fill="currentColor"/><rect x="5.9" y="1.3" width="2.3" height="7.4" rx=".7" fill="currentColor"/></svg>'};
 {const _u10=radUi;radUi=function(){const r=_u10.apply(this,arguments);try{const b=$('radBox'),p=b&&b.querySelector('.rb');if(p){const h=RAD?RAD_IC.s:RAD_IC.p;if(p.innerHTML!==h)p.innerHTML=h}}catch(e){}return r}}
 {const _rl10=renderLich;renderLich=function(){const r=_rl10.apply(this,arguments);try{document.querySelectorAll('.ss-c > .ss-cn2').forEach(n=>{const r3=n.parentNode.querySelector('.r3');if(r3){const pt=r3.querySelector('.pt');pt?r3.insertBefore(n,pt):r3.appendChild(n)}})}catch(e){}return r}}
 {const _rp10=radPlace;radPlace=function(){const r=_rp10.apply(this,arguments);try{radUi()}catch(e){}return r}}
@@ -10344,7 +10366,7 @@ const RAD_IC={p:'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1
 radPlace=function(){try{const box=$('radBox'),k=document.querySelector('#homeBody .kps');if(!box||!k)return;if(box.parentNode!==k){box.classList.add('kprad');k.appendChild(box)}
   const i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1,s=box.querySelector('b');if(s)s.textContent=RAD?'Radio · '+(i?'Ngày mai':'Hôm nay'):'Radio';
   box.title='Nghe lịch mổ '+(i?'ngày mai':'hôm nay')+' đọc bằng tiếng Anh';box.style.top=box.style.right=box.style.left=box.style.marginLeft='';box.style.gridColumn=(i+1)+' / '+(i+2);box.style.gridRow='1 / 2';
-  if(!box.dataset.rk){box.dataset.rk='1';box.addEventListener('click',e=>{if(RAD&&!e.target.closest('.rb'))radToggle()})}}catch(e){}};
+  if(!box.dataset.rk){box.dataset.rk='1';box.addEventListener('click',e=>{if((RAD||RAD_PS)&&!e.composedPath().some(n=>n.classList&&(n.classList.contains('rb')||n.classList.contains('rx'))))radToggle()})}}catch(e){}};
 radKps=function(){try{const k=document.querySelector('#homeBody .kps');if(!k)return;const on=!!RAD;if(k.dataset.rk===String(on))return;k.dataset.rk=String(on);
   k.style.removeProperty('grid-template-columns');const n=getComputedStyle(k).gridTemplateColumns.split(' ').filter(Boolean).length,i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1;
   if(on&&n>=2){const c=Array(n).fill('minmax(0,1fr)');c[i]='minmax(0,1.85fr)';k.style.setProperty('grid-template-columns',c.join(' '),'important')}
@@ -10397,8 +10419,8 @@ function radOrder(L){L=(L||[]).slice();const first={},done={},st=c=>{try{return 
   const ks=Object.keys(first).sort((a,b)=>((done[a]?1:0)-(done[b]?1:0))||(first[a]-first[b])),G={};L.forEach(c=>{(G[c.khoa||'Khác']=G[c.khoa||'Khác']||[]).push(c)});
   return [].concat(...ks.map(k=>G[k]||[]))}
 {const _sf13=radScriptFor;radScriptFor=function(d,L){return _sf13.call(this,d,radOrder(L))}}
-radToggle=function(){if(RAD){radStop();return}return radRun('home',radHomeScript)};
-radToggleLich=function(){if(RAD){radStop();return}return radRun('lich',radLichScript)};
+radToggle=function(){return radGo('home',radHomeScript)};
+radToggleLich=function(){return radGo('lich',radLichScript)};
 {const _u13=radUi;radUi=function(){const r=_u13.apply(this,arguments);try{const on=!!RAD;
   const h='<i class="lr-ic">'+(on?RAD_IC.s:RAD_IC.p)+'</i><span class="lr-t">'+(on?L_('Playing','Đang phát'):'Radio')+'</span><span class="lr-eq"><i></i><i></i><i></i></span>';
   ['radTop','ssRad'].forEach(id=>{const e=$(id);if(e){e.classList.toggle('on',on);if(e.innerHTML!==h)e.innerHTML=h}})}catch(e){}return r}}
@@ -10704,7 +10726,7 @@ function radDichC(base,self,args){const u=args[1],miss=u.filter(t=>!RAD_DC[t]),d
 {const _g=radGet;radGet=function(t){const P=RAD_VI_SPLIT?radViParts(t):null;if(!P||P.length<2)return _g.apply(this,arguments);return Promise.all(P.map(p=>_g.call(this,p))).then(a=>{a.parts=1;return a})}}
 {const _p=radPlay;radPlay=async function(b,me){if(Array.isArray(b)){for(const x of b){if(RAD!==me)return;await _p.call(this,x,me)}return}return _p.apply(this,arguments)}}
 /* Khung Radio trang chủ: đang phát thì không hiện chữ hướng dẫn */
-{const _u=radUi;radUi=function(msg){const r=_u.apply(this,arguments);try{const b=$('radBox'),s=b&&b.querySelector('small');if(s&&RAD){const m=msg!=null?String(msg):'';s.textContent=/chuẩn bị/.test(m)?'Đang chuẩn bị…':/giọng của máy/.test(m)?'Đang phát (giọng của máy) · chạm để dừng':'Đang phát · chạm để dừng'}}catch(e){}return r}}
+{const _u=radUi;radUi=function(msg){const r=_u.apply(this,arguments);try{const b=$('radBox'),s=b&&b.querySelector('small');if(s&&RAD){const m=msg!=null?String(msg):'';s.textContent=/chuẩn bị/.test(m)?'Đang chuẩn bị…':/giọng của máy/.test(m)?'Đang phát (giọng của máy)':'Đang phát'}}catch(e){}return r}}
 {const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{if(RAD)radUi()}catch(e){}return r}}
 /* Gây mê ngoài PM: nút về hôm nay dạng icon, Thẻ/Bảng có chữ "Xem dạng" */
 {const t=$('gmnToday');if(t){t.title='Về hôm nay';t.setAttribute('aria-label','Về hôm nay');t.innerHTML='Hôm nay<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>'}}
@@ -10764,7 +10786,7 @@ try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesi
 {const _g=radGet;radGet=function(t){const P=RAD_VI_SPLIT?radViParts(t):null;const vi=radViVoiceBest();if(!P||P.length<2||!vi)return _g.apply(this,arguments);
   const N=RAD_VN||[];return Promise.all(P.map(p=>N.indexOf(p)>-1?Promise.resolve({say:p}):_g.call(this,p))).then(a=>{a.parts=1;return a})}}
 {const _p=radPlay;radPlay=async function(b,me){if(b&&b.say){if(RAD!==me)return;const vi=radViVoiceBest();if(vi)await radSpeak1(b.say,vi);return}
-  if(Array.isArray(b)){for(const x of b){if(RAD!==me)return;await radPlay(x,me)}return}return _p.apply(this,arguments)}}
+  if(Array.isArray(b)){for(let k=0;k<b.length;k++){if(RAD!==me)return;if(k<(me.sk||0))continue;me.k=k;me.a=null;await radPlay(b[k],me)}return}return _p.apply(this,arguments)}}
 
 /* ----- 13ca ----- */
 const GMN_DK=window.matchMedia?matchMedia('(min-width:861px)'):{matches:false};
@@ -10834,6 +10856,16 @@ function radBgKick(){try{if(LS.getItem('DASCAP_RAD_BG')==='0')return;radBgPrime(
 {const _t=radToggle;radToggle=function(){const on=!!RAD;if(!on)radBgKick();return _t.apply(this,arguments)}}
 {const _t=radToggleLich;radToggleLich=function(){const on=!!RAD;if(!on)radBgKick();return _t.apply(this,arguments)}}
 {const _u=radUi;radUi=function(msg){if(RAD&&msg!=null&&/chuẩn bị/.test(String(msg))&&!/nhạc/.test(String(msg)))msg=String(msg)+' · đang mở nhạc';return _u.call(this,msg)}}
+
+/* 24/12: khung radio trang chủ. Máy tính: chiếm 1/3 ô bên phải, chữ và số trong ô dồn sang trái nên không bị che */
+{const _s=radStop;radStop=function(){RAD_PS=null;return _s.apply(this,arguments)}}
+radKps=function(){try{const k=document.querySelector('#homeBody .kps'),b=$('radBox');if(!k||!b)return;const act=!!RAD||!!RAD_PS,i=radHomeDate()===((DASH&&DASH.today)||todayStr())?0:1;
+  k.style.removeProperty('grid-template-columns');[...k.querySelectorAll(':scope>.kp')].forEach((t,j)=>{t.classList.toggle('rad-t',j===i);t.classList.toggle('rad-big',act&&j===i);if(j===i){const n=t.querySelector('b'),r=t.getBoundingClientRect(),q=n&&n.getBoundingClientRect();if(q&&q.height)b.style.setProperty('--ry',Math.round(q.top-r.top+q.height/2)+'px')}})}catch(e){}};
+let RAD_RZ=0;addEventListener('resize',()=>{clearTimeout(RAD_RZ);RAD_RZ=setTimeout(radKps,150)});
+{const _u=radUi;radUi=function(){const r=_u.apply(this,arguments);try{const ps=!RAD&&!!RAD_PS,b=$('radBox');
+  if(b){b.classList.toggle('ps',ps);let x=b.querySelector('.rx');if(!x){x=document.createElement('button');x.type='button';x.className='rx';x.title='Tắt radio, lần sau đọc từ đầu';x.setAttribute('aria-label','Tắt radio');x.innerHTML='<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2L2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';x.onclick=e=>{e.stopPropagation();radStop()};b.appendChild(x)}
+    const p=b.querySelector('.rb');if(p)p.setAttribute('aria-label',RAD?'Tạm dừng':ps?'Đọc tiếp':'Nghe radio lịch mổ');const t=b.querySelector('b'),s=b.querySelector('small');if(ps){if(t)t.textContent='Đọc tiếp';if(s)s.textContent='Tạm dừng'}else if(t&&t.textContent==='Đọc tiếp')t.textContent='Radio'}
+  if(ps)document.querySelectorAll('#radTop .lr-t,#ssRad .lr-t').forEach(e=>{const w=L_('Resume','Đọc tiếp');if(e.textContent!==w)e.textContent=w})}catch(e){}return r}}
 
 /* ----- 13cd · xoá ca Ngoài PM ----- */
 const GMN_TR='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
