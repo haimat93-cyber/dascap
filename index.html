@@ -85,7 +85,7 @@
 .hp{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.hp h4{margin:0 0 8px;font-size:15px}.hp h4:not(:first-child){margin-top:16px}
 .hp-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.hp-c button,.hp-t button{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:10px;min-height:44px;padding:8px 12px;font-weight:600;font-size:14px;text-align:left;cursor:pointer}.hp-c small{display:block;font-weight:500;color:var(--sub);font-size:12.5px;margin-top:2px}
 .hp-c .on,.hp-t .on{border-color:#0f766e;background:#e6f4f1;color:#0f4f49}.hp-s{margin-top:8px;padding:10px 12px;border-radius:10px;background:#e6f4f1;color:#123c38;font-size:14.5px;line-height:1.6}
-.hp-t{display:flex;gap:8px;margin-bottom:10px}.hp-t button{flex:1;text-align:center}.hp-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.hp-i{font-size:13px;color:var(--sub);font-weight:600}.hp-i span{display:flex;align-items:center;gap:6px;border:1px solid var(--border-strong);border-radius:10px;padding:0 10px;margin-top:4px;background:var(--surface)}
+.hp-t{display:flex;gap:8px;margin-bottom:10px}.hp-t button{flex:1;text-align:center;padding:8px 6px;white-space:nowrap}.hp-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.hp-i{font-size:13px;color:var(--sub);font-weight:600}.hp-i span{display:flex;align-items:center;gap:6px;border:1px solid var(--border-strong);border-radius:10px;padding:0 10px;margin-top:4px;background:var(--surface)}
 .hp-i input{flex:1;min-width:0;width:100%;border:0;background:none;height:44px;font-size:17px;font-weight:700;color:var(--text);outline:none}.hp-i span:focus-within{outline:2px solid #0f766e}.hp-i em{font-style:normal;font-size:12.5px;white-space:nowrap}
 .hp-b{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:13.5px;line-height:1.45}.hp-b input{width:18px;height:18px;flex:none;margin-top:1px}
 .hp-r{padding:12px 14px;border-radius:12px;line-height:1.5;font-size:14.5px;background:#eef2f6;color:#1e293b}.hp-r.b2{background:#dcfce7;color:#14532d}.hp-r.b0,.hp-r.b1{background:#e0f2fe;color:#0c4a6e}.hp-r.b3{background:#fef3c7;color:#713f12}.hp-r.b4,.hp-r.bad{background:#fee2e2;color:#7f1d1d}.hp-a{font-weight:800;font-size:17px}.hp-n b{font-size:16.5px}.hp-n.bad{color:#991b1b;font-weight:700}.hp-g{font-size:13px}
@@ -114,7 +114,7 @@
 @media(min-width:900px){.tm{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:16px;align-items:start}.tm.ins{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .tm-ed button{border:1px solid #0f766e;background:var(--surface);color:#0f766e;border-radius:12px;min-height:44px;padding:6px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.25}.tm-ip{font-size:13.5px;line-height:1.5;background:#e6f4f1;color:#123c38;border-radius:12px;padding:8px 12px}
 .tm .cbox{margin:0;padding:10px 12px}.tm .cbox h4{margin:0 0 4px}.tm table.ins th,.tm table.ins td{padding:4px 5px!important;font-size:13px;line-height:1.35}.tm table.ins td{white-space:nowrap}
-.tm .hp{margin:0}.tm .hp-in{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tm .hp-in:has(#hp_a){grid-template-columns:1fr 1fr}@media(min-width:900px){.tm .hp-in{max-width:520px}}.tm .hp-i{font-size:12.5px;white-space:nowrap}.tm .hp-i span{padding:0 8px;gap:3px}.tm .hp-i em{font-size:11.5px}.tm-inf{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px 2px}
+.tm .hp{margin:0}.tm .hp-in{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tm .hp-in:has(#hp_a),.tm .hp-in:has(#hp_t){grid-template-columns:1fr 1fr}@media(min-width:900px){.tm .hp-in{max-width:520px}}.tm .hp-i{font-size:12.5px;white-space:nowrap}.tm .hp-i span{padding:0 8px;gap:3px}.tm .hp-i em{font-size:11.5px}.tm-inf{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:12px 14px 2px}
 .tm-i{margin-bottom:12px}.tm-i b{font-size:13px;color:var(--sub)}.tm-i p{margin:2px 0 0;font-size:15px;line-height:1.5}.tm-ed{display:flex;gap:8px}.tm-ed button{flex:1}
 body:has(.drawer.open,.modal.open) #fabSpt{display:none}#modalSptA .g3-d.off{opacity:1}#modalSptA .g3-d.off>:not(.nt){opacity:.6}
 </style>
@@ -8029,7 +8029,7 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 /* ===== Trang tra cứu riêng (Kỹ thuật gây tê vùng, Siêu âm hồi sức, Gây mê BN béo phì): file tĩnh trong thư mục trang/
    trên GitHub, mở trong khung. sw.js lưu sẵn (mở tức thì, chạy khi mất mạng) và tự cập nhật ngầm khi file đổi.
    Thêm trang mới: đặt file vào trang/ + 1 mục PAGES + 1 dòng trong PG_FILES của sw.js + 1 thẻ trong renderPro ===== */
-const PG_VER='2026-12-17';
+const PG_VER='2026-12-24';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',
@@ -8131,19 +8131,21 @@ function renderPro(){
 function renderProKeep(){const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;renderPro();if(id&&$(id)){$(id).focus();try{$(id).setSelectionRange(pos,pos)}catch(e){}}}
 /* 24/12: giữ nguyên chữ đang gõ. Trước đây gõ 0.15 bị vẽ lại mất dấu chấm thành 15 (liều gấp 100 lần) */
 function renderThuocKeep(){renderThuoc()}
-function pickDrug(n){TH_RR='';DRUG_SEL=n;Object.assign(HP,{ind:'',c:'',x:'',a:'',r:'',bo:false});/* đổi thuốc: xoá kết quả của BN trước */LS.setItem('DASCAP_DRUG',n);renderThuoc()}
+function pickDrug(n){TH_RR='';DRUG_SEL=n;Object.assign(HP,{ind:'',t:'',c:'',x:'',a:'',r:'',bo:false});/* đổi thuốc: xoá kết quả của BN trước */LS.setItem('DASCAP_DRUG',n);renderThuoc()}
 /* ===== 24/12 · HEPARIN: khởi đầu theo chỉ định + chỉnh liều theo aPTT / anti-Xa =====
    Nomogram theo cân nặng (Raschke 1993); cùng các ngưỡng với mục "Chống đông sau mổ" ở trang Mổ tim. */
 const HEP_B=[['< 1,2','< 0,2',4,0,80],['1,2 – 1,5','0,2 – 0,29',2,0,40],['1,5 – 2,3','0,3 – 0,7',0,0,0],['> 2,3 – 3','> 0,7 – 0,9',-2,0,0],['> 3','> 0,9',-3,1,0]];
 const HEP_I=[['vte','Huyết khối tĩnh mạch',18,80,10000,0],['acs','Hội chứng vành cấp',12,60,4000,1000],['blr','Nguy cơ chảy máu cao / sau mổ',10,0,0,1000]];
-const HP={m:'aptt',ind:'',c:'',x:'',a:'',r:'',bo:false,dr:''};
+const HP={m:'tl',ind:'',t:'',c:'',x:'',a:'',r:'',bo:false,dr:''};
 function isHep(dr){return /^\s*heparin/i.test(String(dr&&dr.ten||''))}
 function hepUnitOk(dr){return /kg\s*\/\s*(h|hr|giờ)\s*$/i.test(String(dr.donViLieu||''))}
 function hepStart(k,w){const I=HEP_I.find(x=>x[0]===k);let r=I[2],cap=false;if(I[5]&&r*w>I[5]){r=I[5]/w;cap=true}const b=I[3]?Math.min(I[3]*w,I[4]):0;return {r:Math.floor(r*10)/10,b:Math.round(b/100)*100,cap,I}}
 /* trả về {b:mức 0–4} hoặc {e:lý do} */
+function hepLv(v){return v<1.2?0:v<1.5?1:v<=2.3?2:v<=3?3:4}
 function hepBand(){const has=v=>String(v).trim()!=='';
+  if(HP.m==='tl'){if(!has(HP.t))return {b:-1};const v=num(HP.t);if(!(v>=0.5&&v<=12))return {b:-1,e:'Tỉ lệ aPTT thường từ 0,8 đến 5. Nếu có số giây, chọn "aPTT (giây)".'};return {b:hepLv(v),v}}
   if(HP.m==='aptt'){if(!has(HP.c)||!has(HP.x))return {b:-1};const c=num(HP.c),x=num(HP.x);if(c<15||c>60)return {b:-1,e:'aPTT chứng thường 25–40 giây. Kiểm tra lại số vừa nhập.'};if(x<10||x>400)return {b:-1,e:'aPTT đo được nằm ngoài khoảng hợp lý (giây). Kiểm tra lại.'};
-    const v=Math.round(x/c*100)/100;return {b:v<1.2?0:v<1.5?1:v<=2.3?2:v<=3?3:4,v}}
+    const v=Math.round(x/c*100)/100;return {b:hepLv(v),v}}
   if(!has(HP.a))return {b:-1};const a=num(HP.a);if(a<0||a>5||!/\d/.test(HP.a))return {b:-1,e:'anti-Xa thường trong khoảng 0–2 UI/mL. Kiểm tra lại số vừa nhập.'};return {b:a<0.2?0:a<0.3?1:a<=0.7?2:a<=0.9?3:4,v:a}}
 function hepRes(w,amt,vol){const h=hepBand();if(h.e)return `<div class="hp-r na bad">${h.e}</div>`;if(h.b<0)return '<div class="hp-r na">Nhập kết quả xét nghiệm để xem cách chỉnh.</div>';
   const B=HEP_B[h.b],cur=num(HP.r),conc=vol>0?amt/vol:0,lim=(DRUGS_DB.list.find(isHep)||{}).lieuMax;
@@ -8151,16 +8153,16 @@ function hepRes(w,amt,vol){const h=hepBand();if(h.e)return `<div class="hp-r na 
   let nr='';if(cur>40)nr='<div class="hp-n bad">Tốc độ đang chạy > 40 UI/kg/h: kiểm tra lại đơn vị (UI/kg/h, không phải mL/h).</div>';
   else if(cur>0){const n=Math.max(0,Math.round((cur+B[2])*10)/10);nr=n<=0?'<div class="hp-n bad">Tốc độ mới về 0. Hỏi bác sĩ trước khi chạy lại.</div>':`<div class="hp-n">${B[3]?'Sau 1 giờ chạy lại':B[2]?'Tốc độ mới':'Tiếp tục'}: <b>${fmtN(n,1)} UI/kg/h</b> = ${fmtN(n*w,0)} UI/h = <b>${conc>0?fmtN(n*w/conc,1):'-'} mL/h</b></div>${lim!==''&&lim!=null&&n>num(lim)?'<div class="hp-n bad">Cao hơn liều tối đa đã đặt. Kiểm tra lại chỉ định và xét nghiệm.</div>':''}`}
   else nr='<div class="hp-g">Nhập tốc độ đang chạy (UI/kg/h) để ra tốc độ mới.</div>';
-  return `<div class="hp-r b${h.b}"><div class="hp-g">${HP.m==='aptt'?'aPTT gấp '+fmtN(h.v,2)+' lần chứng':'anti-Xa '+fmtN(h.v,2)+' UI/mL'} · cân nặng ${fmtN(w,1)} kg</div><div class="hp-a">${act}</div>${nr}<div class="hp-g">${h.b===2?'Xét nghiệm lại sau 6 giờ; 2 lần liền trong đích thì mỗi sáng 1 lần.':'Xét nghiệm lại sau 6 giờ'+(B[3]?' kể từ khi chạy lại.':'.')}${h.b>=3?' Kiểm tra chảy máu, dẫn lưu, vết mổ.':''}</div></div>`}
+  return `<div class="hp-r b${h.b}"><div class="hp-g">${HP.m!=='axa'?'aPTT gấp '+fmtN(h.v,2)+' lần chứng':'anti-Xa '+fmtN(h.v,2)+' UI/mL'} · cân nặng ${fmtN(w,1)} kg</div><div class="hp-a">${act}</div>${nr}<div class="hp-g">${h.b===2?'Xét nghiệm lại sau 6 giờ; 2 lần liền trong đích thì mỗi sáng 1 lần.':'Xét nghiệm lại sau 6 giờ'+(B[3]?' kể từ khi chạy lại.':'.')}${h.b>=3?' Kiểm tra chảy máu, dẫn lưu, vết mổ.':''}</div></div>`}
 function hepHtml(dr,w,amt,vol,part){const conc=vol>0?amt/vol:0,ok=hepUnitOk(dr),h=hepBand(),inp=(id,k,l,u)=>`<label class="hp-i">${l}<span><input id="${id}" inputmode="decimal" autocomplete="off" value="${esc(HP[k])}" oninput="HP.${k}=this.value;renderThuocKeep()"><em>${u}</em></span></label>`;
   const S=HP.ind?hepStart(HP.ind,w):null;
   const A=`<h4>Khởi đầu theo chỉ định</h4><div class="hp-c">${HEP_I.map(I=>`<button type="button" class="${HP.ind===I[0]?'on':''}" onclick="hepPick('${I[0]}')">${I[1]}<small>${I[3]?'nạp '+I[3]+' · ':'không nạp · '}${I[0]==='blr'?'10–12':I[2]} UI/kg/h</small></button>`).join('')}</div>
     ${S?`<div class="hp-s">${S.b?`Liều nạp <b>${fmtN(S.b,0)} UI</b> (${S.I[3]} UI/kg, tối đa ${S.I[4].toLocaleString('vi-VN')} UI)`:'<b>Không dùng liều nạp</b>'}<br>Duy trì <b>${fmtN(S.r,1)} UI/kg/h</b> = ${fmtN(S.r*w,0)} UI/h = <b>${conc>0?fmtN(S.r*w/conc,1):'-'} mL/h</b>${S.cap?' (đã giới hạn 1.000 UI/h)':''}</div>`:''}`,B1=`<h4>Chỉnh liều theo xét nghiệm</h4>
-    <div class="hp-t" role="group"><button type="button" class="${HP.m==='aptt'?'on':''}" onclick="HP.m='aptt';renderThuoc()">aPTT</button><button type="button" class="${HP.m==='axa'?'on':''}" onclick="HP.m='axa';renderThuoc()">anti-Xa</button></div>
-    <div class="hp-in">${HP.m==='aptt'?inp('hp_c','c','aPTT chứng','giây')+inp('hp_x','x','aPTT đo được','giây'):inp('hp_a','a','anti-Xa đo được','UI/mL')}${inp('hp_r','r','Đang chạy','UI/kg/h')}</div>
+    <div class="hp-t" role="group">${[['tl','Tỉ lệ aPTT'],['aptt','aPTT (giây)'],['axa','anti-Xa']].map(([k,l])=>`<button type="button" class="${HP.m===k?'on':''}" onclick="HP.m='${k}';renderThuoc()">${l}</button>`).join('')}</div>
+    <div class="hp-in">${HP.m==='tl'?inp('hp_t','t','Tỉ lệ bệnh / chứng','lần'):HP.m==='aptt'?inp('hp_c','c','aPTT chứng','giây')+inp('hp_x','x','aPTT đo được','giây'):inp('hp_a','a','anti-Xa đo được','UI/mL')}${inp('hp_r','r','Đang chạy','UI/kg/h')}</div>
     ${HP.ind==='blr'?'':`<label class="hp-b"><input type="checkbox" ${HP.bo?'checked':''} onchange="HP.bo=this.checked;renderThuoc()"> Bolus lại khi kết quả thấp (không dùng sau mổ hoặc nguy cơ chảy máu cao)</label>`}
     <div aria-live="polite">${hepRes(w,amt,vol)}</div>
-    <table class="hp-tb"><tr><th>${HP.m==='aptt'?'aPTT (lần chứng)':'anti-Xa (UI/mL)'}</th><th>Chỉnh tốc độ</th></tr>${HEP_B.map((B,i)=>`<tr class="b${i}${h.b===i?' on':''}"><td>${B[HP.m==='aptt'?0:1]}</td><td>${B[3]?'Ngừng 1 giờ, rồi giảm 3 UI/kg/h':B[2]>0?'Tăng '+B[2]+' UI/kg/h'+(HP.bo?' + bolus '+B[4]+' UI/kg':''):B[2]<0?'Giảm '+(-B[2])+' UI/kg/h':'Giữ nguyên'}</td></tr>`).join('')}</table>
+    <table class="hp-tb"><tr><th>${HP.m!=='axa'?'aPTT (lần chứng)':'anti-Xa (UI/mL)'}</th><th>Chỉnh tốc độ</th></tr>${HEP_B.map((B,i)=>`<tr class="b${i}${h.b===i?' on':''}"><td>${B[HP.m==='axa'?1:0]}</td><td>${B[3]?'Ngừng 1 giờ, rồi giảm 3 UI/kg/h':B[2]>0?'Tăng '+B[2]+' UI/kg/h'+(HP.bo?' + bolus '+B[4]+' UI/kg':''):B[2]<0?'Giảm '+(-B[2])+' UI/kg/h':'Giữ nguyên'}</td></tr>`).join('')}</table>
     <div class="hp-f">Ưu tiên anti-Xa khi có. Khoảng aPTT đích khác nhau giữa các phòng xét nghiệm, nên dùng khoảng của bệnh viện tương ứng anti-Xa 0,3–0,7. Theo dõi tiểu cầu để phát hiện HIT. Nomogram theo Raschke 1993; y lệnh do bác sĩ quyết định.</div>
     `,Z=`<button type="button" class="hp-l" onclick="hepCd()">Mổ tim: chống đông sau mổ ›</button>
     <div class="hp-f">Trang Mổ tim mặc định pha 25.000 UI/50 mL (500 UI/mL), còn ở đây là ${fmtN(conc,0)} UI/mL. Đừng dùng chung số mL/h của hai trang.</div>`;

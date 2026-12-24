@@ -331,7 +331,7 @@
 .cd-big{font-size:15px;font-weight:800;color:#15803d;background:#f0fdf4;border-radius:9px;padding:8px 10px;margin-bottom:6px}
 .cd-kv{font-size:12.5px;margin:4px 0}
 .cd-calc{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
-.cd-in{display:flex;flex-direction:column;gap:9px;background:#f8fafc;border-radius:12px;padding:10px 12px}
+.cd-in .mt-seg button{flex:1;padding:6px 4px;white-space:nowrap}.cd-in{display:flex;flex-direction:column;gap:9px;background:#f8fafc;border-radius:12px;padding:10px 12px}
 .cd-r{border-radius:11px;padding:10px 12px;margin-bottom:8px;border:1.5px solid #e2e8f0}
 .cd-r.na{color:#64748b;background:#f8fafc}
 .cd-r .ac{font-size:16px;font-weight:800}.cd-r .nr{font-size:14px;margin-top:3px}.cd-r .rt{font-size:12.5px}.cd-r .g{font-size:12px;color:#64748b;margin-top:3px}
@@ -911,23 +911,28 @@ function subHs(){var M=hsModel();return'<div class="mt-subbar"><input class="mt-
 /* --- Chống đông --- */
 var CD_IND=[10,11,12,13,14,15,16,17,18,19,20,21];
 function cdAuto(){var t=prN(S.P.cd);if(/co hoc/.test(t))return /hai la|2 la|ba la|3 la/.test(t)?11:10;if(/sinh hoc/.test(t))return /hai la|2 la|ba la|3 la/.test(t)?16:15;if(/sua van|tao hinh van/.test(t))return 17;if(/cabg|bac cau|cau noi/.test(t))return 19;return 0}
-function cdBand(){var m=S.ui.cdm||'aptt',v;
+/* 24/12: 'tl' = nhập sẵn tỉ lệ aPTT bệnh/chứng; tính bằng đúng công thức cũ với chứng = 1, bệnh = tỉ lệ */
+function cdM(){return S.ui.cdm||(S.inp['6!C47']?'aptt':'tl')}
+function cdTl(){var v=toNum(S.inp['6!TL']);return v>=0.5&&v<=12?v:0}
+function cdCalc(c){if(cdM()!=='tl')return calc(6,c);var I=S.inp,o={};for(var k in I)o[k]=I[k];o['6!C46']=1;o['6!C47']=cdTl();S.inp=o;try{return calc(6,c)}finally{S.inp=I}}
+function cdBand(){var m=cdM(),v;
+  if(m==='tl'){v=cdTl();return!v?-1:v<1.2?0:v<1.5?1:v<=2.3?2:v<=3?3:4}
   if(m==='aptt'){var c=toNum(iv(6,'C46')),x=toNum(iv(6,'C47'));if(!(c>0&&x>0))return-1;v=x/c;return v<1.2?0:v<1.5?1:v<=2.3?2:v<=3?3:4}
   var a=iv(6,'C53');if(a==='')return-1;v=toNum(a);return v<0.2?0:v<0.3?1:v<=0.7?2:v<=0.9?3:4}
-function cdRes(){var m=S.ui.cdm||'aptt',b=cdBand();if(b<0)return'<div class="cd-r na">Nhập kết quả xét nghiệm để xem cách chỉnh.</div>';
-  var act=m==='aptt'?calc(6,'C50'):calc(6,'C55'),nr=m==='aptt'?calc(6,'C51'):calc(6,'C56');
-  return'<div class="cd-r b'+b+'">'+(m==='aptt'?'<div class="rt">Tỷ lệ: <b>'+esc(calc(6,'C49'))+'</b></div>':'')+'<div class="ac">'+esc(act)+'</div>'+(nr&&nr!=='—'&&!/^0?$/.test(nr)?'<div class="nr">Tốc độ mới: <b>'+esc(nr)+'</b></div>':'<div class="g">Nhập tốc độ đang chạy (UI/kg/h) + cân nặng để ra tốc độ mới</div>')+'<div class="g">Xét nghiệm lại: '+esc(rv(6,'E'+(37+b)))+'</div></div>'}
-function cdInp(c,lab,unit){var k='6!'+c,v=S.inp[k]!==undefined?S.inp[k]:rv(6,c);return'<label class="cd-i">'+lab+'<span><input class="mt-in" inputmode="decimal" value="'+esc(v)+'" data-k="'+k+'" oninput="MT.inSet(this);MT.cdUpd()">'+(unit?'<em>'+unit+'</em>':'')+'</span></label>'}
-function renderCd(pr){var si=6,sel=S.ui.cdRow||cdAuto()||10,m=S.ui.cdm||'aptt',b=cdBand(),cks=[24,25,26,27],okc=cks.filter(function(r){return S.cb[si+'!'+r]}).length;
+function cdRes(){var m=cdM(),b=cdBand();if(m==='tl'&&b<0&&S.inp['6!TL'])return'<div class="cd-r na">Tỉ lệ aPTT thường từ 0,8 đến 5. Nếu có số giây, chọn aPTT (giây).</div>';if(b<0)return'<div class="cd-r na">Nhập kết quả xét nghiệm để xem cách chỉnh.</div>';
+  var act=m!=='axa'?cdCalc('C50'):calc(6,'C55'),nr=m!=='axa'?cdCalc('C51'):calc(6,'C56');
+  return'<div class="cd-r b'+b+'">'+(m!=='axa'?'<div class="rt">Tỷ lệ: <b>'+esc(cdCalc('C49'))+'</b></div>':'')+'<div class="ac">'+esc(act)+'</div>'+(nr&&nr!=='—'&&!/^0?$/.test(nr)&&!/^nhập/i.test(nr)?'<div class="nr">Tốc độ mới: <b>'+esc(nr)+'</b></div>':'<div class="g">Nhập tốc độ đang chạy (UI/kg/h) + cân nặng để ra tốc độ mới</div>')+'<div class="g">Xét nghiệm lại: '+esc(rv(6,'E'+(37+b)))+'</div></div>'}
+function cdInp(c,lab,unit){var k='6!'+c,v=S.inp[k]!==undefined?S.inp[k]:CELL[6][c]?rv(6,c):'';return'<label class="cd-i">'+lab+'<span><input class="mt-in" inputmode="decimal" value="'+esc(v)+'" data-k="'+k+'" oninput="MT.inSet(this);MT.cdUpd()">'+(unit?'<em>'+unit+'</em>':'')+'</span></label>'}
+function renderCd(pr){var si=6,sel=S.ui.cdRow||cdAuto()||10,m=cdM(),b=cdBand(),cks=[24,25,26,27],okc=cks.filter(function(r){return S.cb[si+'!'+r]}).length;
   var ind='<div class="cd-ch">'+CD_IND.map(function(r){return'<button class="'+(r===sel?'on':'')+'" onclick="MT.cdRow('+r+')">'+esc(rv(si,'B'+r).replace(/\s*–\s*/,' · '))+'</button>'}).join('')+'</div>'+
     '<div class="cd-d"><div class="t">'+esc(rv(si,'B'+sel))+(cdAuto()===sel?' <span class="cur">gợi ý theo PT của BN</span>':'')+'</div><div class="cd-dg"><div><small>Thuốc & thời gian</small><b>'+esc(rv(si,'C'+sel))+'</b></div><div><small>Mục tiêu</small><b>'+esc(rv(si,'D'+sel))+'</b></div><div><small>Khuyến cáo</small>'+esc(rv(si,'E'+sel))+'</div><div><small>Ghi chú</small>'+esc(rv(si,'F'+sel))+'</div></div></div>';
-  var nomo='<div class="cd-n">'+[37,38,39,40,41].map(function(r,i){return'<div class="cd-b b'+i+(i===b?' hit':'')+'" id="cdb_'+i+'"><div class="v">'+esc(rv(si,m==='aptt'?'B'+r:'C'+r))+'</div><div class="a">'+esc(rv(si,'D'+r))+'</div></div>'}).join('')+'</div>';
+  var nomo='<div class="cd-n">'+[37,38,39,40,41].map(function(r,i){return'<div class="cd-b b'+i+(i===b?' hit':'')+'" id="cdb_'+i+'"><div class="v">'+esc(rv(si,m!=='axa'?'B'+r:'C'+r))+'</div><div class="a">'+esc(rv(si,'D'+r))+'</div></div>'}).join('')+'</div>';
   return'<div class="cd-top">'+'<div class="cd-pv"><span>Cân nặng <b>'+(S.P.cn?esc(S.P.cn)+' kg':'<i>chưa nhập</i>')+'</b></span>'+cdInp('C5','Heparin trong bơm','UI/ml')+cdInp('C6','Độ thanh thải creatinin','ml/ph')+'</div></div>'+
     '<div class="mt-h2">1 · Chỉ định chống đông theo loại phẫu thuật</div>'+ind+
     '<div class="mt-g2"><div>'+card('2 · Khi nào bắt đầu heparin <span class="mt-cnt'+(okc===4?' ok':'')+'">'+okc+'/4</span>',cks.map(function(r){return cbx(si,r)}).join('')+(okc===4?'<div class="cd-ok">✓ Đủ điều kiện – bắt đầu theo mục 3 (đã thống nhất PTV)</div>':''),'','<span class="ic">⏱️</span>')+'</div>'+
       '<div>'+card('3 · UFH truyền TM – khởi đầu','<div class="cd-big">'+cf(si,'C',31)+'</div><div class="cd-kv"><small>Pha</small>'+cf(si,'C',30)+'</div><div class="cd-kv"><small>Mục tiêu</small>'+cf(si,'C',32)+'</div><div class="cd-kv"><small>Xét nghiệm</small>'+cf(si,'C',33)+'</div>','','<span class="ic">💉</span>')+'</div></div>'+
-    '<div class="mt-h2">4 · Chỉnh liều UFH theo xét nghiệm</div><div class="cd-calc"><div class="cd-in"><div class="mt-seg">'+[['aptt','Theo aPTT'],['axa','Theo anti-Xa']].map(function(x){return'<button class="'+(m===x[0]?'on':'')+'" onclick="MT.cdMode(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>'+
-      (m==='aptt'?cdInp('C46','aPTT chứng','s')+cdInp('C47','aPTT đo được','s')+cdInp('C48','Tốc độ đang chạy','UI/kg/h'):cdInp('C53','anti-Xa đo được','UI/ml')+cdInp('C54','Tốc độ đang chạy','UI/kg/h'))+
+    '<div class="mt-h2">4 · Chỉnh liều UFH theo xét nghiệm</div><div class="cd-calc"><div class="cd-in"><div class="mt-seg">'+[['tl','Tỉ lệ aPTT'],['aptt','aPTT (giây)'],['axa','anti-Xa']].map(function(x){return'<button class="'+(m===x[0]?'on':'')+'" onclick="MT.cdMode(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>'+
+      (m==='tl'?cdInp('TL','Tỉ lệ aPTT bệnh / chứng','lần')+cdInp('C48','Tốc độ đang chạy','UI/kg/h'):m==='aptt'?cdInp('C46','aPTT chứng','s')+cdInp('C47','aPTT đo được','s')+cdInp('C48','Tốc độ đang chạy','UI/kg/h'):cdInp('C53','anti-Xa đo được','UI/ml')+cdInp('C54','Tốc độ đang chạy','UI/kg/h'))+
       '</div><div><div id="cdRes">'+cdRes()+'</div>'+nomo+'<div class="mt-note">'+esc(rv(si,'A42'))+'</div></div></div>'+
     '<div class="mt-h2">5 · Enoxaparin</div><div class="mt-g2">'+[60,61].map(function(r){return card(esc(rv(si,'B'+r)),'<div class="cd-big">'+cf(si,'D',r)+'</div><div class="cd-kv"><small>Liều</small>'+esc(rv(si,'C'+r))+'</div><div class="cd-kv"><small>Theo dõi</small>'+esc(rv(si,'E'+r))+'</div><div class="g">'+esc(rv(si,'F'+r))+'</div>')}).join('')+'</div>'+
     [['6 · Warfarin – khởi đầu & chỉnh liều',[64,65,66,67,68,69,70]],['7 · Giảm tiểu cầu do heparin (HIT)',[73,74,75,76]]].map(function(x,i){return'<details class="cd-x"'+(pr?' open':'')+'><summary>'+x[0]+'</summary><ul class="mt-ul2">'+x[1].map(function(r){return'<li>'+esc(rv(si,'B'+r))+'</li>'}).join('')+'</ul></details>'}).join('')+
