@@ -6042,7 +6042,7 @@ async function qkSave(k,v){
 }
 function openSptEdit(i){
   if(!canEdit('spt'))return;sptHl(i);const c=APP.cases[i];$('sptTitle').textContent='Sửa ca: '+c.hoTen;
-  SPT_F.forEach(k=>$('f_'+k).value=c[k]||'');$('f_row').value=c.row;$('f_origHoTen').value=c.hoTen;$('f_diagEn').value='';$('f_procEn').value='';
+  SPT_F.forEach(k=>$('f_'+k).value=c[k]||'');$('f_row').value=c.row;$('f_origHoTen').value=c.hoTen;$('f_diagEn').value='';$('f_procEn').value='';setTimeout(sptGoc,0);
   $('f_diagEn').placeholder=c.diagEn||'';$('f_procEn').placeholder=c.procEn||'';$('f_ngayMo').value=c.ngayMo||curDate();
   setSelect('f_phongMo',c.phongMo);setSelect('f_loaiPT',c.huy?'Mổ phiên':(c.loaiPT||'Mổ phiên'));setSelect('f_gioi',c.gioi||'Nam');setSelect('f_loaiBN',c.loaiBN);setSelect('f_khoa',c.khoa);
   $('btnCancelCase').classList.toggle('hidden',c.huy);
@@ -6055,10 +6055,13 @@ function autoFillEkip(){
   $('f_bsGM').value=r.bsgm;$('f_ddGM').value=r.phuMe;$('f_dungCu').value=r.dungCu;$('f_chayNgoai').value=r.chayNgoai;$('f_hoLy').value=r.hoLy;
   showToast('Đã điền ekip từ '+ban);
 }
+/* 24/12: nhớ giá trị lúc mở phiếu; máy chủ chỉ ghi ô anh/chị thật sự sửa, ô khác giữ theo người vừa nhập ở máy khác */
+let SPT_GOC=null;const SPT_GK=SPT_F.concat(['ngayMo','phongMo','loaiPT','gioi','loaiBN','khoa']);
+function sptGoc(){SPT_GOC={row:+$('f_row').value||0,f:{}};SPT_GK.forEach(k=>{const e=$('f_'+k);if(e)SPT_GOC.f[k]=e.value.trim()})}
 async function submitCase(){
   const v=id=>$(id).value.trim(),hoTen=v('f_hoTen');if(!hoTen)return showToast('Vui lòng nhập họ tên bệnh nhân');
   const p={row:+v('f_row')||0,_origHoTen:v('f_origHoTen'),ngayMo:v('f_ngayMo'),phongMo:v('f_phongMo'),loaiPT:v('f_loaiPT'),gioi:v('f_gioi'),loaiBN:v('f_loaiBN'),khoa:v('f_khoa'),diagEn:v('f_diagEn'),procEn:v('f_procEn')};
-  SPT_F.forEach(k=>p[k]=v('f_'+k));
+  SPT_F.forEach(k=>p[k]=v('f_'+k));if(p.row&&SPT_GOC&&SPT_GOC.row===p.row)p._goc=SPT_GOC.f;
   if(p.ngayMo!==curDate()&&p.row&&!await ask('Dời ca sang ngày '+fmtVN(p.ngayMo)+'?'))return;
   const back=closeKeep();
   /* form đóng ngay; trong lúc máy chủ lưu: thanh "đang tải…" dưới chữ DASCAP chạy (busy) → lưu xong hiện thông báo + danh sách cập nhật */
@@ -10893,7 +10896,7 @@ const OB_I={
       if(TAB==='gmn'){try{gmnRender()}catch(e){}gmnLoad()}}},
   waSaveCase:{ctx:'spt',kind:'spt',
     local(it){const d=it.args[0],p=it.args[1]||{};it.meta.label='ca '+nameCase(p.hoTen||'');
-      if(p.row){const ht=p._origHoTen||p.hoTen,f={};Object.keys(p).forEach(k=>{if(!/^(row|_origHoTen)$/.test(k))f[k]=p[k]});
+      if(p.row){const ht=p._origHoTen||p.hoTen,f={};Object.keys(p).forEach(k=>{if(!/^(row|_origHoTen|_goc)$/.test(k))f[k]=p[k]});
         it.meta.ov=ovSet(p.row,ht,f);const c=(APP.cases||[]).find(x=>x.row===p.row&&String(x.hoTen||'')===String(ht||''));if(c)Object.assign(c,f)}
       else if(APP&&(p.ngayMo||d)===curDate())(APP.cases=APP.cases||[]).push(Object.assign({huy:false,stt:''},p,{row:0,_pend:1,_q:it.id,ngayMo:p.ngayMo||d}));
       obSave();quickRender()},
