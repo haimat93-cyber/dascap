@@ -308,7 +308,8 @@ html,body{overscroll-behavior-y:contain}
 /* AI modal */
 .ai-modal{position:fixed;inset:24px;z-index:70;background:#fff;border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
 .ai-modal.open{display:flex}
-.gtv-modal{inset:0;border-radius:0;box-shadow:none}.pg-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #e2e8f0}.pg-hd i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pg-hd svg{width:23px;height:23px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pg-hd svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pg-hd b{flex:1;min-width:0;font-size:18px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg-hd button{flex:0 0 auto;width:44px;height:40px;border:0;border-radius:10px;background:#dc2626;color:#fff;font:400 27px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.pg-hd button:hover{background:#b91c1c}
+.gtv-modal{inset:0;border-radius:0;box-shadow:none}.pg-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #e2e8f0}.pg-hd i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pg-hd svg{width:23px;height:23px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pg-hd svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pg-hd b{flex:1;min-width:0;font-size:18px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg-hd .pg-x{flex:0 0 auto;width:44px;height:40px;border:0;border-radius:10px;background:#dc2626;color:#fff;font:400 27px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.pg-ct{flex:0 0 auto;display:flex}.pg-ct:empty{display:none}.pg-sg{display:flex;background:#e9eef3;border-radius:10px;padding:3px}.pg-sg button{border:0;background:none;border-radius:8px;min-height:36px;padding:0 13px;font:600 14px/1 inherit;font-family:inherit;color:#475569;cursor:pointer;white-space:nowrap}.pg-sg .on{background:#fff;color:#0f766e;box-shadow:0 1px 3px rgba(15,23,42,.18)}.pg-ct select{height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 8px;font:600 16px system-ui,sans-serif;color:#0f766e;background:#fff}.rg-age{margin:0 0 8px;font-size:14px;font-weight:600;color:#475569}@media(max-width:480px){.pg-hd{gap:8px}.pg-hd i{width:30px;height:30px}.pg-hd svg{width:20px;height:20px}.pg-hd b{font-size:16px;white-space:normal;line-height:1.15;overflow:visible}.pg-sg button{padding:0 9px;font-size:13px}.pg-hd .pg-x{width:40px}}
+.pg-hd .pg-x:hover{background:#b91c1c}
 body.pg-full .topbar,body.pg-full .tabs-mobile,body.pg-full .th-top{display:none!important}body.pg-full .pg-hd{position:fixed;inset:0 0 auto;z-index:60}body.pg-full #thuocBody{padding-top:calc(62px + env(safe-area-inset-top))}
 .gtv-modal .ai-body{background:#F4F3EE}
 .mt-card.gtv{border-color:#bfe3d9;background:linear-gradient(90deg,#edf7f4,#fff)}.mt-card.gtv .mt-tx b{color:#085041}.mt-card.gtv:hover{border-color:#7cc7b3}
@@ -7708,7 +7709,7 @@ function setThMode(m){TH_MODE=m;try{LS.setItem('DASCAP_THM',m==='rg'?'pro':m)}ca
 function thModeBar(){return `<div class="th-top"><div class="segmented th-seg">
   <button class="seg ${TH_MODE==='inf'?'active':''}" onclick="setThMode('inf')">💉 Truyền<span class="lg-l"> liên tục</span></button>
   <button class="seg ${TH_MODE==='ped'?'active':''}" onclick="setThMode('ped')">👶 Trẻ em</button>
-  <button class="seg ${TH_MODE==='pro'||TH_MODE==='rg'?'active':''}" onclick="setThMode('pro')">📋 Phác đồ</button></div></div>`+(TH_MODE==='rg'?`<div class="pg-hd">${pgHd('rg','Liều gây tê vùng',"setThMode('pro')")}</div>`:'')}
+  <button class="seg ${TH_MODE==='pro'||TH_MODE==='rg'?'active':''}" onclick="setThMode('pro')">📋 Phác đồ</button></div></div>`+(TH_MODE==='rg'?`<div class="pg-hd">${pgHd('rg','Liều gây tê vùng',"setThMode('pro')",rgCtl())}</div>`:'')}
 function renderThuoc(){
   if(TH_MODE==='rg')return renderRg();
   if(TH_MODE==='pro')return renderPro();
@@ -7963,7 +7964,8 @@ function rgRows(L,pre){const C=rgCeil(),P=rgPed(),w=rgW();return `<div class="pk
   return `<div class="pk-r rg-r"><div class="pk-n"><b>${esc(r[0])} <i class="rg-en">${esc(r[1])}</i></b><span>${esc(r[2])}</span>${r[5]?`<em>${esc(r[5])}</em>`:''}</div>
   <div class="pk-v"><div><b>${vol}</b> mL${P&&!w?'/kg':''}${r[6]?'/TK':''}</div><small>${conc}${w?` · <span class="${over?'rg-over':''}">${pkN(mg[0])}${mg[0]!==mg[1]?'–'+pkN(mg[1]):''} mg</span>`:P?` · ${pkN(r[4][0]*r[3][0]*10)}–${pkN(r[4][1]*r[3][1]*10)} mg/kg`:''}</small></div>
   ${w?`<button class="rg-add${n?' on':''}" onclick="rgAdd('${key}')" title="Cộng vào tổng liều phối hợp">${n?'×'+n:'+'}</button>`:''}</div>`}).join('')}</div>`}
-function rgModeBar(){const P=rgPed();return `<div class="rg-mode"><button class="${P?'':'on'}" onclick="rgMode('adult')">🧑 Người lớn <small>≥ 15 tuổi</small></button><button class="${P?'on':''}" onclick="rgMode('ped')">🧒 Trẻ em <small>&lt; 15 tuổi</small></button></div>`}
+function rgModeBar(){return `<p class="rg-age">${rgPed()?'Dưới 15 tuổi':'Từ 15 tuổi'}</p>`}
+function rgCtl(){const P=rgPed();return `<div class="pg-sg"><button type="button" class="${P?'':'on'}" onclick="rgMode('adult')">Người lớn</button><button type="button" class="${P?'on':''}" onclick="rgMode('ped')">Trẻ em</button></div>`}
 function rgMode(m){LS.setItem('DASCAP_RGM',m);RG_SEL=[];renderRg();window.scrollTo(0,0)}
 function rgTally(C){if(!RG_SEL.length)return'';let lo=0,hi=0;RG_SEL.forEach(k=>{const r=rgFind(k);if(r){const m=rgMg(r);lo+=m[0];hi+=m[1]}});const over=C&&hi>C.cr,warn=C&&!over&&hi>0.8*C.cr;
   return `<div class="rg-tally ${over?'over':warn?'warn':''}"><div class="rg-tl">${RG_SEL.map((k,i)=>`<span onclick="rgDel(${i})">${esc((rgFind(k)||[''])[0])} ✕</span>`).join('')}</div>
@@ -8068,8 +8070,8 @@ const PAGES={
   sahs:{t:'Siêu âm trong hồi sức',file:'SieuAmHoiSuc.html',css:`#sahs{padding-top:0}`},
   bp:{t:'Gây mê BN béo phì',file:'GayMeBeoPhi.html',css:`.side .brand{display:none!important}`},
   nkq:{t:'Đặt nội khí quản khó',file:'DatNKQKho.html',css:`.side .brand,.nkq-top h1,.ph-h b{display:none!important}.ph-h{font-size:0!important;margin:0!important;padding:0!important}`},
-  ecmo:{t:'ECMO',file:'ECMO.html',css:`.eh h1{display:none!important}`},
-  crrt:{t:'CRRT, lọc máu liên tục',file:'CRRT.html',css:`.eh .t{display:none!important}`},
+  ecmo:{t:'ECMO',file:'ECMO.html',ctl:'#ag button',css:`.eh .t{display:none!important}`},
+  crrt:{t:'CRRT',file:'CRRT.html',ctl:'button[data-m]',css:`.eh .t{display:none!important}.seg:has(button[data-m]){display:none!important}`},
   cdong:{t:'Chống đông',file:'ChongDong.html',css:`.eh .t{display:none!important}`}};
 const TP={};Object.keys(PAGES).forEach(k=>{TP[k]={html:null,v:PG_VER,p:null}});
 /* Dọn bản lưu cũ (khi trang còn tải qua máy chủ) – giờ sw.js lo */
@@ -8092,8 +8094,16 @@ function tpDoc(k,h){const P=PAGES[k];
   const inj=`<base target="_blank"><style id="dascap-pg">${P.css}</style>`;
   let x=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+inj):inj+h;
   return x}
-function tpShow(k){const h=tpCached(k);if(!h)return;const f=$('gtvFrame'),key=k+'·'+TP[k].v+'·6';
-  if(f.dataset.v!==key||!f.srcdoc){f.srcdoc=tpDoc(k,h);f.dataset.v=key;f.title=PAGES[k].t}
+/* Lựa chọn chính của trang nằm trên thanh tiêu đề (như Tim hở | MICS); bấm ở đây = bấm nút trong trang */
+let PG_OB=null;
+function pgCtl(){const box=$('pgCt'),P=PAGES[TP_CUR];if(!box||!P)return;let B=[];try{if(P.ctl)B=[...$('gtvFrame').contentDocument.querySelectorAll(P.ctl)]}catch(e){}
+  const on=b=>/(^| )on( |$)/.test(b.className),h=!B.length?'':B.length<3?`<div class="pg-sg">${B.map((b,i)=>`<button type="button" class="${on(b)?'on':''}" onclick="pgPick(${i})">${esc(b.textContent)}</button>`).join('')}</div>`
+    :`<select aria-label="Kiểu" onchange="pgPick(+this.value)">${B.map((b,i)=>`<option value="${i}"${on(b)?' selected':''}>${esc(b.textContent)}</option>`).join('')}</select>`;
+  if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}}
+function pgPick(i){try{$('gtvFrame').contentDocument.querySelectorAll(PAGES[TP_CUR].ctl)[i].click()}catch(e){}pgCtl()}
+function pgWatch(){if(PG_OB){PG_OB.disconnect();PG_OB=null}pgCtl();try{const d=$('gtvFrame').contentDocument;if(!PAGES[TP_CUR].ctl||!d.body)return;let q=0;PG_OB=new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;pgCtl()})}});PG_OB.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}}
+function tpShow(k){const h=tpCached(k);if(!h)return;const f=$('gtvFrame'),key=k+'·'+TP[k].v+'·7';
+  if(f.dataset.v!==key||!f.srcdoc){f.onload=()=>{if(TP_CUR===k)pgWatch()};f.srcdoc=tpDoc(k,h);f.dataset.v=key;f.title=PAGES[k].t}else pgWatch()
   f.classList.remove('hidden');$('gtvState').classList.add('hidden')}
 async function tpOpen(k){TP_CUR=k;$('pgHd').innerHTML=pgHd(k,PAGES[k].t,'closeAll()');openEl('gtvModal');
   /* Đã mở trong lần dùng này: hiện ngay; lần đầu: tải (sw.js trả bản lưu sẵn tức thì) */
@@ -8149,7 +8159,7 @@ const PG_MENU=[['Gây mê',[
   ['ecmo','ECMO','#334155','<path d="M4 9.500A8.500 8.500 0 0 1 20 9" stroke="#dc2626"/><path d="M20.500 4.500V9H16" stroke="#dc2626"/><path d="M20 14.500A8.500 8.500 0 0 1 4 15" stroke="#1d4ed8"/><path d="M3.500 19.500V15H8" stroke="#1d4ed8"/><text x="12" y="14.800" text-anchor="middle">O₂</text>'],
   ['sahs','Siêu âm','#4338ca','<path d="M8.500 2.500h7l-.8 6h-5.400zM12 2.500V1"/><path d="M9.300 8.500L4.500 19.500a14 14 0 0 0 15 0L14.700 8.500"/><path d="M8 13.500a7.500 7.500 0 0 0 8 0M6.300 16.800a11 11 0 0 0 11.400 0"/>']]]];
 const PG_ALL=()=>PG_MENU.flatMap(g=>g[1]);
-function pgHd(k,t,x){const m=PG_ALL().find(e=>e[0]===k)||['',t,'#0f766e',''];return `<i style="--c:${m[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[3]}</svg></i><b>${esc(t||m[1])}</b><button type="button" onclick="${x}" aria-label="Đóng" title="Đóng">&times;</button>`}
+function pgHd(k,t,x,ctl){const m=PG_ALL().find(e=>e[0]===k)||['',t,'#0f766e',''];return `<i style="--c:${m[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[3]}</svg></i><b>${esc(t||m[1])}</b><span class="pg-ct"${k==='rg'?'':' id="pgCt"'}>${ctl||''}</span><button type="button" class="pg-x" onclick="${x}" aria-label="Đóng" title="Đóng">&times;</button>`}
 function pgFull(){document.body.classList.toggle('pg-full',TAB==='thuoc'&&TH_MODE==='rg')}
 function renderPro(){
   if(TH_MODE!=='pro'||TAB!=='thuoc')return;
