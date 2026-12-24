@@ -3670,7 +3670,7 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 @media(max-width:860px){
 #gdSeg#gdSeg{display:flex!important;gap:3px!important}
 #gdSeg#gdSeg .seg{flex:1 1 0!important;min-width:0!important;overflow:hidden;white-space:nowrap!important;justify-content:center!important;align-items:center!important;transition:flex-grow .22s ease}
-#gdSeg#gdSeg .seg.active{flex-grow:3!important}
+#gdSeg#gdSeg .g-due{flex-grow:1.35!important}#gdSeg#gdSeg .seg.active{flex-grow:2.8!important}#gdSeg#gdSeg .g-due.active{flex-grow:3.3!important}#gdSeg#gdSeg .seg:not(.active){letter-spacing:-.3px}
 #gdSeg#gdSeg .seg .gl,#gdSeg#gdSeg .seg:not(.active) .ic{display:none!important}
 #gdSeg#gdSeg .seg .gs{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip}
 #gdSeg#gdSeg .seg.active .gl{display:block!important;white-space:nowrap!important}#gdSeg#gdSeg .seg.active .gs{display:none!important}
@@ -3678,7 +3678,7 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 @media(max-width:860px){#gdSeg#gdSeg .seg{height:44px!important;padding:0 1px!important;font-size:11px!important;flex-direction:column-reverse!important;gap:1px!important}
 #gdSeg#gdSeg .seg.active{flex-direction:row!important;gap:6px!important;font-size:14px!important}#gdSeg#gdSeg .seg.active .ic{display:none!important}
 #gdSeg#gdSeg .seg b{font-size:12px!important;line-height:16px!important}#gdSeg#gdSeg .seg.active b{font-size:13px!important;line-height:19px!important;padding:0 7px!important}}
-@media(max-width:374px){#gdSeg#gdSeg .seg{font-size:10px!important}#gdSeg#gdSeg .seg.active{font-size:13px!important;gap:4px!important}}@media(max-width:350px){#gdSeg#gdSeg{gap:1px!important;padding:2px!important}#gdSeg#gdSeg .seg{font-size:9px!important;letter-spacing:-.2px;flex-grow:1.05!important}#gdSeg#gdSeg .seg.active{font-size:11.5px!important;flex-grow:2.8!important}#gdSeg#gdSeg .seg.active b{padding:0 5px!important;font-size:12px!important}}
+@media(max-width:374px){#gdSeg#gdSeg .seg{font-size:10px!important}#gdSeg#gdSeg .seg.active{font-size:13px!important;gap:4px!important}}@media(max-width:350px){#gdSeg#gdSeg{gap:1px!important;padding:2px!important}#gdSeg#gdSeg .seg{font-size:9px!important;letter-spacing:-.2px}#gdSeg#gdSeg .seg.active{font-size:11.5px!important;flex-grow:2.8!important}#gdSeg#gdSeg .seg.active b{padding:0 5px!important;font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){#gdSeg#gdSeg .seg{transition:none}}
 /* bảng chọn nhanh, bản gọn */
 #modalGdDs{height:auto;min-height:min(340px,calc(var(--vvh,100vh) - 60px));max-height:min(680px,calc(var(--vvh,100vh) - 60px));padding:12px 14px 0;overflow:hidden}#modalGdDs .gds-h{margin-bottom:8px}#modalGdDs .gds-h b{font-size:16px}#modalGdDs .gds-t{gap:8px;margin-bottom:2px}#modalGdDs #gdsQ{height:40px}#modalGdDs .gds-seg button{min-height:40px;padding-top:2px;padding-bottom:2px}#modalGdDs .gds-seg .on{display:flex;align-items:center;justify-content:center;gap:8px}#modalGdDs #gdsL{margin:0 -14px;padding-bottom:10px}
@@ -6223,7 +6223,7 @@ function gdSet(g){const J=(l,v,u)=>{const x=gdU(v,u);return x?(l?l+' ':'')+x:''}
 function drugList(g){return String(g.thuoc||'').replace(/(\d),(\d)/g,'$1\u0001$2').split(/\s*[,;\n]\s*/).map(s=>s.replace(/\u0001/g,',').trim()).filter(Boolean)}
 function renderGdSeg(){try{gdBulkRender()}catch(e){}
   const L=(APP.gd||[]).filter(g=>!g._h),n={active:L.filter(g=>!gdDone(g)).length,unmixed:L.filter(g=>!gdDone(g)&&g.tinhTrang==='Chưa pha thuốc').length,due:L.filter(g=>g._exp==='today').length,ended:L.filter(gdDone).length};
-  const defs=[['active','Đang thực hiện','g-act','pulse','Đang làm'],['unmixed','Chưa pha thuốc','s-in g-mix','pill','Chưa pha'],['due','Kết thúc hôm nay','g-due','clock','Hết h.nay'],['ended','Đã kết thúc','g-end','check','Đã xong']],box=$('gdSeg');
+  const defs=[['active','Đang thực hiện','g-act','pulse','Đang làm'],['unmixed','Chưa pha thuốc','s-in g-mix','pill','Chưa pha'],['due','Kết thúc hôm nay','g-due','clock','K.thúc h.nay'],['ended','Đã kết thúc','g-end','check','Đã xong']],box=$('gdSeg');
   if(box.children.length!==defs.length)box.innerHTML=defs.map(([k,l,c,i,t])=>`<button type="button" class="seg ${c}" title="${l}" aria-label="${l}" onclick="GD_FILTER='${k}';renderGdSeg();renderGdList()">${ic(i,15)}<span class="gl">${l}</span><span class="gs">${t}</span>${k==='ended'?'':'<b></b>'}</button>`).join('');
   defs.forEach(([k],i)=>{const e=box.children[i],b=e.querySelector('b'),on=GD_FILTER===k;e.classList.toggle('active',on);e.setAttribute('aria-pressed',on);if(b&&b.textContent!==String(n[k]))b.textContent=n[k]});
 }
