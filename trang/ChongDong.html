@@ -29,7 +29,7 @@ svg{display:block;width:100%;height:auto}svg text{font-size:14px;fill:#0f172a;fo
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},CUR='kq',I={g:'enox',l:'0',age:'',kg:'',cr:'',cl:'',sex:'m',drug:'enl',last:'',mdrug:'xa',risk:'hi',day:'',rv:'war',inr:'',hep:'',ht:'0',enx:'',et:'1'},H4=[null,null,null,null];
-var T=[['kq','Tra nhanh'],['dao','Đảo ngược'],['te','Gây tê vùng'],['mo','Quanh mổ'],['sau','Dùng lại sau mổ'],['hs','Dự phòng, điều trị'],['hit','HIT'],['xn','Thuốc và xét nghiệm'],['tu','Tụ máu ngoài màng cứng']];
+var T=[['kq','Tra nhanh'],['hs','Chỉ định, liều'],['xn','Thuốc và xét nghiệm'],['mo','Ngừng trước mổ'],['te','Gây tê vùng'],['sau','Dùng lại sau mổ'],['dao','Đảo ngược'],['tu','Tụ máu ngoài màng cứng'],['hit','HIT']];
 function ul(a){return'<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
 function ol(a){return'<ol>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>'}
 function tb(h,r){return'<div class="tw"><table class="r3"><thead><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+r.map(function(x){return'<tr>'+x.map(function(y,i){return'<td'+(i&&y!==''&&y!=='—'?' data-h="'+h[i]+'"':i?' class="em"':'')+'>'+y+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
