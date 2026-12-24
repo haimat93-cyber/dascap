@@ -119,8 +119,7 @@
 body:has(.drawer.open,.modal.open) :is(#fabSpt,#gdFab,#gmnFab){display:none!important}
 #sptAdd.k-gd i{color:#ea580c}#sptAdd.k-gd.fab button:hover :is(span,i),#sptAdd.k-gd .hot :is(span,i){background:#ea580c;color:#fff}#sptAdd.k-gd.dd button:hover{background:#fff7ed}
 #drawerGd.tu-anh #gdPickWrap{display:none!important}
-#sptAdd button[data-ds] :is(span,i){background:#15803d;color:#fff!important}#sptAdd.fab button[data-ds] span{font-size:17px;font-weight:800;padding:11px 18px;border-radius:14px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 22px rgba(21,128,61,.45)}#sptAdd.fab button[data-ds] i{width:56px;height:56px;margin-right:0;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 22px rgba(21,128,61,.45)}#sptAdd.fab button[data-ds] i svg{width:26px;height:26px}#sptAdd button[data-ds] small{display:block;font-size:12.5px;font-weight:500;line-height:1.35;opacity:.95}
-#sptAdd button[data-ds]:hover :is(span,i),#sptAdd button[data-ds].hot :is(span,i){background:#166534!important}#sptAdd.dd button[data-ds]{background:#15803d!important}#sptAdd.dd button[data-ds] :is(span,i){background:none!important;text-align:left}#sptAdd.dd button[data-ds]:hover{background:#166534!important}
+#sptAdd button[data-ds] i{color:#15803d}#sptAdd button[data-ds] span{color:#166534}#sptAdd.fab button[data-ds] :is(span,i){background:#f0fdf4}#sptAdd.k-gd.fab button[data-ds]:hover :is(span,i),#sptAdd.k-gd button[data-ds].hot :is(span,i){background:#15803d;color:#fff}#sptAdd.k-gd.dd button[data-ds]:hover{background:#f0fdf4}
 #modalGdDs{width:min(600px,96vw);height:min(720px,88vh);display:none;flex-direction:column;padding:16px 16px 0;z-index:70}#modalGdDs.open{display:flex}.gds-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.gds-h b{font-size:18px}.gds-t{display:grid;gap:10px;margin-bottom:6px}#gdsQ{width:100%;padding-left:14px;font-size:16px;height:44px}
 .gds-seg{display:flex;background:#eef2f6;border-radius:12px;padding:3px;gap:3px}.gds-seg button{flex:1;min-width:0;border:0;background:none;border-radius:9px;min-height:44px;padding:4px 6px;font:inherit;color:var(--sub);cursor:pointer;line-height:1.25}.gds-seg b{display:block;font-size:14px}.gds-seg small{font-size:12.5px;white-space:nowrap}.gds-seg .on{background:#15803d;color:#fff}
 #gdsL{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px;margin:0 -16px}.gds-k{padding:14px 16px 5px;font-size:13px;color:#15803d}
@@ -7484,7 +7483,7 @@ function renderHome(){
       ${d&&d.canBanner&&APP&&APP.user&&APP.user.isAdmin?card('Banner ngày lễ',go('Quản lý','openBanners()'),`<div class="muted">${(d.banners||[]).length?`Đang hiển thị ${d.banners.length} banner.`:'Chưa có banner nào.'}</div>`):''}
     </div></div>
     ${APP&&APP.user?`<div class="hm-tl"><button onclick="goThuoc('inf')"><span class="hm-tl-i">💉</span><span><b>Tra liều</b><small>Truyền liên tục · trẻ em · gây tê vùng</small></span></button>
-      <button onclick="goThuoc('pro')"><span class="hm-tl-i">📋</span><span><b>Quy trình / Phác đồ gợi ý</b><small>Gây mê · giảm đau · HSTC · mổ tim · siêu âm</small></span></button></div>`:''}`;
+      <button onclick="goThuoc('pro')"><span class="hm-tl-i">📋</span><span><b>Quy trình / Phác đồ gợi ý</b><small>Gây mê · giảm đau · mổ tim · ECMO · siêu âm</small></span></button></div>`:''}`;
   if(d){renderHmToday();renderKhoa()}
   renderSlides();
 }
@@ -8059,7 +8058,7 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 /* ===== Trang tra cứu riêng (Kỹ thuật gây tê vùng, Siêu âm hồi sức, Gây mê BN béo phì): file tĩnh trong thư mục trang/
    trên GitHub, mở trong khung. sw.js lưu sẵn (mở tức thì, chạy khi mất mạng) và tự cập nhật ngầm khi file đổi.
    Thêm trang mới: đặt file vào trang/ + 1 mục PAGES + 1 dòng trong PG_FILES của sw.js + 1 thẻ trong renderPro ===== */
-const PG_VER='2026-12-24b';
+const PG_VER='2026-12-24c';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',
@@ -8074,7 +8073,8 @@ const PAGES={
     place:`return document.body`},
   nkq:{t:'Đặt nội khí quản khó',file:'DatNKQKho.html',
     css:`.nkq-top #dascap-x{margin-left:auto}`,
-    place:`return document.querySelector('.nkq-top')`}};
+    place:`return document.querySelector('.nkq-top')`},
+  ecmo:{t:'ECMO người lớn',file:'ECMO.html',css:``,place:`return document.querySelector('.eh .t')`}};
 const TP={};Object.keys(PAGES).forEach(k=>{TP[k]={html:null,v:PG_VER,p:null}});
 /* Dọn bản lưu cũ (khi trang còn tải qua máy chủ) – giờ sw.js lo */
 ['DASCAP_GTV_HTML','DASCAP_GTV_V','DASCAP_SAHS_HTML','DASCAP_SAHS_V','DASCAP_MT_HTML'].forEach(k=>LS.removeItem(k));
@@ -8151,7 +8151,7 @@ function renderPro(){
   const q=prNorm(($('prQ')&&$('prQ').value)||''),L=(PROTOS[PR_TAB]||[]).map((p,i)=>({p,i})).filter(({p})=>!q||prNorm(Object.values(p).join(' ')).includes(q));
   const groupKey=p=>PR_TAB==='gm'?(p.khoa||'Chung').split(/[,;]/)[0].trim():PR_TAB==='gd'?(p.pp||'Khác'):(p.nhom||'Chung');
   const groups=[...new Set(L.map(x=>groupKey(x.p)))];
-  $('thuocBody').innerHTML=thModeBar()+`<button class="mt-card" onclick="mtOpen()"><span class="mt-ic">🫀</span><span class="mt-tx"><b>Mổ tim · Tim hở / MICS</b><small>Checklist chuẩn bị · quy trình các thì · liều tự tính theo cân nặng · sốc điện – tạo nhịp · thuốc hồi sức · chống đông</small></span><span class="pr-go">›</span></button><button class="mt-card gtv" onclick="gtvOpen()"><span class="mt-ic">💉</span><span class="mt-tx"><b>Kỹ thuật gây tê vùng</b><small>Giải phẫu · siêu âm · kỹ thuật phong bế theo vùng · tìm theo kỹ thuật, thần kinh, vị trí</small></span><span class="pr-go">›</span></button><button class="mt-card gtv sahs" onclick="tpOpen('sahs')"><span class="mt-ic">🩺</span><span class="mt-tx"><b>Siêu âm trong hồi sức</b><small>Quy trình RUSH · BLUE · eFAST · tim · phổi · bụng · mạch máu · đường thở · thủ thuật</small></span><span class="pr-go">›</span></button><button class="mt-card gtv bp" onclick="tpOpen('bp')"><span class="mt-ic">⚖️</span><span class="mt-tx"><b>Gây mê BN béo phì</b><small>Cân nặng LBW · ABW · PBW · liều thuốc theo cân nặng · STOP-Bang · OS-MRS · thở máy · sau mổ</small></span><span class="pr-go">›</span></button><button class="mt-card gtv nkq" onclick="tpOpen('nkq')"><span class="mt-ic">🫁</span><span class="mt-tx"><b>Đặt nội khí quản khó</b><small>Sơ đồ Plan A–D · đánh giá · chuẩn bị · mở màng nhẫn giáp · đặt tỉnh · sản khoa · rút NKQ</small></span><span class="pr-go">›</span></button><div class="pr-top"><div class="segmented pr-seg">${Object.entries(PR_KIND).map(([k,v])=>`<button class="seg ${PR_TAB===k?'active':''}" onclick="prSetTab('${k}')">${v.t}<span class="pr-n">${(PROTOS[k]||[]).length}</span></button>`).join('')}</div></div>
+  $('thuocBody').innerHTML=thModeBar()+`<button class="mt-card" onclick="mtOpen()"><span class="mt-ic">🫀</span><span class="mt-tx"><b>Mổ tim · Tim hở / MICS</b><small>Checklist chuẩn bị · quy trình các thì · liều tự tính theo cân nặng · sốc điện – tạo nhịp · thuốc hồi sức · chống đông</small></span><span class="pr-go">›</span></button><button class="mt-card gtv ecmo" onclick="tpOpen('ecmo')"><span class="mt-ic">🔄</span><span class="mt-tx"><b>ECMO người lớn</b><small>VV · VA · VAV · vị trí canuyn · đặt và chạy máy · đích và chống đông · sự cố · cai · kiểm mỗi ca</small></span><span class="pr-go">›</span></button><button class="mt-card gtv" onclick="gtvOpen()"><span class="mt-ic">💉</span><span class="mt-tx"><b>Kỹ thuật gây tê vùng</b><small>Giải phẫu · siêu âm · kỹ thuật phong bế theo vùng · tìm theo kỹ thuật, thần kinh, vị trí</small></span><span class="pr-go">›</span></button><button class="mt-card gtv sahs" onclick="tpOpen('sahs')"><span class="mt-ic">🩺</span><span class="mt-tx"><b>Siêu âm trong hồi sức</b><small>Quy trình RUSH · BLUE · eFAST · tim · phổi · bụng · mạch máu · đường thở · thủ thuật</small></span><span class="pr-go">›</span></button><button class="mt-card gtv bp" onclick="tpOpen('bp')"><span class="mt-ic">⚖️</span><span class="mt-tx"><b>Gây mê BN béo phì</b><small>Cân nặng LBW · ABW · PBW · liều thuốc theo cân nặng · STOP-Bang · OS-MRS · thở máy · sau mổ</small></span><span class="pr-go">›</span></button><button class="mt-card gtv nkq" onclick="tpOpen('nkq')"><span class="mt-ic">🫁</span><span class="mt-tx"><b>Đặt nội khí quản khó</b><small>Sơ đồ Plan A–D · đánh giá · chuẩn bị · mở màng nhẫn giáp · đặt tỉnh · sản khoa · rút NKQ</small></span><span class="pr-go">›</span></button><div class="pr-top"><div class="segmented pr-seg">${Object.entries(PR_KIND).map(([k,v])=>`<button class="seg ${PR_TAB===k?'active':''}" onclick="prSetTab('${k}')">${v.t}<span class="pr-n">${(PROTOS[k]||[]).length}</span></button>`).join('')}</div></div>
     <div class="ped-bar"><div class="search-box"><span>${ic('search',16)}</span><input class="search" id="prQ" placeholder="Tìm phác đồ, phẫu thuật, thuốc…" value="${esc(($('prQ')&&$('prQ').value)||'')}" oninput="renderProKeep()"></div></div>
     ${L.length?groups.map(g=>`<section class="pk-s"><h4>${esc(g)}</h4>${L.filter(x=>groupKey(x.p)===g).map(({p,i})=>`<div class="pr-row" onclick="prOpen('${PR_TAB}',${i})"><div class="pk-n"><b>${esc(p.ten||[p.pp,p.viTri].filter(Boolean).join(' · '))}</b><div class="pr-tags">${prTags(PR_TAB,p)}</div></div><span class="pr-go">›</span></div>`).join('')}</section>`).join('')
       :`<div class="card empty">${(PROTOS[PR_TAB]||[]).length?'Không tìm thấy phác đồ.':`Chưa có phác đồ ${PR_KIND[PR_TAB].t.toLowerCase()}.${PROTOS.canEdit?' Bấm + để thêm.':''}`}</div>`}
@@ -9366,7 +9366,8 @@ function ovReg(fn,a){try{if(fn==='waSetCaseField')return ovSet(a[0],a[1],{[a[2]]
 {const _l=callL;callL=function(fn,...a){const k=ovReg(fn,a),p=_l(fn,...a);if(k&&p&&p.then)p.then(()=>ovOk(k),()=>ovDel(k));return p}}
 /* 2) Sổ PT: mở ca này thì thu các ca khác lại */
 function sptOnly(el){document.querySelectorAll('#sptList .open[id^="spt-"]').forEach(x=>{if(x!==el)x.classList.remove('open')})}
-{const _t=toggleItem;toggleItem=function(id){const el=$(id);if(el&&/^spt-/.test(id)&&!el.classList.contains('open'))sptOnly(el);return _t(id)}}
+{const _t=toggleItem;toggleItem=function(id){const el=$(id);if(!el)return _t(id);const y=el.getBoundingClientRect().top;if(!el.classList.contains('open')){if(/^spt-/.test(id))sptOnly(el);if(/^gd-/.test(id))document.querySelectorAll('#gdList .open[id^="gd-"]').forEach(x=>{if(x!==el)x.classList.remove('open')})}
+  const r=_t(id);if(el.isConnected){const d=el.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy(0,d)} /* mục phía trên gập lại → giữ dòng vừa bấm đứng yên */return r}}
 /* 3) Thêm ca mới: nhập tên trùng BN đã có trong ngày → báo ngay, gợi ý chuyển phòng */
 function spNm(s){return prNorm(s).replace(/\s+/g,' ').trim()}
 function spDupFind(){const nm=spNm($('f_hoTen').value);if(nm.length<4||+($('f_row').value||0))return null;
@@ -11239,7 +11240,7 @@ function sptAddClose(){const m=$('sptAdd');if(!m)return;m.remove();document.quer
 function sptAddKey(e){if(e.key==='Escape'){e.stopPropagation();sptAddClose()}}
 function sptAddMenu(btn,how){if($('sptAdd')){if(!how&&Date.now()-SPAD.t>600&&!SPAD.hov)sptAddClose();return}const K=addKey(btn.id),A=ADDM[K];if(!A.can())return;SPAD.t=Date.now();SPAD.hov=how==='hov';const r=btn.getBoundingClientRect(),fab=ADD_FAB.includes(btn.id),m=document.createElement('div');m.id='sptAdd';m.className=(fab?'fab':'dd')+' k-'+K;
   const it=(k,ic0,t)=>`<button type="button" role="menuitem" onclick="sptAddGo('${k}','${K}')"><span>${t}</span><i>${ic0}</i></button>`;
-  m.innerHTML=`<div class="bg"></div><div class="mn" role="menu" aria-label="Thêm">${it('img',GMN_IC.img,'Thêm từ ảnh')}${it('cam',GMN_IC.cam,'Chụp ảnh')}${it('tay',ic('edit',18),A.t)}${A.ds?it('ds',ic('list',22),'Chọn nhanh từ DS<small>Danh sách mổ hôm nay, 2 ngày trước</small>').replace('<button ','<button data-ds ') :''}</div>`;
+  m.innerHTML=`<div class="bg"></div><div class="mn" role="menu" aria-label="Thêm">${it('img',GMN_IC.img,'Thêm từ ảnh')}${it('cam',GMN_IC.cam,'Chụp ảnh')}${it('tay',ic('edit',18),A.t)}${A.ds?it('ds',ic('list',22),'Chọn nhanh từ DS').replace('<button ','<button data-ds ') :''}</div>`;
   const mn=m.querySelector('.mn');mn.style.right=Math.max(8,innerWidth-r.right)+'px';if(fab)mn.style.bottom=(innerHeight-r.top+12)+'px';else mn.style.top=(r.bottom+6)+'px';
   m.querySelector('.bg').onclick=sptAddClose;document.body.appendChild(m);btn.classList.add('open');btn.setAttribute('aria-expanded','true');document.addEventListener('keydown',sptAddKey,true);if(!how){const f=m.querySelector('button:last-child');if(f)f.focus({preventScroll:true})}}
 /* Lướt chuột qua nút + là bung, rời ra thì tự đóng. Điện thoại: chạm là bung; trượt ngón tới mục rồi thả = chọn. */
