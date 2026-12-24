@@ -4727,9 +4727,16 @@ body.gmn-tb2 #view-gmn{padding-bottom:24px}
 <script>
 /* ===== Bộ nhớ trình duyệt AN TOÀN: mọi truy cập localStorage / sessionStorage đi qua LS / SS (bọc try/catch) –
    trình duyệt chặn bộ nhớ (chế độ riêng tư, đầy bộ nhớ…) thì app vẫn chạy bằng bộ nhớ tạm ===== */
-const LS=(()=>{const m={};let s=null;try{s=window.localStorage;const k='__t';s.setItem(k,'1');s.removeItem(k)}catch(e){s=null}
-  return{getItem:k=>{try{return s?s.getItem(k):(k in m?m[k]:null)}catch(e){return k in m?m[k]:null}},
-    setItem:(k,v)=>{m[k]=String(v);try{s&&s.setItem(k,v)}catch(e){}},removeItem:k=>{delete m[k];try{s&&s.removeItem(k)}catch(e){}},
+/* 24/12: iPhone cho mỗi app ít chỗ lưu. Trước đây đầy chỗ là app coi như không có bộ nhớ → mất phiên đăng nhập.
+   Nay đầy thì vẫn đọc được, và tự xoá bớt bản nhớ tạm (tải lại được) để nhường chỗ; không đụng phiên, hàng chờ gửi, phiếu Mổ tim. */
+const LS=(()=>{const m={},bad={};let s=null;try{s=window.localStorage;s.getItem('__t')}catch(e){s=null}
+  const TMP=/^DASCAP_(C_(?!OB$)|SNAP$|DASHU$|DASH$|MYPC$)/;
+  const free=()=>{let k0='',n0=0;for(let i=0;i<s.length;i++){const k=s.key(i);if(!TMP.test(k))continue;const n=(s.getItem(k)||'').length;if(n>=n0){n0=n;k0=k}}if(!k0)return false;s.removeItem(k0);return true};
+  const put=(k,v)=>{if(!s)return false;for(let i=0;i<40;i++){try{s.setItem(k,v);return true}catch(e){try{if(TMP.test(k)||!free())return false}catch(_){return false}}}return false};
+  if(s&&put('__t','1'))try{s.removeItem('__t')}catch(e){}
+  return{getItem:k=>{if(bad[k])return k in m?m[k]:null;try{return s?s.getItem(k):(k in m?m[k]:null)}catch(e){return k in m?m[k]:null}},
+    setItem:(k,v)=>{v=String(v);if(put(k,v)){delete bad[k];delete m[k]}else{m[k]=v;bad[k]=1;if(s&&TMP.test(k))try{s.removeItem(k)}catch(e){}}},
+    removeItem:k=>{delete m[k];delete bad[k];try{s&&s.removeItem(k)}catch(e){}},
     keys:()=>{try{return s?Object.keys(s):Object.keys(m)}catch(e){return Object.keys(m)}}}})();
 const SS=(()=>{const m={};let s=null;try{s=window.sessionStorage;s.setItem('__t','1');s.removeItem('__t')}catch(e){s=null}
   return{getItem:k=>{try{return s?s.getItem(k):(k in m?m[k]:null)}catch(e){return k in m?m[k]:null}},
@@ -4828,7 +4835,25 @@ const $=id=>document.getElementById(id);
 const WRAP_KEY='DASCAP_WRAP_TOKEN';
 (function(){const t=LS.getItem(TOKEN_KEY),w=LS.getItem(WRAP_KEY);if(!t&&w&&/^[0-9a-f-]{36}$/i.test(w))LS.setItem(TOKEN_KEY,w)})();
 function getToken(){return LS.getItem(TOKEN_KEY)||''}
-function setToken(t){if(t){LS.setItem(TOKEN_KEY,t);LS.setItem(WRAP_KEY,t)}else{LS.removeItem(TOKEN_KEY);LS.removeItem(WRAP_KEY)}}
+function setToken(t){if(t){LS.setItem(TOKEN_KEY,t);LS.setItem(WRAP_KEY,t)}else{LS.removeItem(TOKEN_KEY);LS.removeItem(WRAP_KEY)}tokBak(t||'')}
+/* 24/12: giữ thêm 1 bản phiên ở IndexedDB; iPhone lỡ dọn localStorage thì lấy lại, khỏi đăng nhập lại. Đăng xuất thì xoá cả hai. */
+function tokDb(fn){return new Promise(res=>{let done=0;const end=v=>{if(!done){done=1;res(v)}};setTimeout(()=>end(null),1500);
+  try{const r=indexedDB.open('dascap',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('kv')}catch(e){}};r.onerror=()=>end(null);
+    r.onsuccess=()=>{try{const db=r.result,tx=db.transaction('kv','readwrite'),q=fn(tx.objectStore('kv'));tx.oncomplete=()=>{end(q?q.result:null);db.close()};tx.onerror=tx.onabort=()=>{end(null);db.close()}}catch(e){end(null)}}}catch(e){end(null)}})}
+/* 24/12: chọn / chụp ảnh. Ô chọn tệp phải nằm sẵn trong trang và giữ nguyên tới khi có ảnh: iPhone thu hồi ô tạm trong lúc
+   mở camera nên bấm "Sử dụng ảnh" xong không thấy gì. PICK_AT: đang mở camera / thư viện → app không tự tải lại. */
+let PICK_AT=0,PICK_CB=null;
+function pickImg(how,multi,cb){let f=document.getElementById('pickImg');if(f)f.remove();f=document.createElement('input');f.type='file';f.id='pickImg';f.accept='image/*';f.tabIndex=-1;f.setAttribute('aria-hidden','true');
+  f.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;pointer-events:none';if(how==='cam')f.setAttribute('capture','environment');else f.multiple=!!multi;
+  document.body.appendChild(f);PICK_CB=cb;PICK_AT=Date.now();
+  const got=()=>{const a=[...(f.files||[])];if(!a.length||!PICK_CB)return;const c=PICK_CB;PICK_CB=null;PICK_AT=0;c(a)};
+  f.addEventListener('change',got);f.addEventListener('input',got);f.addEventListener('cancel',()=>{PICK_CB=null;PICK_AT=0});
+  /* phòng khi máy không báo: quay lại app thì tự xem đã có ảnh chưa */
+  const chk=()=>{if(document.hidden)return;[300,1200,3000].forEach(t=>setTimeout(got,t))};window.addEventListener('focus',chk,{once:true});window.addEventListener('pageshow',chk,{once:true});
+  f.click()}
+let TOK_Q=Promise.resolve();
+function tokBak(t){TOK_Q=TOK_Q.then(()=>tokDb(st=>t?st.put(t,'token'):st.delete('token')))}
+async function tokRestore(){const t=await tokDb(st=>st.get('token'));if(t&&!getToken()&&/^[0-9a-f-]{36}$/i.test(t))setToken(t)}
 /* Mã 4 số: điện thoại quét mã trên máy tính → mở app với ?qr=1234 */
 window.__QR=(location.search.match(/[?&]qr=(\d{4})/)||[])[1]||'';
 if(window.__QR)try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}
@@ -4862,18 +4887,20 @@ function migrateOld(){
 }
 /* ===== SERVICE WORKER (sw.js): chạy khi mất mạng, trang tra cứu mở tức thì. Có bản mới → tải lại 1 lần ===== */
 (function(){if(!('serviceWorker' in navigator))return;
-  try{const had=!!navigator.serviceWorker.controller;let reloaded=false;
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;
-      /* không tải lại khi đang nhập dở */
-      const busyEdit=()=>document.querySelector('.drawer.open,.modal.open,.df.editing,tr.editing')||PC_EDIT;
-      const go=()=>{if(busyEdit()||document.visibilityState!=='hidden')return;location.reload()};document.addEventListener('visibilitychange',go);go()});
-    /* Bản 15/12: sw.js trả bản đã lưu ngay rồi tải bản mới ngầm; có bản mới → tải lại khi rảnh:
-       vừa mở (≤8 giây, chưa gõ gì) thì tải lại ngay; không thì đợi lúc app bị ẩn (chuyển app khác / tắt màn hình) */
-    navigator.serviceWorker.addEventListener('message',ev=>{if(!ev.data||ev.data.t!=='dascap-new'||reloaded)return;
-      const busyEdit=()=>document.querySelector('.drawer.open,.modal.open,.df.editing,tr.editing')||PC_EDIT||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
-      
-      const go=()=>{if(reloaded||document.visibilityState!=='hidden'||busyEdit())return;reloaded=true;location.reload()};
-      document.addEventListener('visibilitychange',go)});
+  /* 24/12: có bản mới → tự tải lại khi đang ở Trang chủ (không chạm màn hình 3 giây) hoặc khi app bị ẩn.
+     Không tải lại khi đang nhập dở, đang lưu, đang đăng nhập (kể cả lúc sang Mail lấy mã). Tối đa 1 lần / 3 phút. */
+  try{const had=!!navigator.serviceWorker.controller;let reloaded=false,want=false,chk=Date.now();
+    const vis=id=>{const e=document.getElementById(id);return !!(e&&!e.classList.contains('hidden')&&e.offsetParent)};
+    const busyEdit=()=>document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    const go=()=>{if(!want||reloaded||busyEdit())return;if(!document.hidden&&!(TAB==='home'&&Date.now()-LAST_ACT>3000))return;
+      if(Date.now()-(+SS.getItem('DASCAP_UPD')||0)<180000)return;reloaded=true;SS.setItem('DASCAP_UPD',Date.now());location.reload()};
+    const mark=()=>{want=true;setTimeout(()=>{try{go()}catch(e){}},50)};
+    /* app để mở lâu (nhất là iPhone, mở lại không tải trang) → tự hỏi bản mới 10 phút/lần và khi mở lại app */
+    const ask=()=>{if(want||document.hidden||navigator.onLine===false||Date.now()-chk<600000)return;chk=Date.now();fetch('./',{cache:'no-cache'}).catch(()=>{});navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)mark()});
+    navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.t==='dascap-new')mark()});
+    document.addEventListener('visibilitychange',()=>{try{go();ask()}catch(e){}});
+    setInterval(()=>{try{go();ask()}catch(e){}},2000);
     window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{}));
   }catch(e){}})();
 function canView(t){if(GUEST)return t==='home';if(t==='kt')return !!(APP.user&&APP.perms&&APP.perms.kt&&APP.perms.kt!=='Ẩn');if(!APP.user)return true;if(t==='home'||t==='thuoc')return true;return APP.perms&&APP.perms[t]&&APP.perms[t]!=='Ẩn'}
@@ -5272,7 +5299,7 @@ async function addPermEmail(){const em=((await askText('Cấp quyền theo email
 async function delPerm(key){if(!await ask('Bỏ dòng quyền riêng của '+key+'?'))return;try{const r=await call('waDeletePerm',key,getToken());PERM.rows=PERM.rows.filter(x=>x.email!==key);showToast(r.message);renderPerm()}catch(e){showToast(errMsg(e))}}
 /* Đăng xuất: KHÔNG tải lại trang (trong khung Apps Script / app cài trên điện thoại, tải lại sẽ ra màn hình trắng)
    → xóa phiên + dữ liệu đang hiện, chuyển về chế độ khách / màn hình đăng nhập ngay tại chỗ */
-let SESS_N=0,LOAD_RETRY=0,NET_N=0;
+let SESS_N=0,LOAD_RETRY=0,NET_N=0,NL_N=0;
 async function doLogout(){
   SESS_N++;const t=getToken();setToken('');cacheClear();try{LS.removeItem('DASCAP_DASH');LS.removeItem('DASCAP_WANT')}catch(e){}
   SILENT_TRIED=true;LOGIN_PENDING=false;closeAll();
@@ -5289,7 +5316,9 @@ async function doLogout(){
    KHỐI JS-03 · KHỞI ĐỘNG · chuyển tab, ngày tự chọn, tải dữ liệu, bộ nhớ đệm
    ██████████████████████████████████████████████████████████████████████████████ */
 /* ================= KHỞI ĐỘNG ================= */
-window.onload=()=>{
+window.onload=async()=>{
+  if(!getToken())await tokRestore();else tokBak(getToken());
+  try{if(getToken()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
   if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.body.classList.add('ios');
   paintIcons();setInterval(tickClock,15000);$('datePicker').value=todayStr();updateDateUI();
   try{initBack();initPtr();initSwipe()}catch(e){}
@@ -5390,10 +5419,12 @@ async function loadData(silent){
     if(res&&res.noGd)res.gd=GD_LIST||(APP&&APP.gd)||[];
     /* Trong lúc chờ, vừa đăng nhập xong (Google / thư / mã / phiên chuyển từ app cũ) → bỏ kết quả cũ, không xoá phiên mới */
     if(res&&res.needLogin&&(LOGIN_PENDING||getToken()!==tk)){PENDING=true;return}
-    if(res&&res.needLogin){try{LS.removeItem('DASCAP_SNAP');LS.removeItem('DASCAP_DASHU')}catch(e){}if(res.guest&&res.dash){enterGuest(res);return}setToken('');showLogin(res.ssoUrl);return}
+    /* 24/12: máy chủ báo chưa đăng nhập nhưng máy đang có phiên → hỏi lại 2 lần nữa rồi mới xoá phiên (tránh bị thoát vì lỗi thoáng qua) */
+    if(res&&res.needLogin&&tk&&++NL_N<3){$('syncInfo').textContent='Đang kiểm tra đăng nhập…';setTimeout(()=>loadData(true),NL_N*2500);return}
+    if(res&&res.needLogin){NL_N=0;try{LS.removeItem('DASCAP_SNAP');LS.removeItem('DASCAP_DASHU')}catch(e){}if(res.guest&&res.dash){enterGuest(res);return}setToken('');showLogin(res.ssoUrl);return}
     if(res&&res.suspended){suspShow(res);return}
     suspHide();if(GUEST){GUEST=false;$('authBack').classList.add('hidden')}LOGIN_PENDING=false;
-    LAST_OK=Date.now();NET_N=0;speedMark('d');ovApply(res);DCACHE[want]=res;DC_AT[want]=Date.now();if(want!==curDate()){PENDING=true;return}
+    LAST_OK=Date.now();NET_N=0;NL_N=0;speedMark('d');ovApply(res);DCACHE[want]=res;DC_AT[want]=Date.now();if(want!==curDate()){PENDING=true;return}
     $('authOverlay').classList.add('hidden');const sig=dataSig(res),same=APP&&APP.date===want&&APP._sig===sig&&APP.user;APP=res;APP._sig=sig;snapSave(want,res);
     const uName=APP.user?(APP.user.name||APP.user.email):'',t='Cập nhật '+nowHM();
     $('syncInfo').innerHTML=esc(t)+(uName?`<span class="email"> · ${esc(uName)}</span>`:'');
@@ -7562,6 +7593,11 @@ let DRUGS_P=null,DB_P=null;
 async function loadDrugs(){if(DRUGS_DB)return renderThuoc();if(DRUGS_P){await DRUGS_P;return renderThuoc()}return busy(()=>_loadDrugs())}
 async function _loadDrugs(){try{DRUGS_DB=await call('waGetDrugs',getToken());cacheLS('DR',DRUGS_DB);if(!DRUG_SEL)DRUG_SEL=LS.getItem('DASCAP_DRUG')||'Noradrenaline';renderThuoc()}catch(e){showToast(errMsg(e))}}
 function num(v){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n}
+/* 24/12: số gõ tay ở phần pha thuốc: 10.000 / 1.000.000 = mười nghìn / một triệu, không phải 10 / 1 */
+const N3=/^\s*[1-9]\d{0,2}([.,]\d{3})+\s*$/;
+function numK(v){return N3.test(String(v))?+String(v).replace(/[.,\s]/g,''):num(v)}
+function isUnitDrug(dr){return /^\s*(units?|ui|iu|u|đv|đơn vị)/i.test(String(dr&&dr.donViLuong||''))}
+function numD(v,dr){return isUnitDrug(dr)?numK(v):num(v)}
 function fmtN(n,d){if(!isFinite(n))return '-';return(+n.toFixed(d==null?2:d)).toString()}
 function drugCalc(dr,w,amt,vol,dose){
   const u=String(dr.donViLieu||'').toLowerCase(),mcg=u.includes('mcg')&&String(dr.donViLuong).toLowerCase()==='mg';
@@ -7589,7 +7625,7 @@ function renderThuoc(){
   const groups=[...new Set(L.map(x=>x.nhom||'Khác'))];
   const w=num($('th_w')?$('th_w').value:(LS.getItem('DASCAP_W')||50))||50;
   const same=$('th_amt')&&$('th_amt').dataset.d===dr.ten;
-  const amt=same?num($('th_amt').value):num(dr.luong),vol=same?num($('th_vol').value):num(dr.theTich),dose=same?num($('th_dose').value):num(dr.lieuKhoiDau||dr.moc1);
+  const amt=same?numK($('th_amt').value):num(dr.luong),vol=same?num($('th_vol').value):num(dr.theTich),dose=same?numD($('th_dose').value,dr):num(dr.lieuKhoiDau||dr.moc1);
   const c=drugCalc(dr,w,amt,vol,dose),isIns=/insulin/i.test(dr.ten),q=x=>drugCalc(dr,w,amt,vol,num(x)).rate,ed=DRUGS_DB.canEdit;
   const over=dose&&dr.lieuMax!==''&&dose>num(dr.lieuMax);
   const marks=[['moc1','Mốc 1'],['moc2','Mốc 2'],['moc3','Mốc 3']].filter(([k])=>dr[k]!=='');
@@ -7614,7 +7650,7 @@ function renderThuoc(){
         <div class="th2-oh">✓ Tốc độ bơm</div>
         <div class="th2-rate"><b>${fmtN(c.rate,2)}</b><i>mL/h</i><small>liều ${fmtN(dose,4)} ${esc(dr.donViLieu)}</small></div>
         ${marks.length?`<table class="th-qt"><tr><th>Liều</th>${marks.map(([k])=>`<td>${dr[k]}</td>`).join('')}</tr><tr><th>mL/h</th>${marks.map(([k])=>`<td><b>${fmtN(q(dr[k]),1)}</b></td>`).join('')}</tr></table>`:''}
-        <div class="th-rev th2-rev"><span>Bơm đang chạy</span><input id="th_rr" inputmode="decimal" placeholder="mL/h" oninput="$('th_rrOut').textContent=fmtN(drugCalc(curDrug(),num($('th_w').value),num($('th_amt').value),num($('th_vol').value),0).doseFromRate(num(this.value)),3)"><span>mL/h = 💧</span><b id="th_rrOut">0</b><span>${esc(dr.donViLieu)}</span></div>
+        <div class="th-rev th2-rev"><span>Bơm đang chạy</span><input id="th_rr" inputmode="decimal" placeholder="mL/h" oninput="$('th_rrOut').textContent=fmtN(drugCalc(curDrug(),num($('th_w').value),numK($('th_amt').value),num($('th_vol').value),0).doseFromRate(num(this.value)),3)"><span>mL/h = 💧</span><b id="th_rrOut">0</b><span>${esc(dr.donViLieu)}</span></div>
       </div></div>
       ${dr.luuY?`<div class="th2-luu"><span>💡</span><div><b>Chú ý:</b> ${esc(dr.luuY)}</div></div>`:''}`}
     `;
@@ -8056,7 +8092,8 @@ function renderPro(){
     ${PROTOS.canEdit?`<button class="db-fab pr-fab" onclick="prEdit('${PR_TAB}',null)" title="Thêm phác đồ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`:''}`;
 }
 function renderProKeep(){const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;renderPro();if(id&&$(id)){$(id).focus();try{$(id).setSelectionRange(pos,pos)}catch(e){}}}
-function renderThuocKeep(){const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;renderThuoc();if(id&&$(id)){$(id).focus();try{$(id).setSelectionRange(pos,pos)}catch(e){}}}
+/* 24/12: giữ nguyên chữ đang gõ. Trước đây gõ 0.15 bị vẽ lại mất dấu chấm thành 15 (liều gấp 100 lần) */
+function renderThuocKeep(){const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart,raw=a&&a.tagName==='INPUT'?a.value:null;renderThuoc();if(id&&$(id)){if(raw!=null&&$(id).tagName==='INPUT')$(id).value=raw;$(id).focus();try{$(id).setSelectionRange(pos,pos)}catch(e){}}}
 function pickDrug(n){DRUG_SEL=n;LS.setItem('DASCAP_DRUG',n);renderThuoc()}
 function insulinHtml(){
   const T=[['< 7 (126)','Không','Ngừng'],['7 - 8.2 (126 - 148)','Không','0.2'],['8.3 - 9.5 (149 - 171)','0.5','0.5'],['9.6 - 11 (173 - 198)','1','1'],['11.1 - 14 (200 - 252)','2','2'],['14.1 - 17 (254 - 306)','3','3'],['17.1 - 20 (308 - 360)','4','4'],['> 20 (> 360)','6','6']];
@@ -9825,11 +9862,12 @@ async function ltaDel(i){const c=APP.cases[i];if(!c||!c.tam)return;
   if(!await ask('Xoá ca tạm "'+c.hoTen+'" khỏi lịch? (Lịch tạm cũng tự mất khi khoa gửi lịch qua form)',{ok:'Xoá',danger:true}))return;
   try{const r=await call('waLichTamDel',c.tamId,getToken());showToast(r.message||'Đã xoá');ltaReload()}catch(e){showToast(errMsg(e))}}
 function ltaReload(){try{FORCE_NEXT=true;DASH_AT=0;window.__DFORCE=1;loadData()}catch(e){}}
-function ltaPick(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{if(f.files&&f.files[0])ltaRead(f.files[0])};f.click()}
-function ltaShrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error('Không đọc được ảnh'));fr.onload=()=>{const im=new Image();
-  im.onload=()=>{const M=2000,k=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
-    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.88))};
-  im.onerror=()=>rej(new Error('Tệp không phải ảnh'));im.src=fr.result};fr.readAsDataURL(file)})}
+function ltaPick(){pickImg('img',false,a=>ltaRead(a[0]))}
+function ltaShrink(file){return new Promise((res,rej)=>{let u='';const im=new Image(),fin=(f,x)=>{clearTimeout(t);if(u)setTimeout(()=>URL.revokeObjectURL(u),1000);f(x)};
+  const t=setTimeout(()=>fin(rej,new Error('Không mở được ảnh, thử chụp lại hoặc chọn ảnh khác')),30000);
+  im.onload=()=>{try{const M=2000,k=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);const d=cv.toDataURL('image/jpeg',.88);cv.width=cv.height=0;if(d.length<1000)throw new Error('Không đọc được ảnh');fin(res,d)}catch(e){fin(rej,e)}};
+  im.onerror=()=>fin(rej,new Error('Tệp không phải ảnh'));u=URL.createObjectURL(file);im.src=u})}
 function ltaBox(html){let o=$('ltaOv');if(!o){o=document.createElement('div');o.className='sx-ov';o.id='ltaOv';document.body.appendChild(o)}o.innerHTML='<div class="sx lta">'+html+'</div>';return o}
 function ltaClose(){const o=$('ltaOv');if(o)o.remove()}
 async function ltaRead(file){ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh</b><button class="sx-x" onclick="ltaClose()">&times;</button></div><div class="sx-m" style="padding:18px 0">Đang đọc ảnh lịch mổ… (khoảng 10–20 giây)</div>');
@@ -10411,7 +10449,7 @@ function gmnMeta(){const e=$('gmMeta');if(!e)return;const d=gmnF('ngay'),bs=gmnF
 {const _df=gmnDefFor;gmnDefFor=async function(d){const r=await _df.apply(this,arguments);gmnMeta();return r}}
 function gmnPhoto(inForm,how){if(GMN.ai)return;const f=document.createElement('input');f.type='file';f.accept='image/*';if(how==='cam')f.setAttribute('capture','environment');
   f.onchange=()=>{if(f.files&&f.files[0])gmnRead(f.files[0],inForm)};f.click()}
-async function gmnRead(file,inForm){GMN.ai=true;showToast('Đang đọc ảnh… (khoảng 10–20 giây)');const bs=[...document.querySelectorAll('#modalGmn .gm-ai,#modalGmn .gm-ai2,.g4-add button:not(.a1),#gmnFab2')];bs.forEach(b=>b.disabled=true);
+async function gmnRead(file,inForm){GMN.ai=true;let bad='';gmnRdBar('Đang đọc ảnh…');const bs=[...document.querySelectorAll('#modalGmn .gm-ai,#modalGmn .gm-ai2,.g4-add button:not(.a1),#gmnFab2')];bs.forEach(b=>b.disabled=true);
   const b0=document.querySelector('#modalGmn .gm-ai');const t0=b0&&b0.innerHTML;if(b0)b0.textContent='Đang đọc ảnh…';
   try{const du=await ltaShrink(file),r=await call('waGmnAnh',du,getToken());
     const fill={hoTen:r.hoTen?nameCase(r.hoTen):'',tuoi:r.tuoi,gioi:/n[ữu]/i.test(r.gioi||'')?'Nữ':/nam/i.test(r.gioi||'')?'Nam':'',maBA:r.maBA,doiTuong:/bhyt|bảo hiểm/i.test(r.doiTuong||'')?'BHYT':'',chanDoan:r.chanDoan};
@@ -10419,7 +10457,7 @@ async function gmnRead(file,inForm){GMN.ai=true;showToast('Đang đọc ảnh…
     const open=$('modalGmn')&&$('modalGmn').classList.contains('open');
     if(inForm&&open){Object.keys(fill).forEach(k=>{if(!fill[k])return;if(k==='canThiep'){const c=gmnCtKey(fill[k]);gmnCtSet(c);if(c==='k'){$('gm_canThiep').value=fill[k];$('gm_ctO').value=fill[k]}}else gmnSet(k,fill[k])});gmnMeta()}else gmnForm(null,fill);
     showToast(r.hoTen?'Đã điền thông tin, anh xem lại rồi bấm Lưu':'Không đọc được tên bệnh nhân, anh kiểm tra lại ảnh')}
-  catch(e){showToast(errMsg(e))}GMN.ai=false;bs.forEach(b=>b.disabled=false);const b1=document.querySelector('#modalGmn .gm-ai');if(b1&&t0)b1.innerHTML=t0}
+  catch(e){bad=errMsg(e)}GMN.ai=false;gmnRdBar(bad?'Chưa đọc được ảnh: '+bad:'',!!bad);bs.forEach(b=>b.disabled=false);const b1=document.querySelector('#modalGmn .gm-ai');if(b1&&t0)b1.innerHTML=t0}
 
 /* ----- 13bp ----- */
 NO_DATE_TABS.includes('gmn')||NO_DATE_TABS.push('gmn');
@@ -10484,8 +10522,11 @@ async function gmnDupCheck(){const w=$('gmDup');if(!w)return null;const o={row:G
 {const _s=gmnSave;gmnSave=async function(){const b=$('gmSave');if(!b||b.disabled)return;if(!GMN.dupOk&&gmnF('hoTen')){const x=await gmnDupCheck();if(x){GMN.dupOk=true;b.textContent='Vẫn lưu';showToast('Ca này có thể đã nhập rồi, bấm Vẫn lưu nếu đúng là ca khác');return}}
   Object.keys(GMN_DAY).forEach(k=>delete GMN_DAY[k]);return _s.apply(this,arguments)}}
 /* ---- chọn nhiều ảnh ---- */
-function gmnPhoto(inForm,how){if(GMN.ai)return;const f=document.createElement('input');f.type='file';f.accept='image/*';if(how==='cam')f.setAttribute('capture','environment');else f.multiple=true;
-  f.onchange=()=>{const fs=[...(f.files||[])];if(!fs.length)return;if(fs.length===1)gmnRead(fs[0],inForm);else gmnBatch(fs)};f.click()}
+function gmnPhoto(inForm,how){if(GMN.ai)return showToast('Đang đọc ảnh trước, chờ chút');pickImg(how,true,fs=>{if(fs.length===1)gmnRead(fs[0],inForm);else gmnBatch(fs)})}
+/* thanh báo đang đọc ảnh: hiện suốt lúc đọc, lỗi thì giữ lại tới khi bấm */
+function gmnRdBar(msg,err){let b=document.getElementById('gmnRd');clearInterval(gmnRdBar.t);if(!msg){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='gmnRd';b.setAttribute('role','status');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:100000;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.28)';document.body.appendChild(b)}
+  b.style.background=err?'#b91c1c':'#0f766e';b.onclick=err?()=>gmnRdBar(''):null;const t0=Date.now(),w=()=>{b.textContent=err?msg+' (chạm để đóng)':msg+' '+Math.round((Date.now()-t0)/1000)+' giây'};w();if(!err)gmnRdBar.t=setInterval(w,1000)}
 const GMB={items:[],busy:false};
 function gmnBBox(){let m=$('modalGmnB');if(m)return m;m=document.createElement('div');m.className='modal';m.id='modalGmnB';document.body.appendChild(m);return m}
 function gmnCtOf(v){const k=gmnCtKey(v);return k===0||k===1?GMN_CT[k]:(v||GMN_CT[0])}
