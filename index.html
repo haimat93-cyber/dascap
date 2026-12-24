@@ -3598,8 +3598,7 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 .ss-c{position:relative}
 .ss-c .r1 .badge.zalo{position:absolute;top:-8px;right:10px;margin:0;font-size:9px;line-height:14px;padding:0 6px;border-radius:999px;box-shadow:0 0 0 2px #fff;z-index:1}
 .mt-hb.mt-dx{margin-left:6px;vertical-align:1px}
-#mtWrap.mt-ro #mtBody input,#mtWrap.mt-ro #mtBody select,#mtWrap.mt-ro #mtBody textarea,#mtWrap.mt-ro #mtPt input,#mtWrap.mt-ro #mtPt select{background:#f8fafc!important;color:#334155}
-#mtWrap.mt-ro::after{content:'👁 Chỉ xem';position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;background:#334155;color:#fff;font:600 12px/1 system-ui;padding:6px 12px;border-radius:999px;opacity:.85;pointer-events:none}
+#mtWrap.mt-ro::after{content:'Sửa thử, không lưu';position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;background:#334155;color:#fff;font:600 12px/1 system-ui;padding:6px 12px;border-radius:999px;opacity:.85;pointer-events:none}
 #acctAdm{display:contents}
 
 .capyw{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 12px 18px}
@@ -8029,7 +8028,7 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 /* ===== Trang tra cứu riêng (Kỹ thuật gây tê vùng, Siêu âm hồi sức, Gây mê BN béo phì): file tĩnh trong thư mục trang/
    trên GitHub, mở trong khung. sw.js lưu sẵn (mở tức thì, chạy khi mất mạng) và tự cập nhật ngầm khi file đổi.
    Thêm trang mới: đặt file vào trang/ + 1 mục PAGES + 1 dòng trong PG_FILES của sw.js + 1 thẻ trong renderPro ===== */
-const PG_VER='2026-12-24';
+const PG_VER='2026-12-24b';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',
@@ -10261,16 +10260,11 @@ function lichHearts(){const B=$('lichBody');if(!B||typeof mtIsHeart!=='function'
     const dg=cd.querySelector('.r2 .dg');if(dg)dg.insertAdjacentHTML('beforeend',btn);const kv=cd.querySelector('.ss-kv > div');if(kv)kv.insertAdjacentHTML('beforeend',btn);
     const tr=rows[k];if(tr&&tr.children[7])tr.children[7].insertAdjacentHTML('beforeend',btn)})}
 {const _rl=renderLich;renderLich=function(){const x=_rl.apply(this,arguments);try{lichHearts()}catch(e){}return x}}
-/* Mổ tim: bác sĩ, BS nội trú, phụ mê (và quản trị) được sửa; người khác chỉ xem */
-function mtCanEdit(){try{const u=APP&&APP.user;if(!u)return false;if(u.isAdmin)return true;return ['bs','noiTru','phuMe'].includes(dirGroup(u.name))}catch(e){return false}}
-let MT_RO_B=false,MT_RO_T=0;
-function mtRoToast(){if(Date.now()-MT_RO_T<2500)return;MT_RO_T=Date.now();showToast('Chỉ bác sĩ, BS nội trú và phụ mê được sửa phiếu Mổ tim – bạn đang ở chế độ xem')}
-function mtRoBind(){const w=$('mtWrap');if(!w||MT_RO_B)return;MT_RO_B=true;
-  const ok=el=>{const a=(el.getAttribute('onclick')||'')+(el.getAttribute('onchange')||'');return /MT\.(tab|kind|ph|jump|flt|print|close|load|pick|hsQ|tnSub|cdMode|pmHl)\(/.test(a)||el.classList.contains('mt-q')};
-  const block=e=>{if(!w.classList.contains('mt-ro'))return;const el=e.target&&e.target.closest&&e.target.closest('button,input,select,textarea,[onclick],[onchange],[oninput]');if(!el||!w.contains(el)||ok(el))return;
-    e.preventDefault();e.stopPropagation();if(e.type==='focusin'&&el.blur)el.blur();if(e.type==='click'||e.type==='focusin')mtRoToast()};
-  ['click','focusin','input','change','keydown','pointerdown'].forEach(t=>w.addEventListener(t,block,true))}
-{const _mo=mtOpen;mtOpen=async function(){const x=await _mo.apply(this,arguments);try{const w=$('mtWrap');if(w){w.classList.toggle('mt-ro',!mtCanEdit());mtRoBind()}}catch(e){}return x}}
+/* Mổ tim (24/12): ai cũng xem và sửa thử được; chỉ bác sĩ, BS nội trú, phụ mê (và quản trị) sửa mới lưu.
+   Danh bạ chưa tải xong thì vẫn cho lưu, để không làm mất phiếu của bác sĩ. */
+function mtCanEdit(){try{const u=APP&&APP.user;if(!u)return false;if(u.isAdmin||!((APP.staff&&APP.staff.dir)||[]).length)return true;return ['bs','noiTru','phuMe'].includes(dirGroup(u.name))}catch(e){return false}}
+window.mtNoSave=function(){const n=!mtCanEdit(),w=$('mtWrap');if(w)w.classList.toggle('mt-ro',n);return n};
+{const _mo=mtOpen;mtOpen=async function(){const x=await _mo.apply(this,arguments);try{mtNoSave()}catch(e){}return x}}
 
 /* ----- 13bd · radio ----- */
 var RAD_VN=[];

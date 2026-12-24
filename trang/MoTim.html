@@ -532,7 +532,7 @@ function jget(k,d){try{var v=LS.getItem(k);return v?JSON.parse(v):d}catch(e){ret
 function jset(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
 function newS(){return{id:'mt'+Date.now(),kind:'ho',tab:'cb',pm:{},phd:{},sh:[],P:{act:'480'},ck:{},tm:{},inp:{},cb:{},fl:{},ui:{flt:'all',col:{}},t:Date.now()}}
 function fix(s){['ck','tm','inp','cb','fl','P','pm','phd','vm'].forEach(function(k){s[k]=s[k]||{}});s.sh=s.sh||[];s.ui=s.ui||{flt:'all',col:{}};s.ui.col=s.ui.col||{};return s}
-function save(){if(!S)return;S.t=Date.now();jset(KEYP+S.id,S);jset(KCUR,S.id);
+function save(){if(!S)return;if(window.mtNoSave&&window.mtNoSave())return; /* điều dưỡng: sửa thử, không ghi vào máy */S.t=Date.now();jset(KEYP+S.id,S);jset(KCUR,S.id);
   var idx=jget(KIDX,[]).filter(function(x){return x.id!==S.id});idx.unshift({id:S.id,ten:S.P.ten||'',maba:S.P.maba||'',t:S.t});
   idx.slice(25).forEach(function(x){try{LS.removeItem(KEYP+x.id)}catch(e){}});jset(KIDX,idx.slice(0,25))}
 function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,300)}
