@@ -11,7 +11,7 @@
 var VERSION = '2026-12-19b';
 var CACHE = 'dascap-' + VERSION;
 var CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
-var PG_FILES = ['trang/MoTim.html', 'trang/GayTeVung.html', 'trang/SieuAmHoiSuc.html', 'trang/GayMeBeoPhi.html', 'trang/DatNKQKho.html', 'trang/ECMO.html'];
+var PG_FILES = ['trang/MoTim.html', 'trang/GayTeVung.html', 'trang/SieuAmHoiSuc.html', 'trang/GayMeBeoPhi.html', 'trang/DatNKQKho.html', 'trang/ECMO.html', 'trang/CRRT.html'];
 var NET_TIMEOUT = 4000;
 
 self.addEventListener('install', function (e) {

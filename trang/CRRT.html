@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CRRT</title>
+<style>
+:root{color-scheme:light;--ink:#0f172a;--sub:#475569;--line:#e2e8f0;--teal:#0f766e;--blue:#2f5fb3;--red:#cf2f2f;--navy:#1e3a8a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55;color:var(--ink);background:#f6f8fa;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.eh{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.eh .t{display:flex;align-items:center;gap:10px;padding:9px 14px 4px;max-width:1180px;margin:0 auto;min-height:48px}.eh h1{font-size:18px;margin:0;flex:1}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 12px;max-width:1180px;margin:0 auto}.tabs::-webkit-scrollbar{display:none}.tabs button{border:0;background:none;padding:10px 11px;min-height:44px;font-size:14.5px;font-weight:600;color:var(--sub);white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer}.tabs .on{color:var(--teal);border-color:var(--teal)}
+main{max-width:1180px;margin:0 auto;padding:14px 14px 40px}section{display:none}section.on{display:block}
+h2{font-size:18px;margin:22px 0 8px;line-height:1.3}section>h2:first-child{margin-top:4px}h3{font-size:16px;margin:0 0 5px;line-height:1.35}p{margin:0 0 8px}ul,ol{margin:0;padding-left:19px}li{margin-bottom:4px}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fig{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:14px;align-items:start}
+.seg.ag{margin:0 auto 0 0;min-width:210px}.eh h1{flex:0 0 auto}.no h3{color:#b45309}.red{border-color:#f0a3a3}.red h3{color:#b91c1c}.n{color:var(--sub);font-size:14px}.key{background:#eef7f5;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.seg{display:flex;background:#e9eef3;border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:44px;padding:4px 6px;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;line-height:1.25}.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.tw{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:14.5px}th{text-align:left;background:#edf3fa;color:var(--navy);font-size:14px;padding:9px 12px}td{padding:9px 12px;border-top:1px solid #edf0f4;vertical-align:top}td:first-child{font-weight:600}
+.st{list-style:none;padding:0;margin:0}.st li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:0 0 14px;margin:0;position:relative}.st li>i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;z-index:1}.st li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:#cfdaea}.st b{display:block}
+.ck label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #edf0f4;cursor:pointer}.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}.ck label:has(:checked){color:#64748b}
+.kg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.kg label{font-weight:600;display:flex;align-items:center;gap:8px}.kg input{width:86px;height:44px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;font-size:18px;font-weight:700;background:#fff}
+svg{display:block;width:100%;height:auto}svg text{font-size:14px;fill:#0f172a;font-weight:600}svg .s{font-size:12.5px;fill:#475569;font-weight:500}svg .m{text-anchor:middle}svg .e{text-anchor:end}
+.fl{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 13;stroke-linecap:round;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub);padding-top:6px}.lg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:5px;vertical-align:1px}
+.src{font-size:13px;color:var(--sub);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}.src li{margin-bottom:3px}
+@media(max-width:860px){.g2,.fig{grid-template-columns:minmax(0,1fr)}main{padding:12px 10px 40px}.c{padding:12px 13px}}
+@media(max-width:600px){.r3 thead{display:none}.r3 tr{display:block;border-top:1px solid #dfe5ec;padding:8px 12px}.r3 tr:first-child{border-top:0}.r3 td{display:block;border:0;padding:1px 0}.r3 td[data-h]::before{content:attr(data-h) ": ";color:var(--navy);font-weight:600}}
+@media print{.eh .tabs{display:none}section{display:block!important}.fl{animation:none}}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.inp label{font-size:14px;font-weight:600;color:var(--sub);display:grid;gap:4px}.inp span{display:flex;align-items:center;gap:7px;font-size:13.5px}.inp input{width:92px;height:44px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;font-size:18px;font-weight:700;color:var(--ink);background:#fff}.out{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.out div{font-size:13.5px;color:var(--sub)}.out b{display:block;font-size:21px;color:var(--ink);line-height:1.3}.out .bad b{color:#b91c1c}.out .good b{color:#15803d}.wn{margin:10px 0 0;font-size:14.5px;color:#92400e}
+</style></head><body>
+<header class="eh"><div class="t"><h1>CRRT · lọc máu liên tục</h1></div><nav class="tabs" id="tabs"></nav></header>
+<main id="m"></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},CUR='khi',MO='hdf',I={kg:'',hct:'30',qb:'180',d:'25',uf:'100',pre:'50',ek:'',ev:''};
+var T=[['khi','Khi nào'],['hinh','Hình và kiểu lọc'],['don','Tính đơn'],['cd','Chống đông'],['chay','Chạy máy'],['ap','Áp lực, báo động'],['bc','Biến chứng, thuốc'],['te','Trẻ em'],['ng','Ngừng CRRT'],['ca','Mỗi ca trực']];
+function ul(a){return'<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
+function ol(a){return'<ol>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>'}
+function tb(h,r){return'<div class="tw"><table class="r3"><thead><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+r.map(function(x){return'<tr>'+x.map(function(y,i){return'<td'+(i?' data-h="'+h[i]+'"':'')+'>'+y+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function card(t,b,c){return'<div class="c '+(c||'')+'"><h3>'+t+'</h3>'+b+'</div>'}
+function st(a){return'<ol class="st">'+a.map(function(x,i){return'<li><i>'+(i+1)+'</i><div><b>'+x[0]+'</b>'+x[1]+'</div></li>'}).join('')+'</ol>'}
+function p(d,c,w){return'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+function tube(d,c,w){return p(d,'#fff',w+4)+p(d,c,w)+'<path class="fl" d="'+d+'"/>'}
+var MD={uf:['SCUF','Chỉ rút dịch',['Máu qua màng, nước bị ép ra và bỏ đi. Không có dịch thay thế, không có dịch lọc.','Chỉ dùng khi cần rút dịch, không sửa được kali, toan hay urê.']],
+ vvh:['CVVH','Siêu lọc và bù dịch (đối lưu)',['Ép nhiều nước qua màng, chất tan đi theo dòng nước. Bù lại bằng dịch thay thế.','Lấy được cả phân tử nhỏ và trung bình.','Dịch thay thế trước màng: máu loãng, màng ít đông, nhưng lọc kém hiệu quả hơn. Sau màng: lọc hiệu quả hơn, máu cô đặc nên dễ đông.']],
+ hd:['CVVHD','Thẩm tách (khuếch tán)',['Dịch lọc chạy ngược chiều máu ở phía bên kia màng. Chất tan đi từ nơi đậm sang nơi loãng.','Lấy phân tử nhỏ tốt: kali, urê, H⁺. Màng ít bị cô đặc máu.']],
+ hdf:['CVVHDF','Kết hợp cả hai',['Vừa có dịch lọc chạy ngược chiều, vừa có dịch thay thế. Kiểu hay dùng ở hồi sức.','Chưa có kiểu nào chứng minh cứu sống nhiều hơn. Chọn kiểu ekip quen và máy hỗ trợ tốt.']]};
+function fig(){var V='#1f4fa3',R='#b23b52',D='#c98a1b',G='#0f766e',h='<svg viewBox="0 0 480 500" role="img" aria-label="Sơ đồ vòng '+MD[MO][0]+'">';
+ h+='<rect x="8" y="30" width="86" height="440" rx="14" fill="#f3ede6" stroke="#d6cbbd"/><text x="51" y="240" class="m">Người</text><text x="51" y="258" class="m">bệnh</text>';
+ h+=tube('M94 80H268V130',V,8)+tube('M268 370V430H94',R,8);
+ h+='<circle cx="176" cy="80" r="22" fill="#fff" stroke="#475569" stroke-width="2"/><text x="176" y="85" class="m" style="font-size:12.5px">Bơm</text>';
+ h+='<rect x="226" y="130" width="84" height="240" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>'+[240,254,268,282,296].map(function(x){return'<path d="M'+x+' 146V354" stroke="'+(x%28===16?V:'#5a6fb5')+'" stroke-width="3" opacity=".75"/>'}).join('');
+ h+='<text x="222" y="236" class="e">Màng</text><text x="222" y="253" class="e">lọc</text>';
+ h+=tube('M310 160H372V236',D,6)+'<path d="M340 238h64v52q0 12-12 12h-40q-12 0-12-12z" fill="#fdf3df" stroke="'+D+'" stroke-width="2"/><text x="412" y="262">Dịch</text><text x="412" y="279">thải</text>';
+ if(MO==='hd'||MO==='hdf')h+=tube('M440 346H310',G,6)+'<text x="350" y="332" style="fill:'+G+'">Dịch lọc</text><text x="350" y="368" class="s">ngược chiều máu</text>';
+ if(MO==='vvh'||MO==='hdf')h+=tube('M330 30H268V76',G,6)+'<text x="336" y="28" style="fill:'+G+'">Dịch thay thế</text><text x="336" y="45" class="s">trước màng</text>'+tube('M400 430H272',G,6)+'<text x="336" y="456" style="fill:'+G+'">Dịch thay thế</text><text x="336" y="473" class="s">sau màng</text>';
+ var c=function(x,y,t){return'<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" class="m" style="font-size:12px;fill:#92400e">'+t+'</text>'};
+ h+=c(126,80,'PA')+c(268,106,'PF')+c(150,430,'PR')+c(372,196,'PE');
+ h+='<text x="104" y="60" class="s">Đường lấy</text><text x="104" y="410" class="s">Đường trả, có bẫy khí</text>';
+ return h+'</svg>'}
+function n(k){return parseFloat(String(I[k]).replace(',','.'))}
+function f0(x){return Math.round(x).toLocaleString('vi-VN')}
+function don(){var kg=n('kg'),h=n('hct')/100,qb=n('qb'),d=n('d'),uf=n('uf')||0,pre=Math.min(100,Math.max(0,n('pre')||0))/100;
+ if(!(kg>0&&h>0&&qb>0&&d>0))return'<p class="wn">Nhập đủ cân nặng, Hct, lưu lượng máu và liều.</p>';
+ if(kg<20||kg>250||h<.1||h>.6||qb<30||qb>450||d>100||uf>1000)return'<p class="wn">Kiểm tra lại số vừa nhập. Trẻ dưới 20 kg xem mục Trẻ em.</p>';
+ var ef=d*kg,rest=ef-uf;if(rest<=0)return'<p class="wn">Rút dịch lớn hơn cả tổng dịch thải.</p>';
+ var qd=MO==='hd'?rest:MO==='hdf'?rest/2:0,qr=rest-qd,qpre=qr*pre,qpost=qr-qpre,qp=qb*60*(1-h),ff=(qr+uf)/(qp+qpre)*100,W=[],o=function(l,v,u,c){return'<div class="'+(c||'')+'">'+l+'<b>'+v+'</b>'+u+'</div>'};
+ if(ff>25)W.push('Phân số lọc trên 25%, máu cô đặc và dễ đông: tăng lưu lượng máu, chuyển bớt dịch thay thế ra trước màng, hoặc chuyển bớt sang dịch lọc.');
+ if(uf/kg>2)W.push('Rút dịch trên 2 ml/kg/h: dễ tụt HA. Chỉ dùng khi quá tải nặng, theo dõi sát.');
+ if(d>30)W.push('Liều trên 25–30 ml/kg/h không cứu thêm người bệnh. Dùng khi có lý do riêng như kali rất cao hoặc tăng amoniac.');if(d<20)W.push('Liều dưới 20 ml/kg/h thấp hơn khuyến cáo.');
+ if(qd&&qb*60<qd*2)W.push('Lưu lượng máu nên ít nhất gấp đôi dịch lọc.');
+ return'<div class="out">'+o('Tổng dịch thải',f0(ef),'ml/h')+(qd?o('Dịch lọc',f0(qd),'ml/h'):'')+(qr?o('Thay thế trước màng',f0(qpre),'ml/h')+o('Thay thế sau màng',f0(qpost),'ml/h'):'')+o('Rút dịch ròng',f0(uf),'ml/h, '+String(Math.round(uf/kg*10)/10).replace('.',',')+' ml/kg/h',uf/kg>2?'bad':'')+o('Phân số lọc',String(Math.round(ff*10)/10).replace('.',',')+'%','nên dưới 20–25%',ff>25?'bad':'good')+'</div>'+W.map(function(x){return'<p class="wn">'+x+'</p>'}).join('')}
+function ecv(){var k=n('ek'),v=n('ev');if(!(k>0&&v>0))return'<p class="wn">Nhập cân nặng và thể tích vòng (ghi trên bộ quả lọc).</p>';if(k>80||v>400)return'<p class="wn">Kiểm tra lại số vừa nhập.</p>';var b=k*(k<5?85:k<=20?80:70),x=v/b*100;return'<div class="out"><div>Máu của trẻ<b>'+f0(b)+' ml</b></div><div class="'+(x>10?'bad':'good')+'">Vòng chiếm<b>'+String(Math.round(x*10)/10).replace('.',',')+'%</b>'+(x>10?'Trên 10%: mồi bằng máu':'Không cần mồi máu')+'</div></div>'}
+function seg(){return'<div class="seg">'+['uf','vvh','hd','hdf'].map(function(k){return'<button data-m="'+k+'" class="'+(k===MO?'on':'')+'">'+MD[k][0]+'</button>'}).join('')+'</div>'}
+function inp(k,l,u){return'<label>'+l+'<span><input data-i="'+k+'" inputmode="decimal" value="'+I[k]+'">'+u+'</span></label>'}
+var R={
+khi:function(){return'<div class="g2">'+card('Làm ngay khi điều trị thuốc không đỡ',ul(['Kali từ 6 mmol/L trở lên hoặc có đổi ECG mà không hạ được','Phù phổi, quá tải dịch không đáp ứng lợi tiểu','Toan nặng, pH dưới 7,15–7,20 không đỡ','Biến chứng urê cao: viêm màng ngoài tim, rối loạn ý thức, chảy máu','Tăng amoniac trong suy gan cấp có bệnh não từ độ 2','Ngộ độc chất lọc được (ưu tiên lọc ngắt quãng nếu huyết động cho phép)']),'red')+
+ card('Chưa có biến chứng thì chờ và chuẩn bị',ul(['KDIGO dự thảo 2026 khuyên không lọc sớm để phòng ngừa ở người lớn (1C).','Toan pH dưới 7,20 đơn thuần: thử bicarbonat trước.','Urê trên 40 mmol/L hoặc thiểu niệu quá 72 giờ: thử nghiệm AKIKI bắt đầu lọc ở mốc này, đừng chờ lâu hơn.','Thấy chắc sẽ cần thì đặt kế hoạch, đường mạch và chuyển viện sớm.']))+
+ card('Chọn CRRT thay vì lọc ngắt quãng khi',ul(['Đang dùng vận mạch, huyết động không ổn','Tổn thương não cấp, nguy cơ tăng áp lực nội sọ','Cần rút nhiều dịch, chậm và đều','Lọc kéo dài 6–12 giờ là lựa chọn thay thế chấp nhận được']))+
+ card('Trước khi bắt đầu',ul(['Mục tiêu là gì: kali, toan, dịch hay amoniac','Người bệnh và gia đình đồng ý mức điều trị','Cân nặng, Hct, K⁺, Ca²⁺ ion hóa, phosphat, lactat, đông máu, chức năng gan','Ai theo dõi máy ban đêm']))+'</div>'},
+hinh:function(){var M=MD[MO];return'<div class="fig"><div class="c">'+seg()+fig()+'<div class="lg"><span><i style="background:#1f4fa3"></i>Máu lấy ra</span><span><i style="background:#b23b52"></i>Máu trả về</span><span><i style="background:#0f766e"></i>Dịch đưa vào</span><span><i style="background:#c98a1b"></i>Dịch thải</span></div></div><div><div class="c"><h3>'+M[0]+': '+M[1].toLowerCase()+'</h3>'+ul(M[2])+'</div><h2>Ba hiện tượng</h2><div class="c">'+ul(['<b>Khuếch tán:</b> chất tan đi từ nơi đậm sang nơi loãng. Dùng dịch lọc.','<b>Đối lưu:</b> chất tan bị nước kéo theo qua màng. Dùng dịch thay thế.','<b>Siêu lọc:</b> nước bị ép qua màng. Phần lấy ra nhiều hơn phần bù lại chính là lượng rút dịch ròng.'])+'</div><h2>Đường mạch</h2><div class="c">'+ul(['Thứ tự ưu tiên: cảnh trong phải, đùi, cảnh trong trái. Tránh dưới đòn vì gây hẹp.','Người lớn 12–13,5 Fr. Dài khoảng 15 cm ở cảnh phải, 20 cm ở cảnh trái, 24 cm ở đùi.','Đặt dưới siêu âm, chụp X-quang trước khi dùng ống ở cổ.','Rút máu mỗi nhánh bằng bơm 20 ml phải trơn. Không trơn thì chỉnh ống trước khi nối máy.','Không thay ống theo lịch, chỉ thay khi có lý do.'])+'</div></div></div>'},
+don:function(){return'<div class="c">'+seg()+'<div class="inp">'+inp('kg','Cân nặng','kg')+inp('hct','Hct','%')+inp('qb','Lưu lượng máu','ml/ph')+inp('d','Liều dịch thải','ml/kg/h')+inp('uf','Rút dịch ròng','ml/h')+(MO==='vvh'||MO==='hdf'?inp('pre','Bù trước màng','%'):'')+'</div><div id="o">'+(MO==='uf'?'<p class="wn">SCUF chỉ đặt lưu lượng máu và lượng rút dịch, không có liều dịch thải.</p>':don())+'</div></div><p class="n" style="margin-top:8px">Phân số lọc = (dịch thay thế + rút ròng) ÷ (huyết tương vào màng + dịch bù trước màng). CVVHDF chia đều dịch lọc và dịch thay thế.</p><h2>Cách đặt từng số</h2>'+
+ tb(['Thông số','Thường đặt','Ghi nhớ'],[
+ ['Liều dịch thải','Kê 25 ml/kg/h để thực nhận 20–25','Máy hay phải dừng nên kê dư một chút. BMI từ 30: dùng cân nặng lý tưởng hoặc hiệu chỉnh.'],
+ ['Lưu lượng máu','150–250 ml/ph; dùng citrate 100–150','Khởi đầu chậm, tăng trong 10–15 phút. Máu nhanh hơn không làm tụt HA nhiều hơn khi đã ổn.'],
+ ['Rút dịch ròng','0–100 ml/h lúc đầu, rồi 1–1,5 ml/kg/h','Không quá 2 ml/kg/h, trừ khi quá tải đe dọa tính mạng.'],
+ ['Kali trong dịch','K⁺ máu từ 5,5 trở lên: dịch 0–2 mmol/L. Thấp hơn: dịch 4 mmol/L','Đổi dịch khi K⁺ đã xuống, đừng quên túi 0 kali.'],
+ ['Đệm','Bicarbonat','Tránh lactat khi suy gan, lactat cao.'],
+ ['Phosphat','Dịch có phosphat hoặc bù riêng','Hạ phosphat rất hay gặp sau 24–48 giờ.']])},
+cd:function(){return'<p class="key">KDIGO dự thảo 2026 khuyến cáo citrate tại chỗ trước heparin khi có sẵn và không có chống chỉ định (1B). Màng lọc bền hơn và ít chảy máu hơn.</p><h2>Citrate tại chỗ</h2><div class="g2">'+
+ card('Nguyên lý',ul(['Citrate vào ngay đầu đường lấy, giữ hết Ca²⁺ nên máu trong vòng không đông.','Phần lớn citrate bị lọc bỏ. Phần còn lại vào gan, cơ và chuyển thành bicarbonat.','Bù canxi qua đường riêng hoặc cuối đường trả. Dịch lọc nên không có canxi.','Thường khởi đầu 3 mmol citrate cho mỗi lít máu qua màng; theo chương trình của máy và phác đồ khoa.']))+
+ card('Tránh hoặc rất thận trọng',ul(['Suy gan nặng, sốc nặng với lactat trên 4 và đang tăng','Không đo được Ca²⁺ ion hóa thường xuyên']))+'</div><div style="margin-top:12px">'+
+ tb(['Đo gì','Đích','Khi lệch'],[['Ca²⁺ sau màng','0,25–0,35 mmol/L','Cao: tăng citrate. Thấp: giảm citrate'],['Ca²⁺ của người bệnh','1,0–1,2 mmol/L','Thấp: tăng canxi. Cao: giảm canxi'],['Canxi toàn phần ÷ Ca²⁺ ion hóa','Dưới 2,5 (cùng đơn vị mmol/L)','Từ 2,5: tích lũy citrate'],['pH, HCO₃⁻, Na⁺','Bình thường','Kiềm: giảm citrate hoặc lưu lượng máu, tăng dịch lọc']])+'</div><p class="n" style="margin-top:8px">Đo trước khi chạy, sau 1 giờ, sau mỗi lần chỉnh, rồi mỗi 4–6 giờ. Mẫu của người bệnh lấy từ catheter động mạch.</p><div class="g2">'+
+ card('Tích lũy citrate',ol(['Dấu hiệu: Ca²⁺ người bệnh tụt dù tăng canxi, canxi toàn phần tăng, tỉ số từ 2,5, toan tăng khoảng trống anion.','Bù canxi. Ngừng hoặc giảm mạnh citrate.','Giảm lưu lượng máu, tăng dịch lọc để thải citrate.','Chuyển heparin hoặc không chống đông.']),'red')+
+ card('Heparin',ul(['Bơm vào trước màng. Mức hay dùng: 5–10 UI/kg/h, có hoặc không bolus 10–30 UI/kg, theo phác đồ khoa','Theo dõi aPTT mỗi 6 giờ khi chỉnh. Lấy máu từ người bệnh, không lấy từ vòng','Người đang dùng heparin toàn thân vì lý do khác thì không thêm','Tiểu cầu giảm sau ngày 4: nghĩ HIT, ngừng mọi heparin; dùng argatroban, bivalirudin hoặc citrate tùy tình huống']))+
+ card('Không chống đông',ul(['Dùng khi vừa mổ, đang chảy máu, tiểu cầu thấp nặng, suy gan cấp','Tăng lưu lượng máu lên 200–250, bù trước màng, phân số lọc dưới 20%','Catheter tốt và xử lý báo động nhanh quan trọng hơn thuốc','Xả vòng bằng nước muối: lợi ích chưa rõ, nhớ tính vào lượng dịch']))+
+ card('Chất khác',ul(['Nafamostat, epoprostenol là lựa chọn được chấp nhận nếu có']))+'</div>'},
+chay:function(){return'<div class="c">'+st([
+ ['Kiểm đơn','Hai người đọc lại: kiểu lọc, liều, lưu lượng máu, rút dịch, loại dịch, kali, chống đông.'],
+ ['Lắp và mồi','Lắp đúng quả lọc. Mồi nước muối, có hoặc không heparin theo phác đồ. Hết khí. Máy tự kiểm tra đạt.'],
+ ['Chuẩn bị người bệnh','HA ổn nhất có thể, vận mạch có sẵn bơm dự phòng, đo nhiệt độ. Đường vận mạch không cùng nhánh với catheter lọc.'],
+ ['Kiểm catheter','Sát khuẩn, rút bỏ dung dịch khóa ống, thử hai nhánh bằng bơm 20 ml.'],
+ ['Nối','Nối cả hai đường để dịch mồi bù vào thể tích máu ra. Lưu lượng máu bắt đầu 50–100 ml/ph, tăng dần trong 10–15 phút.'],
+ ['Chưa rút dịch ngay','15–30 phút đầu để rút dịch bằng 0. HA giữ được mới bắt đầu.'],
+ ['Mở dịch và chống đông','Khi đủ lưu lượng máu. Dùng citrate thì chạy canxi cùng lúc.'],
+ ['Ghi số ban đầu','PA, PF, PR, TMP, độ tụt áp qua màng. Mọi so sánh về sau dựa vào các số này.'],
+ ['Xét nghiệm','Khí máu, K⁺, Ca²⁺ sau 1 giờ; điện giải, phosphat, Mg²⁺ mỗi 6–8 giờ ngày đầu.']])+'</div><h2>Dừng tạm để đi chụp hoặc thủ thuật</h2><div class="c">'+ul(['Trả máu về nếu màng còn tốt, cho máy chạy vòng kín theo giới hạn thời gian của hãng.','Khóa catheter bằng heparin hoặc citrate đúng thể tích ghi trên từng nhánh. Dán nhãn.','Ngừng canxi cùng lúc với citrate.','Tính lại liều thực nhận, tăng bù nếu dừng lâu.'])+'</div>'},
+ap:function(){return tb(['Áp lực','Thường','Lệch thì nghĩ'],[
+ ['PA, đường lấy','−50 đến −150 mmHg','Âm hơn −200: ống gập, áp thành mạch, cục đông, thiếu dịch, lưu lượng máu quá cao'],
+ ['PF, trước màng','+100 đến +250','Tăng cùng PR: tắc phía đường trả. Tăng một mình: màng đông'],
+ ['PR, đường trả','+50 đến +150','Cao: ống gập, cục ở bẫy khí hoặc catheter. Tụt gần 0: tuột đường trả'],
+ ['Độ tụt áp PF − PR','So với lúc đầu','Tăng trên 100 mmHg: sợi màng đang đông'],
+ ['TMP = (PF + PR) ÷ 2 − PE','Dưới 150–200, tối đa 300','Tăng dần: màng bị bít. Giảm dịch thay thế và rút dịch, tăng lưu lượng máu']])+'<h2>Báo động</h2><div class="g2">'+
+ card('Đường trả tụt áp hoặc tuột',ol(['Nhìn catheter ngay, đừng tắt tiếng trước.','Tuột: kẹp hai đầu, dừng bơm, ép chỗ chảy.','Máy có thể không báo khi máu chảy ra chăn: catheter phải luôn nhìn thấy.']),'red')+
+ card('Khí trong vòng',ol(['Máy tự kẹp đường trả. Không nhả kẹp bằng tay khi còn khí.','Tìm chỗ hở phía đường lấy, túi dịch cạn, khóa lỏng.','Đuổi khí theo màn hình hướng dẫn, không được thì bỏ vòng.','Nghi khí đã vào người: đầu thấp, nằm nghiêng trái, O₂ 100%.']),'red')+
+ card('Đường lấy quá âm',ol(['Duỗi háng hoặc cổ, gỡ gập, xoay nhẹ catheter nếu quy trình cho phép.','Giảm lưu lượng máu tạm thời.','Xem ho, chống máy, thiếu dịch.','Đảo hai nhánh chỉ là tạm: tái tuần hoàn làm giảm hiệu quả.','Vẫn không được: thay catheter.']))+
+ card('Màng sắp đông',ol(['TMP và độ tụt áp cùng tăng, bẫy khí sẫm màu, sợi màng có vệt.','Trả máu về sớm khi còn trả được: mỗi vòng giữ khoảng 150–200 ml máu.','Thay màng. Tìm nguyên nhân: catheter, phân số lọc, chống đông, dừng bơm lâu.']))+
+ card('Rò máu',ol(['Dịch thải hồng: phân biệt tan máu, bilirubin, thuốc nhuộm với rách màng.','Rách màng: không trả máu về, thay vòng.']))+
+ card('Sai cân bằng dịch',ol(['Túi treo lệch, còn kẹp, chạm vào thành máy.','Không bấm bỏ qua nhiều lần: mỗi lần là một lượng dịch không được tính.']))+'</div>'},
+bc:function(){return'<div class="g2">'+card('Tụt HA lúc nối',ul(['Ngừng rút dịch, giảm tốc độ bơm máu','Tăng vận mạch, dịch hoặc máu nhỏ giọt nhanh nếu thiếu','Xem lại: phản ứng màng, nhiễm khuẩn huyết, chảy máu, chèn ép tim, Ca²⁺ thấp']))+card('Hạ thân nhiệt',ul(['Mất nhiệt qua vòng che mất sốt','Bật làm ấm, đắp ấm. Đừng loại nhiễm trùng vì không sốt']))+
+ card('Điện giải',ul(['Hạ phosphat, K⁺, Mg²⁺: bù sớm, nhất là khi khó cai máy thở','Na⁺ cao hoặc thấp nặng: chỉnh dịch để Na⁺ đổi không quá 8 mmol/L mỗi 24 giờ']))+card('Dinh dưỡng',ul(['Mất acid amin và vitamin tan trong nước: đạm 1,5–2 g/kg/ngày','Citrate và glucose trong dịch cũng cho năng lượng']))+'</div><h2>Thuốc khi chạy CRRT</h2>'+tb(['Nhóm','Hướng xử trí'],[['Liều đầu mọi kháng sinh','Giữ liều nạp đầy đủ, không giảm theo creatinin'],['Beta-lactam','Thường cần liều cao hơn liều suy thận. Truyền kéo dài, đo nồng độ nếu có'],['Vancomycin, aminoglycosid','Nạp theo cân nặng, liều sau theo nồng độ'],['Vận mạch, propofol, fentanyl','Hầu như không bị lọc, chuẩn độ theo tác dụng'],['Khi máy dừng lâu','Tính lại liều: giảm thải nên dễ quá liều'],['Khi đổi liều lọc','Báo dược sĩ, xem lại toàn bộ đơn']])},
+te:function(){return'<h2>Vòng chiếm bao nhiêu máu của trẻ</h2><div class="c"><div class="inp">'+inp('ek','Cân nặng','kg')+inp('ev','Thể tích vòng','ml')+'</div><div id="ec">'+ecv()+'</div></div><h2>Đặt máy theo tuổi</h2>'+tb(['Thông số','Trẻ em','Ghi nhớ'],[
+ ['Khi nào','Quá tải dịch đơn thuần cũng là chỉ định','Tổn thương thận nặng: cân nhắc trong 2 ngày đầu, đừng chờ như người lớn'],
+ ['Lưu lượng máu','3–5 ml/kg/ph. Sơ sinh, nhũ nhi 8–12','Tối thiểu 20–30 ml/ph để màng khỏi đông'],
+ ['Liều dịch thải','25–30 ml/kg/h, theo cân nặng (KDIGO dự thảo 2026)','Nhiều nơi vẫn dùng 2000 ml/1,73 m²/h: ở trẻ nhỏ thành liều cao hơn nhiều'],
+ ['Tăng amoniac','Có thể tới 200 ml/kg/h','Bù phosphat, K⁺; gọi chuyên khoa chuyển hóa'],
+ ['Rút dịch ròng','0,5–2 ml/kg/h, không quá 2,5','Tính lại cân bằng mỗi 4–6 giờ'],
+ ['Nhiệt độ','Luôn làm ấm máu hoặc dịch','Bộ làm ấm làm tăng thể tích vòng 25–30 ml']])+'<div class="g2" style="margin-top:12px">'+
+ card('Catheter',tb(['Cân nặng','Cỡ'],[['Dưới 10 kg','6,5–7 Fr'],['10–20 kg','8 Fr'],['20–40 kg','10 Fr'],['Trên 40 kg','12 Fr']])+'<p class="n" style="margin-top:8px">Ưu tiên cảnh trong phải. Trẻ nhỏ cần lâu: ống mềm có cuff.</p>')+
+ card('Mồi bằng máu',ol(['Vòng trên 10% máu của trẻ, thiếu máu, hoặc huyết động không ổn. Thường là dưới 8–10 kg.','Pha hồng cầu với albumin 5%, Hct khoảng 35–40%. Máu mới, nhóm phù hợp.','Máu mồi có K⁺ cao, Ca²⁺ thấp, toan: chuẩn bị canxi và bicarbonat, theo dõi ECG.','Hết đợt lọc: không trả máu trong vòng về nếu lúc đầu đã mồi máu, tránh quá tải.']))+
+ card('Citrate ở trẻ',ul(['Lưu lượng máu tính theo cân nặng cao hơn nên lượng citrate cũng cao hơn: đo Ca²⁺ sớm và dày','Sơ sinh, suy gan: bắt đầu thấp hơn','Canxi bù qua đường trung tâm riêng']))+card('Cách khác',ul(['Thẩm phân phúc mạc cấp là lựa chọn tốt ở trẻ nhỏ, sau mổ tim, hoặc nơi không có máy phù hợp','Máy dành riêng cho sơ sinh có vòng nhỏ hơn, bớt phải mồi máu']))+'</div>'},
+ng:function(){return'<div class="g2">'+card('Thử ngừng khi',ul(['Lý do phải lọc đã hết','Người lớn: nước tiểu trên khoảng 450–500 ml/ngày không cần lợi tiểu','Đang dùng lợi tiểu: trên khoảng 2300 ml/ngày và độ thanh thải creatinin 2 giờ từ 23 ml/ph','Trẻ em: trên 0,5 ml/kg/h trong 6 giờ','Creatinin tự giảm khi liều lọc không đổi']))+
+ card('Sau khi ngừng',ul(['K⁺, khí máu, cân bằng dịch mỗi 6–12 giờ ngày đầu','Creatinin tăng lại là bình thường trong 1–2 ngày; nhìn nước tiểu và nhu cầu dịch','Lợi tiểu giúp ra nước tiểu, không giúp thận hồi phục nhanh hơn','Giữ catheter 24–48 giờ nếu chưa chắc, rồi rút sớm']))+
+ card('Chuyển lọc ngắt quãng khi',ul(['Đã ngừng vận mạch khoảng 24 giờ','Lượng dịch cần rút vừa phải','Không còn nguy cơ tăng áp lực nội sọ']))+card('Hẹn sau ra viện',ul(['Đo creatinin và đạm niệu trong vòng 3 tháng','Dặn tránh thuốc hại thận']))+'</div>'},
+ca:function(){var L=function(t,a){return'<div class="c ck"><h3>'+t+'</h3>'+a.map(function(x){return'<label><input type="checkbox"><span>'+x+'</span></label>'}).join('')+'</div>'};return'<p class="n">Dấu tích chỉ để nhắc trong lúc kiểm, không được lưu.</p><div class="g2">'+
+ L('Máy',['Đơn trên máy khớp đơn bác sĩ: liều, máu, rút dịch','PA, PF, PR, TMP, độ tụt áp: ghi mỗi giờ, so với lúc đầu','Loại dịch và kali trong từng túi','Bẫy khí, màng: vệt đen, cục đông','Số giờ dùng màng, giới hạn của hãng (thường 72 giờ)','Làm ấm đang bật'])+
+ L('Người bệnh',['Catheter nhìn thấy được, băng khô, không gập','HA, nhịp, nhiệt độ','Cân bằng dịch từng giờ và cộng dồn, so với mục tiêu ngày','Chảy máu, dấu hiệu hạ canxi: tê, co cơ, QT dài'])+
+ L('Xét nghiệm',['Điện giải, khí máu mỗi 6–8 giờ','Citrate: Ca²⁺ hai chỗ mỗi 4–6 giờ, canxi toàn phần mỗi 12–24 giờ, tỉ số','Phosphat, Mg²⁺ mỗi ngày','Công thức máu, tiểu cầu'])+
+ L('Bàn giao',['Liều thực nhận 24 giờ, số giờ máy dừng và lý do','Mục tiêu dịch hôm nay','Thuốc đã chỉnh theo CRRT chưa','Hôm nay có thử ngừng được không'])+'</div>'}};
+var SRC='<div class="src"><b>Nguồn</b><ul><li>KDIGO về tổn thương thận cấp: bản dự thảo lấy ý kiến 3/2026, có thể còn thay đổi; và bản 2012</li><li>Thử nghiệm RENAL, ATN (liều), AKIKI, STARRT-AKI (thời điểm), RICH (citrate)</li><li>Bellomo và See 2021, cách kê đơn CRRT · tài liệu hội nghị CRRT về áp lực và báo động</li><li>Trẻ em: KDIGO dự thảo 2026, Indian Pediatrics 2025, phác đồ Arkansas Children’s 2023</li></ul><p style="margin-top:8px">Tài liệu học và nhắc việc. Khi làm trên người bệnh, theo phác đồ khoa, hướng dẫn của hãng máy và bác sĩ phụ trách.</p></div>';
+function draw(top){$('tabs').innerHTML=T.map(function(t){return'<button data-t="'+t[0]+'" class="'+(t[0]===CUR?'on':'')+'">'+t[1]+'</button>'}).join('');$('m').innerHTML='<section class="on">'+R[CUR]()+'</section>'+SRC;var o=document.querySelector('#tabs .on'),q=$('tabs');if(o)q.scrollLeft=o.offsetLeft-(q.clientWidth-o.offsetWidth)/2;if(top)window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(d.t){CUR=d.t;draw(1)}else if(d.m){MO=d.m;draw()}});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.i;if(!k)return;I[k]=e.target.value.replace(/[^\d.,]/g,'');if($('o')&&MO!=='uf')$('o').innerHTML=don();if($('ec'))$('ec').innerHTML=ecv()});
+draw();
+})();
+
+</script></body></html>
