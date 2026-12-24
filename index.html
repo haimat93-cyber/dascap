@@ -308,7 +308,9 @@ html,body{overscroll-behavior-y:contain}
 /* AI modal */
 .ai-modal{position:fixed;inset:24px;z-index:70;background:#fff;border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
 .ai-modal.open{display:flex}
-.gtv-modal .ai-head{display:none}.gtv-modal .ai-body{background:#F4F3EE}
+.gtv-modal{inset:0;border-radius:0;box-shadow:none}.pg-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #e2e8f0}.pg-hd i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pg-hd svg{width:23px;height:23px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pg-hd svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pg-hd b{flex:1;min-width:0;font-size:18px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg-hd button{flex:0 0 auto;width:44px;height:40px;border:0;border-radius:10px;background:#dc2626;color:#fff;font:400 27px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.pg-hd button:hover{background:#b91c1c}
+body.pg-full .topbar,body.pg-full .tabs-mobile,body.pg-full .th-top{display:none!important}body.pg-full .pg-hd{position:fixed;inset:0 0 auto;z-index:60}body.pg-full #thuocBody{padding-top:calc(62px + env(safe-area-inset-top))}
+.gtv-modal .ai-body{background:#F4F3EE}
 .mt-card.gtv{border-color:#bfe3d9;background:linear-gradient(90deg,#edf7f4,#fff)}.mt-card.gtv .mt-tx b{color:#085041}.mt-card.gtv:hover{border-color:#7cc7b3}
 .mt-card.sahs{border-color:#c7ddf0;background:linear-gradient(90deg,#eef5fb,#fff)}.mt-card.sahs .mt-tx b{color:#1e4f7a}.mt-card.sahs:hover{border-color:#93bde0}
 .hm-tl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
@@ -2266,7 +2268,7 @@ body:not([data-tab=db]):not([data-tab=kt]) .db-fab{display:none}
 .pr-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #d5ece7;background:#f0faf8;color:#0f766e;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr-chip.gd{background:#fffbeb;border-color:#fde68a;color:#b45309}
 .mt-hb{border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font-weight:700;border-radius:6px;font-size:11px;line-height:1.2;padding:2px 5px;margin-left:6px;cursor:pointer;vertical-align:1px;white-space:nowrap;flex:none}
 .pr-chip.mt{background:#fff1f2;border-color:#fecdd3;color:#be123c}
-.pm{margin:0 0 18px}.pm h4{margin:0 0 8px;font-size:14px;font-weight:700;color:#475569}.rg-bk{display:flex;align-items:center;gap:8px;margin:0 0 10px}.rg-bk button{width:44px;height:44px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:24px;line-height:1;color:#0f766e;cursor:pointer}.rg-bk b{font-size:16px}.pm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pm-b{display:grid;justify-items:center;align-content:start;gap:8px;padding:14px 6px 12px;border:1px solid var(--line,#e2e8f0);border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:#0f172a;min-width:0;transition:border-color .15s,background .15s}.pm-b:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 4%,#fff)}.pm-b:active{background:color-mix(in srgb,var(--c) 9%,#fff)}.pm-b i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pm-b svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pm-b svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pm-b b{font-size:14.5px;font-weight:600;line-height:1.25;text-align:center}@media(max-width:480px){.pm-g{gap:7px}.pm-b{padding:11px 3px 10px;gap:6px}.pm-b i{width:46px;height:46px}.pm-b b{font-size:13px}.th-seg .seg{padding-left:9px!important;padding-right:9px!important;font-size:12.5px!important;white-space:nowrap}}
+.pm{margin:0 0 18px}.pm h4{margin:0 0 8px;font-size:14px;font-weight:700;color:#475569}.pm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pm-b{display:grid;justify-items:center;align-content:start;gap:8px;padding:14px 6px 12px;border:1px solid var(--line,#e2e8f0);border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:#0f172a;min-width:0;transition:border-color .15s,background .15s}.pm-b:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 4%,#fff)}.pm-b:active{background:color-mix(in srgb,var(--c) 9%,#fff)}.pm-b i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pm-b svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pm-b svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pm-b b{font-size:14.5px;font-weight:600;line-height:1.25;text-align:center}@media(max-width:480px){.pm-g{gap:7px}.pm-b{padding:11px 3px 10px;gap:6px}.pm-b i{width:46px;height:46px}.pm-b b{font-size:13px}.th-seg .seg{padding-left:9px!important;padding-right:9px!important;font-size:12.5px!important;white-space:nowrap}}
 .mt-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #fecdd3;background:linear-gradient(90deg,#fff1f2,#fff);border-radius:12px;padding:10px 14px;margin:0 0 12px;cursor:pointer;font:inherit;color:inherit}
 .mt-card:hover{border-color:#fda4af}.mt-ic{font-size:26px;line-height:1}.mt-tx{flex:1;min-width:0}.mt-tx b{display:block;font-size:14.5px;color:#9f1239}.mt-tx small{display:block;font-size:12px;color:#64748b;margin-top:1px}
 .pr-chip small{font-size:10.5px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.2px}.pr-chip.gd{background:#fffbeb;border-color:#fde68a}.pr-chip.gd small{color:#b45309}
@@ -4530,7 +4532,7 @@ body.gmn-tb2 #view-gmn{padding-bottom:24px}
 
 <!-- AI GỢI Ý -->
 <div class="ai-modal gtv-modal" id="gtvModal">
-  <div class="ai-head"><b>💉 Kỹ thuật gây tê vùng</b><button class="xbtn" onclick="closeAll()">&times;</button></div>
+  <div class="pg-hd" id="pgHd"></div>
   <div class="ai-body">
     <div class="ai-state" id="gtvState"><div class="spin"></div><div>Đang tải Kỹ thuật gây tê vùng…</div></div>
     <iframe id="gtvFrame" class="hidden" title="Kỹ thuật gây tê vùng" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin"></iframe>
@@ -5423,7 +5425,7 @@ function applyPerms(){
 }
 function switchTab(t,keep){
   if(GUEST&&t!=='home'){requireLogin(t);return}
-  if(!canView(t))return;try{$('tabMore').classList.toggle('active',['thuoc','kt','db'].includes(t))}catch(e){}if(t!==TAB&&!BACKING){TAB_HIST.push(TAB);if(TAB_HIST.length>20)TAB_HIST.shift()}TAB=t;document.body.dataset.tab=t;try{LS.setItem('DASCAP_TAB',t)}catch(e){}
+  if(!canView(t))return;try{$('tabMore').classList.toggle('active',['thuoc','kt','db'].includes(t))}catch(e){}if(t!==TAB&&!BACKING){TAB_HIST.push(TAB);if(TAB_HIST.length>20)TAB_HIST.shift()}TAB=t;document.body.dataset.tab=t;try{pgFull()}catch(e){}try{LS.setItem('DASCAP_TAB',t)}catch(e){}
   if(TAB_OLD.has(t))try{tabPaint(t)}catch(e){}
   TABS.forEach(k=>$('view-'+k).classList.toggle('hidden',k!==t));
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
@@ -7362,6 +7364,7 @@ function anyOverlay(){
   if(document.querySelector('.mt-wrap.open')){try{window.MT.close()}catch(e){document.querySelector('.mt-wrap.open').classList.remove('open')}return true}
   if($('askDlg').classList.contains('open')){if(!$('askNo').classList.contains('hidden'))$('askBd').click();return true}
   if(document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.view-modal.open')||$('backdrop').classList.contains('open')){closeAll();return true}
+  if(document.body.classList.contains('pg-full')){setThMode('pro');return true}
   const m=document.querySelector('.more-menu.open,.tab-more.open');if(m){m.classList.remove('open');return true}
   return false}
 /* Nút Back: đóng hộp thoại / ô đang sửa → về màn chính của tab (VD Lịch trực → Phân công) → về Tổng quan. Ở Tổng quan: ở lại app. */
@@ -7698,14 +7701,14 @@ function drugCalc(dr,w,amt,vol,dose){
   return{conc,cu,rate:conc>0?dose*f/conc:0,doseFromRate:r=>f>0?r*conc/f:0};
 }
 function curDrug(){const L=(DRUGS_DB&&DRUGS_DB.list)||[];return L.find(x=>x.ten===DRUG_SEL)||L[0]}
-let TH_MODE=(()=>{try{return LS.getItem('DASCAP_THM')||'inf'}catch(e){return'inf'}})();
+let TH_MODE=(()=>{try{const m=LS.getItem('DASCAP_THM')||'inf';return m==='rg'?'pro':m}catch(e){return'inf'}})();
 /* Nút nhanh ở cuối Tổng quan */
 function goThuoc(m){TH_MODE=m;try{LS.setItem('DASCAP_THM',m)}catch(e){}switchTab('thuoc');window.scrollTo(0,0)}
-function setThMode(m){TH_MODE=m;try{LS.setItem('DASCAP_THM',m)}catch(e){}renderThuoc()}
+function setThMode(m){TH_MODE=m;try{LS.setItem('DASCAP_THM',m==='rg'?'pro':m)}catch(e){}pgFull();renderThuoc()}
 function thModeBar(){return `<div class="th-top"><div class="segmented th-seg">
   <button class="seg ${TH_MODE==='inf'?'active':''}" onclick="setThMode('inf')">💉 Truyền<span class="lg-l"> liên tục</span></button>
   <button class="seg ${TH_MODE==='ped'?'active':''}" onclick="setThMode('ped')">👶 Trẻ em</button>
-  <button class="seg ${TH_MODE==='pro'||TH_MODE==='rg'?'active':''}" onclick="setThMode('pro')">📋 Phác đồ</button></div></div>`+(TH_MODE==='rg'?`<div class="rg-bk"><button onclick="setThMode('pro')" aria-label="Về Phác đồ">‹</button><b>Liều gây tê vùng</b></div>`:'')}
+  <button class="seg ${TH_MODE==='pro'||TH_MODE==='rg'?'active':''}" onclick="setThMode('pro')">📋 Phác đồ</button></div></div>`+(TH_MODE==='rg'?`<div class="pg-hd">${pgHd('rg','Liều gây tê vùng',"setThMode('pro')")}</div>`:'')}
 function renderThuoc(){
   if(TH_MODE==='rg')return renderRg();
   if(TH_MODE==='pro')return renderPro();
@@ -8058,25 +8061,16 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 /* ===== Trang tra cứu riêng (Kỹ thuật gây tê vùng, Siêu âm hồi sức, Gây mê BN béo phì): file tĩnh trong thư mục trang/
    trên GitHub, mở trong khung. sw.js lưu sẵn (mở tức thì, chạy khi mất mạng) và tự cập nhật ngầm khi file đổi.
    Thêm trang mới: đặt file vào trang/ + 1 mục PAGES + 1 dòng trong PG_FILES của sw.js + 1 thẻ trong renderPro ===== */
-const PG_VER='2026-12-24h';
+const PG_VER='2026-12-24i';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
-  gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',
-    css:`.kx-title,.kx-crumb{display:none!important}.kx-top{justify-content:flex-end;gap:10px}.kx-top .kx-search{flex:1;max-width:none}.ktt-pick #dascap-x{width:36px;height:44px}`,
-    /* nút ✕: điện thoại → cuối hàng chọn kỹ thuật; máy tính → cạnh ô tìm kiếm */
-    place:`var pk=document.querySelector('.ktt-pick');return (pk&&getComputedStyle(pk).display!=='none')?pk:document.querySelector('.kx-top')`},
-  sahs:{t:'Siêu âm trong hồi sức',file:'SieuAmHoiSuc.html',
-    css:`#sahs{padding-top:0}#sahs .nav{padding-right:52px}#sahs .nav #dascap-x{position:absolute;right:8px;top:8px}`,
-    place:`return document.querySelector('#sahs .nav')`},
-  bp:{t:'Gây mê BN béo phì',file:'GayMeBeoPhi.html',
-    css:`#dascap-x{position:fixed;right:10px;top:9px;z-index:60}@media(min-width:861px){#dascap-x{top:8px}}`,
-    place:`return document.body`},
-  nkq:{t:'Đặt nội khí quản khó',file:'DatNKQKho.html',
-    css:`.nkq-top #dascap-x{margin-left:auto}`,
-    place:`return document.querySelector('.nkq-top')`},
-  ecmo:{t:'ECMO',file:'ECMO.html',css:``,place:`return document.querySelector('.eh .t')`},
-  crrt:{t:'CRRT',file:'CRRT.html',css:``,place:`return document.querySelector('.eh .t')`},
-  cdong:{t:'Chống đông',file:'ChongDong.html',css:``,place:`return document.querySelector('.eh .t')`}};
+  gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',css:`.kx-title,.kx-crumb{display:none!important}.kx-top .kx-search{flex:1;max-width:none}`},
+  sahs:{t:'Siêu âm trong hồi sức',file:'SieuAmHoiSuc.html',css:`#sahs{padding-top:0}`},
+  bp:{t:'Gây mê BN béo phì',file:'GayMeBeoPhi.html',css:`.side .brand{display:none!important}`},
+  nkq:{t:'Đặt nội khí quản khó',file:'DatNKQKho.html',css:`.side .brand,.nkq-top h1,.ph-h b{display:none!important}.ph-h{font-size:0!important;margin:0!important;padding:0!important}`},
+  ecmo:{t:'ECMO',file:'ECMO.html',css:`.eh h1{display:none!important}`},
+  crrt:{t:'CRRT, lọc máu liên tục',file:'CRRT.html',css:`.eh .t{display:none!important}`},
+  cdong:{t:'Chống đông',file:'ChongDong.html',css:`.eh .t{display:none!important}`}};
 const TP={};Object.keys(PAGES).forEach(k=>{TP[k]={html:null,v:PG_VER,p:null}});
 /* Dọn bản lưu cũ (khi trang còn tải qua máy chủ) – giờ sw.js lo */
 ['DASCAP_GTV_HTML','DASCAP_GTV_V','DASCAP_SAHS_HTML','DASCAP_SAHS_V','DASCAP_MT_HTML'].forEach(k=>LS.removeItem(k));
@@ -8095,19 +8089,13 @@ function gtvIdle(){if(TP_IDLE||GUEST)return;TP_IDLE=true;const keys=Object.keys(
   setTimeout(()=>{(window.requestIdleCallback||(f=>setTimeout(f,0)))(go,{timeout:8000})},12000)}
 /* Gọn trong app: bỏ tiêu đề trùng, nút ✕ đóng nằm ngay trên thanh đầu của trang (không thêm thanh tiêu đề riêng) */
 function tpDoc(k,h){const P=PAGES[k];
-  const inj=`<base target="_blank"><style id="dascap-pg">#dascap-x{flex:0 0 auto;width:38px;height:38px;border:1px solid #D3D1C7;border-radius:10px;background:#fff;color:#444441;font:400 24px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:30}
-    #dascap-x:hover{border-color:#085041;color:#085041;background:#EDF7F4}${P.css}</style>`;
-  const js=`<script>(function(){var b=document.createElement('button');b.type='button';b.id='dascap-x';b.title='Đóng';b.setAttribute('aria-label','Đóng');b.innerHTML='&times;';
-    b.onclick=function(){try{parent.closeAll()}catch(e){}};
-    function where(){${P.place}}
-    function place(){var t=where()||document.body;if(b.parentNode!==t)t.appendChild(b)}
-    place();addEventListener('resize',place)})()<\/script>`;
+  const inj=`<base target="_blank"><style id="dascap-pg">${P.css}</style>`;
   let x=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+inj):inj+h;
-  const e=x.toLowerCase().lastIndexOf('</body>');return e>=0?x.slice(0,e)+js+x.slice(e):x+js}
-function tpShow(k){const h=tpCached(k);if(!h)return;const f=$('gtvFrame'),key=k+'·'+TP[k].v+'·5';
+  return x}
+function tpShow(k){const h=tpCached(k);if(!h)return;const f=$('gtvFrame'),key=k+'·'+TP[k].v+'·6';
   if(f.dataset.v!==key||!f.srcdoc){f.srcdoc=tpDoc(k,h);f.dataset.v=key;f.title=PAGES[k].t}
   f.classList.remove('hidden');$('gtvState').classList.add('hidden')}
-async function tpOpen(k){TP_CUR=k;openEl('gtvModal');
+async function tpOpen(k){TP_CUR=k;$('pgHd').innerHTML=pgHd(k,PAGES[k].t,'closeAll()');openEl('gtvModal');
   /* Đã mở trong lần dùng này: hiện ngay; lần đầu: tải (sw.js trả bản lưu sẵn tức thì) */
   if(tpCached(k)){tpShow(k);return}
   $('gtvFrame').classList.add('hidden');$('gtvState').classList.remove('hidden');
@@ -8160,6 +8148,9 @@ const PG_MENU=[['Gây mê',[
   ['crrt','CRRT','#0369a1','<rect x="8" y="4.500" width="8" height="15" rx="2.500"/><path d="M8 8h8M8 16h8M10.700 8v8M13.300 8v8M12 4.500V2H4M12 19.500V22H4M16 10.500h4.500M16 13.500h4.500"/>'],
   ['ecmo','ECMO','#334155','<path d="M4 9.500A8.500 8.500 0 0 1 20 9" stroke="#dc2626"/><path d="M20.500 4.500V9H16" stroke="#dc2626"/><path d="M20 14.500A8.500 8.500 0 0 1 4 15" stroke="#1d4ed8"/><path d="M3.500 19.500V15H8" stroke="#1d4ed8"/><text x="12" y="14.800" text-anchor="middle">O₂</text>'],
   ['sahs','Siêu âm','#4338ca','<path d="M8.500 2.500h7l-.8 6h-5.400zM12 2.500V1"/><path d="M9.300 8.500L4.500 19.500a14 14 0 0 0 15 0L14.700 8.500"/><path d="M8 13.500a7.500 7.500 0 0 0 8 0M6.300 16.800a11 11 0 0 0 11.400 0"/>']]]];
+const PG_ALL=()=>PG_MENU.flatMap(g=>g[1]);
+function pgHd(k,t,x){const m=PG_ALL().find(e=>e[0]===k)||['',t,'#0f766e',''];return `<i style="--c:${m[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[3]}</svg></i><b>${esc(t||m[1])}</b><button type="button" onclick="${x}" aria-label="Đóng" title="Đóng">&times;</button>`}
+function pgFull(){document.body.classList.toggle('pg-full',TAB==='thuoc'&&TH_MODE==='rg')}
 function renderPro(){
   if(TH_MODE!=='pro'||TAB!=='thuoc')return;
   if(!PROTOS){$('thuocBody').innerHTML=thModeBar()+'<div class="sk"></div>';protoLoad().catch(e=>{$('thuocBody').innerHTML=thModeBar()+`<div class="card empty">${esc(errMsg(e))}</div>`});return}
