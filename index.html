@@ -3650,11 +3650,12 @@ body[data-tab=lich] .topbar #userBtn,body[data-tab=lich] .topbar #btnLogout{disp
 /* 24/12: danh sách đang giảm đau: khung như Lịch PT (dải màu theo khoa), nội dung từng bệnh nhân giữ nguyên */
 #view-gd .gdk{background:none;border:0;border-radius:0;margin:0;overflow:visible;box-shadow:none}#view-gd .gdk .gdk-c{margin:0!important;border:0;border-radius:0!important;overflow:visible;box-shadow:none;background:none}
 #view-gd .gdk-h{background:var(--dbg);color:var(--dtx);border-left:5px solid var(--dbd);padding:8px 14px;gap:10px;align-items:center}#view-gd .gdk-h b{flex:0 1 auto;color:inherit;text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:700}#view-gd .gdk-n{margin:0;padding:0;border:0;background:none;color:inherit;opacity:.85;font-size:13px;font-weight:500}#view-gd .gdk-cv{color:inherit;margin-left:auto}
-/* số thứ tự như Sổ PT: chữ số nhỏ màu xám, không vòng tròn */
-#view-gd .gr-no{width:auto;height:auto;border-radius:0;background:none;color:var(--muted);font-size:13px;font-weight:700;justify-content:flex-start;margin-top:3px}
-@media(min-width:561px) and (max-width:860px){#view-gd .gr-row{grid-template-columns:16px minmax(0,1fr) auto}}
-@media(min-width:861px){#view-gd .gr-row{grid-template-columns:16px minmax(150px,210px) minmax(0,1fr) auto auto}}
-@media(max-width:560px){#view-gd .gr-no{font-size:12px;margin-top:4px}#view-gd .gr-row{grid-template-columns:15px minmax(0,1fr) auto}}
+/* số thứ tự như Lịch PT: web số đậm, điện thoại số nhỏ màu xám; không vòng tròn */
+#view-gd .gr-no{width:auto;height:auto;border-radius:0;background:none;color:var(--text);font-size:14px;font-weight:700;justify-content:center;margin-top:2px}
+@media(min-width:561px) and (max-width:860px){#view-gd .gr-row{grid-template-columns:20px minmax(0,1fr) auto}}
+@media(min-width:861px){#view-gd .gr-row{grid-template-columns:20px minmax(150px,210px) minmax(0,1fr) auto auto}}
+@media(max-width:760px){#view-gd .gr-no{font-size:11.5px;color:var(--muted);justify-content:flex-start;margin-top:6px}}
+@media(max-width:560px){#view-gd .gr-row{grid-template-columns:15px minmax(0,1fr) auto}}
 @media(min-width:761px){.gls{border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);overflow:clip;box-shadow:var(--shadow)}}
 @media(max-width:760px){#view-gd .gdk-h{border-radius:8px;margin:12px 0 6px;padding:7px 12px}#view-gd .gdk:first-child .gdk-h{margin-top:0}#view-gd .gdk-c>.case{border:1px solid var(--border)!important;border-radius:10px!important;margin:0 0 6px!important;overflow:hidden;background:var(--surface)}}
 .ss-c .r3 .ss-cn2{flex:0 0 100%;order:1;margin:1px 0 0;font-size:12.5px}.ss-c .r3 .pt{order:2}
