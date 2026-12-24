@@ -48,6 +48,8 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (same && /\/sw\.js$/.test(u.pathname)) return;
+  // Trang phác đồ có ?v=…: đúng bản thì mở ngay; app đã lên bản mới thì tải bản mới trước (24/12)
+  if (same && /\/trang\/[^\/]+\.html$/.test(u.pathname) && u.searchParams.get('v')) { e.respondWith(pageByVer(req, u, e)); return; }
   // Trang tra cứu, ảnh, icon, font: dùng bản lưu ngay + cập nhật ngầm
   if (font || /\/trang\/[^\/]+\.html$/.test(u.pathname) || /\.(png|jpe?g|webp|gif|svg|ico|json)$/i.test(u.pathname)) {
     e.respondWith(staleWhileRevalidate(req, font ? req.url : keyOf(u), e));
@@ -90,6 +92,28 @@ function networkFirst(req, key) {
     };
     return Promise.race([net.catch(function () { return null; }), timer])
       .then(function (r) { return r || fromCache(); });
+  });
+}
+
+function pageByVer(req, u, e) {
+  var base = keyOf(u), key = base + '?v=' + encodeURIComponent(u.searchParams.get('v'));
+  return caches.open(CACHE).then(function (c) {
+    return c.match(key).then(function (hit) {
+      var net = fetch(req, { cache: 'no-cache' }).then(function (r) {
+        if (!r || !r.ok) throw new Error('HTTP');
+        var cp = r.clone();
+        e.waitUntil(c.put(key, cp).then(function () { return c.keys(); }).then(function (ks) {
+          return Promise.all(ks.filter(function (k) { return k.url !== key && k.url.split('?')[0] === base; }).map(function (k) { return c.delete(k); }));
+        }).catch(function () {}));
+        return r;
+      });
+      if (hit) { e.waitUntil(net.then(function () {}, function () {})); return hit; }
+      var old = function () { return c.match(base, { ignoreSearch: true }); };
+      var timer = new Promise(function (res) { setTimeout(res, NET_TIMEOUT); });
+      return Promise.race([net.catch(function () { return null; }), timer]).then(function (r) {
+        return r || old().then(function (o) { return o || net; });   // mất mạng hoặc quá chậm → bản đã lưu
+      });
+    });
   });
 }
 
