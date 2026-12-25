@@ -4248,6 +4248,7 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 @media(max-width:720px){#guestHero.gh{grid-template-columns:minmax(0,1fr)}#guestHero .gh-l{min-width:0}#guestHero .gh-k{padding-right:92px;white-space:normal}#guestHero .gh-k span{white-space:normal}#guestHero .gh-g{padding-right:0}#guestHero .gh-row .btn{white-space:nowrap}}
 @media(max-width:350px){.tabs-mobile .tab{min-width:0!important;padding-left:0!important;padding-right:0!important;font-size:10px!important;letter-spacing:-.2px;flex:1 1 0!important}}
 .lta-f select,.lta-f input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.lta-f label{min-width:0}
+.rd-sp{display:inline-block;width:14px;height:14px;margin-right:9px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-2px;animation:rdsp .8s linear infinite}@keyframes rdsp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -10079,7 +10080,7 @@ function ltaShrink(file){return new Promise((res,rej)=>{let u='';const im=new Im
   im.onerror=()=>fin(rej,new Error('Tệp không phải ảnh'));u=URL.createObjectURL(file);im.src=u})}
 function ltaBox(html){let o=$('ltaOv');if(!o){o=document.createElement('div');o.className='sx-ov';o.id='ltaOv';document.body.appendChild(o)}o.innerHTML='<div class="sx lta">'+html+'</div>';return o}
 function ltaClose(){const o=$('ltaOv');if(o)o.remove()}
-async function ltaRead(file){ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh</b><button class="sx-x" onclick="ltaClose()">&times;</button></div><div class="sx-m" style="padding:18px 0">Đang đọc ảnh lịch mổ… (khoảng 10–20 giây)</div>');
+async function ltaRead(file){ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh</b><button class="sx-x" onclick="ltaClose()">&times;</button></div><div class="sx-m" style="padding:18px 0">Đang đọc ảnh lịch mổ…</div>');
   try{const d=await ltaShrink(file),r=await call('waLichAnh',d,getToken());if(!$('ltaOv'))return;ltaPreview(r||{})}
   catch(e){if(!$('ltaOv'))return;const m=errMsg(e);ltaBox('<div class="sx-h"><b>Lịch tạm từ ảnh</b><button class="sx-x" onclick="ltaClose()">&times;</button></div><div class="sx-m err" style="padding:14px 0">'+esc(/waLichAnh|không (được phép|có hàm)|not (allowed|found)/i.test(m)?'Máy chủ chưa cập nhật bản mới (WebApp.gs)':m)+'</div>')}}
 function ltaNorm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/^khoa\s+/,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
@@ -10663,7 +10664,7 @@ function gmnPhoto(inForm,how){if(GMN.ai)return showToast('Đang đọc ảnh tr�
 /* thanh báo đang đọc ảnh: hiện suốt lúc đọc, lỗi thì giữ lại tới khi bấm */
 function gmnRdBar(msg,err){let b=document.getElementById('gmnRd');clearInterval(gmnRdBar.t);if(!msg){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='gmnRd';b.setAttribute('role','status');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:100000;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.28)';document.body.appendChild(b)}
-  b.style.background=err?'#b91c1c':'#0f766e';b.onclick=err?()=>gmnRdBar(''):null;const t0=Date.now(),w=()=>{b.textContent=err?msg+' (chạm để đóng)':msg+' '+Math.round((Date.now()-t0)/1000)+' giây'};w();if(!err)gmnRdBar.t=setInterval(w,1000)}
+  b.style.background=err?'#b91c1c':'#0f766e';b.onclick=err?()=>gmnRdBar(''):null;b.textContent=err?msg+' (chạm để đóng)':msg;if(!err)b.insertAdjacentHTML('afterbegin','<i class="rd-sp"></i>')}
 const GMB={items:[],busy:false};
 function gmnBBox(){let m=$('modalGmnB');if(m)return m;m=document.createElement('div');m.className='modal';m.id='modalGmnB';document.body.appendChild(m);return m}
 function gmnCtOf(v){const k=gmnCtKey(v);return k===0||k===1?GMN_CT[k]:(v||GMN_CT[0])}
