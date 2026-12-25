@@ -4227,6 +4227,7 @@ body.gmn-tb2 #view-gmn{padding-bottom:24px}
 @media(pointer:coarse){#view-pc,#view-spt{overflow-anchor:none}
   #sptList .dfs:not(.t) .df{min-height:32px;align-items:center}#sptList .dfs:not(.t) .df.editing{padding:0 4px;height:32px}
   #sptList .dfs.t{position:relative;min-height:46px}#sptList .dfs.t .df.editing{position:absolute;inset:0;margin:0;padding:0 6px;z-index:2;align-items:center;gap:8px}#sptList .dfs.t .df.editing input{height:32px}#sptList .dfs.t .df.editing .dfnow{height:32px;padding:0 10px;font-size:12.5px}}
+@media(pointer:coarse){body.kb-up .tabs-mobile,body.kb-up .gd-fab,body.kb-up .pc-fab,body.kb-up .editbar{visibility:hidden}}
 </style>
 </head>
 <body>
@@ -11391,6 +11392,18 @@ renderSptList=(function(_p){return function(){const a=this,g=arguments;if(TAB!==
   if(document.querySelector('#sptList .df.editing,#sptList tr.editing')){sptRefreshSoon();return}
   return stHold('#sptList .case,#sptList tr[data-i]',e=>{const c=(APP.cases||[])[+(e.dataset.i||e.id.slice(4))],w=c&&c.row,t=e.tagName==='TR';
     return()=>{const k=w==null?null:(APP.cases||[]).find(x=>x.row===w);return k&&(t?document.querySelector('#sptList tr[data-i="'+k._i+'"]'):$('spt-'+k._i))}},()=>_p.apply(a,g))}})(renderSptList);
+
+/* ----- 25/12: bàn phím không đóng / mở liên tục khi chuyển ô -----
+   Đang có bàn phím → ô kế tiếp giữ luôn bàn phím; chưa có bàn phím → chạm ô tên vẫn chưa bật như trước. */
+const KB={h:0,w:0};
+function kbUp(){try{const v=visualViewport,h=v.height*v.scale;if(KB.w!==innerWidth){KB.w=innerWidth;KB.h=0}KB.h=Math.max(KB.h,h,/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)?0:innerHeight);return KB.h-h>130}catch(e){return false}}
+nkArm=(function(_a){return function(el){if(el&&el.tagName==='INPUT'&&nkList(el)&&kbUp()){nkType(el);return}return _a(el)}})(nkArm);
+focusChip=(function(_f){return function(i,k,j){if(!stTouch())return _f(i,k,j);const el=document.querySelector(`#pcContent input[data-z="${i}"][data-f="${k}"][data-n="${j}"]`);if(el)el.focus({preventScroll:true})}})(focusChip);
+/* Bấm nút cạnh ô hoặc mở ô khác: không làm ô đang gõ mất chỗ đứng trước, nên bàn phím không sập xuống rồi bật lại */
+document.addEventListener('mousedown',e=>{if(!stTouch()||!e.target.closest||!kbUp())return;const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||e.target.closest('input,textarea,select'))return;
+  if(e.target.closest('#pcContent .cadd,#sptList .df.ed,#modalQuick [onclick*="qkEdit("],#drawerSpt .nowbtn'))e.preventDefault()});
+/* Có bàn phím thì tạm ẩn thanh dưới và nút nổi, khỏi nhảy lên trên bàn phím */
+{const go=()=>{if(stTouch())document.body.classList.toggle('kb-up',kbUp())};try{visualViewport.addEventListener('resize',go);kbUp()}catch(e){}}
 
 </script>
 </body>
