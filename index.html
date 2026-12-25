@@ -11601,6 +11601,70 @@ document.addEventListener('focusin',e=>{const el=e.target;if(!el||el._sh||!shIs(
 document.addEventListener('input',e=>{const el=e.target;if(!e.isTrusted||!el||el.tagName!=='INPUT'||(e.inputType&&e.inputType!=='insertReplacementText'))return;
   if(el._sh)el.value=el.value;else if(el.dataset.n!==undefined&&el.closest('.chip')){const s=dispName(el.value);if(s!==el.value)el.value=s}});
 
+/* ----- 25/12: CHUẨN HÓA CHỮ HOA / CHỮ THƯỜNG -----
+   Tên bệnh nhân: Viết Hoa Từng Chữ. Chẩn đoán, phẫu thuật, can thiệp: chỉ hoa chữ đầu câu, giữ viết tắt (THA, ĐTĐ, PCNL, L4-L5), tên riêng (Basedow).
+   Ghi chú: hoa chữ đầu; cả câu in hoa thì hạ xuống. Áp dụng khi gõ xong, khi AI đọc ảnh, khi lưu và khi hiện dữ liệu cũ. */
+const CH_AB='THA ĐTĐ COPD HIV HBV HCV HBSAG ERCP TVĐĐ ĐRTKCT VRT PCNL TLIF PLIF ALIF OLIF ACDF CABG OPCAB NMCT NMN TBMMN BTM CKD VGB VGC GPB ECMO CRRT TAPP TEP EVAR TEVAR TAVI AVR MVR AVF ASD VSD PDA TOF UTTG UTĐT UTBM UT ACL PCL DCCT DCCS KHX HPQ OSA ICU IVF IUI IUD ESWL URS TURP TURBT ESP TAP OCK PCA PCEA NKQ MKQ NKH BMV BPTNMT CTSN TNGT TNSH TNLĐ BHYT PTNS XHTH XHN GERD PRP HATB HA CHA CTS CTCH TMH RHM ASA ALTT TKTW GEU HELLP SLE ITP MRI CT XQ TIRADS BIRADS PIRADS'.split(' ');
+const CH_UP=new Set(CH_AB);
+const CH_RI={};'Basedow Parkinson Alzheimer Cushing Conn Crohn Chiari Fallot Stanford DeBakey LeFort Gustilo Dupuytren Baker Quervain Douglas Hartmann Whipple Bentall Kehr Lichtenstein Bassini Shouldice Longo Milligan Morgan Miles Fontan Glenn Bartholin Achilles Hodgkin Kirschner Vater Oddi Roux Hirschsprung Meckel Mirizzi Wilms Graves Hashimoto Warthin Colles Monteggia Galeazzi Garden Down Marfan Buerger Meniere Botox Doppler'.split(' ').forEach(w=>CH_RI[w.toUpperCase()]=w);
+const CH_VN=/^(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnpqrstvx])?[aeiouy]{1,3}(?:ng|nh|ch|[cmnpt])?$/i,CH_BO=/^(type|sigma|lipid|sten|gout|abces|abcess|double|test|stent|polyp|laser|catheter|robot|port|gel|buồng|block|flap|shunt|clip|graft|online|sonde|drain|mesh)$/i;
+const chFold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D'),chDau=w=>w.normalize('NFD').length!==w.normalize('NFC').length||/đ/i.test(w);
+const chHoa=w=>w===w.toLocaleUpperCase('vi')&&w!==w.toLocaleLowerCase('vi'),chCap=w=>w.charAt(0).toLocaleUpperCase('vi')+w.slice(1);
+/* viết tắt gõ bằng chữ thường (đtđ, ptns, copd…) → in hoa */
+const CH_LO=new Set(CH_AB.filter(w=>w.length>2&&!CH_VN.test(chFold(w))).map(w=>w.toLocaleLowerCase('vi')).concat('tha'));
+/* 1 từ đang in hoa có phải viết tắt không */
+function chTat(w,tr){if(CH_UP.has(w))return true;if(w.length===1)return /[BCDKLNPSTAE]/.test(w);
+  if(/^[IVX]+$/.test(w))return !/^(VI|XI|I|V|X)$/.test(w)||/^(độ|đoạn|gđ|type|typ|týp|tuýp|dây|số|nhóm|khu|loại|phân|vùng|nyha|asa|killip)$/i.test(tr||'');
+  const f=chFold(w);if(!/[AEIOUY]/.test(f))return true;if(chDau(w))return w.includes('Đ')&&!/[^\u0000-\u007fĐ]/.test(w)&&!CH_VN.test(f);
+  return !CH_VN.test(f)&&f.length<=5&&!CH_BO.test(w)}
+const CH_C=new Map();
+function chCau(s,note){s=String(s==null?'':s).replace(/\s+/g,' ').trim().normalize('NFC');if(!s)return s;const key=(note?'n':'c')+s;if(CH_C.has(key))return CH_C.get(key);
+  const P=s.split(/([\p{L}\p{M}\d]+)/u),W=[];for(let i=1;i<P.length;i+=2)if(/\p{L}/u.test(P[i])&&!/\d/.test(P[i]))W.push(P[i]);
+  const L=W.filter(w=>w.length>1),dt=L.filter(w=>chDau(w)&&!CH_UP.has(w)&&/[^\u0000-\u007fĐđ]/.test(w)),up=L.filter(chHoa),dUp=dt.filter(chHoa),
+    allUp=!!L.length&&up.length===L.length&&(L.length>1||dUp.length>0||!chTat(L[0])),mUp=allUp||!note&&dUp.length>1&&dUp.length/dt.length>=.7,
+    ti=L.filter(w=>!CH_RI[w.toUpperCase()]&&!chHoa(w)),tHoa=ti.filter(w=>chHoa(w.charAt(0))),mTi=!note&&!mUp&&ti.length>2&&tHoa.length/ti.length>=.7;
+  let tr='',dau=true;
+  for(let i=0;i<P.length;i++){let w=P[i];
+    if(i%2===0){if(/\/|\.\s|\n/.test(w)&&(mUp||mTi)&&/^\s|\s$/.test(w))dau=true;continue}
+    if(/\d/.test(w)){if(/^[ctls]\d{1,2}$/.test(w))w=w.toUpperCase();else if(/^\d+(CM|MM|KG|ML)$/.test(w))w=w.toLowerCase();P[i]=w;tr=w;dau=false;continue}
+    const U=w.toLocaleUpperCase('vi'),lo=w.toLocaleLowerCase('vi'),bat=dau;dau=false;
+    if(CH_LO.has(lo)&&!(note&&lo==='tha'))w=U;
+    else if(/^[pt]$/.test(w)&&/\($/.test(P[i-1])&&/^\)/.test(P[i+1]||''))w=U;
+    else if(CH_RI[U]&&(U!=='DOWN'&&U!=='MILES'&&U!=='GARDEN'||chHoa(w.charAt(0))))w=CH_RI[U];
+    else if(mUp&&chHoa(w)){if(!chTat(w,tr)||(allUp&&w.length===1&&w==='A'&&!/^(type|týp|typ|nhóm|gan|cúm|stanford|loại|độ)$/i.test(tr)&&!/^\W*$/.test(P[i+1]||' ')))w=note&&/^(bs|đd|bv|ptv|gs|ts|pgs|ths)$/i.test(tr)?chCap(lo):lo}
+    else if(!mUp&&!note&&chHoa(w)&&w.length>1&&/[^\u0000-\u007fĐ]/.test(w))w=lo;
+    else if(!note&&!bat&&!chHoa(w)&&chHoa(w.charAt(0))&&(mTi?CH_VN.test(chFold(w)):/[^\u0000-\u007f]/.test(w)&&/[\p{L}\d,] ?$/u.test((P[i-2]||'')+P[i-1])&&/^,?\s+$/.test(P[i-1])))w=lo;
+    if(bat&&/^\p{Ll}/u.test(w)&&!/^(mg|ml|kg|cm|mm|mcg|pH)$/.test(w))w=chCap(w);
+    P[i]=w;tr=w}
+  const r=P.join('');if(CH_C.size>4000)CH_C.clear();CH_C.set(key,r);return r}
+/* Tên phẫu thuật viên: hoa từng chữ, giữ học hàm */
+const CH_HH={bs:'BS',ts:'TS',ths:'ThS',pgs:'PGS',gs:'GS',bscki:'BSCKI',bsckii:'BSCKII',bsck:'BSCK',cki:'CKI',ckii:'CKII',ck:'CK',i:'I',ii:'II',nt:'NT',bsnt:'BSNT',đd:'ĐD',ktv:'KTV'};
+function chNguoi(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim().normalize('NFC');const hoa=chHoa(s);
+  return s.replace(/[\p{L}\p{M}]+/gu,(w,i)=>{const lo=w.toLocaleLowerCase('vi'),sau=s.slice(i+w.length);if(CH_HH[lo]&&(lo.length>2||/^(bs|ts|gs|đd|ck|nt|ii)$/.test(lo)||/ck\s?$/i.test(s.slice(0,i)))&&(sau||lo==='ii'||lo==='i'))return CH_HH[lo];
+    if(/^(và|and)$/.test(lo))return lo;if(w.length===1)return w.toLocaleUpperCase('vi');return hoa||w===lo||chHoa(w)&&/[^\u0000-\u007fĐ]/.test(w)?chCap(lo):w})}
+const CH_K={hoTen:'ten',chanDoan:'cau',ppPT:'cau',canThiep:'cau',ptv:'nguoi',phuMo:'nguoi',ghiChu:'note',yeuCau:'note'},
+  CH_ID={gd_loaiPT:'cau',gd_viTri:'note',gd_ppKhac:'note',noteTxt:'note',newDrug:'note',dr_ten:'note',pcNote:'note'};
+function chVal(t,v){if(typeof v!=='string'||!v.trim())return v;try{return t==='ten'?nameCase(v.normalize('NFC')):t==='nguoi'?chNguoi(v):chCau(v,t==='note')}catch(e){return v}}
+softCase=chCau;
+function chLoai(el){if(!el||!/^(INPUT|TEXTAREA)$/.test(el.tagName)||el._sh||/^(checkbox|radio|hidden|date|time|number|file|password|email)$/.test(el.type))return '';
+  if(CH_ID[el.id])return CH_ID[el.id];if(/_(xuTri|khac)$/.test(el.id))return 'note';let k=(el.id.match(/^(?:f|gd|gm|qk)_(\w+)$/)||[])[1];if(k)return CH_K[k]||'';
+  k=(String(el.getAttribute('onchange')||'').match(/(?:sptAnhSet|gmnBSet)\(\d+,'(\w+)'/)||[])[1];if(!k){const b=el.closest('[data-k]');k=b&&b.dataset.k}return CH_K[k]||''}
+/* gõ xong (rời ô) → chuẩn hóa trước khi các lệnh lưu đọc giá trị */
+document.addEventListener('change',e=>{const el=e.target,t=chLoai(el);if(!t||/\n/.test(el.value))return;const v=chVal(t,el.value);if(v!==el.value)el.value=v},true);
+document.addEventListener('focusin',e=>{const el=e.target;if(chLoai(el)==='ten'&&!el.hasAttribute('autocapitalize'))el.setAttribute('autocapitalize','words')},true);
+/* gửi đi: ô nào người dùng không đụng tới (_goc) thì để nguyên */
+function chObj(o,goc){if(!o||typeof o!=='object')return o;const r=Object.assign({},o);Object.keys(CH_K).forEach(k=>{if(typeof r[k]==='string'&&!/\n/.test(r[k])&&!(goc&&goc[k]===r[k]))r[k]=chVal(CH_K[k],r[k])});return r}
+function chGui(x){if(!x||!x.args)return x;const a=x.args.slice(),f=x.fn;
+  if(f==='waSaveCase')a[1]=chObj(a[1],a[1]&&a[1]._goc);else if(f==='waSetCaseField'){if(CH_K[a[2]])a[3]=chVal(CH_K[a[2]],a[3])}else if(f==='waSetCaseFields')a[2]=chObj(a[2]);else if(f==='waGmnSave')a[0]=chObj(a[0]);
+  else if(f==='waLichTamSave'&&Array.isArray(a[2]))a[2]=a[2].map(r=>chObj(r));else if(f==='waSaveGd'&&a[0]){a[0]=chObj(a[0]);if(a[0].loaiPT)a[0].loaiPT=chVal('cau',a[0].loaiPT)}else return x;
+  return Object.assign({},x,{args:a})}
+/* nhận về: chẩn đoán, phẫu thuật, PTV của dữ liệu cũ và của AI cùng một kiểu */
+function chNhan(o,n){if(!o||typeof o!=='object'||n>7)return;if(Array.isArray(o)){if(o.length&&typeof o[0]!=='object'&&typeof o[o.length-1]!=='object')return;for(const x of o)chNhan(x,n+1);return}
+  const ca='chanDoan' in o||'ppPT' in o;for(const k in o){const v=o[k];if(!v)continue;if(typeof v==='object')chNhan(v,n+1);
+    else if(typeof v==='string'&&(k==='chanDoan'||k==='ppPT'||ca&&(k==='canThiep'||k==='ptv'||k==='phuMo')||k==='loaiPT'&&'phuongPhap' in o))o[k]=chVal(CH_K[k]||'cau',v)}}
+{const _api=api;api=async function(body,ms){let b=body;try{b=body&&body.batch?Object.assign({},body,{batch:body.batch.map(chGui)}):chGui(body)}catch(e){}
+  const r=await _api(b,ms);try{chNhan(r,0)}catch(e){}return r}}
+
 </script>
 </body>
 </html>
