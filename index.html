@@ -4244,6 +4244,9 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 /* Phân công trên điện thoại: bỏ dấu x và dấu + ở từng ô (bảng tên bấm thêm / bớt nhiều người) */
 @media(pointer:coarse){#pcContent .chip>button{display:none}#pcContent .chip input{padding-right:8px}
   #pcContent .chips .cadd{display:none}#pcContent .chips{flex-wrap:wrap!important;overflow:visible!important}}
+/* Đăng nhập trên điện thoại nhỏ: nút Gửi mã không bị cắt, chữ không đè lên đồng hồ */
+@media(max-width:720px){#guestHero.gh{grid-template-columns:minmax(0,1fr)}#guestHero .gh-l{min-width:0}#guestHero .gh-k{padding-right:92px;white-space:normal}#guestHero .gh-k span{white-space:normal}#guestHero .gh-g{padding-right:0}#guestHero .gh-row .btn{white-space:nowrap}}
+@media(max-width:350px){.tabs-mobile .tab{min-width:0!important;padding-left:0!important;padding-right:0!important;font-size:10px!important;letter-spacing:-.2px;flex:1 1 0!important}}
 </style>
 </head>
 <body>
@@ -11483,9 +11486,9 @@ function npAnchor(){const e=NP.el;return e.closest('.chips,.df')||(e.closest('#d
 function npPos(){const p=$('nkP'),v=window.visualViewport;if(!p||!NP.el)return;const st=p.style;
   if(NP.ty){st.cssText='bottom:'+(v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px';return}
   const g=p.querySelector('.np-g'),r0=npAnchor().getBoundingClientRect(),W=Math.min(innerWidth-16,268),T=62,Bt=innerHeight-10;st.width=W+'px';st.right='auto';st.bottom='auto';g.style.maxHeight='none';
-  const f=p.offsetHeight-g.offsetHeight,h=Math.min(p.offsetHeight,f+186);let r=r0;{const d=NP.el.closest('.dfs'),b=d&&d.getBoundingClientRect().bottom;if(d&&Bt-b-6>=h)r={left:r0.left,top:r0.top,bottom:b}}
+  const f=p.offsetHeight-g.offsetHeight,h=Math.min(p.offsetHeight,f+186);let r=r0;
   /* Ô kế tiếp nằm dưới → ưu tiên hiện phía trên; phía trên không đủ chỗ thì chừa ra hàng kế tiếp */
-  let grp=r!==r0,below=true;const up=r0.top-6-T;if(!grp){const nx=npNext(),b=nx&&(nx.closest('.chips,.df')||nx).getBoundingClientRect();
+  let below=true;const up=r0.top-6-T;{const nx=npNext(),b=nx&&(nx.closest('.chips,.df')||nx).getBoundingClientRect();
     if(up>=h)below=false;else if(b&&b.top>=r0.bottom-2&&b.top-r0.bottom<60&&Bt-b.bottom-6>=h)r={left:r0.left,top:r0.top,bottom:b.bottom}}
   const dn=Bt-r.bottom-6;if(below&&dn<h&&up>dn)below=false;const room=Math.max(120,below?dn:up),H=Math.min(h,room);g.style.maxHeight=(H-f)+'px';
   st.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-W-8)))+'px';st.top=Math.round(below?r.bottom+6:r0.top-6-Math.min(H,p.offsetHeight))+'px';st.visibility=r.bottom<T||r.top>innerHeight-20?'hidden':'visible'}
