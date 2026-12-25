@@ -11421,20 +11421,20 @@ document.addEventListener('mousedown',e=>{if(!stTouch()||!e.target.closest||!kbU
 /* ----- 25/12: bảng tên bấm chọn, thay cho bàn phím và danh sách gợi ý của máy (điện thoại) -----
    Chạm ô tên → bảng tên của đúng nhóm hiện ở dưới; bấm tên là điền. "Gõ tên" (hoặc chạm lại vào ô) mới bật bàn phím,
    lúc đó bảng thu thành một hàng gợi ý ngay trên bàn phím. Ô nhiều người (Sổ PT) bấm thêm / bấm lại để bỏ. */
-const NP={el:null,ty:false,sw:false,q0:'',rb:false,open:{},main:null,mk:''},NP_IN='#pcContent,#sptList,#modalQuick,#drawerSpt,#drawerGd';
+const NP={el:null,ty:false,sw:false,q0:'',rb:false,open:{},main:null,mk:'',dk:false},NP_IN='#pcContent,#sptList,#modalQuick,#drawerSpt,#drawerGd',NP_WEB='#sptList,#modalQuick,#drawerSpt,#drawerGd';
 nkList=(function(_l){return function(el){const id=el&&el.dataset&&el.dataset.npl;return id?document.getElementById(id):_l(el)}})(nkList);
-function npOk(el){try{if(!el||el.tagName!=='INPUT'||el.type==='hidden'||el.readOnly||el.disabled||!el.closest(NP_IN)||!stTouch())return false;const id=el.dataset.npl||el.getAttribute('list');return !!(id&&id in DL_GROUPS&&document.getElementById(id).options.length)}catch(e){return false}}
+function npOk(el){try{if(!el||el.tagName!=='INPUT'||el.type==='hidden'||el.readOnly||el.disabled||!el.closest(stTouch()?NP_IN:NP_WEB))return false;const id=el.dataset.npl||el.getAttribute('list');return !!(id&&id in DL_GROUPS&&document.getElementById(id).options.length)}catch(e){return false}}
 function npDl(){return NP.el?NP.el.dataset.npl:''}
 function npPc(){return NP.el.dataset.n!==undefined}
 nkArm=(function(_a){return function(el){if(!npOk(el))return _a(el);if(!el.dataset.npl){el.dataset.npl=el.getAttribute('list');el.removeAttribute('list')}
-  if(NP.rb)return;
+  if(NP.rb||!stTouch())return;
   if(NP.sw||el.dataset.npt||(document.activeElement!==el&&kbUp())){el.dataset.npt='1';el.removeAttribute('inputmode');delete el.dataset.np}else{el.dataset.np='1';el.setAttribute('inputmode','none')}}})(nkArm);
-document.addEventListener('touchstart',e=>{const el=e.target&&e.target.closest&&e.target.closest('input');if(!npOk(el))return;
+document.addEventListener('touchstart',e=>{const el=e.target&&e.target.closest&&e.target.closest('input');if(!stTouch()||!npOk(el))return;
   if(document.activeElement===el&&NP.el===el&&!NP.ty){el.dataset.npt='1';el.removeAttribute('inputmode');delete el.dataset.np;npFull(el);NP.ty=true;npDraw();return}nkArm(el)},{passive:true,capture:true});
 ['blur','focusout','focus','focusin'].forEach(t=>window.addEventListener(t,e=>{if(NP.sw)e.stopImmediatePropagation()},true));
-document.addEventListener('focusin',e=>{const el=e.target;if(!npOk(el)){npHide();return}if(!el.dataset.np&&!el.dataset.npt)nkArm(el);NP.el=el;NP.ty=!!el.dataset.npt;if(NP.ty)npFull(el);NP.q0=el.value;npDraw(true)},true);
+document.addEventListener('focusin',e=>{const el=e.target;if(!npOk(el)){npHide();return}if(!el.dataset.np&&!el.dataset.npt)nkArm(el);NP.el=el;NP.dk=!stTouch();NP.ty=!NP.dk&&!!el.dataset.npt;if(NP.ty)npFull(el);NP.q0=el.value;npDraw(true)},true);
 document.addEventListener('focusout',e=>{const el=e.target;if(!el||!el.dataset)return;delete el.dataset.npt;delete el.dataset.np;if(NP.el===el)setTimeout(()=>{if(NP.el===el&&document.activeElement!==el)npHide()},30)},true);
-document.addEventListener('input',e=>{if(e.target===NP.el&&NP.ty&&e.isTrusted)npDraw()});
+document.addEventListener('input',e=>{if(e.target===NP.el&&(NP.ty||NP.dk)&&e.isTrusted)npDraw()});
 function npFull(el){if(el.dataset.n!==undefined&&PC_DRAFT){const v=PC_DRAFT[+el.dataset.z]&&PC_DRAFT[+el.dataset.z][el.dataset.f],c=Array.isArray(v)?v[+el.dataset.n]:null;if(c!=null&&el.value!==c)el.value=c;setTimeout(()=>{try{if(document.activeElement===el)el.select()}catch(e){}},0)}}
 /* Bật bàn phím cho ô đang chọn mà không kích hoạt "rời ô = lưu" */
 function npType(){let el=NP.el;if(!el)return;if(npPc()&&el.value.trim()){const a=npVal();npCell(a.concat(''),a.length);el=NP.el}
@@ -11460,7 +11460,7 @@ function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=docu
   L.sort((a,b)=>a.s.localeCompare(b.s,'vi'));
   const chip=(x,w)=>`<button type="button" class="np-o${x.on?' on':''}${x.off?' off':''}" data-v="${esc(x.v)}"><b>${esc(x.s)}</b>${w&&x.w?`<small>${esc(x.w)}</small>`:''}</button>`;
   const g=p.querySelector('.np-g'),top=g&&!first?g.scrollTop:0;let body='',foot='';
-  if(NP.ty){const raw=el.value,q=raw===NP.q0?'':stripVN((pc?raw:raw.split(/[-–,;+]/).pop()).trim()).toLowerCase();
+  const flt=NP.ty||NP.dk&&el.value.trim()&&el.value!==NP.q0;if(flt){const raw=el.value,q=raw===NP.q0?'':stripVN((pc?raw:raw.split(/[-–,;+]/).pop()).trim()).toLowerCase();
     if(q)L=L.filter(x=>stripVN(x.v+' '+x.s).toLowerCase().includes(q)).sort((a,b)=>stripVN(b.s).toLowerCase().startsWith(q)-stripVN(a.s).toLowerCase().startsWith(q));
     body=L.length?L.map(x=>chip(x)).join(''):'<span class="np-e">Không có tên này trong danh bạ, cứ gõ đủ tên</span>'}
   else{const key=(pc?el.dataset.z+'|'+el.dataset.f:el.id||(el.closest('[data-k]')||el).dataset.k||'')+'|'+dl;
@@ -11473,17 +11473,19 @@ function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=docu
     body=S.m.map(x=>chip(x)).join('');
     [['phu',bs?'BS nội trú':'Phụ mê'],['them',pc?'Đã phân, nghỉ':'Người khác']].forEach(([a,t])=>{if(!S[a].length)return;if(NP.open[a])body+=`<div class="np-s" data-s="${a}">${t}</div>`+S[a].map(x=>chip(x,a==='them')).join('');
       foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?(bs?'nội trú':'phụ mê'):'bớt'):a==='phu'?'+ '+(bs?'Nội trú':'Phụ mê'):'Thêm '+S[a].length}</button>`})}
-  p.className='on'+(NP.ty?' ty':'');p.innerHTML=`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}<button type="button" class="go" data-a="go">Gõ</button>${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`);
+  p.className='on'+(NP.ty?' ty':'');p.innerHTML=`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}${NP.dk?'<span class="go"></span>':'<button type="button" class="go" data-a="go">Gõ</button>'}${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`);
   p.querySelector('.np-g').scrollTop=top;document.body.classList.add('np-on');if(first)npSee();npPos();p.querySelector('.np-g').scrollTop=top}
 /* Bảng hiện ngay cạnh ô đang chọn: dưới ô nếu đủ chỗ, không thì trên ô. Đang gõ thì là một hàng trên bàn phím */
-function npAnchor(){const e=NP.el;return e.closest('.chips,.df')||e}
+function npAnchor(){const e=NP.el;return e.closest('.chips,.df')||(e.closest('#drawerSpt,#drawerGd')&&e.closest('.f'))||e}
 function npPos(){const p=$('nkP'),v=window.visualViewport;if(!p||!NP.el)return;const st=p.style;
   if(NP.ty){st.cssText='bottom:'+(v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px';return}
   const g=p.querySelector('.np-g'),r0=npAnchor().getBoundingClientRect(),W=Math.min(innerWidth-16,268),T=62,Bt=innerHeight-10;st.width=W+'px';st.right='auto';st.bottom='auto';g.style.maxHeight='none';
   const f=p.offsetHeight-g.offsetHeight,h=Math.min(p.offsetHeight,f+186);let r=r0;{const d=NP.el.closest('.dfs'),b=d&&d.getBoundingClientRect().bottom;if(d&&Bt-b-6>=h)r={left:r0.left,top:r0.top,bottom:b}}
-  const dn=Bt-r.bottom-6,up=r.top-6-T;
-  const below=h<=dn||(h>up&&dn>=up),room=Math.max(120,below?dn:up),H=Math.min(h,room);g.style.maxHeight=(H-f)+'px';
-  st.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-W-8)))+'px';st.top=Math.round(below?r.bottom+6:r.top-6-Math.min(H,p.offsetHeight))+'px';st.visibility=r.bottom<T||r.top>innerHeight-20?'hidden':'visible'}
+  /* Ô kế tiếp nằm dưới → ưu tiên hiện phía trên; phía trên không đủ chỗ thì chừa ra hàng kế tiếp */
+  let grp=r!==r0,below=true;const up=r0.top-6-T;if(!grp){const nx=npNext(),b=nx&&(nx.closest('.chips,.df')||nx).getBoundingClientRect();
+    if(up>=h)below=false;else if(b&&b.top>=r0.bottom-2&&b.top-r0.bottom<60&&Bt-b.bottom-6>=h)r={left:r0.left,top:r0.top,bottom:b.bottom}}
+  const dn=Bt-r.bottom-6;if(below&&dn<h&&up>dn)below=false;const room=Math.max(120,below?dn:up),H=Math.min(h,room);g.style.maxHeight=(H-f)+'px';
+  st.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-W-8)))+'px';st.top=Math.round(below?r.bottom+6:r0.top-6-Math.min(H,p.offsetHeight))+'px';st.visibility=r.bottom<T||r.top>innerHeight-20?'hidden':'visible'}
 {let q=0;const go=()=>{if(NP.el&&!q){q=1;requestAnimationFrame(()=>{q=0;npPos()})}};try{['resize','scroll'].forEach(t=>visualViewport.addEventListener(t,go))}catch(e){}
   addEventListener('scroll',e=>{if(!(e.target&&e.target.closest&&e.target.closest('#nkP')))go()},{passive:true,capture:true});addEventListener('resize',go)}
 /* Chạm ra ngoài → đóng bảng (Sổ PT: tự lưu ô đó) */
@@ -11491,7 +11493,8 @@ document.addEventListener('click',e=>{if(NP.el&&!NP.ty&&stTouch()&&e.target.clos
 /* Ô kế tiếp nằm ngoài màn hình → cuộn vừa đủ thấy */
 function npSee(){NP.at=Date.now();const el=NP.el;if(!el||NP.ty)return;const r=npAnchor().getBoundingClientRect(),d=r.top<70?r.top-90:r.bottom>innerHeight-90?r.bottom-innerHeight*.6:0;if(!d)return;
   for(let x=el.parentElement;x&&x!==document.body;x=x.parentElement)if(/auto|scroll/.test(getComputedStyle(x).overflowY)&&x.scrollHeight>x.clientHeight){x.scrollTop+=d;return}stBy(d)}
-function npSet(L){const el=NP.el;if(!el)return;if(npPc())npCell(L);else{el.value=L.join(' - ');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+function npSet(L){const el=NP.el;if(!el)return;const D=(APP.staff&&APP.staff.dir)||[],dl=npDl();L=L.map(n=>{const k=nameKey(n,dl),h=D.find(x=>String(x.n).trim().toLowerCase()===k);return h?String(h.n).trim():n});
+  if(npPc())npCell(L);else{el.value=L.join(' - ');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
   NP.q0=NP.el.value;npDraw()}
 /* Ca đang sửa ở Sổ PT */
 function npCase(){const el=NP.el,C=APP.cases||[];try{const c=el.closest('.case');if(c)return C[+c.id.slice(4)];const t=el.closest('tr[data-i]');if(t)return C[+t.dataset.i];if(el.closest('#modalQuick'))return C[QK_I];if(el.closest('#drawerSpt'))return{phongMo:$('f_phongMo').value}}catch(e){}return null}
@@ -11499,12 +11502,12 @@ function npCase(){const el=NP.el,C=APP.cases||[];try{const c=el.closest('.case')
 function npNext(go){const el=NP.el;if(!el)return null;let n=null;
   if(el.dataset.n!==undefined){const A=[...document.querySelectorAll('#pcContent input[data-n]')],R=A.slice(A.indexOf(el)+1).filter(x=>x.dataset.z!==el.dataset.z),c=el.closest('.rcard');
     n=c?R.find(x=>c.contains(x)):R.find(x=>x.dataset.f===el.dataset.f)}
-  else{const d=el.closest('.df');if(d){const A=[...d.closest('.dfs').querySelectorAll('.df.ed')];n=A.slice(A.indexOf(d)+1).find(x=>/'dl_/.test(x.getAttribute('onclick')||''))}
+  else{const d=el.closest('.df');if(el.closest('tr[data-i]')){const A=[...el.closest('tr').querySelectorAll('input')];n=A.slice(A.indexOf(el)+1).find(x=>x.offsetParent&&npOk(x))}else if(d){const A=[...d.closest('.dfs').querySelectorAll('.df.ed')];n=A.slice(A.indexOf(d)+1).find(x=>/'dl_/.test(x.getAttribute('onclick')||''))}
     else{const w=el.closest('#drawerSpt,#drawerGd');if(w){const A=[...w.querySelectorAll('input')];n=A.slice(A.indexOf(el)+1).find(x=>x.offsetParent&&npOk(x))}}}
   if(go&&n){if(n.tagName==='INPUT')n.focus({preventScroll:true});else n.click()}return n}
 /* Bấm tên: chưa chọn → thêm, đã chọn → bỏ. Đang gõ dở thì tên bấm thay chữ đang gõ */
 function npPick(v){const el=NP.el,dl=npDl(),k=nameKey(v,dl);let L=npVal();
-  if(NP.ty&&el.value!==NP.q0){if(npPc()){const a=PC_DRAFT[+el.dataset.z][el.dataset.f];L=a.filter((x,j)=>j!==+el.dataset.n&&String(x).trim())}else L=splitNames(el.value.replace(/[^-–,;+]*$/,''));if(!L.some(n=>nameKey(n,dl)===k))L.push(v);npSet(L);return}
+  if((NP.ty||NP.dk)&&el.value!==NP.q0){if(npPc()){const a=PC_DRAFT[+el.dataset.z][el.dataset.f];L=a.filter((x,j)=>j!==+el.dataset.n&&String(x).trim())}else L=splitNames(el.value.replace(/[^-–,;+]*$/,''));if(!L.some(n=>nameKey(n,dl)===k))L.push(v);npSet(L);return}
   const i=L.findIndex(n=>nameKey(n,dl)===k);if(i>=0)L.splice(i,1);else L.push(v);npSet(L)}
 
 /* ----- 25/12: Phân công trên điện thoại tự lưu ngay khi chọn -----
