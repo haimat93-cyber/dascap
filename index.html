@@ -4230,19 +4230,19 @@ body.gmn-tb2 #view-gmn{padding-bottom:24px}
 @media(pointer:coarse){body.kb-up .tabs-mobile,body.kb-up .gd-fab,body.kb-up .pc-fab,body.kb-up .editbar{visibility:hidden}}
 #nkP{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;background:#fff;border-top:1px solid #d1e7e4;border-radius:14px 14px 0 0;box-shadow:0 -6px 22px rgba(15,23,42,.14);-webkit-user-select:none;user-select:none}
 #nkP.on{display:block}
-.np-h{display:flex;align-items:center;gap:8px;padding:8px 12px 6px}.np-h b{flex:1;min-width:0;font-size:14.5px;color:#134e4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-h button{height:36px;padding:0 12px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:inherit;font-size:13.5px;font-weight:600}.np-h button.ok{background:#0f766e;border-color:#0f766e;color:#fff}
-.np-g{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px calc(12px + env(safe-area-inset-bottom,0px));max-height:min(42vh,330px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.np-o b i{font-style:normal;opacity:.75;margin-left:6px}.np-m{flex:1 0 100%;height:34px;border:0;background:none;color:#64748b;font:inherit;font-size:13px;font-weight:600;text-align:left;padding:0 2px}
-.np-o{min-height:40px;padding:3px 13px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;touch-action:manipulation}
-.np-o b{font-size:15px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.np-o small{font-size:11px;color:#64748b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.np-o.used{background:#fff;border-style:dashed}.np-o.used b{color:#64748b;font-weight:600}.np-o.off{background:#fef2f2;border-color:#fecaca}.np-o.off b,.np-o.off small{color:#b91c1c}
-.np-o.on{background:#0f766e;border-color:#0f766e}.np-o.on b,.np-o.on small{color:#fff}
-#nkP.ty{border-radius:0;box-shadow:0 -2px 8px rgba(15,23,42,.1)}#nkP.ty .np-g{display:flex;overflow-x:auto;overflow-y:hidden;padding:5px 8px;gap:6px}#nkP.ty .np-o{flex:none;min-height:42px;padding:2px 13px}.np-e{font-size:13px;color:#64748b;padding:10px 4px}
+.np-h{display:flex;align-items:center;gap:8px;padding:9px 14px 7px}.np-h b{flex:1;min-width:0;font-size:15px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np-h span{font-size:13px;color:#0f766e;font-weight:600;white-space:nowrap}
+.np-h button{height:36px;padding:0 13px;border-radius:9px;border:0;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}.np-h button.ok{background:#0f766e;color:#fff}
+.np-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 8px;max-height:min(34vh,264px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.np-o{min-height:40px;padding:3px 4px;border:0;border-radius:9px;background:#f1f5f9;color:#0f172a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;touch-action:manipulation}
+.np-o b{font-size:14.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.np-o small{font-size:11px;color:#64748b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-o.off b,.np-o.off small{color:#b91c1c}.np-o.on{background:#0f766e}.np-o.on b,.np-o.on small{color:#fff}
+.np-s{grid-column:1/-1;font-size:12.5px;font-weight:600;color:#64748b;padding:6px 0 0}
+.np-f{display:flex;gap:4px;padding:2px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #eef2f7}.np-f button{height:38px;padding:0 8px;border:0;background:none;color:#0f766e;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap}.np-f .go{margin-left:auto;color:#64748b}
+#nkP.ty{border-radius:0;box-shadow:0 -2px 8px rgba(15,23,42,.1)}#nkP.ty .np-g{display:flex;overflow-x:auto;overflow-y:hidden;padding:5px 8px;gap:6px}#nkP.ty .np-o{flex:none;min-height:40px;padding:2px 14px}.np-e{font-size:13px;color:#64748b;padding:10px 4px}
 body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}body.np-on #view-pc,body.np-on #view-spt{padding-bottom:46vh}body.np-on #drawerSpt .dbody,body.np-on #drawerGd .dbody{padding-bottom:46vh!important}
-/* Phân công trên điện thoại: bỏ dấu x ở từng ô (đã có nút Xóa trong bảng tên), dấu + nhạt đi */
+/* Phân công trên điện thoại: bỏ dấu x và dấu + ở từng ô (bảng tên bấm thêm / bớt nhiều người) */
 @media(pointer:coarse){#pcContent .chip>button{display:none}#pcContent .chip input{padding-right:8px}
-  #pcContent .cadd{border:0!important;background:transparent!important;color:#94a3b8!important;font-weight:600}#pcContent .cadd:active{color:#0f766e!important}}
+  #pcContent .chips .cadd{display:none}#pcContent .chips{flex-wrap:wrap!important;overflow:visible!important}}
 </style>
 </head>
 <body>
@@ -11423,12 +11423,13 @@ document.addEventListener('mousedown',e=>{if(!stTouch()||!e.target.closest||!kbU
 /* ----- 25/12: bảng tên bấm chọn, thay cho bàn phím và danh sách gợi ý của máy (điện thoại) -----
    Chạm ô tên → bảng tên của đúng nhóm hiện ở dưới; bấm tên là điền. "Gõ tên" (hoặc chạm lại vào ô) mới bật bàn phím,
    lúc đó bảng thu thành một hàng gợi ý ngay trên bàn phím. Ô nhiều người (Sổ PT) bấm thêm / bấm lại để bỏ. */
-const NP={el:null,ty:false,sw:false,q0:'',all:false},NP_IN='#pcContent,#sptList,#modalQuick,#drawerSpt,#drawerGd';
+const NP={el:null,ty:false,sw:false,q0:'',rb:false,open:{},main:null,mk:''},NP_IN='#pcContent,#sptList,#modalQuick,#drawerSpt,#drawerGd';
 nkList=(function(_l){return function(el){const id=el&&el.dataset&&el.dataset.npl;return id?document.getElementById(id):_l(el)}})(nkList);
 function npOk(el){try{if(!el||el.tagName!=='INPUT'||el.type==='hidden'||el.readOnly||el.disabled||!el.closest(NP_IN)||!stTouch())return false;const id=el.dataset.npl||el.getAttribute('list');return !!(id&&id in DL_GROUPS&&document.getElementById(id).options.length)}catch(e){return false}}
 function npDl(){return NP.el?NP.el.dataset.npl:''}
-function npOne(){return NP.el.dataset.n!==undefined||/^dl_bs/.test(npDl())}
+function npPc(){return NP.el.dataset.n!==undefined}
 nkArm=(function(_a){return function(el){if(!npOk(el))return _a(el);if(!el.dataset.npl){el.dataset.npl=el.getAttribute('list');el.removeAttribute('list')}
+  if(NP.rb)return;
   if(NP.sw||el.dataset.npt||(document.activeElement!==el&&kbUp())){el.dataset.npt='1';el.removeAttribute('inputmode');delete el.dataset.np}else{el.dataset.np='1';el.setAttribute('inputmode','none')}}})(nkArm);
 document.addEventListener('touchstart',e=>{const el=e.target&&e.target.closest&&e.target.closest('input');if(!npOk(el))return;
   if(document.activeElement===el&&NP.el===el&&!NP.ty){el.dataset.npt='1';el.removeAttribute('inputmode');delete el.dataset.np;npFull(el);NP.ty=true;npDraw();return}nkArm(el)},{passive:true,capture:true});
@@ -11438,37 +11439,52 @@ document.addEventListener('focusout',e=>{const el=e.target;if(!el||!el.dataset)r
 document.addEventListener('input',e=>{if(e.target===NP.el&&NP.ty&&e.isTrusted)npDraw()});
 function npFull(el){if(el.dataset.n!==undefined&&PC_DRAFT){const v=PC_DRAFT[+el.dataset.z]&&PC_DRAFT[+el.dataset.z][el.dataset.f],c=Array.isArray(v)?v[+el.dataset.n]:null;if(c!=null&&el.value!==c)el.value=c;setTimeout(()=>{try{if(document.activeElement===el)el.select()}catch(e){}},0)}}
 /* Bật bàn phím cho ô đang chọn mà không kích hoạt "rời ô = lưu" */
-function npType(){const el=NP.el;if(!el)return;NP.ty=true;el.dataset.npt='1';delete el.dataset.np;el.removeAttribute('inputmode');npFull(el);NP.q0=el.value;NP.sw=true;try{el.blur();el.focus({preventScroll:true})}finally{NP.sw=false}npDraw()}
-function npHide(){NP.el=null;NP.ty=false;NP.all=false;const p=$('nkP');if(p)p.classList.remove('on');document.body.classList.remove('np-on')}
-function npVal(){const el=NP.el;if(el.dataset.n!==undefined&&PC_DRAFT){const a=(PC_DRAFT[+el.dataset.z]||{})[el.dataset.f];return[String((Array.isArray(a)?a[+el.dataset.n]:'')||'')].filter(Boolean)}return splitNames(el.value)}
+function npType(){let el=NP.el;if(!el)return;if(npPc()&&el.value.trim()){const a=npVal();npCell(a.concat(''),a.length);el=NP.el}
+  NP.ty=true;el.dataset.npt='1';delete el.dataset.np;el.removeAttribute('inputmode');npFull(el);NP.q0=el.value;NP.sw=true;try{el.blur();el.focus({preventScroll:true})}finally{NP.sw=false}npDraw()}
+function npHide(){NP.el=null;NP.ty=false;NP.open={};NP.main=null;NP.mk='';const p=$('nkP');if(p)p.classList.remove('on');document.body.classList.remove('np-on')}
+function npVal(){const el=NP.el;if(npPc()){const a=((PC_DRAFT||[])[+el.dataset.z]||{})[el.dataset.f];return(Array.isArray(a)?a:splitNames(a)).map(x=>String(x).trim()).filter(Boolean)}return splitNames(el.value)}
+/* Phân công: ghi cả ô (nhiều người) và vẽ lại riêng ô đó, giữ nguyên chỗ đang chọn */
+function npCell(L,n){const o=NP.el,i=+o.dataset.z,k=o.dataset.f,box=o.closest('.chips'),dl=o.dataset.dl;if(!box||!PC_DRAFT||!PC_DRAFT[i])return;PC_DRAFT[i][k]=L.length?L:[''];
+  const t=document.createElement('div');t.innerHTML=chipsHtml(i,k,PC_DRAFT[i][k],dl,pcDups(PC_DRAFT));const nb=t.firstElementChild;NP.sw=NP.rb=true;
+  try{box.replaceWith(nb);const A=nb.querySelectorAll('input[data-n]'),el=A[n==null?A.length-1:n]||A[0];el.dataset.npl=el.getAttribute('list')||dl;el.removeAttribute('list');if(NP.ty)el.dataset.npt='1';else{el.dataset.np='1';el.setAttribute('inputmode','none')}
+    el.focus({preventScroll:true});NP.el=el}finally{NP.sw=NP.rb=false}}
 /* Người đã có trong phân công ngày này: ở đâu */
-function npBusy(){const M={},me=NP.el;(pcRows()||[]).forEach((x,i)=>PC_NAME_KEYS.forEach(k=>pcVals(x,k).forEach((n,j)=>{if(me.dataset.n!==undefined&&+me.dataset.z===i&&me.dataset.f===k&&NP.cur.includes(nameKey(n,K2DL[k])))return;
-  const y=nameKey(n,K2DL[k]);(M[y]=M[y]||[]).push([zoneShort(x.khuVuc),isOffName(x.khuVuc)])})));return M}
+function npBusy(){const M={},me=NP.el,pc=npPc();(pcRows()||[]).forEach((x,i)=>PC_NAME_KEYS.forEach(k=>{if(pc&&+me.dataset.z===i&&me.dataset.f===k)return;pcVals(x,k).forEach(n=>{const y=nameKey(n,K2DL[k]);(M[y]=M[y]||[]).push([zoneShort(x.khuVuc),isOffName(x.khuVuc)])})}));return M}
 function npLabel(){const el=NP.el;if(el.dataset.n!==undefined){const d=PC_DRAFT&&PC_DRAFT[+el.dataset.z];return[d&&zoneShort(d.khuVuc),PC_COL_NAME[el.dataset.f]].filter(Boolean).join(' · ')}
   const b=el.closest('.df,.f,[id^=qk_]'),l=b&&b.querySelector('.dfl,label,.ql');return l?l.textContent.trim():'Chọn tên'}
+/* Bảng gồm: nhóm chính (đang rảnh) + các nút mở thêm. Nhóm giữ nguyên trong lúc chọn để tên không chạy chỗ */
 function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=document.createElement('div');p.id='nkP';document.body.appendChild(p);
     p.addEventListener('mousedown',e=>e.preventDefault());
-    p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!NP.el)return;if(b.dataset.a==='ok')NP.el.blur();else if(b.dataset.a==='go')npType();else if(b.dataset.a==='tiep')npNext(true);else if(b.dataset.a==='all'){NP.all=!NP.all;npDraw()}else if(b.dataset.v)npPick(b.dataset.v)})}
-  const dl=npDl(),cur=NP.cur=npVal().map(n=>nameKey(n,dl)),B=npBusy(),seen={};
-  let L=[...document.getElementById(dl).options].map(o=>o.value.trim()).filter(v=>v&&!seen[v]&&(seen[v]=1)).map(v=>({v,s:dispName(v),k:nameKey(v,dl)}));
-  L.forEach(x=>{const w=B[x.k]||[];x.off=w.some(y=>y[1]);x.w=[...new Set((x.off?w.filter(y=>y[1]):w).map(y=>y[0]))].join(', ');x.on=cur.includes(x.k)});
+    p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!NP.el)return;const a=b.dataset.a;if(a==='ok')NP.el.blur();else if(a==='go')npType();else if(a==='tiep')npNext(true);else if(a){NP.open[a]=!NP.open[a];npDraw();if(NP.open[a]){const h=$('nkP').querySelector('.np-s[data-s="'+a+'"]'),g=$('nkP').querySelector('.np-g');if(h)g.scrollTop=h.offsetTop-g.offsetTop}}else if(b.dataset.v)npPick(b.dataset.v)})}
+  const pc=npPc(),dl0=npDl(),bs=/^dl_bs/.test(dl0),dl=bs?'dl_bs2':dl0,cur=NP.cur=npVal().map(n=>nameKey(n,dl)),B=npBusy(),seen={};
+  let L=[...document.getElementById(dl).options].map(o=>o.value.trim()).filter(v=>v&&!seen[v]&&(seen[v]=1)).map(v=>({v,s:dispName(v),k:nameKey(v,dl),g:dirGroup(v)}));
+  L.forEach(x=>{const w=B[x.k]||[];x.z=w;x.off=w.some(y=>y[1]);x.w=[...new Set((x.off?w.filter(y=>y[1]):w).map(y=>y[0]))].join(', ');x.on=cur.includes(x.k)});
   L.sort((a,b)=>a.s.localeCompare(b.s,'vi'));
-  if(NP.ty){const raw=el.value,q=raw===NP.q0?'':stripVN((npOne()?raw:raw.split(/[-–,;+]/).pop()).trim()).toLowerCase();if(q)L=L.filter(x=>stripVN(x.v+' '+x.s).toLowerCase().includes(q)).sort((a,b)=>stripVN(b.s).toLowerCase().startsWith(q)-stripVN(a.s).toLowerCase().startsWith(q))}
-  /* Gọn: chỉ hiện người chưa phân (Phân công) / người của phòng đó (Sổ PT); còn lại gộp vào một nút */
-  const pc=el.dataset.n!==undefined,c0=pc?null:npCase(),room=c0&&c0.phongMo;let main=L,more=[];
-  if(!NP.ty){main=L.filter(x=>x.on||(pc?!x.w:!x.off&&(B[x.k]||[]).some(y=>dl==='dl_ht'?/hồi tỉnh/i.test(y[0]):room&&pmOf(y[0])===room)));if(!main.some(x=>!x.on))main=L.filter(x=>x.on||!x.off);more=L.filter(x=>!main.includes(x));if(more.length<2){main=L;more=[]}}
-  const chip=x=>`<button type="button" class="np-o${x.on?' on':x.off?' off':x.w?' used':''}" data-v="${esc(x.v)}"><b>${esc(x.s)}${x.on&&!NP.ty?'<i>×</i>':''}</b>${x.w&&more.includes(x)?`<small>${esc(x.w)}</small>`:''}</button>`;
-  const g=p.querySelector('.np-g'),top=g&&!first?g.scrollTop:0;
-  p.className='on'+(NP.ty?' ty':'');p.innerHTML=(NP.ty?'':`<div class="np-h"><b>${esc(npLabel())}</b><button type="button" data-a="go">Gõ</button><button type="button" data-a="ok">Xong</button>${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`)
-    +`<div class="np-g">${L.length?main.map(chip).join('')+(more.length?`<button type="button" class="np-m" data-a="all">${pc?'Đã phân, nghỉ':'Người khác'} · ${more.length} ${NP.all?'▴':'▾'}</button>${NP.all?more.map(chip).join(''):''}`:''):'<span class="np-e">Không có tên này trong danh bạ, cứ gõ đủ tên</span>'}</div>`;
-  p.querySelector('.np-g').scrollTop=top;document.body.classList.add('np-on');npPos();if(first)requestAnimationFrame(npSee)}
+  const chip=(x,w)=>`<button type="button" class="np-o${x.on?' on':''}${x.off?' off':''}" data-v="${esc(x.v)}"><b>${esc(x.s)}</b>${w&&x.w?`<small>${esc(x.w)}</small>`:''}</button>`;
+  const g=p.querySelector('.np-g'),top=g&&!first?g.scrollTop:0;let body='',foot='';
+  if(NP.ty){const raw=el.value,q=raw===NP.q0?'':stripVN((pc?raw:raw.split(/[-–,;+]/).pop()).trim()).toLowerCase();
+    if(q)L=L.filter(x=>stripVN(x.v+' '+x.s).toLowerCase().includes(q)).sort((a,b)=>stripVN(b.s).toLowerCase().startsWith(q)-stripVN(a.s).toLowerCase().startsWith(q));
+    body=L.length?L.map(x=>chip(x)).join(''):'<span class="np-e">Không có tên này trong danh bạ, cứ gõ đủ tên</span>'}
+  else{const key=(pc?el.dataset.z+'|'+el.dataset.f:el.id||(el.closest('[data-k]')||el).dataset.k||'')+'|'+dl;
+    if(NP.mk!==key||!NP.main){NP.mk=key;NP.open={};const ht=dl==='dl_ht',c0=pc?null:npCase(),room=c0&&c0.phongMo;
+      /* nhóm phụ: BS nội trú ở ô bác sĩ, phụ mê ở ô hồi tỉnh */
+      const ex=x=>bs?x.g==='noiTru':ht?x.g==='phuMe':false,here=x=>!x.off&&x.z.some(y=>ht?/hồi tỉnh/i.test(y[0]):room&&pmOf(y[0])===room);
+      let m=L.filter(x=>x.on||(pc?!ex(x)&&!x.w:here(x)||(ht&&!ex(x)&&!x.off)));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));
+      const K={};L.forEach(x=>K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':'them');NP.main=K}
+    const S={m:[],phu:[],them:[]};L.forEach(x=>S[NP.main[x.k]||'them'].push(x));
+    const nm=bs?'BS nội trú':'phụ mê';body=S.m.map(x=>chip(x)).join('');
+    [['phu',bs?'BS nội trú':'Phụ mê'],['them',pc?'Đã phân, nghỉ':'Người khác']].forEach(([a,t])=>{if(!S[a].length)return;if(NP.open[a])body+=`<div class="np-s" data-s="${a}">${t}</div>`+S[a].map(x=>chip(x,a==='them')).join('');
+      foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?nm:'bớt'):a==='phu'?'+ Thêm '+nm:'Hiện thêm '+S[a].length}</button>`})}
+  p.className='on'+(NP.ty?' ty':'');p.innerHTML=(NP.ty?'':`<div class="np-h"><b>${esc(npLabel())}</b>${cur.length?`<span>${cur.length} người</span>`:''}<button type="button" data-a="ok">Xong</button>${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`)
+    +`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}<button type="button" class="go" data-a="go">Gõ tên</button></div>`);
+  p.querySelector('.np-g').scrollTop=top;document.body.classList.add('np-on');npPos();requestAnimationFrame(npSee)}
 function npPos(){const p=$('nkP'),v=window.visualViewport;if(!p||!NP.el)return;p.style.bottom=(NP.ty&&v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px'}
 try{['resize','scroll'].forEach(t=>visualViewport.addEventListener(t,npPos))}catch(e){}
 /* Ô đang chọn bị bảng che → đẩy lên vừa đủ thấy */
 function npSee(){const el=NP.el,p=$('nkP');if(!el||!p||NP.ty)return;const d=el.getBoundingClientRect().bottom+12-(innerHeight-p.offsetHeight);if(d<=0)return;
   for(let x=el.parentElement;x&&x!==document.body;x=x.parentElement){if(/auto|scroll/.test(getComputedStyle(x).overflowY)&&(x.scrollHeight>x.clientHeight||x.classList.contains('dbody'))){x.scrollTop+=d;return}}stBy(d)}
-function npSet(L){const el=NP.el;if(!el)return;const v=L.join(' - ');el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
-  if(el.dataset.n!==undefined){el.dataset.full=v;el.value=dispName(v)}NP.q0=el.value;if(NP.el===el)npDraw()}
+function npSet(L){const el=NP.el;if(!el)return;if(npPc())npCell(L);else{el.value=L.join(' - ');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+  NP.q0=NP.el.value;npDraw()}
 /* Ca đang sửa ở Sổ PT */
 function npCase(){const el=NP.el,C=APP.cases||[];try{const c=el.closest('.case');if(c)return C[+c.id.slice(4)];const t=el.closest('tr[data-i]');if(t)return C[+t.dataset.i];if(el.closest('#modalQuick'))return C[QK_I];if(el.closest('#drawerSpt'))return{phongMo:$('f_phongMo').value}}catch(e){}return null}
 /* Ô kế tiếp: Phân công → cùng nhiệm vụ ở phòng / vị trí sau; Sổ PT → ô tên sau của ca đó */
@@ -11478,11 +11494,10 @@ function npNext(go){const el=NP.el;if(!el)return null;let n=null;
   else{const d=el.closest('.df');if(d){const A=[...d.closest('.dfs').querySelectorAll('.df.ed')];n=A.slice(A.indexOf(d)+1).find(x=>/'dl_/.test(x.getAttribute('onclick')||''))}
     else{const w=el.closest('#drawerSpt,#drawerGd');if(w){const A=[...w.querySelectorAll('input')];n=A.slice(A.indexOf(el)+1).find(x=>x.offsetParent&&npOk(x))}}}
   if(go&&n){if(n.tagName==='INPUT')n.focus({preventScroll:true});else n.click()}return n}
-function npPick(v){const el=NP.el,one=npOne(),k=nameKey(v,npDl());
-  if(one&&!NP.ty&&NP.cur.includes(k)){npSet([]);return}
-  if(one){npSet([v]);if(el.dataset.n===undefined)el.blur();return}
-  let L=npVal();if(NP.ty&&el.value!==NP.q0)L=splitNames(el.value.replace(/[^-–,;+]*$/,''));
-  const i=L.findIndex(n=>nameKey(n,npDl())===k);if(i>=0)L.splice(i,1);else L.push(v);npSet(L)}
+/* Bấm tên: chưa chọn → thêm, đã chọn → bỏ. Đang gõ dở thì tên bấm thay chữ đang gõ */
+function npPick(v){const el=NP.el,dl=npDl(),k=nameKey(v,dl);let L=npVal();
+  if(NP.ty&&el.value!==NP.q0){if(npPc()){const a=PC_DRAFT[+el.dataset.z][el.dataset.f];L=a.filter((x,j)=>j!==+el.dataset.n&&String(x).trim())}else L=splitNames(el.value.replace(/[^-–,;+]*$/,''));if(!L.some(n=>nameKey(n,dl)===k))L.push(v);npSet(L);return}
+  const i=L.findIndex(n=>nameKey(n,dl)===k);if(i>=0)L.splice(i,1);else L.push(v);npSet(L)}
 
 </script>
 </body>
