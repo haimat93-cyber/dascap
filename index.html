@@ -4223,6 +4223,10 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #gmnTbl.gm-m.v2 tr.new:not(.open) .l2,#gmnTbl.gm-m.v2 tbody tr.new:not(.open) td.v-t,#gmnTbl.gm-m.v2 tbody tr.new:not(.open) td.v-x,#gmnTbl.gm-m.v2 tr.new .ac{display:none}
 .g2-fab2{display:none!important}@media(max-width:860px){#gmnBody{padding-bottom:84px}}
 body.gmn-tb2 #view-gmn{padding-bottom:24px}
+/* 25/12: điền không nhảy */
+@media(pointer:coarse){#view-pc,#view-spt{overflow-anchor:none}
+  #sptList .dfs:not(.t) .df{min-height:32px;align-items:center}#sptList .dfs:not(.t) .df.editing{padding:0 4px;height:32px}
+  #sptList .dfs.t{position:relative;min-height:46px}#sptList .dfs.t .df.editing{position:absolute;inset:0;margin:0;padding:0 6px;z-index:2;align-items:center;gap:8px}#sptList .dfs.t .df.editing input{height:32px}#sptList .dfs.t .df.editing .dfnow{height:32px;padding:0 10px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -7074,14 +7078,14 @@ function quickAddZone(ci){
   if(!pcCanEdit())return;
   if(PC_EDIT&&PC_CARD!==ci)return showToast('Đang sửa phần khác – Lưu hoặc Hủy trước');
   if(!PC_EDIT)pcBegin();PC_CARD=ci;PC_MODE='role';PC_ADDING=ci;renderPc();
-  requestAnimationFrame(()=>{const el=$('qzIn');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}});
+  requestAnimationFrame(()=>{const el=$('qzIn');if(el){stFocus(el)}});
 }
 function qzCommit(ci){
   const name=($('qzIn')&&$('qzIn').value||'').trim();if(!name)return showToast('Nhập tên vị trí');
   if(PC_DRAFT.some(r=>String(r.khuVuc).trim().toLowerCase()===name.toLowerCase()))return showToast('Vị trí này đã có');
   const d=toDraft({khuVuc:name,loai:PC_ROLES[ci].add});d._custom=true;PC_DRAFT.push(d);const ni=PC_DRAFT.length-1;
   PC_ADDING=null;renderPc();
-  requestAnimationFrame(()=>{const el=document.querySelector(`#pcContent input[data-z="${ni}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}});
+  requestAnimationFrame(()=>{const el=document.querySelector(`#pcContent input[data-z="${ni}"]`);if(el){stFocus(el)}});
 }
 function toggleBan(ci){
   PC_SHOW_BAN[ci]=!PC_SHOW_BAN[ci];
@@ -7166,7 +7170,7 @@ function startCardEdit(ci,zi,k){
     const el=zi!=null
       ?document.querySelector(`#pcContent input[data-z="${zi}"][data-f="${k}"]`)
       :document.querySelector('#pcContent .rcard.editing input');
-    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}
+    if(el){stFocus(el)}
   });
 }
 
@@ -7190,7 +7194,7 @@ function startPcEdit(zi,field,sec){
   requestAnimationFrame(()=>{
     if(zi==null){window.scrollTo({top:0,behavior:'smooth'});return}
     const el=document.querySelector(`#pcContent [data-z="${zi}"]${field?`[data-f="${field}"]`:''}`);
-    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}
+    if(el){stFocus(el)}
   });
 }
 function cancelPcEdit(){PC_ADDING=null;PC_SCOPE=null;PC_EDIT=false;PC_DRAFT=null;PC_CARD=null;PC_NOTE='';renderPc()}
@@ -7201,7 +7205,7 @@ function removeCustomZone(i){if(!PC_DRAFT||!PC_DRAFT[i])return;PC_DRAFT.splice(i
 
 /* Ô tên: hiện tên gọn, bấm vào thì hiện tên đầy đủ để sửa */
 document.addEventListener('focusin',e=>{const el=e.target;if(el.dataset&&el.dataset.full!==undefined&&el.closest('.chip')){const i=+el.dataset.z,k=el.dataset.f,n=+el.dataset.n;
-  const cur=PC_DRAFT&&PC_DRAFT[i]?(Array.isArray(PC_DRAFT[i][k])?PC_DRAFT[i][k][n]:pcVals(PC_DRAFT[i],k)[n]):el.dataset.full;if(cur!=null&&el.value!==cur){el.value=cur;el.size=Math.max(5,cur.length+1)}}});
+  const cur=PC_DRAFT&&PC_DRAFT[i]?(Array.isArray(PC_DRAFT[i][k])?PC_DRAFT[i][k][n]:pcVals(PC_DRAFT[i],k)[n]):el.dataset.full;if(cur!=null&&el.value!==cur){el.value=cur;if(!stTouch())el.size=Math.max(5,cur.length+1)}}});
 document.addEventListener('focusout',e=>{const el=e.target;if(el.dataset&&el.dataset.full!==undefined&&el.closest('.chip')){const s=dispName(el.value);el.dataset.full=el.value;if(s!==el.value){el.value=s;el.size=Math.max(5,s.length+1)}}});
 document.addEventListener('input',e=>{
   const el=e.target;
@@ -7211,7 +7215,7 @@ document.addEventListener('input',e=>{
   const i=+el.dataset.z,k=el.dataset.f;if(!k||!PC_DRAFT[i])return;
   if(el.dataset.n!==undefined){
     if(!Array.isArray(PC_DRAFT[i][k]))PC_DRAFT[i][k]=pcVals(PC_DRAFT[i],k);
-    PC_DRAFT[i][k][+el.dataset.n]=el.value;el.size=Math.max(5,el.value.length+1);
+    PC_DRAFT[i][k][+el.dataset.n]=el.value;if(!stTouch())el.size=Math.max(5,el.value.length+1);
     const chip=el.closest('.chip');if(chip&&el.dataset.dl){const er=el.value.trim()?chipErr(el.dataset.dl,+el.dataset.n,pcType(PC_DRAFT[i]),el.value,PC_DRAFT[i][k]):'';chip.classList.toggle('bad',!!er);chip.title=er}
   }else PC_DRAFT[i][k]=el.value;
 });
@@ -7237,7 +7241,7 @@ function confirmAddZone(){
   PC_DRAFT.push(d);const ni=PC_DRAFT.length-1;
   closeAll();renderPc();
   const f=pcTpl(d)[0].k;
-  requestAnimationFrame(()=>{const el=document.querySelector(`#pcContent input[data-z="${ni}"][data-f="${f}"]`)||document.querySelector(`#pcContent input[data-z="${ni}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus()}});
+  requestAnimationFrame(()=>{const el=document.querySelector(`#pcContent input[data-z="${ni}"][data-f="${f}"]`)||document.querySelector(`#pcContent input[data-z="${ni}"]`);if(el){stFocus(el)}});
 }
 
 /* Copy 1 nhóm (thẻ Theo nhân sự) từ ngày trước vào bản nháp; Ra trực giữ nguyên; bấm Lưu mới ghi */
@@ -11356,6 +11360,37 @@ async function sptAnhSave(){const b=$('spASave');if(!b||b.disabled)return;const 
   for(const x of Q){b.textContent=`Đang lưu ${n+1}/${Q.length}…`;x.loi='';const p={row:0,ngayMo:d,hoTen:x.hoTen,tuoi:x.tuoi,gioi:x.gioi,maBA:x.maBA,loaiBN:x.loaiBN,khoa:x.khoa,chanDoan:x.chanDoan,ppPT:x.ppPT,ptv:x.ptv,gioDuKien:x.gio,loaiPT:x.capCuu?'Cấp cứu':'Mổ phiên',phongMo:''};
     try{await gmnSend('waSaveCase',[d,p]);x.saved=true;n++}catch(e){x.loi='Chưa lưu: '+errMsg(e);break}}
   if(n){delete DCACHE[d];FORCE_NEXT=true;showToast('Đã thêm '+n+' ca')}if(n===Q.length)closeAll();else sptAnhList();if(n)loadData(true)}
+
+/* ----- 25/12: điền trên điện thoại không bị nhảy màn hình -----
+   1. iPhone tự phóng to khi chạm ô chữ nhỏ hơn 16px → tắt tự phóng (vẫn chụm hai ngón để phóng được).
+   2. Bấm vào chỗ nào thì ô nhập hiện đúng chỗ đó, không cuộn mượt ra giữa màn hình.
+   3. Vẽ lại Phân công / Sổ PT: giữ yên thẻ đang làm. Đang sửa dở một ô thì chưa vẽ lại.
+   4. Chỉ cuộn khi bàn phím che mất ô, và chỉ cuộn vừa đủ. */
+function stTouch(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+const ST={x:0,y:0,at:0};
+document.addEventListener('pointerdown',e=>{ST.x=e.clientX;ST.y=e.clientY;ST.at=Date.now()},{passive:true,capture:true});
+try{if(instOS()==='ios'){const m=document.querySelector('meta[name=viewport]');if(m&&!/maximum-scale/.test(m.content))m.content+=', maximum-scale=1'}}catch(e){}
+function stBy(d){if(Math.abs(d)>=1)window.scrollBy({left:0,top:d,behavior:'instant'})}
+function stFocus(el){if(!stTouch()){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();return}
+  const r=el.getBoundingClientRect();if(Date.now()-ST.at<1500)stBy(r.top+r.height/2-ST.y);else if(r.top<120||r.bottom>innerHeight-90)stBy(r.top-innerHeight*.35);
+  el.focus({preventScroll:true})}
+{const _f=HTMLInputElement.prototype.focus;HTMLInputElement.prototype.focus=function(o){if(!o&&stTouch()&&Date.now()-ST.at<1500&&this.closest&&this.closest('#pcContent,#sptList'))return _f.call(this,{preventScroll:true});return _f.apply(this,arguments)}}
+/* Bàn phím che ô đang nhập → cuộn vừa đủ thấy */
+function stReveal(){const a=document.activeElement,v=window.visualViewport;if(!v||!a||!a.closest||!a.closest('#pcContent,#sptList')||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.getAttribute('inputmode')==='none')return;
+  if(innerHeight-v.height*v.scale<120&&v.height>innerHeight*.75)return;const b=a.getBoundingClientRect().bottom+14-(v.offsetTop+v.height);if(b>0)stBy(b)}
+{let T=0;const go=()=>{if(!stTouch())return;clearTimeout(T);T=setTimeout(stReveal,140)};try{visualViewport.addEventListener('resize',go)}catch(e){}document.addEventListener('focusin',go)}
+/* Giữ yên thẻ đang làm khi vẽ lại */
+function stHold(sel,find,draw){if(!stTouch())return draw();const vis=e=>{const r=e.getBoundingClientRect();return r.height&&r.bottom>110&&r.top<innerHeight},L=[...document.querySelectorAll(sel)].filter(vis);
+  if(!L.length)return draw();const act=document.activeElement,rc=Date.now()-ST.at<4000;
+  const e=L.find(x=>x.contains(act))||(rc&&L.find(x=>{const r=x.getBoundingClientRect();return r.top<=ST.y&&r.bottom>=ST.y&&r.left<=ST.x&&r.right>=ST.x}))||L[0],y=e.getBoundingClientRect().top,key=find(e),x=draw();
+  const n=key&&key();if(n&&n.isConnected&&n.getBoundingClientRect().height)stBy(n.getBoundingClientRect().top-y);return x}
+renderPc=(function(_p){return function(){const S='#pcContent .rcard,#pcContent .zcard',a=this,g=arguments;if(TAB!=='pc')return _p.apply(a,g);
+  return stHold(S,e=>{const m=(e.className.match(/\brg\d+\b/)||[])[0],A=[...document.querySelectorAll(S)],i=A.indexOf(e),n=A.length;
+    return()=>{if(m)return document.querySelector('#pcContent .rcard.'+m);const B=document.querySelectorAll(S);return B.length===n?B[i]:null}},()=>_p.apply(a,g))}})(renderPc);
+renderSptList=(function(_p){return function(){const a=this,g=arguments;if(TAB!=='spt')return _p.apply(a,g);
+  if(document.querySelector('#sptList .df.editing,#sptList tr.editing')){sptRefreshSoon();return}
+  return stHold('#sptList .case,#sptList tr[data-i]',e=>{const c=(APP.cases||[])[+(e.dataset.i||e.id.slice(4))],w=c&&c.row,t=e.tagName==='TR';
+    return()=>{const k=w==null?null:(APP.cases||[]).find(x=>x.row===w);return k&&(t?document.querySelector('#sptList tr[data-i="'+k._i+'"]'):$('spt-'+k._i))}},()=>_p.apply(a,g))}})(renderSptList);
 
 </script>
 </body>
