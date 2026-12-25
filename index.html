@@ -4228,18 +4228,16 @@ body.gmn-tb2 #view-gmn{padding-bottom:24px}
   #sptList .dfs:not(.t) .df{min-height:32px;align-items:center}#sptList .dfs:not(.t) .df.editing{padding:0 4px;height:32px}
   #sptList .dfs.t{position:relative;min-height:46px}#sptList .dfs.t .df.editing{position:absolute;inset:0;margin:0;padding:0 6px;z-index:2;align-items:center;gap:8px}#sptList .dfs.t .df.editing input{height:32px}#sptList .dfs.t .df.editing .dfnow{height:32px;padding:0 10px;font-size:12.5px}}
 @media(pointer:coarse){body.kb-up .tabs-mobile,body.kb-up .gd-fab,body.kb-up .pc-fab,body.kb-up .editbar{visibility:hidden}}
-#nkP{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;background:#fff;border-top:1px solid #d1e7e4;border-radius:14px 14px 0 0;box-shadow:0 -6px 22px rgba(15,23,42,.14);-webkit-user-select:none;user-select:none}
+#nkP{position:fixed;z-index:95;display:none;background:#fff;border:1px solid #cbd5e1;border-radius:11px;box-shadow:0 6px 20px rgba(15,23,42,.18);overflow:hidden;-webkit-user-select:none;user-select:none}
 #nkP.on{display:block}
-.np-h{display:flex;align-items:center;gap:8px;padding:9px 14px 7px}.np-h b{flex:1;min-width:0;font-size:15px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np-h span{font-size:13px;color:#0f766e;font-weight:600;white-space:nowrap}
-.np-h button{height:36px;padding:0 13px;border-radius:9px;border:0;background:#f1f5f9;color:#334155;font:inherit;font-size:14px;font-weight:600}.np-h button.ok{background:#0f766e;color:#fff}
-.np-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 8px;max-height:min(34vh,264px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.np-o{min-height:40px;padding:3px 4px;border:0;border-radius:9px;background:#f1f5f9;color:#0f172a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;touch-action:manipulation}
-.np-o b{font-size:14.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.np-o small{font-size:11px;color:#64748b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-g{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.np-o{min-height:34px;padding:2px 3px;border:0;border-radius:7px;background:#f4f7fa;color:#0f172a;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;touch-action:manipulation}
+.np-o b{font-size:13.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.np-o small{font-size:10.5px;color:#64748b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .np-o.off b,.np-o.off small{color:#b91c1c}.np-o.on{background:#0f766e}.np-o.on b,.np-o.on small{color:#fff}
-.np-s{grid-column:1/-1;font-size:12.5px;font-weight:600;color:#64748b;padding:6px 0 0}
-.np-f{display:flex;gap:4px;padding:2px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #eef2f7}.np-f button{height:38px;padding:0 8px;border:0;background:none;color:#0f766e;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap}.np-f .go{margin-left:auto;color:#64748b}
-#nkP.ty{border-radius:0;box-shadow:0 -2px 8px rgba(15,23,42,.1)}#nkP.ty .np-g{display:flex;overflow-x:auto;overflow-y:hidden;padding:5px 8px;gap:6px}#nkP.ty .np-o{flex:none;min-height:40px;padding:2px 14px}.np-e{font-size:13px;color:#64748b;padding:10px 4px}
-body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}body.np-on #view-pc,body.np-on #view-spt{padding-bottom:46vh}body.np-on #drawerSpt .dbody,body.np-on #drawerGd .dbody{padding-bottom:46vh!important}
+.np-s{grid-column:1/-1;font-size:12.5px;font-weight:600;color:#64748b;padding:4px 0 0}
+.np-f{display:flex;align-items:center;gap:0;padding:2px 5px 4px;border-top:1px solid #eef2f7}.np-f button{height:32px;padding:0 6px;border:0;background:none;color:#0f766e;font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}.np-f .go{margin-left:auto;color:#64748b}.np-f .ok{background:#0f766e;color:#fff;border-radius:7px;padding:0 10px}
+#nkP.ty{left:0;right:0;border-width:1px 0 0;border-radius:0;box-shadow:0 -2px 8px rgba(15,23,42,.1)}#nkP.ty .np-g{display:flex;overflow-x:auto;overflow-y:hidden;padding:5px 8px;gap:6px}#nkP.ty .np-o{flex:none;min-height:40px;padding:2px 14px}.np-e{font-size:13px;color:#64748b;padding:10px 4px}
+body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 /* Phân công trên điện thoại: bỏ dấu x và dấu + ở từng ô (bảng tên bấm thêm / bớt nhiều người) */
 @media(pointer:coarse){#pcContent .chip>button{display:none}#pcContent .chip input{padding-right:8px}
   #pcContent .chips .cadd{display:none}#pcContent .chips{flex-wrap:wrap!important;overflow:visible!important}}
@@ -11472,17 +11470,27 @@ function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=docu
       let m=L.filter(x=>x.on||(pc?!ex(x)&&!x.w:here(x)||(ht&&!ex(x)&&!x.off)));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));
       const K={};L.forEach(x=>K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':'them');NP.main=K}
     const S={m:[],phu:[],them:[]};L.forEach(x=>S[NP.main[x.k]||'them'].push(x));
-    const nm=bs?'BS nội trú':'phụ mê';body=S.m.map(x=>chip(x)).join('');
+    body=S.m.map(x=>chip(x)).join('');
     [['phu',bs?'BS nội trú':'Phụ mê'],['them',pc?'Đã phân, nghỉ':'Người khác']].forEach(([a,t])=>{if(!S[a].length)return;if(NP.open[a])body+=`<div class="np-s" data-s="${a}">${t}</div>`+S[a].map(x=>chip(x,a==='them')).join('');
-      foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?nm:'bớt'):a==='phu'?'+ Thêm '+nm:'Hiện thêm '+S[a].length}</button>`})}
-  p.className='on'+(NP.ty?' ty':'');p.innerHTML=(NP.ty?'':`<div class="np-h"><b>${esc(npLabel())}</b>${cur.length?`<span>${cur.length} người</span>`:''}<button type="button" data-a="ok">Xong</button>${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`)
-    +`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}<button type="button" class="go" data-a="go">Gõ tên</button></div>`);
-  p.querySelector('.np-g').scrollTop=top;document.body.classList.add('np-on');npPos();requestAnimationFrame(npSee)}
-function npPos(){const p=$('nkP'),v=window.visualViewport;if(!p||!NP.el)return;p.style.bottom=(NP.ty&&v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px'}
-try{['resize','scroll'].forEach(t=>visualViewport.addEventListener(t,npPos))}catch(e){}
-/* Ô đang chọn bị bảng che → đẩy lên vừa đủ thấy */
-function npSee(){const el=NP.el,p=$('nkP');if(!el||!p||NP.ty)return;const d=el.getBoundingClientRect().bottom+12-(innerHeight-p.offsetHeight);if(d<=0)return;
-  for(let x=el.parentElement;x&&x!==document.body;x=x.parentElement){if(/auto|scroll/.test(getComputedStyle(x).overflowY)&&(x.scrollHeight>x.clientHeight||x.classList.contains('dbody'))){x.scrollTop+=d;return}}stBy(d)}
+      foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?(bs?'nội trú':'phụ mê'):'bớt'):a==='phu'?'+ '+(bs?'Nội trú':'Phụ mê'):'Thêm '+S[a].length}</button>`})}
+  p.className='on'+(NP.ty?' ty':'');p.innerHTML=`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}<button type="button" class="go" data-a="go">Gõ</button>${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`);
+  p.querySelector('.np-g').scrollTop=top;document.body.classList.add('np-on');if(first)npSee();npPos();p.querySelector('.np-g').scrollTop=top}
+/* Bảng hiện ngay cạnh ô đang chọn: dưới ô nếu đủ chỗ, không thì trên ô. Đang gõ thì là một hàng trên bàn phím */
+function npAnchor(){const e=NP.el;return e.closest('.chips,.df')||e}
+function npPos(){const p=$('nkP'),v=window.visualViewport;if(!p||!NP.el)return;const st=p.style;
+  if(NP.ty){st.cssText='bottom:'+(v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px';return}
+  const g=p.querySelector('.np-g'),r0=npAnchor().getBoundingClientRect(),W=Math.min(innerWidth-16,268),T=62,Bt=innerHeight-10;st.width=W+'px';st.right='auto';st.bottom='auto';g.style.maxHeight='none';
+  const f=p.offsetHeight-g.offsetHeight,h=Math.min(p.offsetHeight,f+186);let r=r0;{const d=NP.el.closest('.dfs'),b=d&&d.getBoundingClientRect().bottom;if(d&&Bt-b-6>=h)r={left:r0.left,top:r0.top,bottom:b}}
+  const dn=Bt-r.bottom-6,up=r.top-6-T;
+  const below=h<=dn||(h>up&&dn>=up),room=Math.max(120,below?dn:up),H=Math.min(h,room);g.style.maxHeight=(H-f)+'px';
+  st.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-W-8)))+'px';st.top=Math.round(below?r.bottom+6:r.top-6-Math.min(H,p.offsetHeight))+'px';st.visibility=r.bottom<T||r.top>innerHeight-20?'hidden':'visible'}
+{let q=0;const go=()=>{if(NP.el&&!q){q=1;requestAnimationFrame(()=>{q=0;npPos()})}};try{['resize','scroll'].forEach(t=>visualViewport.addEventListener(t,go))}catch(e){}
+  addEventListener('scroll',e=>{if(!(e.target&&e.target.closest&&e.target.closest('#nkP')))go()},{passive:true,capture:true});addEventListener('resize',go)}
+/* Chạm ra ngoài → đóng bảng (Sổ PT: tự lưu ô đó) */
+document.addEventListener('click',e=>{if(NP.el&&!NP.ty&&stTouch()&&e.target.closest&&e.target.isConnected&&!e.target.closest('#nkP,input,textarea,select')&&!npAnchor().contains(e.target)&&document.activeElement===NP.el&&Date.now()-NP.at>350)NP.el.blur()});
+/* Ô kế tiếp nằm ngoài màn hình → cuộn vừa đủ thấy */
+function npSee(){NP.at=Date.now();const el=NP.el;if(!el||NP.ty)return;const r=npAnchor().getBoundingClientRect(),d=r.top<70?r.top-90:r.bottom>innerHeight-90?r.bottom-innerHeight*.6:0;if(!d)return;
+  for(let x=el.parentElement;x&&x!==document.body;x=x.parentElement)if(/auto|scroll/.test(getComputedStyle(x).overflowY)&&x.scrollHeight>x.clientHeight){x.scrollTop+=d;return}stBy(d)}
 function npSet(L){const el=NP.el;if(!el)return;if(npPc())npCell(L);else{el.value=L.join(' - ');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
   NP.q0=NP.el.value;npDraw()}
 /* Ca đang sửa ở Sổ PT */
