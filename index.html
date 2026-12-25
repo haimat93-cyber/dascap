@@ -4226,7 +4226,10 @@ body.gmn-tb2 #view-gmn{padding-bottom:24px}
 /* 25/12: điền không nhảy */
 @media(pointer:coarse){#view-pc,#view-spt{overflow-anchor:none}
   #sptList .dfs:not(.t) .df{min-height:32px;align-items:center}#sptList .dfs:not(.t) .df.editing{padding:0 4px;height:32px}
-  #sptList .dfs.t{position:relative;min-height:46px}#sptList .dfs.t .df.editing{position:absolute;inset:0;margin:0;padding:0 6px;z-index:2;align-items:center;gap:8px}#sptList .dfs.t .df.editing input{height:32px}#sptList .dfs.t .df.editing .dfnow{height:32px;padding:0 10px;font-size:12.5px}}
+  #sptList .dfs.t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;align-items:start}
+  #sptList .dfs.t .df,#sptList .dfs.t .df.editing{position:static;grid-column:auto;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:20px 32px;align-items:center;column-gap:6px;row-gap:2px;min-height:54px;margin:0;padding:2px 0;background:none!important}
+  #sptList .dfs.t .dfv{grid-column:1/-1;font-size:15px}#sptList .dfs.t .df input{grid-column:1/-1;grid-row:2;width:100%;min-width:0;height:32px;font-size:15px}
+  #sptList .dfs.t .dfnow{grid-column:2;grid-row:1;justify-self:end;height:30px;margin:-5px -6px -5px 0;padding:0 6px;border:0;background:none;font-size:12px;white-space:nowrap}}
 @media(pointer:coarse){body.kb-up .tabs-mobile,body.kb-up .gd-fab,body.kb-up .pc-fab,body.kb-up .editbar{visibility:hidden}}
 #nkP{position:fixed;z-index:95;display:none;background:#fff;border:1px solid #cbd5e1;border-radius:11px;box-shadow:0 6px 20px rgba(15,23,42,.18);overflow:hidden;-webkit-user-select:none;user-select:none}
 #nkP.on{display:block}
