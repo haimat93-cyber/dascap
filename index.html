@@ -4247,7 +4247,7 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 /* Đăng nhập trên điện thoại nhỏ: nút Gửi mã không bị cắt, chữ không đè lên đồng hồ */
 @media(max-width:720px){#guestHero.gh{grid-template-columns:minmax(0,1fr)}#guestHero .gh-l{min-width:0}#guestHero .gh-k{padding-right:92px;white-space:normal}#guestHero .gh-k span{white-space:normal}#guestHero .gh-g{padding-right:0}#guestHero .gh-row .btn{white-space:nowrap}}
 @media(max-width:350px){.tabs-mobile .tab{min-width:0!important;padding-left:0!important;padding-right:0!important;font-size:10px!important;letter-spacing:-.2px;flex:1 1 0!important}}
-.cdg{grid-column:1/-1;flex:1 1 100%;margin-top:4px;font-size:12px;line-height:1.4;color:#64748b;font-weight:400;text-align:left;white-space:normal}.cdg button{border:0;background:none;color:#0f766e;font:inherit;font-weight:600;padding:4px 0 4px 6px}.lta-f select,.lta-f input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.lta-f label{min-width:0}
+.lta-f select,.lta-f input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.lta-f label{min-width:0}
 </style>
 </head>
 <body>
@@ -11599,16 +11599,6 @@ document.addEventListener('focusin',e=>{const el=e.target;if(!el||el._sh||!shIs(
 /* Chọn từ danh sách xổ xuống của trình duyệt (web): điền tên đầy đủ → hiện lại tên gọn */
 document.addEventListener('input',e=>{const el=e.target;if(!e.isTrusted||!el||el.tagName!=='INPUT'||(e.inputType&&e.inputType!=='insertReplacementText'))return;
   if(el._sh)el.value=el.value;else if(el.dataset.n!==undefined&&el.closest('.chip')){const s=dispName(el.value);if(s!==el.value)el.value=s}});
-
-/* ----- 25/12: ảnh → AI rút gọn chẩn đoán thừa -----
-   Máy chủ trả bản gọn (chanDoan) và nguyên văn (chanDoanGoc). Ô điền bản gọn, bên dưới có nguyên văn để đối chiếu và nút dùng lại bản đầy đủ. */
-const CDG={};
-{const _c=call;call=function(fn){const p=_c.apply(this,arguments);if(!/^wa(Spt|Gmn|Lich)Anh$/.test(fn)||!p||!p.then)return p;return p.then(r=>{try{(r&&r.rows||[r]).forEach(x=>{if(x&&x.chanDoanGoc&&x.chanDoan&&x.chanDoanGoc!==x.chanDoan)CDG[x.chanDoan]=x.chanDoanGoc})}catch(e){}return r})}}
-function cdgScan(){if(!Object.keys(CDG).length)return;document.querySelectorAll('.cdg').forEach(e=>e.remove());
-  document.querySelectorAll('#f_chanDoan,#gm_chanDoan,input[data-k="chanDoan"],textarea[data-k="chanDoan"],input[placeholder="Chẩn đoán"]').forEach(el=>{const g=CDG[el.value];if(!g||!el.getClientRects().length)return;
-    const d=document.createElement('div');d.className='cdg';d.innerHTML='<span>Trên ảnh: '+esc(g)+'</span><button type="button">Dùng bản đầy đủ</button>';
-    d.querySelector('button').onclick=e=>{e.preventDefault();e.stopPropagation();el.value=g;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));d.remove()};el.insertAdjacentElement('afterend',d)})}
-['sptAnhForm','sptAnhList','gmnForm','gmnRead','gmnBRender','ltaPreview','gdAnhForm','gdAnhList'].forEach(n=>{const _f=window[n];if(typeof _f==='function')window[n]=function(){const r=_f.apply(this,arguments),go=()=>setTimeout(cdgScan,60);r&&r.then?r.then(go,go):go();return r}});
 
 </script>
 </body>
