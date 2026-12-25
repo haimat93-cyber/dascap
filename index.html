@@ -11423,7 +11423,7 @@ document.addEventListener('mousedown',e=>{if(!stTouch()||!e.target.closest||!kbU
    lúc đó bảng thu thành một hàng gợi ý ngay trên bàn phím. Ô nhiều người (Sổ PT) bấm thêm / bấm lại để bỏ. */
 const NP={el:null,ty:false,sw:false,q0:'',rb:false,open:{},main:null,mk:'',dk:false},NP_IN='#pcContent,#sptList,#modalQuick,#drawerSpt,#drawerGd',NP_WEB='#sptList,#modalQuick,#drawerSpt,#drawerGd';
 nkList=(function(_l){return function(el){const id=el&&el.dataset&&el.dataset.npl;return id?document.getElementById(id):_l(el)}})(nkList);
-function npOk(el){try{if(!el||el.tagName!=='INPUT'||el.type==='hidden'||el.readOnly||el.disabled||!el.closest(stTouch()?NP_IN:NP_WEB))return false;const id=el.dataset.npl||el.getAttribute('list');return !!(id&&id in DL_GROUPS&&document.getElementById(id).options.length)}catch(e){return false}}
+function npOk(el){try{if(!el||el.tagName!=='INPUT'||el.type==='hidden'||el.readOnly||el.disabled||!stTouch()||!el.closest(NP_IN))return false;const id=el.dataset.npl||el.getAttribute('list');return !!(id&&id in DL_GROUPS&&document.getElementById(id).options.length)}catch(e){return false}}
 function npDl(){return NP.el?NP.el.dataset.npl:''}
 function npPc(){return NP.el.dataset.n!==undefined}
 nkArm=(function(_a){return function(el){if(!npOk(el))return _a(el);if(!el.dataset.npl){el.dataset.npl=el.getAttribute('list');el.removeAttribute('list')}
@@ -11574,6 +11574,11 @@ const DSV={t:{}};
 npSet=(function(_s){return function(L){const el=NP.el,x=_s.apply(this,arguments);if(el&&el.closest('#drawerSpt')&&/^f_/.test(el.id)){const row=+($('f_row').value||0),k=el.id.slice(2),nm=$('f_origHoTen').value;if(row&&nm){clearTimeout(DSV.t[k]);const v=el.value.trim();DSV.t[k]=setTimeout(()=>dsSave(row,nm,k,v),900)}}return x}})(npSet);
 async function dsSave(row,nm,k,v){const c=(APP.cases||[]).find(x=>x.row===row&&x.hoTen===nm);if(!c||String(c[k]||'')===v)return;const old=c[k];c[k]=v;
   try{await call('waSetCaseField',row,nm,k,v,getToken());delete DCACHE[curDate()];showToast('Đã lưu');sptRefreshSoon()}catch(e){c[k]=old;showToast('Chưa lưu: '+errMsg(e))}}
+
+/* 25/12: web giữ danh sách xổ xuống của trình duyệt, nhưng bấm 1 lần vào ô tên là xổ ra luôn (trước đây phải bấm 2 lần) */
+{let pd=0;document.addEventListener('pointerdown',()=>{pd=Date.now()},true);
+  document.addEventListener('focusin',e=>{const el=e.target;if(stTouch()||!el.matches||!el.matches('input[list]')||!el.showPicker||Date.now()-pd>1200||!el.closest(NP_WEB)||!nkList(el))return;
+    requestAnimationFrame(()=>{if(document.activeElement===el)try{el.showPicker()}catch(x){}})})}
 
 </script>
 </body>
