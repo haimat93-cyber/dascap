@@ -15,7 +15,7 @@ h2{font-size:18px;margin:22px 0 8px;line-height:1.3}section>h2:first-child{margi
 .st{list-style:none;padding:0;margin:0}.st li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:0 0 14px;margin:0;position:relative}.st li>i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;z-index:1}.st li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:#cfdaea}.st b{display:block}
 .ck label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #edf0f4;cursor:pointer}.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}.ck label:has(:checked){color:#64748b}
 .kg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.kg label{font-weight:600;display:flex;align-items:center;gap:8px}.kg input{width:86px;height:44px;border:1px solid #cbd5e1;border-radius:10px;text-align:center;font-size:18px;font-weight:700;background:#fff}
-svg{display:block;width:100%;height:auto}svg text{font-size:14px;fill:#0f172a;font-weight:600}svg .s{font-size:12.5px;fill:#475569;font-weight:500}svg .m{text-anchor:middle}svg .e{text-anchor:end}
+svg{display:block;width:100%;height:auto}svg text{font-size:14.5px;fill:#0f172a;font-weight:600}svg .s{font-size:13.5px;fill:#475569;font-weight:500}svg .m{text-anchor:middle}svg .e{text-anchor:end}
 .fl{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 13;stroke-linecap:round;animation:f 1.1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.fl{animation:none}}
 .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub);padding-top:6px}.lg i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:5px;vertical-align:1px}
 .src{font-size:13px;color:var(--sub);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}.src li{margin-bottom:4px}.src ol{margin-top:5px}
@@ -46,21 +46,25 @@ document.addEventListener('toggle',function(e){var k=e.target.dataset&&e.target.
 function fl(q,b){return'<div class="fq">'+q+'</div><div class="fb" style="--n:'+b.length+'">'+b.map(function(x){return'<div>'+(x[0]?'<i>'+x[0]+'</i>':'')+x[1]+'</div>'}).join('')+'</div>'}
 function fa(t,d,c){return'<div class="fa '+(c||'')+'"><b>'+t+'</b>'+(d||'')+'</div>'}
 function dk(h){return h.replace(/doi:(10\.[^\s<]+?)(?=\.?(?:<|\s|$))/g,'<a href="https://doi.org/$1" target="_blank" rel="noopener">doi:$1</a>')}
+function aw(x,y,d){return'<path d="M-5 -6L6 0L-5 6z" transform="translate('+x+' '+y+') rotate('+d+')" fill="#fff" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/>'}
 function cit(){var V='#1f4fa3',R='#b23b52',C='#c98a1b',G='#0f766e',lb=function(x,y,t,c,k){return'<text x="'+x+'" y="'+y+'"'+(c?' style="fill:'+c+'"':'')+(k?' class="'+k+'"':'')+'>'+t+'</text>'},sm=function(x,y,t){return'<circle cx="'+x+'" cy="'+y+'" r="13" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/><text x="'+x+'" y="'+(y+5)+'" class="m" style="fill:#b91c1c">'+t+'</text>'};
- return'<svg viewBox="0 0 480 330" role="img" aria-label="Sơ đồ chống đông bằng citrate"><rect x="8" y="40" width="84" height="250" rx="14" fill="#f3ede6" stroke="#d6cbbd"/>'+lb(50,160,'Người','','m')+lb(50,178,'bệnh','','m')+tube('M92 90H330V120',V,8)+tube('M330 240V270H92',R,8)+'<rect x="290" y="120" width="80" height="120" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>'+lb(330,176,'Quả','','m')+lb(330,194,'lọc','','m')+
- tube('M150 30V82',C,6)+lb(162,32,'1. Citrate',C)+lb(162,49,'gắn Ca²⁺, máu không đông','','s')+tube('M370 150H430',C,5)+lb(378,116,'Thải phần lớn','','s')+lb(378,132,'citrate – canxi','','s')+tube('M150 316V278',G,6)+lb(162,306,'2. Bù canxi',G)+lb(162,323,'đường riêng hoặc cuối đường về','','s')+sm(330,256,'A')+lb(350,262,'Ca²⁺ sau màng')+lb(350,280,'0,25–0,35',"#b91c1c")+sm(50,215,'B')+lb(104,206,'Ca²⁺ người bệnh')+lb(104,224,'1,0–1,2 mmol/L',"#b91c1c")+'</svg>'}
-function fig(){var V='#1f4fa3',R='#b23b52',D='#c98a1b',G='#0f766e',h='<svg viewBox="0 0 480 500" role="img" aria-label="Sơ đồ vòng '+MD[MO][0]+'">';
- h+='<rect x="8" y="30" width="86" height="440" rx="14" fill="#f3ede6" stroke="#d6cbbd"/><text x="51" y="240" class="m">Người</text><text x="51" y="258" class="m">bệnh</text>';
- h+=tube('M94 80H268V130',V,8)+tube('M268 370V430H94',R,8);
- h+='<circle cx="176" cy="80" r="22" fill="#fff" stroke="#475569" stroke-width="2"/><text x="176" y="85" class="m" style="font-size:12.5px">Bơm</text>';
- h+='<rect x="226" y="130" width="84" height="240" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>'+[240,254,268,282,296].map(function(x){return'<path d="M'+x+' 146V354" stroke="'+(x%28===16?V:'#5a6fb5')+'" stroke-width="3" opacity=".75"/>'}).join('');
- h+='<text x="222" y="236" class="e">Màng</text><text x="222" y="253" class="e">lọc</text>';
- h+=tube('M310 160H372V236',D,6)+'<path d="M340 238h64v52q0 12-12 12h-40q-12 0-12-12z" fill="#fdf3df" stroke="'+D+'" stroke-width="2"/><text x="412" y="262">Dịch</text><text x="412" y="279">thải</text>';
- if(MO==='hd'||MO==='hdf')h+=tube('M440 346H310',G,6)+'<text x="350" y="332" style="fill:'+G+'">Dịch thẩm tách</text><text x="350" y="368" class="s">ngược chiều máu</text>';
- if(MO==='vvh'||MO==='hdf')h+=tube('M330 30H268V76',G,6)+'<text x="336" y="28" style="fill:'+G+'">Dịch thay thế</text><text x="336" y="45" class="s">trước màng</text>'+tube('M400 430H272',G,6)+'<text x="336" y="456" style="fill:'+G+'">Dịch thay thế</text><text x="336" y="473" class="s">sau màng</text>';
- var c=function(x,y,t){return'<circle cx="'+x+'" cy="'+y+'" r="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" class="m" style="font-size:12px;fill:#92400e">'+t+'</text>'};
- h+=c(126,80,'PA')+c(268,106,'PF')+c(150,430,'PR')+c(372,196,'PE');
- h+='<text x="104" y="60" class="s">Đường ra (access)</text><text x="104" y="410" class="s">Đường về (return), bẫy khí</text>';
+ return'<svg viewBox="0 0 400 326" role="img" aria-label="Sơ đồ chống đông bằng citrate"><rect x="6" y="50" width="66" height="222" rx="14" fill="#f3ede6" stroke="#d6cbbd"/>'+lb(39,100,'Người','','m')+lb(39,118,'bệnh','','m')+tube('M72 84H300V118',V,8)+tube('M300 214V250H72',R,8)+tube('M342 146H374V88',C,5)+
+ '<rect x="258" y="118" width="84" height="96" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>'+lb(300,162,'Quả','','m')+lb(300,180,'lọc','','m')+
+ tube('M118 22V78',C,6)+lb(130,26,'1. Citrate',C)+lb(130,44,'gắn Ca²⁺, máu trong quả lọc','','s')+lb(130,61,'không đông','','s')+lb(398,58,'Thải phần lớn','','s e')+lb(398,75,'citrate – canxi','','s e')+
+ tube('M118 306V256',G,6)+lb(130,286,'2. Bù canxi',G)+lb(130,308,'đường riêng hoặc cuối đường về','','s')+sm(300,232,'A')+lb(398,232,'Ca²⁺ sau','','e')+lb(398,250,'quả lọc','','e')+lb(398,271,'0,25–0,35 mmol/L',"#b91c1c",'e')+sm(39,180,'B')+lb(84,166,'Ca²⁺ người bệnh')+lb(84,186,'1,0–1,2 mmol/L',"#b91c1c")+aw(196,84,0)+aw(196,250,180)+aw(118,56,90)+aw(118,276,-90)+'</svg>'}
+function fig(){var V='#1f4fa3',R='#b23b52',D='#c98a1b',G='#0f766e',h='<svg viewBox="0 0 400 476" role="img" aria-label="Sơ đồ vòng '+MD[MO][0]+'">';
+ h+='<rect x="6" y="36" width="66" height="418" rx="14" fill="#f3ede6" stroke="#d6cbbd"/><text x="39" y="240" class="m">Người</text><text x="39" y="258" class="m">bệnh</text>';
+ h+=tube('M72 88H232V136',V,8)+tube('M232 352V420H72',R,8);
+ if(MO==='hd'||MO==='hdf')h+=tube('M394 334H272',G,6)+aw(330,334,180)+'<text x="284" y="322" style="fill:'+G+'">Dịch thẩm tách</text><text x="284" y="354" class="s">ngược chiều máu</text>';
+ if(MO==='vvh'||MO==='hdf')h+=tube('M284 32H232V84',G,6)+aw(232,62,90)+'<text x="292" y="28" style="fill:'+G+'">Dịch thay thế</text><text x="292" y="46" class="s">trước quả lọc</text>'+tube('M394 420H238',G,6)+aw(330,420,180)+'<text x="284" y="446" style="fill:'+G+'">Dịch thay thế</text><text x="284" y="464" class="s">sau quả lọc</text>';
+ h+='<circle cx="156" cy="88" r="22" fill="#fff" stroke="#475569" stroke-width="2"/><text x="156" y="93" class="m" style="font-size:13px">Bơm</text>';
+ h+='<rect x="192" y="136" width="80" height="216" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>'+[206,219,232,245,258].map(function(x,i){return'<path d="M'+x+' 150V338" stroke="'+(i%2?'#5a6fb5':V)+'" stroke-width="3" opacity=".75"/>'}).join('');
+ h+='<text x="184" y="240" class="e">Quả</text><text x="184" y="258" class="e">lọc</text>';
+ h+=tube('M272 166H330V230',D,6)+aw(300,166,0)+'<path d="M298 232h64v56q0 12-12 12h-40q-12 0-12-12z" fill="#fdf3df" stroke="'+D+'" stroke-width="2"/><text x="330" y="262" class="m">Dịch</text><text x="330" y="280" class="m">thải</text>';
+ var c=function(x,y,t){return'<circle cx="'+x+'" cy="'+y+'" r="15.5" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" class="m" style="font-size:14px;fill:#92400e">'+t+'</text>'};
+ h+='<rect x="158" y="398" width="26" height="42" rx="8" fill="#fff" stroke="#475569" stroke-width="2"/><path d="M160 414h22v18q0 6-6 6h-10q-6 0-6-6z" fill="'+R+'"/><circle cx="166" cy="409" r="2" fill="none" stroke="#475569"/><circle cx="174" cy="406" r="2" fill="none" stroke="#475569"/><text x="171" y="456" class="m s">bẫy khí</text>';
+ h+=c(106,88,'PA')+c(232,113,'PF')+c(108,420,'PR')+c(330,200,'PE')+aw(200,88,0)+aw(232,378,90)+aw(138,420,180);
+ h+='<text x="80" y="56" class="s">Đường ra (access)</text><text x="80" y="388" class="s">Đường về (return)</text>';
  return h+'</svg>'}
 function n(k){return parseFloat(String(I[k]).replace(',','.'))}
 function f0(x){return Math.round(x).toLocaleString('vi-VN')}

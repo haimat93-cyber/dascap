@@ -1172,8 +1172,9 @@ body{background:#f4f6f6}
         { n: 'Da', t: 'skin', b: [[0, .18], [3.5, .18]] },
         { n: 'Mỡ dưới da', t: 'fat', b: [[0, .48], [3.5, .50]] },
         { n: 'Cơ giáp móng', t: 'mus', b: [[0, 1.05], [1.75, 1.08], [3.5, 1.12]] },
-        { n: 'Màng giáp móng', t: 'mem', b: [[0, 1.18], [1.75, 1.22], [3.5, 1.26]] },
-        { n: 'Khoang màng GM', t: 'space', b: [[0, 1.95], [1.75, 1.98], [3.5, 2.02]], ax: 2.35 },
+        { n: 'Khoang TK thanh quản trên', t: 'space', b: [[0, 1.72], [1.75, 1.74], [3.5, 1.76]], ax: 2.35 },
+        { n: 'Màng giáp móng', t: 'mem', b: [[0, 1.82], [1.75, 1.84], [3.5, 1.86]], ax: 2.9 },
+        { n: 'Khoang trước nắp thanh môn', t: 'space', b: [[0, 2.2], [1.75, 2.22], [3.5, 2.24]], ax: 2.6 },
         { n: 'Niêm mạc – khí', t: 'lung', b: null, ax: 1.75 }
       ],
       bones: [
@@ -3348,9 +3349,9 @@ body{background:#f4f6f6}
         { n: '', t: 'retro', b: null }
       ],
       shapes: [
-        { t: 'space', n: 'Bao gân', a: [1.9, .5], ell: [1.25, .55, .58, .23] },
-        { t: 'mem', n: 'Gân dạng dài NC', a: [.95, .55], ell: [.98, .55, .18, .12] },
-        { t: 'mem', n: 'Gân duỗi ngắn NC', a: [1.52, .55], ell: [1.52, .55, .14, .1] }
+        { t: 'space', n: '', a: [1.9, .5], ell: [1.25, .55, .58, .23] },
+        { t: 'mem', n: 'Gân duỗi ngắn NC', a: [.95, .72], ell: [.98, .57, .15, .12] },
+        { t: 'mem', n: 'Gân dạng dài NC', a: [1.52, .72], ell: [1.5, .57, .18, .12] }
       ],
       bones: [{ s: [[0, 1.0], [1.25, .82], [2.5, 1.0]], th: .5, n: 'Mỏm trâm quay', a: [1.9, .86] }],
       v: [{ k: 'n', c: [.62, .36], r: .05, n: 'Nhánh nông TK quay' }],
@@ -3772,7 +3773,7 @@ body{background:#f4f6f6}
         { n: 'Da', t: 'skin', b: [[0, .2], [4, .2]] },
         { n: 'Mỡ dưới da', t: 'fat', b: [[0, .55], [4, .55]] },
         { n: 'Cơ ngực lớn', t: 'mus', b: [[0, 1.35], [4, 1.35]], ax: 3.4 },
-        { n: 'Cơ liên sườn', t: 'mus', b: [[0, 2.15], [4, 2.15]], ax: .4 },
+        { n: 'Cơ liên sườn', t: 'mus', b: [[0, 2.15], [4, 2.15]], ax: 2.05 },
         { n: 'Màng phổi – phổi', t: 'lung', b: null, ax: 2 }
       ],
       shapes: [
@@ -3861,10 +3862,10 @@ body{background:#f4f6f6}
       shapes: [
         { t: 'space', n: 'Nang Baker', a: [2.1, 1.25], pts: [[.9, .75], [3.0, .72], [3.3, 1.4], [2.6, 1.85], [1.3, 1.8], [.8, 1.3]] },
         { t: 'mem', n: 'Gân cơ bán màng', a: [.5, 1.95], pts: [[0, 1.75], [1.0, 1.8], [1.0, 2.15], [0, 2.1]] },
-        { t: 'mus', n: 'Cơ bụng chân', a: [3.9, 1.6], pts: [[3.3, .7], [5, .7], [5, 2.6], [3.5, 2.6], [2.6, 2.0]] }
+        { t: 'mus', n: 'Cơ bụng chân', a: [3.5, 1.6], pts: [[3.3, .7], [4.2, .75], [4.25, 2.1], [3.5, 2.5], [2.6, 2.0]] }
       ],
       bones: [{ s: [[0, 2.7], [2.5, 2.55], [5, 2.9]], th: .8, n: 'Lồi cầu trong x. đùi', a: [1.6, 2.6] }],
-      v: [{ k: 'a', c: [4.6, 2.9], r: .25, n: 'ĐM khoeo' }],
+      v: [{ k: 'v', c: [4.6, 1.75], r: .24, n: 'TM khoeo' }, { k: 'a', c: [4.62, 2.35], r: .24, n: 'ĐM khoeo' }],
       t: [{ c: [2.0, 1.3], rx: .8, ry: .35, n: 'Hút dịch → tiêm' }],
       nd: [[-.6, 0], [1.6, 1.2]],
       probe: 'Bệnh nhân nằm sấp, gối duỗi. Đầu dò ngang mặt sau trong khoeo; nang là khối rỗng âm, có cổ nang nằm giữa gân cơ bán màng và đầu trong cơ bụng chân. Dùng Doppler xác định ĐM, TM khoeo ở phía ngoài.',
@@ -4856,7 +4857,7 @@ body{background:#f4f6f6}
   var CZ = {
     tp_trap: { z: 'tp_trap', tp: [["p", 24, 68], ["p", 30, 70]], s: ["p", 24, 68] },
     tp_lev: { z: 'tp_lev', tp: [["p", 16, 70], ["p", 20, 80]], s: ["p", 16, 70] },
-    tp_scm: { z: 'tp_scm', tp: [["a", 10, 52], ["a", 8, 58]], s: ["a", 10, 52] },
+    tp_scm: { z: 'tp_scm', tp: [["a", 8, 50], ["a", 6, 57]], s: ["a", 8, 50] },
     tp_spl: { z: 'tp_spl', tp: [["p", 8, 50]], s: ["p", 8, 50] },
     tp_mass: { z: 'tp_mass', tp: [["a", 12, 40], ["a", 12, 44]], s: ["a", 12, 40] },
     tp_temp: { z: 'tp_temp', tp: [["a", 14, 24], ["a", 15, 28]], s: ["a", 14, 24] },
@@ -4890,15 +4891,15 @@ body{background:#f4f6f6}
     son: { z: 'son', s: ['a', 8, 24] }, stn: { z: 'stn', s: ['a', 3, 24] }, atn: { z: 'atn', s: ['a', 17, 34] }, ztn: { z: 'ztn', s: ['a', 15, 26] },
     ion: { z: 'ion', s: ['a', 7, 33] }, mn: { z: 'mn', s: ['a', 6, 46] }, max_suprazyg: { z: 'ion ztn', s: ['a', 15, 30] }, mand_infrazyg: { z: 'mn v3c atn', s: ['a', 14, 38] },
     /* Chi trên */
-    isb: { z: 'supcl axl ilbcn labcn@.55', d: 'shoulder', s: ['a', 22, 56] },
-    st: { z: 'supcl@.5 axl ilbcn labcn@.5', d: 'shoulder', s: ['a', 24, 60] },
-    scb: { z: 'axl pbcn ilbcn labcn mabcn pabcn medp medt ulnp ulnd srad', s: ['a', 30, 66] },
+    isb: { z: 'supcl axl ilbcn labcn@.55', d: 'shoulder', s: ['a', 8.5, 55] },
+    st: { z: 'supcl@.5 axl ilbcn labcn@.5', d: 'shoulder', s: ['a', 9.5, 60] },
+    scb: { z: 'axl pbcn ilbcn labcn mabcn pabcn medp medt ulnp ulnd srad', s: ['a', 20, 66] },
     ccb: { z: 'axl pbcn ilbcn labcn mabcn pabcn medp medt ulnp ulnd srad', s: ['a', 30, 82] },
     icb: { z: 'axl pbcn ilbcn labcn mabcn pabcn medp medt ulnp ulnd srad', s: ['a', 36, 84] },
     rcb: { z: 'axl pbcn ilbcn labcn mabcn pabcn medp medt ulnp ulnd srad', s: ['a', 34, 80] },
     axb: { z: 'labcn mabcn pabcn medp medt ulnp ulnd srad mbcn@.5', s: ['a', 37, 104] },
     mcn: { z: 'labcn', s: ['a', 40, 110] }, labcn: { z: 'labcn', s: ['a', 47, 152] }, icbn: { z: 'mbcn', s: ['a', 36, 104] },
-    'ssnb-p': { d: 'shoulder', s: ['p', 26, 76] }, 'ssnb-a': { d: 'shoulder', s: ['a', 26, 64] }, axn: { z: 'axl', d: 'shoulder', s: ['p', 44, 96] },
+    'ssnb-p': { d: 'shoulder', s: ['p', 26, 76] }, 'ssnb-a': { d: 'shoulder', s: ['a', 17, 65] }, axn: { z: 'axl', d: 'shoulder', s: ['p', 44, 96] },
     'rad-sg': { z: 'pabcn@.6 srad', s: ['p', 49, 128] }, 'rad-elb': { z: 'srad', s: ['a', 48, 146] }, 'srad-fa': { z: 'srad', s: ['a', 52, 180] },
     'med-elb': { z: 'medp medt', s: ['a', 42, 150] }, 'med-fa': { z: 'medp medt', s: ['a', 46, 180] },
     'uln-elb': { z: 'ulnp ulnd', s: ['a', 38, 136] }, 'uln-fa': { z: 'ulnp ulnd', s: ['a', 41, 180] },
@@ -4948,9 +4949,9 @@ body{background:#f4f6f6}
 
   var CROPS = {
     head: { a: [58, 2, 84, 82], p: [58, 2, 84, 82], sides: [['P', 'T'], ['T', 'P']] },
-    arm: { a: [24, 56, 52, 204], p: [124, 56, 52, 204], sides: [['Ngoài', 'Trong'], ['Trong', 'Ngoài']] },
+    arm: { a: [34, 40, 74, 218], p: [92, 40, 74, 218], sides: [['Ngoài', 'Trong'], ['Trong', 'Ngoài']] },
     trunk: { a: [38, 54, 124, 196], p: [38, 54, 124, 196], sides: [['P', 'T'], ['T', 'P']] },
-    leg: { a: [54, 214, 52, 228], p: [96, 214, 52, 228], sides: [['Ngoài', 'Trong'], ['Trong', 'Ngoài']] }
+    leg: { a: [46, 188, 64, 254], p: [90, 188, 64, 254], sides: [['Ngoài', 'Trong'], ['Trong', 'Ngoài']] }
   };
 
   function expandZones(str) {
@@ -4990,6 +4991,9 @@ body{background:#f4f6f6}
       parts.push('M' + f(torso[0]) + crSeg(torso, true) + ' Z');
       var head = '<ellipse cx="100" cy="30" rx="17" ry="21"/><rect x="91" y="44" width="18" height="20" rx="4"/><ellipse cx="' + X(18) + '" cy="32" rx="2.6" ry="5.5"/><ellipse cx="' + X(-18) + '" cy="32" rx="2.6" ry="5.5"/>';
       out.push('<clipPath id="kb-' + v + '">' + parts.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + head + '</clipPath>');
+      /* tay và thân – chân cắt riêng, để vùng của tay không tô lấn sang hông và ngược lại */
+      out.push('<clipPath id="kb-arm-' + v + '"><path d="' + parts[0] + '"/><path d="' + parts[2] + '"/></clipPath>');
+      out.push('<clipPath id="kb-na-' + v + '"><path d="' + parts[1] + '"/><path d="' + parts[3] + '"/><path d="' + parts[4] + '"/></clipPath>');
       out.push('<svg x="' + px.toFixed(1) + '" y="' + py + '" width="' + pw.toFixed(1) + '" height="' + ph.toFixed(1) + '" viewBox="' + c.join(' ') + '" overflow="hidden">');
       var bodyStyle = ' fill="#F3E4D7" stroke="#B79F8B" stroke-width="' + (0.9 / sc * 1.6).toFixed(2) + '"';
       parts.forEach(function (d) { out.push('<path d="' + d + '"' + bodyStyle + '/>'); });
@@ -5015,7 +5019,11 @@ body{background:#f4f6f6}
         out.push('<g opacity="' + (0.62 * o).toFixed(2) + '" fill="' + zc + '">');
         byO[o].forEach(function (zn) {
           (zn.g[v] || []).forEach(function (pg) {
-            [0].concat(spec.bi ? [1] : []).forEach(function (mir) { out.push('<polygon points="' + poly(pg, mir) + '"/>'); });
+            [0].concat(spec.bi ? [1] : []).forEach(function (mir) {
+              var us = pg.map(function (q) { return Math.abs(q[0]); }), ym = Math.max.apply(null, pg.map(function (q) { return q[1]; })), cu = us.reduce(function (p, q) { return p + q; }, 0) / us.length;
+              var cp = isTP || ym < 118 ? '' : (cu >= 36 && fname === 'arm' ? 'arm' : 'na');
+              out.push('<polygon points="' + poly(pg, mir) + '"' + (cp ? ' clip-path="url(#kb-' + cp + '-' + v + ')"' : '') + '/>');
+            });
           });
         });
         out.push('</g>');
@@ -5041,19 +5049,25 @@ body{background:#f4f6f6}
         out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 1.25).toFixed(2) + '" fill="#fff" stroke="#7c2d12" stroke-width="' + (r * .2).toFixed(2) + '"/><path d="M' + (cx - r * .7).toFixed(2) + ',' + (cy - r * .7).toFixed(2) + ' L' + (cx + r * .7).toFixed(2) + ',' + (cy + r * .7).toFixed(2) + ' M' + (cx + r * .7).toFixed(2) + ',' + (cy - r * .7).toFixed(2) + ' L' + (cx - r * .7).toFixed(2) + ',' + (cy + r * .7).toFixed(2) + '" stroke="#b91c1c" stroke-width="' + w + '" stroke-linecap="round"/>');
       });
       if (!isTP && spec.s && spec.s[0] === v) {
-        var sx = X(spec.s[1]), sy = spec.s[2], r = 3.4 / sc * 1.6;
+        var su = spec.s[1]; if (v === 'a' && spec.s[2] >= 48 && spec.s[2] <= 62 && su < 17) su = Math.min(su, 8); /* điểm tiêm ở cổ nằm trên cổ */
+        var sx = X(su), sy = spec.s[2], r = 3.4 / sc * 1.6;
         out.push('<circle cx="' + sx + '" cy="' + sy + '" r="' + r.toFixed(2) + '" fill="#fff" stroke="#b91c1c" stroke-width="' + (r * .32).toFixed(2) + '"/><circle cx="' + sx + '" cy="' + sy + '" r="' + (r * .38).toFixed(2) + '" fill="#b91c1c"/>');
       }
       out.push('</svg>');
-      out.push('<text x="' + (vi * 180 + 90) + '" y="' + (py + ph + 16).toFixed(0) + '" font-size="12" fill="#374151" text-anchor="middle">' + (v === 'a' ? 'Mặt trước' : 'Mặt sau') + '</text>');
-      out.push('<text x="' + (px + 1).toFixed(1) + '" y="13" font-size="10.5" fill="#9ca3af">' + crop.sides[vi][0] + '</text>');
-      out.push('<text x="' + (px + pw - 1).toFixed(1) + '" y="13" font-size="10.5" fill="#9ca3af" text-anchor="end">' + crop.sides[vi][1] + '</text>');
+      out.push('<text x="' + (vi * 180 + 90) + '" y="' + (py + ph + 16).toFixed(0) + '" font-size="13" font-weight="600" fill="#374151" text-anchor="middle">' + (v === 'a' ? 'Mặt trước' : 'Mặt sau') + '</text>');
+      out.push('<text x="' + (px + 1).toFixed(1) + '" y="13" font-size="12" fill="#6b7280">' + crop.sides[vi][0] + '</text>');
+      out.push('<text x="' + (px + pw - 1).toFixed(1) + '" y="13" font-size="12" fill="#6b7280" text-anchor="end">' + crop.sides[vi][1] + '</text>');
     });
     var ly = H - 8;
     if (isTP) { out.push('<rect x="20" y="' + (ly - 9) + '" width="12" height="10" rx="2" fill="#ea580c" fill-opacity=".62"/><text x="36" y="' + ly + '" font-size="11" fill="#4b5563">Vùng đau quy chiếu</text><circle cx="176" cy="' + (ly - 4) + '" r="5" fill="#fff" stroke="#7c2d12"/><path d="M173,' + (ly - 7) + ' L179,' + (ly - 1) + ' M179,' + (ly - 7) + ' L173,' + (ly - 1) + '" stroke="#b91c1c" stroke-width="1.6"/><text x="186" y="' + ly + '" font-size="11" fill="#4b5563">Điểm kích hoạt</text></svg>'); return out.join(''); }
-    out.push('<rect x="20" y="' + (ly - 9) + '" width="12" height="10" rx="2" fill="#0d9488" fill-opacity=".62"/><text x="36" y="' + ly + '" font-size="11" fill="#4b5563">Vùng da tê</text>');
-    out.push('<rect x="112" y="' + (ly - 9) + '" width="12" height="10" rx="2" fill="#0d9488" fill-opacity=".25"/><text x="128" y="' + ly + '" font-size="11" fill="#4b5563">Thay đổi / một phần</text>');
-    out.push('<rect x="238" y="' + (ly - 9) + '" width="12" height="10" rx="2" fill="url(#kd-hatch)" stroke="#0f766e" stroke-dasharray="2 1"/><text x="254" y="' + ly + '" font-size="11" fill="#4b5563">Sâu (không tê da)</text>');
+    /* chỉ ghi chú những ký hiệu có trong hình */
+    var lg = [], lx = 14;
+    if (zones.some(function (q) { return q.o >= .9; })) lg.push(['<rect x="0" y="-10" width="13" height="11" rx="2" fill="#0d9488" fill-opacity=".62"/>', 'Vùng da tê', 82]);
+    if (zones.some(function (q) { return q.o < .9; })) lg.push(['<rect x="0" y="-10" width="13" height="11" rx="2" fill="#0d9488" fill-opacity=".28"/>', 'Có thể tê', 74]);
+    if (deep.length) lg.push(['<rect x="0" y="-10" width="13" height="11" rx="2" fill="url(#kd-hatch)" stroke="#0f766e" stroke-dasharray="2 1"/>', 'Tê sâu', 58]);
+    lg.push(['<circle cx="6" cy="-4.500" r="5" fill="#fff" stroke="#b91c1c" stroke-width="1.700"/><circle cx="6" cy="-4.500" r="2" fill="#b91c1c"/>', 'Điểm tiêm', 74]);
+    lx = (W - lg.reduce(function (p, q) { return p + q[2] + 16; }, -8)) / 2;
+    lg.forEach(function (q) { out.push('<g transform="translate(' + lx.toFixed(0) + ',' + ly + ')">' + q[0] + '<text x="17" y="0" font-size="12" fill="#374151">' + q[1] + '</text></g>'); lx += q[2] + 16; });
     out.push('</svg>');
     return out.join('');
   }
@@ -5542,7 +5556,7 @@ body{background:#f4f6f6}
     if (kind === 'a') return obj.r < .22;
     if (kind === 'v') return obj.n === 'TM đầu' || obj.n === 'TM nền';
     if (kind === 'bone') return b.id !== 'wrist';
-    if (kind === 'mem') return obj.n === 'Dây chằng ngang';
+    if (kind === 'mem') return obj.n === 'Màng giáp móng' || obj.n === 'Dây chằng ngang';
     return false;
   }
 
@@ -7401,7 +7415,9 @@ body{background:#f4f6f6}
 
   function draw(b, mode) {
     var P = PAL[mode], W = b.W, D = b.D, compact = !wide;
-    var X0 = 26, IW = 240, Y0 = 34, sc = IW / W, IH = D * sc, LX = X0 + IW + 6;
+    /* Điện thoại: hình rộng hết màn, tên đánh số và ghi bên dưới */
+    var nb = compact && window.innerWidth < 700 && !Object.keys(DOPT).some(function (k) { return DOPT[k]; });
+    var X0 = 26, IW = nb ? 332 : 240, Y0 = 34, sc = IW / W, IH = D * sc, LX = X0 + IW + 6, useNum = nb || !!b.badges;
     function X(x) { return X0 + x * sc; } function Y(y) { return Y0 + y * sc; } function pt(p) { return [X(p[0]), Y(p[1])]; }
     var s = [], hiS = [], tagS = [], labels = [];
     var hiCol = mode === 'us' ? '#22D3EE' : '#7C3AED';
@@ -7427,15 +7443,14 @@ body{background:#f4f6f6}
     function addTag(txt, x, y, opts) {
       if (!txt) return;
       opts = opts || {};
-      var fs = opts.fs || 9;
+      var fs = (opts.fs || 9) * (nb ? 1.4 : 1);
       var estHalf = txt.length * (fs * .3) + 4;
       var tx = Math.max(X0 + estHalf, Math.min(X0 + IW - estHalf, X(x)));
       var ty = Math.max(Y0 + fs + 1, Math.min(Y0 + IH - 4, Y(y) + fs * .35));
       var fill = opts.fill || (mode === 'us' ? '#F3F3F3' : '#2C2C2A');
       var halo = opts.halo != null ? opts.halo : (mode === 'us' ? 'rgba(0,0,0,.88)' : 'rgba(255,255,255,.82)');
       var sw = opts.sw != null ? opts.sw : 2.6;
-      tagS.push('<text class="k-tag"' + (opts.op != null ? ' opacity="' + opts.op.toFixed(2) + '"' : '') + ' x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" font-size="' + fs + '" text-anchor="middle" fill="' + fill + '"' +
-        (halo ? ' stroke="' + halo + '" stroke-width="' + sw + '" paint-order="stroke" stroke-linejoin="round"' : '') + '>' + txt + '</text>');
+tagS.push({ t: txt, x: tx, y: ty, h: estHalf, fs: fs, fill: fill, halo: halo, sw: sw, op: opts.op, fix: opts.halo === '' });
     }
 
     s.push(defs());
@@ -7482,7 +7497,7 @@ body{background:#f4f6f6}
       if (L.a) lab(L.n, L.a[0], L.a[1], hid, isCoreLabel(L.t, L, b), L.op);
       else lab(L.n, ax, ly, hid, isCoreLabel(L.t, L, b), L.op);
 
-      if (compact && L.n && !isCoreLabel(L.t, L, b) && (L.t === 'mus' || L.t === 'lung')) {
+      if (compact && L.n && !isCoreLabel(L.t, L, b) && (L.t === 'mus' || L.t === 'lung' || L.t === 'mem')) {
         var tx = L.t === 'lung' ? (L.a ? L.a[0] : (ndFromLeft ? W * .72 : W * .28)) : (L.ax != null ? L.ax : (ndFromLeft ? W * .68 : W * .32));
         var tTop = interp(top, tx), tBot = L.b ? interp(bot, tx) : D;
         if (L.t === 'lung') {
@@ -7636,10 +7651,47 @@ body{background:#f4f6f6}
 
     var a = pt(b.nd[0]), z = pt(b.nd[1]);
     if (!DOPT.noNeedle) s.push('<line pointer-events="none" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + z[0] + '" y2="' + z[1] + '" stroke="' + P.needle + '" stroke-width="2.2" stroke-linecap="round"/>');
-    s.push(tagS.join(''));
+    /* Xếp nhãn: tránh đè lên dây thần kinh, mạch máu, kim và đè lên nhau */
+    var bx = [];
+    function hit(x1, y1, x2, y2) { var n = 0; bx.forEach(function (q) { if (x1 < q[2] && x2 > q[0] && y1 < q[3] && y2 > q[1]) n += q[4]; }); return n; }
+    function onNd(x, y, w, h) { if (DOPT.noNeedle) return 0; var n = 0; for (var i = 0; i <= 24; i++) { var u = a[0] + (z[0] - a[0]) * i / 24, q = a[1] + (z[1] - a[1]) * i / 24; if (Math.abs(u - x) < w && Math.abs(q - y) < h) n++; } return Math.min(n, 3); }
+    (b.v || []).forEach(function (V) { var r = V.r * sc; bx.push([X(V.c[0]) - r, Y(V.c[1]) - r, X(V.c[0]) + r, Y(V.c[1]) + r, V.k === 'n' ? 2 : 1]); });
+    tagS.forEach(function (T) { if (T.fix) bx.push([T.x - T.h + 3, T.y - T.fs, T.x + T.h - 3, T.y + 2, 2]); });
+    if (useNum) {
+      var R = nb ? 9 : 7;
+      labels.forEach(function (L) { bx.push([L.x - 2, L.y - 2, L.x + 2, L.y + 2, 2]); });
+      labels.sort(function (p, q) { return p.y - q.y; });
+      labels.forEach(function (L) {
+        var best = null;
+        [2.2, 3, 4, 5.2].forEach(function (m) { for (var k = 0; k < 16; k++) {
+          var x = L.x + Math.cos(k * Math.PI / 8) * R * m, y = L.y + Math.sin(k * Math.PI / 8) * R * m;
+          if (x < X0 + R + 1 || x > X0 + IW - R - 1 || y < Y0 + R + 1 || y > Y0 + IH - R - 1) continue;
+          var c = hit(x - R, y - R, x + R, y + R) * 10 + onNd(x, y, R + 2, R + 2) * 3 + m;
+          if (!best || c < best[0]) best = [c, x, y];
+        } });
+        L.bx = best ? best[1] : L.x; L.by = best ? best[2] : L.y;
+        bx.push([L.bx - R, L.by - R, L.bx + R, L.by + R, 3]);
+      });
+    }
+    tagS.forEach(function (T) {
+      if (!T.fix) {
+        var best = null;
+        [0, -.5, .5, -1, 1, -1.6, 1.6, -2.3, 2.3].forEach(function (v) { [0, -14, 14, -30, 30, -50, 50].forEach(function (d) {
+          var x = Math.max(X0 + T.h, Math.min(X0 + IW - T.h, T.x + d)), y = T.y + v * T.fs;
+          if (y < Y0 + T.fs + 1 || y > Y0 + IH - 3) return;
+          var c = hit(x - T.h + 2, y - T.fs * .85, x + T.h - 2, y + 2) * 10 + onNd(x, y - T.fs * .35, T.h, T.fs * .6) * 1.5 + Math.abs(v) * 2.2 + Math.abs(d) * .05;
+          if (!best || c < best[0]) best = [c, x, y];
+        }); });
+        if (best) { T.x = best[1]; T.y = best[2]; }
+        bx.push([T.x - T.h + 2, T.y - T.fs * .85, T.x + T.h - 2, T.y + 2, 2]);
+      }
+      s.push('<text class="k-tag"' + (T.op != null ? ' opacity="' + T.op.toFixed(2) + '"' : '') + ' x="' + T.x.toFixed(1) + '" y="' + T.y.toFixed(1) + '" font-size="' + T.fs.toFixed(1) + '" text-anchor="middle" fill="' + T.fill + '"' +
+        (T.halo ? ' stroke="' + T.halo + '" stroke-width="' + T.sw + '" paint-order="stroke" stroke-linejoin="round"' : '') + '>' + T.t + '</text>');
+    });
     s.push(hiS.join(''));
     s.push('</g>');
 
+    var allN = labels.map(function (L) { return L.n.length + (b.badges ? 2 : 0); });
     // Nhãn cột phải, tự giãn để không chồng nhau
     labels.sort(function (p, q) { return p.y - q.y; });
     var gap = 15, prev = Y0 - 4;
@@ -7651,13 +7703,19 @@ body{background:#f4f6f6}
     }
     prev = Y0 - 4;
     labels.forEach(function (L) { L.ly = Math.max(L.ly, prev + gap); prev = L.ly; });
-    if (b.badges) {
+    if (useNum) {
+      var R2 = nb ? 9 : 7, nx = 0, ny = Y0 + IH + 34;
       labels.forEach(function (L, i) {
-        var ly = Y0 + 8 + i * 17;
+        var lx, ly;
+        if (nb) { var wide1 = L.n.length > 19; if (wide1 && nx) { nx = 0; ny += 24; } lx = 14 + nx * 176; ly = ny; if (wide1 || nx) { nx = 0; ny += 24; } else nx = 1; }
+        else { lx = LX + 4; ly = Y0 + 8 + i * 17; }
         s.push('<g class="k-lbl"' + (L.hid ? ' data-for="' + L.hid + '"' : '') + (L.op != null ? ' opacity="' + L.op.toFixed(2) + '"' : '') + '>' +
-          '<circle cx="' + L.x + '" cy="' + L.y + '" r="7" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="0.8"/>' +
-          '<text x="' + L.x + '" y="' + (L.y + 3.5) + '" font-size="10" fill="#2C2C2A" text-anchor="middle">' + (i + 1) + '</text>' +
-          '<text x="' + (LX + 4) + '" y="' + (ly + 4) + '" font-size="12" fill="#2C2C2A"><tspan font-weight="600">' + (i + 1) + '</tspan>  ' + L.n + '</text></g>');
+          '<path d="M' + L.x.toFixed(1) + ',' + L.y.toFixed(1) + ' L' + L.bx.toFixed(1) + ',' + L.by.toFixed(1) + '" stroke="#1f2937" stroke-width="2.6" fill="none"/><path d="M' + L.x.toFixed(1) + ',' + L.y.toFixed(1) + ' L' + L.bx.toFixed(1) + ',' + L.by.toFixed(1) + '" stroke="#fff" stroke-width="1.1" fill="none"/>' +
+          '<circle cx="' + L.x + '" cy="' + L.y + '" r="2" fill="#fff" stroke="#1f2937" stroke-width=".8"/>' +
+          '<circle class="k-num" cx="' + L.bx.toFixed(1) + '" cy="' + L.by.toFixed(1) + '" r="' + R2 + '" fill="#fff" stroke="#1f2937" stroke-width="1"/>' +
+          '<text x="' + L.bx.toFixed(1) + '" y="' + (L.by + (nb ? 4.3 : 3.5)).toFixed(1) + '" font-size="' + (nb ? 12 : 10) + '" font-weight="600" fill="#1f2937" text-anchor="middle">' + (i + 1) + '</text>' +
+          (nb ? '<circle cx="' + lx + '" cy="' + ly + '" r="9" fill="#0f766e"/><text x="' + lx + '" y="' + (ly + 4.3) + '" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">' + (i + 1) + '</text><text x="' + (lx + 15) + '" y="' + (ly + 4.8) + '" font-size="14" fill="#1f2937">' + L.n + '</text>'
+            : '<text x="' + lx + '" y="' + (ly + 4) + '" font-size="12" fill="#2C2C2A"><tspan font-weight="600">' + (i + 1) + '</tspan>  ' + L.n + '</text>') + '</g>');
         prev = ly;
       });
       labels = [];
@@ -7671,8 +7729,8 @@ body{background:#f4f6f6}
     });
 
     lastMeta = meta;
-    var H = Math.max(Y0 + IH + 20, prev + 12);
-    var outS = '<svg class="ktt-svg m-' + mode + '" viewBox="0 0 400 ' + H.toFixed(0) + '" role="img" aria-label="Sơ đồ ' + b.full + '">' + s.join('') + '</svg>';
+    var H = Math.max(Y0 + IH + 20, prev + (nb ? 14 : 12)), VW = nb ? 362 : 400 + Math.max(0, Math.max.apply(null, [0].concat(allN)) - 19) * 6.6;
+    var outS = '<svg class="ktt-svg m-' + mode + '" viewBox="0 0 ' + VW.toFixed(0) + ' ' + H.toFixed(0) + '" role="img" aria-label="Sơ đồ ' + b.full + '">' + s.join('') + '</svg>';
     return DOPT.cid ? outS.replace(/k-clip/g, DOPT.cid) : outS;
   }
 
@@ -8588,16 +8646,16 @@ body{background:#f4f6f6}
       if (!m || !hi) return;
       var bb = hi.getBBox(), ax = bb.x + bb.width / 2, ay = bb.y + bb.height / 2;
       var lt = svg.querySelector('.k-lbl[data-for="' + hid + '"] text:last-of-type');
-      var vb = svg.viewBox.baseVal, py = lt && !svg.querySelector('.k-lbl[data-for="' + hid + '"] circle[r="7"]') ? parseFloat(lt.getAttribute('y')) - 4 : ay;
+      var vb = svg.viewBox.baseVal, py = lt && !svg.querySelector('.k-lbl[data-for="' + hid + '"] circle.k-num') ? parseFloat(lt.getAttribute('y')) - 4 : ay;
       py = Math.max(16, Math.min(vb.height - 24, py));
       var col = mode === 'us' ? '#0e7490' : '#6d28d9';
       var fs = m.n.length > 20 ? 10 : 11;
       var dep = m.d ? m.d.replace(/^Độ sâu\s*/, '~').replace(/^Mặt (xương|màng)\s*/, '~') : '';
-      var lx = 274, ex = 270;
+      var lx = vb.width < 380 ? (ax < 180 ? 230 : 6) : 274, ex = vb.width < 380 && ax >= 180 ? 134 : lx - 4;
       var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('class', 'k-pop'); g.setAttribute('pointer-events', 'none');
       g.innerHTML =
-        '<path d="M' + ax.toFixed(1) + ',' + ay.toFixed(1) + ' L' + ex + ',' + py.toFixed(1) + ' H' + (lx - 2) + '" fill="none" stroke="' + col + '" stroke-width=".9" stroke-opacity=".75"/>' +
+        '<path d="M' + ax.toFixed(1) + ',' + ay.toFixed(1) + ' L' + ex + ',' + py.toFixed(1) + (vb.width < 380 ? '' : ' H' + (lx - 2)) + '" fill="none" stroke="' + col + '" stroke-width=".9" stroke-opacity=".75"/>' +
         '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="2.1" fill="#fff" stroke="' + col + '" stroke-width="1.1"/>' +
         '<rect x="' + (lx - 3) + '" y="' + (py - 12.5) + '" width="128" height="' + (dep ? 31 : 20) + '" rx="5" fill="#fff" stroke="#e5e7eb" stroke-width=".8"/>' +
         '<rect x="' + (lx - 1) + '" y="' + (py - 10.5) + '" width="2" height="' + (dep ? 27 : 16) + '" rx="1" fill="' + col + '"/>' +

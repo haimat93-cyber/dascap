@@ -415,8 +415,8 @@
 .se-r>div.on{background:#fff7f8}
 .se-r>div+div{border-left:1px solid #f1f5f9}
 .se-h>div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.se-h .mt-svg{max-width:150px}
-.se-h b{font-size:13.5px}.se-h .cur{font-size:10.5px;background:#be123c;color:#fff;border-radius:99px;padding:1px 8px}
+.se-h .mt-svg{max-width:220px}
+.se-h b{font-size:13.5px}.se-h small{font-size:12px;line-height:1.35;color:#475569}.se-h .cur{font-size:10.5px;background:#be123c;color:#fff;border-radius:99px;padding:1px 8px}
 .se-h>div.on b{color:#be123c}
 .se-l>b{font-size:13px;color:#334155}
 .se .en{font-size:13px}.se .en b{font-size:17px;color:#be123c}.se .en.s{color:#475569}
@@ -524,7 +524,7 @@
 .cp-map .f{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 13;stroke-linecap:round;animation:cpf 1.1s linear infinite}
 @keyframes cpf{to{stroke-dashoffset:-16}}
 @media(prefers-reduced-motion:reduce){.cp-map .f{animation:none}}
-.cp-map .bx{fill:#fff;stroke:#64748b;stroke-width:1.6}.cp-map text{font-size:12.5px;fill:#0f172a;font-weight:600}.cp-map text.s{font-size:11.5px;fill:#475569;font-weight:500}
+.cp-map .bx{fill:#fff;stroke:#64748b;stroke-width:1.6}.cp-map text{font-size:14px;fill:#0f172a;font-weight:600}.cp-map text.s{font-size:13px;fill:#475569;font-weight:500}
 .cp-n{cursor:pointer}.cp-n circle{fill:#fff;stroke:#1e3a8a;stroke-width:2}.cp-n text{fill:#1e3a8a;font-weight:800;font-size:13px;text-anchor:middle}.cp-n .hit{fill:transparent;stroke:none}.cp-n.on circle:not(.hit){fill:#be123c;stroke:#be123c}.cp-n.on text{fill:#fff}
 .cp-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#475569;padding:6px 4px 2px}.cp-lg i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:5px;vertical-align:2px}
 .cp-d{border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;background:#fff}.cp-d h4{margin:0 0 6px;font-size:17px;color:#0f172a}.cp-d p{margin:0 0 10px;font-size:14.5px;line-height:1.55}.cp-d .w{border-top:1px solid #e2e8f0;padding-top:9px}.cp-d .w b{display:block;font-size:13px;color:#be123c;margin-bottom:2px}.cp-d .w p{margin:0}
@@ -746,23 +746,23 @@ function sv(s){return s}
 
 /* --- hình minh hoạ (SVG, không phải ảnh thật) --- */
 var SVG_HEART='<path d="M74 62C44 72 34 112 52 140c18 28 66 34 96 10 24-20 22-62-4-84-20-16-48-14-70-4z" fill="#fecdd3" stroke="#be123c" stroke-width="2"/><path d="M96 60c-4-24 6-42 26-42s28 12 28 28" fill="none" stroke="#be123c" stroke-width="9" stroke-linecap="round"/><path d="M118 66c4-14 14-22 28-22" fill="none" stroke="#7c3aed" stroke-width="7" stroke-linecap="round" opacity=".7"/>';
-function svgInternal(){return'<svg viewBox="0 0 220 180" class="mt-svg"><g transform="translate(10,0)">'+SVG_HEART+'</g>'+
+function svgInternal(){return'<svg viewBox="0 0 220 168" class="mt-svg"><g transform="translate(10,0)">'+SVG_HEART+'</g>'+
   '<line x1="8" y1="30" x2="40" y2="100" stroke="#475569" stroke-width="6" stroke-linecap="round"/><ellipse cx="46" cy="110" rx="14" ry="19" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'+
   '<line x1="212" y1="34" x2="180" y2="104" stroke="#475569" stroke-width="6" stroke-linecap="round"/><ellipse cx="174" cy="114" rx="14" ry="19" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'+
-  '<text x="110" y="176" text-anchor="middle" font-size="11" fill="#334155" font-weight="700">2 bản sốc ôm 2 bên tim (PTV cầm)</text></svg>'}
-function svgExternal(){return'<svg viewBox="0 0 220 180" class="mt-svg"><path d="M50 24q20-14 60-14t60 14l12 40-8 108H46L38 64z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>'+
-  '<path d="M96 92c-12 4-16 22-8 34 8 12 30 14 42 4 10-8 8-26-2-34-8-6-20-8-32-4z" fill="#fecdd3" stroke="#be123c" stroke-width="1.5"/>'+
-  '<rect x="54" y="38" width="34" height="44" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2" transform="rotate(-12 71 60)"/><text x="71" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">1</text>'+
-  '<rect x="138" y="100" width="34" height="46" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2" transform="rotate(14 155 123)"/><text x="155" y="127" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">2</text>'+
-  '<text x="110" y="176" text-anchor="middle" font-size="10.5" fill="#334155" font-weight="700">Dán trước khi trải khăn · tránh vùng mổ</text></svg>'}
-function svgWires(){return'<svg viewBox="0 0 330 180" class="mt-svg">'+'<g transform="translate(-10,8)">'+SVG_HEART+'</g>'+
+  '</svg>'}
+/* Miếng dán NGOÀI trước–sau theo quy trình MICS của khoa: tránh ngực phải (đường mổ) */
+function svgExternal(){var T='M28 22q16-12 40-12t40 12l8 34-6 88H26L20 56z',P=function(x,y,n){return'<rect x="'+(x-15)+'" y="'+(y-19)+'" width="30" height="38" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#92400e">'+n+'</text>'};
+  return'<svg viewBox="0 0 264 168" class="mt-svg" role="img" aria-label="Miếng dán sốc ngoài trước – sau"><path d="'+T+'" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><path d="M68 20V74" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/><path d="M34 82q10 8 22 6" stroke="#be123c" stroke-width="3" fill="none" stroke-dasharray="5 3"/>'+P(88,64,1)+
+  '<g transform="translate(128 0)"><path d="'+T+'" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><path d="M68 16V136" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4 4"/><path d="M34 40q14-6 22 4l-6 30q-12-8-16-34M102 40q-14-6-22 4l6 30q12-8 16-34" fill="none" stroke="#cbd5e1" stroke-width="2"/>'+P(48,78,2)+'</g>'+
+  '<text x="68" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Mặt trước</text><text x="196" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Mặt sau</text></svg>'}
+function svgWires(){return'<svg viewBox="0 0 330 200" class="mt-svg">'+'<g transform="translate(-10,8)">'+SVG_HEART+'</g>'+
   '<circle cx="64" cy="88" r="5" fill="#2563eb"/><circle cx="120" cy="148" r="5" fill="#16a34a"/>'+
   '<path d="M64 88C80 60 150 50 200 60" fill="none" stroke="#2563eb" stroke-width="3"/><path d="M120 148C150 158 180 150 200 118" fill="none" stroke="#16a34a" stroke-width="3"/>'+
-  '<line x1="200" y1="10" x2="200" y2="170" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/><text x="204" y="20" font-size="9" fill="#b45309" font-weight="700">da ngực</text>'+
+  '<line x1="200" y1="10" x2="200" y2="170" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/><text x="206" y="22" font-size="13" fill="#b45309" font-weight="700">da ngực</text>'+
   '<path d="M200 60H262" stroke="#2563eb" stroke-width="3"/><path d="M200 118H262" stroke="#16a34a" stroke-width="3"/>'+
-  '<rect x="262" y="46" width="60" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="292" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">cổng A</text>'+
-  '<rect x="262" y="104" width="60" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="292" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">cổng V</text>'+
-  '<text x="6" y="70" font-size="9.5" fill="#1d4ed8" font-weight="700">Dây NHĨ (A)</text><text x="88" y="178" font-size="9.5" fill="#15803d" font-weight="700">Dây THẤT (V)</text></svg>'}
+  '<rect x="262" y="46" width="60" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="292" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">cổng A</text>'+
+  '<rect x="262" y="104" width="60" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="292" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">cổng V</text>'+
+  '<text x="4" y="30" font-size="13" fill="#1d4ed8" font-weight="700">Dây NHĨ (A)</text><path d="M36 36L60 82" stroke="#1d4ed8" stroke-width="1"/><text x="84" y="195" font-size="13" fill="#15803d" font-weight="700">Dây THẤT (V)</text><path d="M120 183V154" stroke="#15803d" stroke-width="1"/></svg>'}
 
 /* --- Điện tâm đồ minh hoạ (vẽ bằng công thức, không phải ECG thật) --- */
 var ECG_N=0;
@@ -801,7 +801,7 @@ function badge(t){var s=String(t||''),async=/KHÔNG đồng bộ/i.test(s),sync=
 function renderSd(pr){var si=4,k=S.kind,ck=[5,6,7,8,9,10,11],done=ck.filter(function(r){return S.cb[si+'!'+r]}).length;
   var log=(S.sh||[]);ECG_N=0;
   var strips={15:ecg('vf','Rung thất')+ecg('vt','Nhanh thất (vô mạch)'),16:ecg('af','Rung nhĩ – RR không đều, không P')+ecg('fl','Cuồng nhĩ – sóng F răng cưa')+ecg('svt','Nhanh trên thất – QRS hẹp, đều')};
-  var hd='<div class="se-r se-h"><div></div><div class="'+(k==='ho'?'on':'')+'">'+svgInternal()+'<b>Tim hở · bản sốc TRONG</b>'+(k==='ho'?'<span class="cur">ca này</span>':'')+'</div><div class="'+(k==='mi'?'on':'')+'">'+svgExternal()+'<b>MICS · miếng dán NGOÀI</b>'+(k==='mi'?'<span class="cur">ca này</span>':'')+'</div></div>';
+  var hd='<div class="se-r se-h"><div></div><div class="'+(k==='ho'?'on':'')+'">'+svgInternal()+'<b>Tim hở · bản sốc TRONG</b><small>2 bản sốc ôm hai bên tim, PTV cầm</small>'+(k==='ho'?'<span class="cur">ca này</span>':'')+'</div><div class="'+(k==='mi'?'on':'')+'">'+svgExternal()+'<b>MICS · miếng dán NGOÀI trước–sau</b><small>1: trước ngực, trái xương ức. 2: sau lưng trái, ngang mức tim. Dán trước khởi mê, tránh đường mổ (nét đỏ).</small>'+(k==='mi'?'<span class="cur">ca này</span>':'')+'</div></div>';
   var rows=[15,16,17,18].map(function(r){return'<div class="se-r"><div class="se-l"><b>'+esc(rv(si,'B'+r))+'</b>'+(strips[r]?'<div class="ecgs">'+strips[r]+'</div>':'')+'</div>'+
     '<div class="'+(k==='ho'?'on':'')+'">'+(r<17?badge(rv(si,'C'+r)):'<div class="en s">'+esc(rv(si,'C'+r))+'</div>')+'</div><div class="'+(k==='mi'?'on':'')+'">'+(r<17?badge(rv(si,'D'+r)):'<div class="en s">'+esc(rv(si,'D'+r))+'</div>')+'</div></div>'}).join('');
   return'<div class="mt-g2">'+card('Trước khi thả kẹp ĐMC <span class="mt-cnt">'+done+'/'+ck.length+'</span>',ck.map(function(r){return cbx(si,r)}).join(''),'','<span class="ic">✋</span>')+
@@ -1065,16 +1065,16 @@ function cpSvg(){var N=function(n,x,y){return'<g class="cp-n'+(n===CP_CUR?' on':
   L=function(d,c){return'<path class="l '+c+'" d="'+d+'"/><path class="f" d="'+d+'"/>'};
   return'<svg viewBox="0 0 400 440" role="img" aria-label="Sơ đồ vòng CPB: máu từ nhĩ phải về bình chứa, qua bơm, bộ trao đổi nhiệt, oxygenator, phin lọc rồi về động mạch chủ">'+
   '<rect x="122" y="14" width="156" height="104" rx="20" fill="#fff5f5" stroke="#e7b9bd" stroke-width="1.6"/><text x="200" y="36" text-anchor="middle">Tim</text>'+
-  '<rect x="134" y="50" width="56" height="54" rx="14" fill="#dbe7fb"/><text x="162" y="82" text-anchor="middle" class="s">Nhĩ phải</text><rect x="204" y="50" width="62" height="54" rx="14" fill="#fbdcdc"/><text x="235" y="74" text-anchor="middle" class="s">ĐM chủ,</text><text x="235" y="90" text-anchor="middle" class="s">thất trái</text>'+
-  L('M134 76H52V206','v')+L('M218 104V160H112V206','h')+L('M75 284V360H104','v')+L('M156 360H196','v')+L('M276 340H340V246','a')+L('M340 190V76H266','a')+L('M236 306V252','c')+L('M236 208V104','c')+
+  '<rect x="134" y="50" width="56" height="54" rx="14" fill="#dbe7fb"/><text x="162" y="74" text-anchor="middle" class="s">Nhĩ</text><text x="162" y="90" text-anchor="middle" class="s">phải</text><rect x="204" y="50" width="62" height="54" rx="14" fill="#fbdcdc"/><text x="235" y="74" text-anchor="middle" class="s">ĐM chủ,</text><text x="235" y="90" text-anchor="middle" class="s">thất trái</text>'+
+  L('M134 76H52V206','v')+L('M218 104V160H112V206','h')+L('M75 284V360H104','v')+L('M156 360H196','v')+L('M276 340H340V246','a')+L('M340 190V76H266','a')+L('M236 306V252','c')+L('M236 208V104','c')+[[96,76,180],[52,190,90],[75,336,90],[176,360,0],[310,340,0],[340,282,-90],[282,76,180],[236,282,-90],[236,150,-90],[218,132,90],[128,160,180]].map(function(q){return'<path d="M-5 -5.5L6 0L-5 5.5z" transform="translate('+q[0]+' '+q[1]+') rotate('+q[2]+')" fill="#fff" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>'}).join('')+
   '<path d="M36 206H122V268Q122 284 106 284H52Q36 284 36 268Z" class="bx"/><path d="M38 236H120V268Q120 282 106 282H52Q38 282 38 268Z" fill="#c9daf7"/><text x="79" y="226" text-anchor="middle">Bình chứa</text>'+
   '<circle cx="130" cy="360" r="26" class="bx"/><path d="M130 360L146 344M130 360L114 376" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><text x="130" y="404" text-anchor="middle">Bơm động mạch</text>'+
   '<rect x="196" y="306" width="80" height="84" rx="10" class="bx"/><path d="M197 350H275" stroke="#cbd5e1"/><text x="236" y="324" text-anchor="middle">Oxygen-</text><text x="236" y="340" text-anchor="middle">ator</text><text x="236" y="367" text-anchor="middle" class="s">Trao đổi</text><text x="236" y="382" text-anchor="middle" class="s">nhiệt</text>'+
-  '<path d="M330 372H282M330 372" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/><text x="334" y="369" class="s">O₂ + khí,</text><text x="334" y="384" class="s">nước ấm</text>'+
+  '<path d="M328 372H282M289 367l-7 5 7 5" stroke="#0f766e" stroke-width="2.5" fill="none" stroke-linejoin="round"/><text x="334" y="369" class="s">O₂ + khí,</text><text x="334" y="384" class="s">nước ấm</text>'+
   '<path d="M322 190H358V234L340 248L322 234Z" class="bx"/><text x="340" y="216" text-anchor="middle" class="s">Phin</text>'+
   '<circle cx="236" cy="230" r="21" class="bx"/><text x="236" y="234" text-anchor="middle" class="s">Bơm</text><text x="264" y="258" class="s" text-anchor="start">Liệt tim</text>'+
   '<circle cx="165" cy="160" r="14" class="bx"/><path d="M165 160l8-8M165 160l-8 8" stroke="#64748b" stroke-width="3"/><text x="152" y="188" class="s" text-anchor="middle">Hút, vent</text>'+
-  N(1,52,140)+N(2,22,250)+N(3,130,324)+N(4,184,378)+N(5,288,314)+N(6,372,212)+N(7,304,76)+N(8,190,142)+N(9,206,212)+N(10,52,306)+'<text x="8" y="336" class="s">Cảm biến</text></svg>'}
+  N(1,52,140)+N(2,22,250)+N(3,130,324)+N(4,184,378)+N(5,288,314)+N(6,372,212)+N(7,304,76)+N(8,190,142)+N(9,206,212)+N(10,52,306)+'<text x="6" y="338" class="s">Cảm biến</text></svg>'}
 function subCpb(){var c=S.ui.cpSub||'may';return'<div class="mt-pills tn">'+CP_SUB.map(function(t){return'<button class="'+(t[0]===c?'on':'')+'" onclick="MT.cpSub(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>'}
 function cpMay(pr){var li='<div class="cp-li">'+CP_P.slice(1).map(function(p,i){return'<button data-n="'+(i+1)+'" class="'+(i+1===CP_CUR?'on':'')+'" onclick="MT.cpP('+(i+1)+')"><b>'+(i+1)+'</b>'+p[0]+'</button>'}).join('')+'</div>';
   return'<div class="cp-2"><div><div class="cp-map">'+cpSvg()+'<div class="cp-lg"><span><i style="background:#3b6fc9"></i>Máu tĩnh mạch</span><span><i style="background:#d33a3a"></i>Máu giàu oxy</span><span><i style="background:#8b6fb5"></i>Máu hút, vent</span><span><i style="background:#c98a1b"></i>Liệt tim</span></div></div></div>'+
