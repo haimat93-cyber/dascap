@@ -7285,7 +7285,7 @@ async function copyPrevCard(ci){
     });
     if(role.collapseBan&&roleLines(role,PC_DRAFT,ci,true).some(L=>pcType(L.r)==='BAN'&&pcVals(L.r,L.k).length))PC_SHOW_BAN[ci]=true;
     renderPc();
-    showToast(n?`Đã copy "${role.t}" từ ${fmtVN(prev)} (trừ Ra trực, Nghỉ phép) – kiểm tra rồi bấm Lưu`:`Ngày ${fmtVN(prev)} không có phân công "${role.t}"`);
+    showToast(n?`Đã copy "${role.t}" từ ${fmtVN(prev)} (trừ Ra trực, Nghỉ phép)${stTouch()?'':' – kiểm tra rồi bấm Lưu'}`:`Ngày ${fmtVN(prev)} không có phân công "${role.t}"`);
   }catch(e){showToast(errMsg(e))}
 }
 
@@ -11506,6 +11506,71 @@ function npNext(go){const el=NP.el;if(!el)return null;let n=null;
 function npPick(v){const el=NP.el,dl=npDl(),k=nameKey(v,dl);let L=npVal();
   if(NP.ty&&el.value!==NP.q0){if(npPc()){const a=PC_DRAFT[+el.dataset.z][el.dataset.f];L=a.filter((x,j)=>j!==+el.dataset.n&&String(x).trim())}else L=splitNames(el.value.replace(/[^-–,;+]*$/,''));if(!L.some(n=>nameKey(n,dl)===k))L.push(v);npSet(L);return}
   const i=L.findIndex(n=>nameKey(n,dl)===k);if(i>=0)L.splice(i,1);else L.push(v);npSet(L)}
+
+/* ----- 25/12: Phân công trên điện thoại tự lưu ngay khi chọn -----
+   Máy chủ ghi cả ngày một lần, nên trước khi lưu lấy bản mới nhất và chỉ thay đúng những ô vừa sửa
+   → không đè phần người khác đang phân cùng lúc. Lỗi mạng: giữ lại và tự thử lại. */
+const ASV={srv:{},q:{},orig:null,note0:'',date:'',mine:{},t:0,busy:false,txt:'',err:false}; /* srv: bản máy chủ đang có theo ngày; q: việc chờ lưu theo ngày */
+function asRow(x){const o={khuVuc:String(x.khuVuc||'').trim(),loai:pcType(x),ghiChu:String(x.ghiChu||'').trim()};PC_NAME_KEYS.forEach(k=>o[k]=pcVals(x,k).join(' - '));return o}
+function asRows(){return (PC_DRAFT||[]).map(asRow)}
+function asKey(x){return String(x.khuVuc||'').trim().toLowerCase()}
+const AS_K=()=>['loai','ghiChu'].concat(PC_NAME_KEYS);
+/* Ô nào khác bản gốc: {vị trí:{trường:giá trị}}, vị trí thêm mới, vị trí đã xoá */
+function asDiff(base,rows){const B={},ch={},add=[],del=[];base.forEach(x=>B[asKey(x)]=x);const R={};rows.forEach(x=>{const k=asKey(x);R[k]=1;if(!B[k]){add.push(x);return}
+    AS_K().forEach(f=>{if(String(x[f]||'')!==String(B[k][f]||''))(ch[k]=ch[k]||{})[f]=x[f]||''})});
+  base.forEach(x=>{if(!R[asKey(x)])del.push(asKey(x))});return{ch,add,del,n:Object.keys(ch).length+add.length+del.length}}
+function asMerge(fresh,d,rows){if(!fresh.length)return rows;const have={},out=fresh.map(asRow).filter(x=>!d.del.includes(asKey(x))).map(x=>{have[asKey(x)]=1;return Object.assign(x,d.ch[asKey(x)]||{})});
+  rows.forEach(x=>{const k=asKey(x);if(!have[k]&&(d.ch[k]||d.add.some(y=>asKey(y)===k)))out.push(x)});return out}
+function asMsg(t,err){ASV.txt=t;ASV.err=!!err;document.querySelectorAll('#pcContent .rcard.editing .redit,#pcBar .edit-note').forEach(e=>{e.textContent=t;e.style.color=err?'#b91c1c':''})}
+function asCanon(x){const o=asRow(x),m=dirMap(),F=ASV.full&&ASV.full.m===m?ASV.full:(ASV.full={m,f:Object.fromEntries(((APP.staff&&APP.staff.dir)||[]).map(d=>[String(d.n).trim().toLowerCase(),String(d.n).trim()]))});
+  PC_NAME_KEYS.forEach(k=>o[k]=splitNames(o[k]).map(n=>F.f[nameKey(n,K2DL[k])]||n).join(' - '));return o}
+function asSrv(){return ASV.srv[ASV.date]||{rows:[],note:''}}
+pcBegin=(function(_b){return function(){const x=_b.apply(this,arguments),d=ASV.date=curDate(),rows=pcZonesSrc().map(asRow);if(!ASV.busy&&!ASV.q[d])ASV.srv[d]={rows,note:String(PC_NOTE||'')};
+  ASV.orig=JSON.stringify(rows);ASV.note0=String(PC_NOTE||'');ASV.mine={};ASV.txt='';ASV.err=false;return x}})(pcBegin);
+function asMine(d){Object.keys(d.ch).forEach(k=>Object.assign(ASV.mine[k]=ASV.mine[k]||{},d.ch[k]));d.add.forEach(x=>ASV.mine[asKey(x)]={_add:1});d.del.forEach(k=>ASV.mine[k]={_del:1})}
+function asBad(rows){if(rows.some(x=>!x.khuVuc))return'Tên vị trí không được để trống';const n=rows.map(asKey);if(new Set(n).size!==n.length)return'Có 2 vị trí trùng tên';const e=pcRoleErrors();return e.length?e[0]:''}
+/* Hẹn lưu: chụp lại bản nháp ngay lúc này (đổi ngày, chuyển mục vẫn lưu đủ) */
+function asSched(ms){if(!stTouch()||!PC_EDIT||!PC_DRAFT)return;const D=ASV.date,rows=asRows(),bad=asBad(rows);if(bad){delete ASV.q[D];asMsg('Chưa lưu: '+bad,true);return}
+  const note=String(PC_NOTE||''),d=asDiff(asSrv().rows,rows);asMine(d);if(!d.n&&note===asSrv().note&&!ASV.busy){delete ASV.q[D];if(ASV.err||ASV.txt==='Đang lưu…')asMsg('Đã lưu');return}
+  ASV.q[D]={rows,note};asMsg('Đang lưu…');clearTimeout(ASV.t);ASV.t=setTimeout(asRun,ms==null?1300:ms)}
+async function asRun(){clearTimeout(ASV.t);const D=Object.keys(ASV.q)[0];if(ASV.busy||!D)return;const j=ASV.q[D];delete ASV.q[D];ASV.busy=true;let wait=0;
+  try{const sv=ASV.srv[D]||{rows:[],note:''},d=asDiff(sv.rows,j.rows);
+    if(d.n||j.note!==sv.note){const f=(await call('waGetPcDay',D,getToken())||[]).map(asCanon),out=asMerge(f,d,j.rows);
+      await call('waSavePc',D,out,j.note,getToken());ASV.srv[D]={rows:out.map(asRow),note:j.note};delete DCACHE[D];
+      if(D===curDate()&&APP.pc){const old=APP.pc.zones;if(!(ASV.q[D]&&!PC_EDIT))APP.pc.zones=out;APP.pc.note=j.note;APP.pc.exists=true;APP.pc.prefilled=false;
+        if(PC_EDIT&&PC_DRAFT&&ASV.date===D){/* ô mình chưa đụng tới: theo bản mới nhất */
+          const M={},J={};out.forEach(x=>M[asKey(x)]=x);j.rows.forEach(x=>J[asKey(x)]=x);
+          PC_DRAFT.forEach((x,i)=>{const m=M[asKey(x)],q=J[asKey(x)];if(!m||!q)return;const now=asRow(x);PC_NAME_KEYS.forEach(k=>{if(now[k]===q[k]&&m[k]!==q[k]){const v=splitNames(m[k]);x[k]=v.length?v:[''];asCell(i,k)}});if(now.ghiChu===q.ghiChu)x.ghiChu=m.ghiChu})}
+        else if(!PC_EDIT&&TAB==='pc'&&JSON.stringify(old.map(asRow))!==JSON.stringify(out))renderPc()}}
+    if(!ASV.q[D]&&ASV.date===D)asMsg('Đã lưu')}
+  catch(e){const n=(j.n||0)+1;if(isNetErr(e)&&n<60){if(!ASV.q[D])ASV.q[D]=j;ASV.q[D].n=n;wait=5000;asMsg('Mất mạng, sẽ tự lưu lại',true);if(!PC_EDIT&&n===1)showToast('Mất mạng, phân công sẽ tự lưu lại khi có mạng')}
+    else{asMsg('Chưa lưu: '+errMsg(e),true);showToast('Phân công chưa lưu: '+errMsg(e))}}
+  ASV.busy=false;if(Object.keys(ASV.q).length)ASV.t=setTimeout(asRun,wait)}
+function asCell(i,k){const n=document.querySelector(`#pcContent input[data-z="${i}"][data-f="${k}"]`),b=n&&n.closest('.chips');if(!b||b.contains(document.activeElement))return;b.outerHTML=chipsHtml(i,k,PC_DRAFT[i][k],n.dataset.dl,pcDups(PC_DRAFT))}
+/* Xong: đóng phần sửa, phần chưa kịp lưu thì lưu tiếp ở phía sau */
+function asDone(){if(!PC_DRAFT)return;const D=ASV.date,rows=asRows(),bad=asBad(rows);if(bad){asMsg('Chưa lưu: '+bad,true);const b=document.querySelector('#pcContent .chip.bad');if(b)b.scrollIntoView({block:'center'});return showToast('Chưa lưu: '+bad)}
+  const note=String(PC_NOTE||''),ch=asDiff(asSrv().rows,rows).n||note!==asSrv().note||ASV.busy;if(ch)ASV.q[D]={rows,note};if(APP.pc&&D===curDate()){APP.pc.zones=rows;APP.pc.note=note;if(ch)APP.pc.exists=true}
+  cancelPcEdit();if(ch)asRun()}
+/* Hoàn tác: chỉ trả lại những ô mình đã sửa trong lần mở này */
+function asUndo(){if(!PC_DRAFT||!ASV.orig)return cancelPcEdit();asMine(asDiff(asSrv().rows,asRows()));const O={},o=JSON.parse(ASV.orig);o.forEach(x=>O[asKey(x)]=x);
+  let R=asRows().filter(x=>!(ASV.mine[asKey(x)]||{})._add);R.forEach(x=>{const m=ASV.mine[asKey(x)],q=O[asKey(x)];if(m&&q)Object.keys(m).forEach(f=>{if(f in q)x[f]=q[f]})});
+  Object.keys(ASV.mine).forEach(k=>{if(ASV.mine[k]._del&&O[k])R.push(O[k])});PC_DRAFT=R.map(toDraft);PC_NOTE=ASV.note0;clearTimeout(ASV.t);asDone();showToast('Đã trả lại như trước khi sửa')}
+switchPcMode=(function(_w){return function(m){if(stTouch()&&PC_EDIT&&m!==PC_MODE)asDone();return _w.apply(this,arguments)}})(switchPcMode);
+savePc=(function(_s){return function(){return stTouch()?asDone():_s.apply(this,arguments)}})(savePc);
+renderPc=(function(_p){return function(){const x=_p.apply(this,arguments);if(stTouch()&&PC_EDIT){
+    document.querySelectorAll('#pcContent .rfoot .rbtn[onclick="cancelPcEdit()"],#editBar [onclick="cancelPcEdit()"]').forEach(b=>{b.textContent='Hoàn tác';b.setAttribute('onclick','asUndo()')});
+    document.querySelectorAll('#pcContent .rfoot .rbtn[onclick="savePc()"],#editBar [onclick="savePc()"]').forEach(b=>{b.textContent='Xong'});
+    asMsg(ASV.txt||'Chọn là tự lưu',ASV.err)}return x}})(renderPc);
+npCell=(function(_c){return function(L,n){const x=_c.apply(this,arguments);if(!NP.ty||L.every(Boolean))asSched();return x}})(npCell);
+document.addEventListener('change',e=>{const el=e.target;if(PC_EDIT&&e.isTrusted&&el&&el.closest&&el.closest('#pcContent'))setTimeout(()=>asSched(300),0)});
+['pcDel','removeCustomZone'].forEach(n=>{const _f=window[n];window[n]=function(){const x=_f.apply(this,arguments);asSched();return x}});
+copyPrevCard=(function(_f){return async function(){const x=await _f.apply(this,arguments);asSched();return x}})(copyPrevCard);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&Object.keys(ASV.q).length&&!ASV.busy)asRun()});
+/* Phiếu "Sửa ca mổ": tên chọn từ bảng cũng lưu ngay (ca đã có trong sổ) */
+const DSV={t:{}};
+npSet=(function(_s){return function(L){const el=NP.el,x=_s.apply(this,arguments);if(el&&el.closest('#drawerSpt')&&/^f_/.test(el.id)){const row=+($('f_row').value||0),k=el.id.slice(2),nm=$('f_origHoTen').value;if(row&&nm){clearTimeout(DSV.t[k]);const v=el.value.trim();DSV.t[k]=setTimeout(()=>dsSave(row,nm,k,v),900)}}return x}})(npSet);
+async function dsSave(row,nm,k,v){const c=(APP.cases||[]).find(x=>x.row===row&&x.hoTen===nm);if(!c||String(c[k]||'')===v)return;const old=c[k];c[k]=v;
+  try{await call('waSetCaseField',row,nm,k,v,getToken());delete DCACHE[curDate()];showToast('Đã lưu');sptRefreshSoon()}catch(e){c[k]=old;showToast('Chưa lưu: '+errMsg(e))}}
 
 </script>
 </body>
