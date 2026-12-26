@@ -4284,6 +4284,17 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 #aigPop .aig{margin:0;background:#fbfefd;border-color:#bfe1d8}
 .ss-row[data-ai] td:nth-child(n+9):nth-child(-n+11){cursor:help}
 body.tv #aigPop{display:none!important}
+/* Điện thoại (khung trong thẻ ca) không có nút ✕; chỉ khung nổi trên máy tính có */
+.aig .ax{display:none}#aigPop .aig .ax{display:block}
+.ss-bar .aig-on{height:36px;padding:0 12px;border-radius:9px;border:1px solid #bfe1d8;background:#f2faf8;color:#0f5f58;font:600 13px inherit;font-family:inherit;cursor:pointer;flex:none;white-space:nowrap}
+.ss-bar .aig-on:hover{background:#e2f4ef}
+/* Lịch PT: bỏ chữ SURGICAL SCHEDULE (chế độ chiếu giữ nguyên); điện thoại bỏ ô chọn khoa, ô tìm hiện sẵn */
+body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
+@media(max-width:860px){body:not(.tv) #view-lich #ssDept{display:none!important}
+  body:not(.tv) #view-lich .ss-bar .ss-sbtn{display:none!important}
+  body:not(.tv) #view-lich .ss-bar .search-box{display:flex!important;flex:1 1 0!important;order:0!important;min-width:0!important;width:auto!important}
+  .ss-bar .aig-on{height:34px;padding:0 9px;font-size:12.5px}#view-lich .ss-bar .aig-on .al2{display:none}#view-lich .ss-bar .aig-on .as2{display:inline}}
+.ss-bar .aig-on .as2{display:none}
 </style>
 </head>
 <body>
@@ -11831,8 +11842,14 @@ function aigInner(i){const c=APP.cases[i];if(!c)return'';const v=AIG[aigKey(c)];
   return `<div class="ah">🤖 AI gợi ý<button class="ax" title="Tạm ẩn AI gợi ý 2 giờ" aria-label="Ẩn AI gợi ý" onclick="event.stopPropagation();aigOff()">✕</button></div>${L.map(([k,t])=>`<div class="ar"><b>${k}:</b> ${esc(t)}</div>`).join('')||'<div class="ar">Xem bài AI</div>'}${aigChips(i,c,v)}<div class="am">Gợi ý của AI, bác sĩ kiểm tra trước khi dùng.</div>`}
 /* Nút ✕: tạm ẩn AI gợi ý 2 giờ (máy này), có Hoàn tác */
 function aigIsOff(){try{return Date.now()<+(LS.getItem('DASCAP_AIG_OFF')||0)}catch(e){return false}}
-function aigOff(){try{LS.setItem('DASCAP_AIG_OFF',String(Date.now()+2*3600e3))}catch(e){}aigHide(1);document.querySelectorAll('.aig').forEach(b=>b.remove());
-  try{showToast('Đã ẩn AI gợi ý trong 2 giờ',()=>{try{LS.removeItem('DASCAP_AIG_OFF')}catch(e){}})}catch(e){}}
+function aigOff(){try{LS.setItem('DASCAP_AIG_OFF',String(Date.now()+2*3600e3))}catch(e){}aigHide(1);document.querySelectorAll('.aig').forEach(b=>b.remove());aigOnBtn();
+  try{showToast('Đã ẩn AI gợi ý trong 2 giờ',()=>{try{LS.removeItem('DASCAP_AIG_OFF')}catch(e){}aigOnBtn()})}catch(e){}}
+/* Đang ẩn: nút "Mở lại AI gợi ý" trên thanh Lịch PT */
+function aigOnBtn(){const bar=document.querySelector('#view-lich .ss-bar');if(!bar)return;let b=$('aigOn');const off=aigIsOff()&&aigCan();
+  if(!off){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='aigOn';b.type='button';b.className='aig-on';b.innerHTML='🤖<span class="al2"> Mở lại AI gợi ý</span><span class="as2"> Bật AI</span>';b.title='AI gợi ý đang tạm ẩn trên máy này';
+    b.onclick=()=>{try{LS.removeItem('DASCAP_AIG_OFF')}catch(e){}b.remove();try{showToast('Đã mở lại AI gợi ý')}catch(e){}try{aigPrefetch()}catch(e){}};
+    const t=bar.querySelector('.ss-total');bar.insertBefore(b,t||null)}}
 function aigBox(i){const c=APP.cases[i];return `<div class="aig" data-k="${esc(aigKey(c))}" data-i="${i}" onclick="event.stopPropagation()">${aigInner(i)}</div>`}
 function aigPaint(k){document.querySelectorAll('.aig').forEach(b=>{if(b.dataset.k!==k)return;const h=aigInner(+b.dataset.i);
   if(!h){const pp=b.closest('#aigPop');b.remove();if(pp)aigHide(1);return}b.innerHTML=h;if(b.closest('#aigPop')&&AIG_CUR)aigPlace()})}
@@ -11890,7 +11907,8 @@ async function aigPrefetch(){const my=++AIG_PF;if(aigIsOff()||!aigCan()||documen
       AIG_W[k]=pr;ps.push(pr)})});
     await Promise.allSettled(ps);aigSave()}}
 /* Gắn số ca vào dòng bảng (dòng bảng và thẻ cùng thứ tự) */
-{const _rl13=renderLich;renderLich=function(){const r=_rl13.apply(this,arguments);try{aigHide(1);
+{const _rl13=renderLich;renderLich=function(){try{const d=$('ssDept');if(d&&d.value&&matchMedia('(max-width:860px)').matches)d.value=''}catch(e){}
+  const r=_rl13.apply(this,arguments);try{aigHide(1);aigOnBtn();
   const rows=[...document.querySelectorAll('#lichBody .ss-table tr.ss-row')],cards=[...document.querySelectorAll('#lichBody .ss-c[id^="ssc-"]')];
   if(rows.length===cards.length)rows.forEach((tr,k)=>{tr.dataset.ai=cards[k].id.replace('ssc-','')});
   clearTimeout(window.__aigPfT);window.__aigPfT=setTimeout(()=>{try{if(TAB==='lich')aigPrefetch()}catch(e){}},900)}catch(e){}return r}}
