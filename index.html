@@ -4266,6 +4266,20 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 .dn-a{display:flex;flex-wrap:wrap;gap:8px}.dn-a:not(:empty){margin-top:10px}.dn-a span{position:relative}.dn-a img{display:block;height:92px;max-width:220px;object-fit:cover;object-position:top left;border:1px solid #cbd5e1;border-radius:8px}
 .dn-a button{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(15,23,42,.75);color:#fff;line-height:1;font-size:16px}
 .dn-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.dn-f i{flex:1}.dn-f button.l{border-color:transparent;color:#0f766e;padding:0 6px}
+
+/* 13cq: AI gợi ý 1 dòng cho từng ca */
+.aig{margin-top:8px;padding:7px 10px;border-radius:10px;background:#f2faf8;border:1px solid #cde8e1;font-size:12.5px;line-height:1.45;color:#16403c;text-align:left;cursor:default}
+.aig .al{font-weight:700;color:#0f766e;margin-right:3px}
+.aig .am{color:#5b6b78;font-size:11px;margin-top:4px}
+.aig .ach{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.aig .ach button{border:1px solid #bfe1d8;background:#fff;color:#0f5f58;border-radius:999px;padding:3px 9px;font-size:12px;line-height:1.3;cursor:pointer;font-family:inherit}
+.aig .ach button:hover{background:#e6f5f1}
+.aig .ald{color:#5b6b78}
+#aigPop{position:fixed;z-index:80;width:430px;max-width:calc(100vw - 16px);box-shadow:0 10px 28px rgba(15,40,40,.18);border-radius:11px;display:none}
+#aigPop.on{display:block}
+#aigPop .aig{margin:0;background:#fbfefd;border-color:#bfe1d8}
+.ss-row[data-ai]:hover td{background:#f4fbf9}
+body.tv #aigPop{display:none!important}
 </style>
 </head>
 <body>
@@ -11735,6 +11749,93 @@ function danMo(multi,cb,lich){let F=[];const ph=PC_MAC?'⌘V':'Ctrl+V',
   (async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)return;const I=await navigator.clipboard.read();if(!o.isConnected||F.length||ta.value)return;
     for(const it of I){if(it.types.includes('text/plain')){const t=await(await it.getType('text/plain')).text();if(t.trim()&&o.isConnected&&!ta.value){ta.value=t.trim();ve();return}}
       const ty=it.types.find(x=>/^image\//.test(x));if(ty){const b=await it.getType(ty);if(o.isConnected&&!F.length)them([new File([b],'dan.png',{type:ty})])}}}catch(e){}})()}
+
+/* ===== Lần 13cq · AI gợi ý 1 dòng cho từng ca ở Lịch PT =====
+   Đọc bài AI đã soạn sẵn cho ca (mục IV · Giảm đau sau mổ), rút 1 dòng: mức đau, phác đồ đa mô thức, kỹ thuật gây tê,
+   kèm nút mở trang Gây tê vùng / phác đồ / tính liều trẻ em. Máy tính: rê chuột vào ca. Điện thoại: mở ca, hiện ở dưới cùng.
+   Chỉ đọc bài đã có (không gọi AI soạn mới), mỗi ca hỏi máy chủ 1 lần khi cần. */
+const AIG={},AIG_W={},AIG_LS='DASCAP_AIG';
+function aigH(t){let h=0;t=String(t||'');for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function aigKey(c){return curDate()+'|'+c.row+'|'+aigH(prNorm(c.hoTen||''))}
+function aigLoad(){try{const o=JSON.parse(LS.getItem(AIG_LS)||'{}'),now=Date.now();Object.keys(o).forEach(k=>{const v=o[k];if(v&&v.d&&now-(v.t||0)<3*864e5)AIG[k]=v})}catch(e){}}
+function aigSave(){try{const ks=Object.keys(AIG).filter(k=>AIG[k]&&AIG[k].d).sort((a,b)=>(AIG[b].t||0)-(AIG[a].t||0)).slice(0,160),o={};ks.forEach(k=>{o[k]={d:AIG[k].d,t:AIG[k].t}});LS.setItem(AIG_LS,JSON.stringify(o))}catch(e){}}
+try{aigLoad()}catch(e){}
+function aigT(x){return String(x||'').replace(/\s+/g,' ').trim()}
+function aigClip(t,n){t=aigT(t);if(t.length<=n)return t;const c=t.slice(0,n),k=Math.max(c.lastIndexOf(', '),c.lastIndexOf('; '),c.lastIndexOf(' '));return c.slice(0,k>n*0.6?k:n).replace(/[,;:\s]+$/,'')+'…'}
+/* Rút ý chính từ bài AI (bản 4 mục có thẻ section; bản cũ thì đọc theo chữ) */
+function aigParse(h){try{
+  const d=new DOMParser().parseFromString(String(h||''),'text/html');
+  const sec=[...d.querySelectorAll('section')].find(s=>/Giảm đau sau mổ/i.test(aigT((s.querySelector('h3,h2')||{}).textContent)));
+  let lv='',tk=[],mm=[];
+  if(sec){const H=[...sec.querySelectorAll('h4')];
+    const after=re=>{const x=H.find(e=>re.test(e.textContent));const o=[];let n=x&&x.nextElementSibling;while(n&&n.tagName!=='H4'&&n.tagName!=='H3'){o.push(n);n=n.nextElementSibling}return o};
+    lv=after(/Mức độ đau/i).map(e=>aigT(e.textContent)).filter(Boolean)[0]||'';
+    tk=[...sec.querySelectorAll('.tk b')].map(b=>aigT(b.textContent)).filter(Boolean);
+    mm=after(/đa mô thức/i).filter(e=>e.tagName==='P').map(e=>aigT(e.textContent)).filter(Boolean)}
+  else{const t=aigT(d.body?d.body.textContent:h),k=t.search(/Giảm đau sau mổ/i);if(k<0)return null;const s=t.slice(k,k+1200);
+    const m1=s.match(/Mức độ đau[^:]*:?\s*(.{10,220}?[.;])/i);if(m1)lv=m1[1];
+    const m2=s.match(/Kỹ thuật:\s*([A-Z][^.\n]{3,90}?)(?=\s+-|\s+Kỹ thuật và|\s+Thuốc tê|$)/);if(m2)tk=[m2[1]];
+    const m3=s.match(/đa mô thức:?\s*(.{10,260}?[.;])/i);if(m3)mm=[m3[1]]}
+  if(!lv&&!tk.length&&!mm.length)return null;
+  return {lv:aigClip(lv,220),tk:tk.slice(0,2).map(x=>aigClip(x,120)),mm:mm.slice(0,2).map(x=>aigClip(x,200))}
+}catch(e){return null}}
+/* "Đau mức độ vừa (VAS 4–6), khuyến cáo…" → "Đau vừa (VAS 4–6)" */
+function aigPain(lv){lv=aigT(lv);if(!lv)return'';const m=lv.match(/đau\s+(?:ở\s+)?(?:mức(?:\s+độ)?\s+)?(rất nặng|nặng|vừa đến nặng|nhẹ đến vừa|trung bình|vừa|nhẹ|nhiều|ít)/i),v=lv.match(/VAS\s*[≥≤<>]?\s*\d+(?:\s*[–-]\s*\d+)?/i);
+  if(m)return 'Đau '+m[1].toLowerCase()+(v?' ('+v[0].replace(/\s+/g,' ')+')':'');return aigClip(lv.split(/[,;.]/)[0],70)}
+function aigTkName(t){const en=aigT(String(t).split('(')[0]);return en.split(' ').map(w=>w.length<=5&&/^[A-Z]+$/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase()).join(' ')}
+function aigGtv(t){const n=prNorm(t).replace(/\s+/g,' ');for(const [re,q] of GTV_Q){if(re.test(n))return typeof q==='function'?q(n):q}return null}
+function aigAge(c){const s=String(c&&c.tuoi||'').toLowerCase().trim();if(!s)return null;const v=parseFloat(s.replace(',','.'));if(!isFinite(v))return null;
+  if(/th|tháng/.test(s)&&!/tuổi/.test(s))return {v,u:'m',y:v/12};return {v,u:'y',y:v}}
+function aigPed(i){const c=APP.cases[i],a=aigAge(c);aigHide(1);if(a){try{LS.setItem('DASCAP_PAGE',String(a.v));LS.setItem('DASCAP_PAU',a.u);LS.setItem('DASCAP_PW','')}catch(e){}}goThuoc('ped')}
+function aigOpen(i){aigHide(1);const c=APP.cases[i],k=c&&aigKey(c);Promise.resolve(openAi(i)).finally(()=>{if(k&&AIG[k]&&!AIG[k].d){delete AIG[k];aigPaint(k);setTimeout(()=>{if(APP.cases[i]&&aigKey(APP.cases[i])===k)aigGet(i)},50)}})}
+function aigPg(k,q){aigHide(1);pgCase(k,q||'')}
+function aigChips(i,c,v){const o=[],seen=new Set();
+  ((v&&v.d&&v.d.tk)||[]).forEach(t=>{const q=aigGtv(t);const key='gtv|'+(q||'');if(seen.has(key))return;seen.add(key);
+    o.push(`<button data-q="${esc(q||'')}" title="${esc(t)}" onclick="event.stopPropagation();aigPg('gtv',this.dataset.q)">💉 ${esc(q||aigTkName(t))}</button>`)});
+  try{pgHintList(c).forEach(([k,q])=>{const key=k+'|'+(q||'');if(seen.has(key)||!PG_REL[k])return;seen.add(key);
+    o.push(`<button data-q="${esc(q)}" onclick="event.stopPropagation();aigPg('${k}',this.dataset.q)">${PG_REL[k].ic} ${esc(q||PG_REL[k].t)}</button>`)})}catch(e){}
+  const a=aigAge(c);if(a&&a.y<16)o.push(`<button onclick="event.stopPropagation();aigPed(${i})">👶 Tính liều trẻ em</button>`);
+  if(v&&(v.d||v.can))o.push(`<button onclick="event.stopPropagation();aigOpen(${i})">🤖 ${v.d?'Xem đủ bài AI':'Phân tích bằng AI'}</button>`);
+  return o.length?`<div class="ach">${o.join('')}</div>`:''}
+function aigInner(i){const c=APP.cases[i];if(!c)return'';const v=AIG[aigKey(c)];
+  let line;
+  if(!v||v.w)line=`<span class="al">AI gợi ý:</span><span class="ald">đang đọc…</span>`;
+  else if(v.e)line=`<span class="al">AI gợi ý:</span><span class="ald">chưa tải được. </span><button style="border:0;background:none;color:#0f766e;font-weight:600;cursor:pointer;padding:0" onclick="event.stopPropagation();aigGet(${i},1)">Thử lại</button>`;
+  else if(!v.d)line=`<span class="al">AI gợi ý:</span><span class="ald">chưa có bài AI cho ca này.</span>`;
+  else{const p=aigPain(v.d.lv),m=v.d.mm.join(' ');line=`<span class="al">AI gợi ý:</span>${esc([p,m?aigClip(m,170):''].filter(Boolean).join('. ')||'xem bài AI')}`}
+  return `<div>${line}</div>${aigChips(i,c,v)}${v&&v.d?'<div class="am">Gợi ý của AI, bác sĩ kiểm tra trước khi dùng.</div>':''}`}
+function aigBox(i){const c=APP.cases[i];return `<div class="aig" data-k="${esc(aigKey(c))}" data-i="${i}" onclick="event.stopPropagation()">${aigInner(i)}</div>`}
+function aigPaint(k){document.querySelectorAll('.aig').forEach(b=>{if(b.dataset.k===k)b.innerHTML=aigInner(+b.dataset.i)})}
+function aigCan(){return !GUEST&&!!APP.user&&typeof call==='function'}
+async function aigGet(i,force){const c=APP.cases[i];if(!c||!aigCan())return;const k=aigKey(c),v=AIG[k];
+  if(!force&&v&&(v.d||v.w||(!v.e&&Date.now()-v.t<10*60e3)))return;
+  if(AIG_W[k])return AIG_W[k];AIG[k]={w:1,t:Date.now()};aigPaint(k);
+  AIG_W[k]=(async()=>{try{const r=await call('waGetAi',k.split('|')[0],c.row,c.hoTen,false,getToken());
+      const d=r&&r.html?aigParse(r.html):null;AIG[k]=d?{d,t:Date.now()}:{d:null,can:!!(r&&r.canGenerate),t:Date.now(),raw:!!(r&&r.html)};if(d)aigSave()}
+    catch(e){AIG[k]={e:1,t:Date.now()}}
+    finally{delete AIG_W[k];aigPaint(k)}})();return AIG_W[k]}
+/* Điện thoại: mở ca (thẻ) → thêm khung ở dưới cùng */
+function aigCard(el){if(!el||!el.classList.contains('open')||el.querySelector('.aig'))return;const i=+String(el.id||'').replace('ssc-','');if(!APP.cases[i]||!aigCan())return;
+  const box=el.querySelector('.more')||el;box.insertAdjacentHTML('beforeend',aigBox(i));aigGet(i)}
+document.addEventListener('click',e=>{const el=e.target&&e.target.closest&&e.target.closest('.ss-c[id^="ssc-"]');if(el)setTimeout(()=>aigCard(el),0)});
+/* Máy tính: rê chuột vào dòng ca → khung nổi */
+const AIG_HOV=()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){return false}};
+let AIG_T=0,AIG_HT=0,AIG_CUR=null;
+function aigPop(){let p=$('aigPop');if(!p){p=document.createElement('div');p.id='aigPop';document.body.appendChild(p);
+  p.addEventListener('mouseenter',()=>clearTimeout(AIG_HT));p.addEventListener('mouseleave',()=>aigHide())}return p}
+function aigHide(now){clearTimeout(AIG_T);clearTimeout(AIG_HT);const f=()=>{const p=$('aigPop');if(p)p.classList.remove('on');AIG_CUR=null};if(now)f();else AIG_HT=setTimeout(f,260)}
+function aigShow(row,x){const i=+row.dataset.ai;if(!APP.cases[i])return;const p=aigPop();AIG_CUR=row;p.innerHTML=aigBox(i);p.classList.add('on');
+  const r=row.getBoundingClientRect(),W=Math.min(430,innerWidth-16),H=p.offsetHeight||120;let left=Math.max(8,Math.min((x||r.left)-60,innerWidth-W-8)),top=r.bottom+4;
+  if(top+H>innerHeight-8)top=Math.max(8,r.top-H-4);p.style.left=left+'px';p.style.top=top+'px';aigGet(i)}
+document.addEventListener('mouseover',e=>{if(!AIG_HOV()||document.body.classList.contains('tv'))return;const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#aigPop')){clearTimeout(AIG_HT);return}
+  const row=t.closest('.ss-row[data-ai]');if(!row){if(AIG_CUR||AIG_T)aigHide();clearTimeout(AIG_T);AIG_T=0;return}
+  clearTimeout(AIG_HT);if(row===AIG_CUR)return;clearTimeout(AIG_T);const x=e.clientX;AIG_T=setTimeout(()=>{AIG_T=0;if(aigCan())aigShow(row,x)},380)});
+window.addEventListener('scroll',()=>{if(AIG_CUR)aigHide(1)},true);
+/* Gắn số ca vào dòng bảng (dòng bảng và thẻ cùng thứ tự) */
+{const _rl13=renderLich;renderLich=function(){const r=_rl13.apply(this,arguments);try{aigHide(1);
+  const rows=[...document.querySelectorAll('#lichBody .ss-table tr.ss-row')],cards=[...document.querySelectorAll('#lichBody .ss-c[id^="ssc-"]')];
+  if(rows.length===cards.length)rows.forEach((tr,k)=>{tr.dataset.ai=cards[k].id.replace('ssc-','')})}catch(e){}return r}}
 
 </script>
 </body>
