@@ -4280,7 +4280,7 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 #aigPop{position:fixed;z-index:80;width:430px;max-width:calc(100vw - 16px);box-shadow:0 10px 28px rgba(15,40,40,.18);border-radius:11px;display:none}
 #aigPop.on{display:block}
 #aigPop .aig{margin:0;background:#fbfefd;border-color:#bfe1d8}
-.ss-row[data-ai]:hover td{background:#f4fbf9}
+.ss-row[data-ai] td:nth-child(n+9):nth-child(-n+11){cursor:help}
 body.tv #aigPop{display:none!important}
 </style>
 </head>
@@ -11852,9 +11852,12 @@ function aigPlace(){const p=$('aigPop'),row=AIG_CUR;if(!p||!row)return;const r=r
   let left=Math.max(8,Math.min((AIG_X||r.left)-60,innerWidth-W-8)),top=r.bottom+4;if(top+H>innerHeight-8)top=Math.max(8,r.top-H-4);p.style.left=left+'px';p.style.top=top+'px'}
 function aigShow(row,x){AIG_X=x;const i=+row.dataset.ai;if(!APP.cases[i])return;const v0=AIG[aigKey(APP.cases[i])];if(v0&&!v0.w&&!v0.d&&!v0.e&&Date.now()-v0.t<10*60e3){aigHide(1);return}const p=aigPop();AIG_CUR=row;p.innerHTML=aigBox(i);p.classList.add('on');
   aigPlace();aigGet(i)}
+/* Chỉ hiện khi rê vào ô Phẫu thuật, PTV chính, Phụ mổ hoặc nút AI (anh Hoàng chọn) */
+function aigHotRow(t){const tr=t.closest('.ss-row[data-ai]');if(!tr)return null;if(t.closest('.ai-btn'))return tr;const td=t.closest('td');if(!td||td.parentElement!==tr)return null;
+  const k=[...tr.children].indexOf(td);return k>=8&&k<=10?tr:null}
 document.addEventListener('mouseover',e=>{if(!AIG_HOV()||document.body.classList.contains('tv'))return;const t=e.target;if(!t||!t.closest)return;
   if(t.closest('#aigPop')){clearTimeout(AIG_HT);return}
-  const row=t.closest('.ss-row[data-ai]');if(!row){if(AIG_CUR||AIG_T)aigHide();clearTimeout(AIG_T);AIG_T=0;return}
+  const row=aigHotRow(t);if(!row){if(AIG_CUR||AIG_T)aigHide();clearTimeout(AIG_T);AIG_T=0;return}
   clearTimeout(AIG_HT);if(row===AIG_CUR)return;clearTimeout(AIG_T);const x=e.clientX;const c0=APP.cases[+row.dataset.ai],hit=c0&&AIG[aigKey(c0)]&&AIG[aigKey(c0)].d;AIG_T=setTimeout(()=>{AIG_T=0;if(aigCan())aigShow(row,x)},hit?120:200)});
 window.addEventListener('scroll',()=>{if(AIG_CUR)aigHide(1)},true);
 /* Đọc trước bài AI của các ca trong ngày đang xem (gộp 8 ca/lượt gọi) → rê chuột / mở ca hiện ngay */
