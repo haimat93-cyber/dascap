@@ -11821,11 +11821,13 @@ function aigChips(i,c,v){const o=[],seen=new Set(),d=(v&&v.d)||{},B=(t,fn,tt)=>o
   const a=aigAge(c);if(a&&a.y<16)B('👶 Tính liều trẻ em',`aigPed(${i})`);
   if(v&&v.d)B('🤖 Xem đủ bài AI',`aigOpen(${i})`);
   return o.length?`<div class="ach">${o.join('')}</div>`:''}
+/* Bản chưa có AI tóm tắt: rút ý "nguy cơ chính" trong phần Tổng quan */
+function aigLuShort(t){t=aigT(t);if(!t)return'';const m=t.match(/nguy cơ (?:chính|nổi bật|quan trọng)(?: (?:là|gồm|bao gồm))?\s*:?\s*(.+)/i);return aigClip(m?m[1].replace(/^[,;:\s]+/,''):t,m?120:110)}
 function aigInner(i){const c=APP.cases[i];if(!c)return'';const v=AIG[aigKey(c)];
   if(!v||v.w)return `<div><span class="al">AI gợi ý</span><span class="ald">đang đọc…</span></div>`;
   if(!v.d)return '';
-  const d=v.d,p=aigPain(d.lv),m=(d.mm||[]).join(' '),gd=[p,m?aigClip(m,150):''].filter(Boolean).join('. ');
-  const L=[['Lưu ý',d.lu?aigClip(d.lu,150):''],['Vô cảm',d.vc?aigClip(d.vc,110):''],['Giảm đau',gd]].filter(x=>x[1]);
+  const d=v.d,p=aigPain(d.lv),m=(d.mm||[]).join(' '),gd=d.s?d.gd:[p,m?aigClip(m,150):''].filter(Boolean).join('. ');
+  const L=[['Các lưu ý & nguy cơ chính',d.s?d.lu:aigLuShort(d.lu)],['Vô cảm',d.s?d.vc:(d.vc?aigClip(d.vc,110):'')],['Giảm đau',gd]].filter(x=>x[1]);
   return `<div class="ah">🤖 AI gợi ý<button class="ax" title="Tạm ẩn AI gợi ý 2 giờ" aria-label="Ẩn AI gợi ý" onclick="event.stopPropagation();aigOff()">✕</button></div>${L.map(([k,t])=>`<div class="ar"><b>${k}:</b> ${esc(t)}</div>`).join('')||'<div class="ar">Xem bài AI</div>'}${aigChips(i,c,v)}<div class="am">Gợi ý của AI, bác sĩ kiểm tra trước khi dùng.</div>`}
 /* Nút ✕: tạm ẩn AI gợi ý 2 giờ (máy này), có Hoàn tác */
 function aigIsOff(){try{return Date.now()<+(LS.getItem('DASCAP_AIG_OFF')||0)}catch(e){return false}}
@@ -11868,7 +11870,18 @@ document.addEventListener('mouseover',e=>{if(aigIsOff())return;if(!AIG_HOV()||do
 window.addEventListener('scroll',()=>{if(AIG_CUR)aigHide(1)},true);
 /* Đọc trước bài AI của các ca trong ngày đang xem (gộp 8 ca/lượt gọi) → rê chuột / mở ca hiện ngay */
 let AIG_PF=0;
+/* AI tóm tắt ở máy chủ (file AI_TomTat.gs): 1 lượt gọi cho cả ngày; máy chủ chưa có thì dùng cách cũ */
+const AIG_TT={};let AIG_TTX=false;
+async function aigTtFetch(date){const st=AIG_TT[date]||(AIG_TT[date]={t:0,n:0,cho:0});if(AIG_TTX||Date.now()-st.t<(st.cho?12000:60000))return st;st.t=Date.now();st.n++;
+  let r;try{r=await aigTo(call('waAiTomTatNgay',date,getToken()),45000)}catch(e){if(/không hợp lệ|khong hop le|invalid|not found|is not defined/i.test(String(e&&e.message||e)))AIG_TTX=true;return st}
+  if(!r||!Array.isArray(r.items))return st;
+  const seen=new Set();(APP.cases||[]).forEach((c,i)=>{if(!c||c.huy||curDate()!==date)return;const it=r.items.find(x=>+x.row===+c.row&&prNorm(x.hoTen||'')===prNorm(c.hoTen||''));const k=aigKey(c);seen.add(k);
+    if(!it){if(!(AIG[k]&&AIG[k].d))AIG[k]={d:null,t:Date.now()};aigPaint(k);return}
+    if(it.st!=='ok'&&AIG[k]&&!AIG[k].d&&!AIG[k].w)delete AIG[k];
+    if(it.st==='ok'){AIG[k]={d:{s:1,lu:it.lu||'',vc:it.vc||'',gd:it.gd||'',tk:it.tk?[it.tk]:[],mm:[]},t:Date.now()};aigPaint(k)}});
+  aigSave();st.cho=+r.cho||0;if(st.cho&&st.n<8&&TAB==='lich'&&curDate()===date){clearTimeout(st.tm);st.tm=setTimeout(()=>{if(TAB==='lich'&&curDate()===date)aigPrefetch()},13000)}return st}
 async function aigPrefetch(){const my=++AIG_PF;if(aigIsOff()||!aigCan()||document.body.classList.contains('tv'))return;
+  try{await aigTtFetch(curDate())}catch(e){}if(my!==AIG_PF)return;
   try{if(!PROTOS&&typeof protoLoad==='function')protoLoad().then(()=>{document.querySelectorAll('.aig').forEach(b=>aigPaint(b.dataset.k))}).catch(()=>{})}catch(e){}
   const L=(APP.cases||[]).map((c,i)=>[c,i]).filter(([c])=>c&&!c.huy&&c.row&&(c.chanDoan||c.ppPT)&&(v=>!v||(!v.d&&!v.w&&Date.now()-v.t>10*60e3))(AIG[aigKey(c)])&&!AIG_W[aigKey(c)]);
   for(let j=0;j<L.length;j+=8){if(my!==AIG_PF||TAB!=='lich')return;const part=L.slice(j,j+8),ps=[];
