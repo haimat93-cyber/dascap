@@ -11798,13 +11798,26 @@ function aigAge(c){const s=String(c&&c.tuoi||'').toLowerCase().trim();if(!s)retu
 function aigPed(i){const c=APP.cases[i],a=aigAge(c);aigHide(1);if(a){try{LS.setItem('DASCAP_PAGE',String(a.v));LS.setItem('DASCAP_PAU',a.u);LS.setItem('DASCAP_PW','')}catch(e){}}goThuoc('ped')}
 function aigOpen(i){aigHide(1);const c=APP.cases[i],k=c&&aigKey(c);Promise.resolve(openAi(i)).finally(()=>{if(k&&AIG[k]&&!AIG[k].d){delete AIG[k];aigPaint(k);setTimeout(()=>{if(APP.cases[i]&&aigKey(APP.cases[i])===k)aigGet(i)},50)}})}
 function aigPg(k,q){aigHide(1);pgCase(k,q||'')}
-function aigChips(i,c,v){const o=[],seen=new Set();
-  ((v&&v.d&&v.d.tk)||[]).forEach(t=>{const q=aigGtv(t);const key='gtv|'+(q||'');if(seen.has(key))return;seen.add(key);
+/* Nút mở phác đồ liên quan: kỹ thuật gây tê AI đề xuất, phác đồ khoa đã đăng (gây mê, giảm đau, hồi sức), trang phác đồ (mổ tim, béo phì, NKQ khó, ECMO, CRRT, chống đông…) */
+const AIG_PG=[['ecmo',/\becmo\b/],['crrt',/\bcrrt\b|loc mau lien tuc|cvvh/],['cdong',/chong dong|khang dong|warfarin|sintrom|acenocoumarol|heparin|enoxaparin|lovenox|rivaroxaban|xarelto|apixaban|eliquis|dabigatran|pradaxa|clopidogrel|plavix|ticagrelor|brilinta/]];
+function aigGoRg(){aigHide(1);goThuoc('rg');try{pgFull()}catch(e){}}
+function aigGoPg(k){aigHide(1);tpOpen(k)}
+function aigGoMt(i){aigHide(1);mtOpen(i)}
+function aigGoPr(kind,j){aigHide(1);prOpen(kind,j)}
+function aigChips(i,c,v){const o=[],seen=new Set(),d=(v&&v.d)||{},B=(t,fn,tt)=>o.push(`<button${tt?` title="${esc(tt)}"`:''} onclick="event.stopPropagation();${fn}">${t}</button>`);
+  const caseTxt=[c.chanDoan,c.ppPT,c.yeuCau,c.ghiChu,c.ppGiamDau].join(' '),age=(a=>a?a.y:null)(aigAge(c));
+  (d.tk||[]).forEach(t=>{const q=aigGtv(t);const key='gtv|'+(q||'');if(seen.has(key))return;seen.add(key);
     o.push(`<button data-q="${esc(q||'')}" title="${esc(t)}" onclick="event.stopPropagation();aigPg('gtv',this.dataset.q)">💉 ${esc(q||aigTkName(t))}</button>`)});
+  if((d.tk||[]).length&&PG_ALL().some(e=>e[0]==='rg'))B('🧪 Liều gây tê vùng','aigGoRg()');
+  try{if(typeof PROTOS!=='undefined'&&PROTOS){
+    const M=[['gm','📋',protoMatch('gm',caseTxt,c.khoa,age)],['gd','💊',protoMatch('gd',caseTxt+' '+(d.vc||'')+' '+(d.tk||[]).join(' '),'',age)],['hs','🏥',PROTOS.hs?protoMatch('hs',caseTxt,c.khoa,age):[]]];
+    M.forEach(([kind,ic,L])=>(L||[]).slice(0,2).forEach(m=>{const nm=m.p.ten||[m.p.pp,m.p.viTri].filter(Boolean).join(' · ');if(!nm||seen.has('pr|'+kind+m.i))return;seen.add('pr|'+kind+m.i);B(`${ic} ${esc(nm)}`,`aigGoPr('${kind}',${m.i})`,'Phác đồ khoa')}))}}catch(e){}
+  try{if(typeof mtKhoaTim==='function'&&mtKhoaTim(c)){seen.add('mt|');B('🫀 Mổ tim',`aigGoMt(${i})`)}}catch(e){}
   try{pgHintList(c).forEach(([k,q])=>{const key=k+'|'+(q||'');if(seen.has(key)||!PG_REL[k])return;seen.add(key);
     o.push(`<button data-q="${esc(q)}" onclick="event.stopPropagation();aigPg('${k}',this.dataset.q)">${PG_REL[k].ic} ${esc(q||PG_REL[k].t)}</button>`)})}catch(e){}
-  const a=aigAge(c);if(a&&a.y<16)o.push(`<button onclick="event.stopPropagation();aigPed(${i})">👶 Tính liều trẻ em</button>`);
-  if(v&&v.d)o.push(`<button onclick="event.stopPropagation();aigOpen(${i})">🤖 Xem đủ bài AI</button>`);
+  try{const all=prNorm(caseTxt+' '+(d.lu||'')+' '+(d.vc||'')).replace(/\s+/g,' ').replace(/(khong|chua|ngung|da ngung) (dung |co |su dung )?(thuoc )?(chong dong|khang dong)/g,' ');AIG_PG.forEach(([k,re])=>{if(!PAGES[k]||!re.test(all))return;const m=PG_ALL().find(e=>e[0]===k);B(`${k==='cdong'?'🩸':k==='ecmo'?'🫁':'🧫'} ${esc(m?m[1]:PAGES[k].t)}`,`aigGoPg('${k}')`)})}catch(e){}
+  const a=aigAge(c);if(a&&a.y<16)B('👶 Tính liều trẻ em',`aigPed(${i})`);
+  if(v&&v.d)B('🤖 Xem đủ bài AI',`aigOpen(${i})`);
   return o.length?`<div class="ach">${o.join('')}</div>`:''}
 function aigInner(i){const c=APP.cases[i];if(!c)return'';const v=AIG[aigKey(c)];
   if(!v||v.w)return `<div><span class="al">AI gợi ý</span><span class="ald">đang đọc…</span></div>`;
@@ -11847,6 +11860,7 @@ window.addEventListener('scroll',()=>{if(AIG_CUR)aigHide(1)},true);
 /* Đọc trước bài AI của các ca trong ngày đang xem (gộp 8 ca/lượt gọi) → rê chuột / mở ca hiện ngay */
 let AIG_PF=0;
 async function aigPrefetch(){const my=++AIG_PF;if(!aigCan()||document.body.classList.contains('tv'))return;
+  try{if(!PROTOS&&typeof protoLoad==='function')protoLoad().then(()=>{document.querySelectorAll('.aig').forEach(b=>aigPaint(b.dataset.k))}).catch(()=>{})}catch(e){}
   const L=(APP.cases||[]).map((c,i)=>[c,i]).filter(([c])=>c&&!c.huy&&c.row&&(c.chanDoan||c.ppPT)&&(v=>!v||(!v.d&&!v.w&&Date.now()-v.t>10*60e3))(AIG[aigKey(c)])&&!AIG_W[aigKey(c)]);
   for(let j=0;j<L.length;j+=8){if(my!==AIG_PF||TAB!=='lich')return;const part=L.slice(j,j+8),ps=[];
     batched(()=>{part.forEach(([c,i])=>{const k=aigKey(c);if((AIG[k]&&AIG[k].d)||AIG_W[k])return;AIG[k]={w:1,t:Date.now()};
