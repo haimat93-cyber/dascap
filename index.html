@@ -4275,7 +4275,9 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 .aig .ach button{border:1px solid #bfe1d8;background:#fff;color:#0f5f58;border-radius:999px;padding:3px 9px;font-size:12px;line-height:1.3;cursor:pointer;font-family:inherit}
 .aig .ach button:hover{background:#e6f5f1}
 .aig .ald{color:#5b6b78}
-.aig .ah{font-weight:700;color:#0f766e;margin-bottom:2px}
+.aig .ah{font-weight:700;color:#0f766e;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.aig .ax{margin-left:auto;border:0;background:transparent;color:#64748b;font-size:15px;line-height:1;width:28px;height:28px;margin:-6px -6px -4px auto;border-radius:8px;cursor:pointer}
+.aig .ax:hover{background:#e2f1ed;color:#0f5f58}
 .aig .ar{margin-top:2px}.aig .ar b{color:#0f5f58;font-weight:650}
 #aigPop{position:fixed;z-index:80;width:430px;max-width:calc(100vw - 16px);box-shadow:0 10px 28px rgba(15,40,40,.18);border-radius:11px;display:none}
 #aigPop.on{display:block}
@@ -11824,7 +11826,11 @@ function aigInner(i){const c=APP.cases[i];if(!c)return'';const v=AIG[aigKey(c)];
   if(!v.d)return '';
   const d=v.d,p=aigPain(d.lv),m=(d.mm||[]).join(' '),gd=[p,m?aigClip(m,150):''].filter(Boolean).join('. ');
   const L=[['Lưu ý',d.lu?aigClip(d.lu,150):''],['Vô cảm',d.vc?aigClip(d.vc,110):''],['Giảm đau',gd]].filter(x=>x[1]);
-  return `<div class="ah">🤖 AI gợi ý</div>${L.map(([k,t])=>`<div class="ar"><b>${k}:</b> ${esc(t)}</div>`).join('')||'<div class="ar">Xem bài AI</div>'}${aigChips(i,c,v)}<div class="am">Gợi ý của AI, bác sĩ kiểm tra trước khi dùng.</div>`}
+  return `<div class="ah">🤖 AI gợi ý<button class="ax" title="Tạm ẩn AI gợi ý 2 giờ" aria-label="Ẩn AI gợi ý" onclick="event.stopPropagation();aigOff()">✕</button></div>${L.map(([k,t])=>`<div class="ar"><b>${k}:</b> ${esc(t)}</div>`).join('')||'<div class="ar">Xem bài AI</div>'}${aigChips(i,c,v)}<div class="am">Gợi ý của AI, bác sĩ kiểm tra trước khi dùng.</div>`}
+/* Nút ✕: tạm ẩn AI gợi ý 2 giờ (máy này), có Hoàn tác */
+function aigIsOff(){try{return Date.now()<+(LS.getItem('DASCAP_AIG_OFF')||0)}catch(e){return false}}
+function aigOff(){try{LS.setItem('DASCAP_AIG_OFF',String(Date.now()+2*3600e3))}catch(e){}aigHide(1);document.querySelectorAll('.aig').forEach(b=>b.remove());
+  try{showToast('Đã ẩn AI gợi ý trong 2 giờ',()=>{try{LS.removeItem('DASCAP_AIG_OFF')}catch(e){}})}catch(e){}}
 function aigBox(i){const c=APP.cases[i];return `<div class="aig" data-k="${esc(aigKey(c))}" data-i="${i}" onclick="event.stopPropagation()">${aigInner(i)}</div>`}
 function aigPaint(k){document.querySelectorAll('.aig').forEach(b=>{if(b.dataset.k!==k)return;const h=aigInner(+b.dataset.i);
   if(!h){const pp=b.closest('#aigPop');b.remove();if(pp)aigHide(1);return}b.innerHTML=h;if(b.closest('#aigPop')&&AIG_CUR)aigPlace()})}
@@ -11837,7 +11843,7 @@ async function aigGet(i,force){const c=APP.cases[i];if(!c||!aigCan())return;cons
     catch(e){AIG[k]={e:1,t:Date.now()}}
     finally{delete AIG_W[k];aigPaint(k)}})();return AIG_W[k]}
 /* Điện thoại: mở ca (thẻ) → thêm khung ở dưới cùng */
-function aigCard(el){if(!el||!el.classList.contains('open')||el.querySelector('.aig'))return;const i=+String(el.id||'').replace('ssc-','');if(!APP.cases[i]||!aigCan())return;
+function aigCard(el){if(aigIsOff())return;if(!el||!el.classList.contains('open')||el.querySelector('.aig'))return;const i=+String(el.id||'').replace('ssc-','');if(!APP.cases[i]||!aigCan())return;
   const v=AIG[aigKey(APP.cases[i])];if(v&&!v.w&&!v.d&&!v.e&&Date.now()-v.t<10*60e3)return;
   const box=el.querySelector('.more')||el;box.insertAdjacentHTML('beforeend',aigBox(i));aigGet(i)}
 document.addEventListener('click',e=>{const el=e.target&&e.target.closest&&e.target.closest('.ss-c[id^="ssc-"]');if(el)setTimeout(()=>aigCard(el),0)});
@@ -11855,14 +11861,14 @@ function aigShow(row,x){AIG_X=x;const i=+row.dataset.ai;if(!APP.cases[i])return;
 /* Chỉ hiện khi rê vào ô Phẫu thuật, PTV chính, Phụ mổ hoặc nút AI (anh Hoàng chọn) */
 function aigHotRow(t){const tr=t.closest('.ss-row[data-ai]');if(!tr)return null;if(t.closest('.ai-btn'))return tr;const td=t.closest('td');if(!td||td.parentElement!==tr)return null;
   const k=[...tr.children].indexOf(td);return k>=8&&k<=10?tr:null}
-document.addEventListener('mouseover',e=>{if(!AIG_HOV()||document.body.classList.contains('tv'))return;const t=e.target;if(!t||!t.closest)return;
+document.addEventListener('mouseover',e=>{if(aigIsOff())return;if(!AIG_HOV()||document.body.classList.contains('tv'))return;const t=e.target;if(!t||!t.closest)return;
   if(t.closest('#aigPop')){clearTimeout(AIG_HT);return}
   const row=aigHotRow(t);if(!row){if(AIG_CUR||AIG_T)aigHide();clearTimeout(AIG_T);AIG_T=0;return}
   clearTimeout(AIG_HT);if(row===AIG_CUR)return;clearTimeout(AIG_T);const x=e.clientX;const c0=APP.cases[+row.dataset.ai],hit=c0&&AIG[aigKey(c0)]&&AIG[aigKey(c0)].d;AIG_T=setTimeout(()=>{AIG_T=0;if(aigCan())aigShow(row,x)},hit?120:200)});
 window.addEventListener('scroll',()=>{if(AIG_CUR)aigHide(1)},true);
 /* Đọc trước bài AI của các ca trong ngày đang xem (gộp 8 ca/lượt gọi) → rê chuột / mở ca hiện ngay */
 let AIG_PF=0;
-async function aigPrefetch(){const my=++AIG_PF;if(!aigCan()||document.body.classList.contains('tv'))return;
+async function aigPrefetch(){const my=++AIG_PF;if(aigIsOff()||!aigCan()||document.body.classList.contains('tv'))return;
   try{if(!PROTOS&&typeof protoLoad==='function')protoLoad().then(()=>{document.querySelectorAll('.aig').forEach(b=>aigPaint(b.dataset.k))}).catch(()=>{})}catch(e){}
   const L=(APP.cases||[]).map((c,i)=>[c,i]).filter(([c])=>c&&!c.huy&&c.row&&(c.chanDoan||c.ppPT)&&(v=>!v||(!v.d&&!v.w&&Date.now()-v.t>10*60e3))(AIG[aigKey(c)])&&!AIG_W[aigKey(c)]);
   for(let j=0;j<L.length;j+=8){if(my!==AIG_PF||TAB!=='lich')return;const part=L.slice(j,j+8),ps=[];
