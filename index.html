@@ -4300,6 +4300,13 @@ body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
   body:not(.tv) #view-lich .ss-bar.srch #ssLang{display:none!important}
   .ss-bar .aig-on{height:34px;padding:0 9px;font-size:12.5px}#view-lich .ss-bar .aig-on .al2{display:none}#view-lich .ss-bar .aig-on .as2{display:inline}}
 .ss-bar .aig-on .as2{display:none}
+
+/* 13cr: bảng chọn tên gọn hơn, tên đầy đủ viết tắt tên đệm */
+.np-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px}
+.np-o{min-height:30px;padding:2px 4px;border-radius:6px}
+.np-o b{font-size:12.5px;font-weight:600;letter-spacing:-.15px;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+.np-o small{font-size:10px;line-height:1.1}
+#nkP.ty .np-o{min-height:36px;padding:2px 10px}#nkP.ty .np-o b{white-space:nowrap;display:block}
 </style>
 </head>
 <body>
@@ -11526,11 +11533,13 @@ function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=docu
       /* nhóm phụ: BS nội trú ở ô bác sĩ, phụ mê ở ô hồi tỉnh */
       const ex=x=>bs?x.g==='noiTru':ht?x.g==='phuMe':false,here=x=>!x.off&&x.z.some(y=>ht?/hồi tỉnh/i.test(y[0]):room&&pmOf(y[0])===room);
       let m=L.filter(x=>x.on||(pc?!ex(x)&&!x.w:here(x)||(ht&&!ex(x)&&!x.off)));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));
-      const K={};L.forEach(x=>K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':'them');NP.main=K}
-    const S={m:[],phu:[],them:[]};L.forEach(x=>S[NP.main[x.k]||'them'].push(x));
+      const K={};L.forEach(x=>K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':(pc&&ht&&ex(x))?'khac':'them');NP.main=K}
+    const S={m:[],phu:[],them:[],khac:[]};L.forEach(x=>S[NP.main[x.k]||'them'].push(x));
     body=S.m.map(x=>chip(x)).join('');
-    [['phu',bs?'BS nội trú':'Phụ mê'],['them',pc?'Đã phân, nghỉ':'Người khác']].forEach(([a,t])=>{if(!S[a].length)return;if(NP.open[a])body+=`<div class="np-s" data-s="${a}">${t}</div>`+S[a].map(x=>chip(x,a==='them')).join('');
-      foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?(bs?'nội trú':'phụ mê'):'bớt'):a==='phu'?'+ '+(bs?'Nội trú':'Phụ mê'):'Thêm '+S[a].length}</button>`})}
+    /* 13cr: ô hồi tỉnh ở Phân công: Thêm = ĐD hồi tỉnh đã phân/nghỉ; + Phụ mê = phụ mê chưa phân công; Khác = phụ mê đã phân/nghỉ */
+    const htpc=pc&&dl==='dl_ht';
+    (htpc?[['them','Hồi tỉnh đã phân, nghỉ'],['phu','Phụ mê chưa phân công'],['khac','Phụ mê đã phân, nghỉ']]:[['phu',bs?'BS nội trú':'Phụ mê'],['them',pc?'Đã phân, nghỉ':'Người khác']]).forEach(([a,t])=>{if(!S[a].length)return;if(NP.open[a])body+=`<div class="np-s" data-s="${a}">${t}</div>`+S[a].map(x=>chip(x,a==='them')).join('');
+      foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?(bs?'nội trú':'phụ mê'):a==='khac'?'khác':'bớt'):a==='phu'?'+ '+(bs?'Nội trú':'Phụ mê'):a==='khac'?'Khác '+S[a].length:'Thêm '+S[a].length}</button>`})}
   p.className='on'+(NP.ty?' ty':'');p.innerHTML=`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}${NP.dk?'<span class="go"></span>':'<button type="button" class="go" data-a="go">Gõ</button>'}${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`);
   p.querySelector('.np-g').scrollTop=top;document.body.classList.add('np-on');if(first)npSee();npPos();p.querySelector('.np-g').scrollTop=top}
 /* Bảng hiện ngay cạnh ô đang chọn: dưới ô nếu đủ chỗ, không thì trên ô. Đang gõ thì là một hàng trên bàn phím */
@@ -11801,14 +11810,42 @@ function aigParse(h){try{
     const k2=t.search(/Tổng quan:?/i);if(k2>=0&&k2<k){const m=t.slice(k2).match(/Tổng quan:?\s*(.{10,260}?)(?=\s+\+\s|\s+Các nguy cơ|$)/i);if(m)lu=m[1]}
     const k3=t.search(/vô cảm ưu tiên/i);if(k3>=0&&k3<k){const m=t.slice(k3,k3+400).match(/Kỹ thuật:\s*(.{4,200}?)(?=\s+-\s|\s+Chi tiết|$)/i);if(m)vc=m[1]}
     const m1=s.match(/Mức độ đau[^:]*:?\s*(.{10,220}?[.;])/i);if(m1)lv=m1[1];
-    const m2=s.match(/Kỹ thuật:\s*([A-Z][^.\n]{3,90}?)(?=\s+-|\s+Kỹ thuật và|\s+Thuốc tê|$)/);if(m2)tk=[m2[1]];
+    tk=[...t.slice(k).matchAll(/Kỹ thuật:\s*([A-Z][^.\n]{3,90}?)(?=\s+-|\s+Kỹ thuật và|\s+Thuốc tê|$)/g)].map(m=>m[1]).slice(0,4);
     const m3=s.match(/đa mô thức:?\s*(.{10,260}?[.;])/i);if(m3)mm=[m3[1]]}
   if(!lv&&!tk.length&&!mm.length&&!lu&&!vc)return null;
-  return {lu:aigClip(lu,260),vc:aigClip(vc,200),lv:aigClip(lv,220),tk:tk.slice(0,2).map(x=>aigClip(x,120)),mm:mm.slice(0,2).map(x=>aigClip(x,200))}
+  return {lu:aigClip(lu,260),vc:aigClip(vc,200),lv:aigClip(lv,220),tk:tk.slice(0,4).map(x=>aigClip(x,120)),mm:mm.slice(0,2).map(x=>aigClip(x,200))}
 }catch(e){return null}}
 /* "Đau mức độ vừa (VAS 4–6), khuyến cáo…" → "Đau vừa (VAS 4–6)" */
 function aigPain(lv){lv=aigT(lv);if(!lv)return'';const m=lv.match(/đau\s+(?:ở\s+)?(?:mức(?:\s+độ)?\s+)?(rất nặng|nặng|vừa đến nặng|nhẹ đến vừa|trung bình|vừa|nhẹ|nhiều|ít)/i),v=lv.match(/VAS\s*[≥≤<>]?\s*\d+(?:\s*[–-]\s*\d+)?/i);
   if(m)return 'Đau '+m[1].toLowerCase()+(v?' ('+v[0].replace(/\s+/g,' ')+')':'');return aigClip(lv.split(/[,;.]/)[0],70)}
+/* Danh sách kỹ thuật của trang Gây tê vùng (trang/GayTeVung.html, máy đã lưu sẵn) → khớp tên kỹ thuật AI nêu */
+let AIG_GTV=null,AIG_GTVP=null;
+const AIG_GTV_SYN=[[/\bsupra ?inguinal fascia iliaca\b|\bmac chau tren day chang ben\b/g,'s ficb'],[/\binfra ?inguinal fascia iliaca\b|\bmac chau duoi day chang ben\b/g,'i ficb'],
+  [/\berector spinae( plane)?\b|\bmat phang co dung song\b/g,'esp'],[/\btransvers(us|e) abdominis( plane)?\b|\bmat phang co ngang bung\b/g,'tap'],[/\bquadratus lumborum\b|\bco vuong that lung\b/g,'ql'],
+  [/\bpericapsular nerve group\b/g,'peng'],[/\bserratus anterior( plane)?\b|\bmat phang co rang truoc\b/g,'sapb'],[/\b(thoracic )?paravertebral\b|\bkhoang canh song\b/g,'tpvb'],[/\brectus sheath\b|\bbao co thang\b/g,'rsb'],
+  [/\blateral femoral cutaneous( nerve)?\b|\bbi dui ngoai\b/g,'lfcn'],[/\bsuperficial cervical plexus\b/g,'scpb'],[/\bintermediate cervical plexus\b/g,'icpb'],[/\bdeep cervical plexus\b/g,'dcpb'],
+  [/\bparasternal intercostal\b|\bpecto ?intercostal fascial\b/g,'pifb'],[/\bpectoral nerves?\b|\bpecs (i|1) (va|and) (ii|2)\b|\bpecs (i|ii|1|2)\b/g,'pecs'],[/\binterscalene\b|\blien co bac thang\b/g,'interscalene']];
+function aigGtvNorm(s){let t=' '+prNorm(String(s||'')).replace(/[^a-z0-9]+/g,' ').replace(/\btk\b/g,'than kinh').replace(/\bdam roi than kinh\b/g,'dam roi').replace(/\s+/g,' ')+' ';
+  AIG_GTV_SYN.forEach(([re,r])=>{t=t.replace(re,' '+r+' ')});
+  return ' '+t.replace(/\b(block|blocks|nerve|plane|phong be|gay te|te|o|o vi tri)\b/g,' ').replace(/\s+/g,' ').trim()+' '}
+const AIG_GTV_STOP=/^(than kinh|dam roi|mat phang|khoang|duong|vung|dm|ii|ih|iii|nmc|c2)$/;
+function aigGtvKeys(L){return L.map(t=>{const K=new Set(),add=(x,min)=>{const k=aigGtvNorm(x).trim();if(k&&!AIG_GTV_STOP.test(k)&&(k.length>=(min||3)||k==='ql'))K.add(k)};
+  const nm=aigGtvNorm(t.name).trim();if(nm.split(' ').length>=2&&nm.length>=7||/^(tap|ql|peng|ipack|pecs)/.test(nm))add(t.name);
+  add(t.full.replace(/\([^)]*\)/g,' '),8);
+  (t.full.match(/\(([^)]*)\)/g)||[]).forEach(p=>p.slice(1,-1).split(/[,\/;]| và | and /).forEach(x=>add(x,5)));
+  ((t.name+' '+t.full).match(/\b[A-Z][A-Z0-9-]{1,}[A-Z0-9]\b|iPACK/g)||[]).forEach(x=>add(x));
+  return Object.assign({},t,{K:[...K]})})}
+function aigGtvLoad(){if(AIG_GTV)return Promise.resolve(AIG_GTV);if(AIG_GTVP)return AIG_GTVP;
+  AIG_GTVP=fetch(pageUrl(PAGES.gtv.file)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{const L=[],re=/\{\s*id:\s*'([a-z0-9_-]+)',\s*name:\s*'([^']*)',\s*full:\s*'([^']*)'/g;let m;while((m=re.exec(h)))L.push({id:m[1],name:m[2],full:m[3]});
+    if(L.length>10){AIG_GTV=aigGtvKeys(L);document.querySelectorAll('.aig').forEach(b=>aigPaint(b.dataset.k))}return AIG_GTV}).catch(()=>{AIG_GTVP=null;return null});return AIG_GTVP}
+function aigGtvMatch(txt){if(!AIG_GTV)return[];const T=aigGtvNorm(txt),raw=String(txt||''),M=[];
+  /* từ viết tắt ngắn (TAP, ESP, QL…) phải viết HOA trong bài, tránh nhầm chữ thường (gan, tập…) */
+  let C=' '+raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,' ')+' ';
+  AIG_GTV_SYN.forEach(([re,r])=>{C=C.replace(new RegExp(re.source,'gi'),' '+r.toUpperCase()+' ')});
+  const hit=k=>T.includes(' '+k+' ')&&(k.length>4||k.includes(' ')||new RegExp('(^|[^A-Za-z])'+k.toUpperCase()+'(?![A-Za-z])').test(C));
+  AIG_GTV.forEach(t=>{let best='';t.K.forEach(k=>{if(k.length>best.length&&hit(k))best=k});if(best)M.push({t,k:best,at:T.indexOf(' '+best+' ')})});
+  M.sort((a,b)=>b.k.length-a.k.length);const ok=[];M.forEach(m=>{if(ok.some(o=>(' '+o.k+' ').includes(' '+m.k+' ')))return;ok.push(m)});
+  return ok.sort((a,b)=>a.at-b.at).map(m=>m.t)}
 function aigTkName(t){const en=aigT(String(t).split('(')[0]);return en.split(' ').map(w=>w.length<=5&&/^[A-Z]+$/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase()).join(' ')}
 function aigGtv(t){const n=prNorm(t).replace(/\s+/g,' ');for(const [re,q] of GTV_Q){if(re.test(n))return typeof q==='function'?q(n):q}return null}
 function aigAge(c){const s=String(c&&c.tuoi||'').toLowerCase().trim();if(!s)return null;const v=parseFloat(s.replace(',','.'));if(!isFinite(v))return null;
@@ -11824,9 +11861,13 @@ function aigGoMt(i){aigHide(1);mtOpen(i)}
 function aigGoPr(kind,j){aigHide(1);prOpen(kind,j)}
 function aigChips(i,c,v){const o=[],seen=new Set(),d=(v&&v.d)||{},B=(t,fn,tt)=>o.push(`<button${tt?` title="${esc(tt)}"`:''} onclick="event.stopPropagation();${fn}">${t}</button>`);
   const caseTxt=[c.chanDoan,c.ppPT,c.yeuCau,c.ghiChu,c.ppGiamDau].join(' '),age=(a=>a?a.y:null)(aigAge(c));
-  (d.tk||[]).forEach(t=>{const q=aigGtv(t);const key='gtv|'+(q||'');if(seen.has(key))return;seen.add(key);
+  const tks=(d.tk||[]).flatMap(t=>String(t).split(' | ')).filter(Boolean);
+  if(AIG_GTV){/* 13cr: khớp đúng tên kỹ thuật trên trang Gây tê vùng (đủ các kỹ thuật AI nêu) */
+    aigGtvMatch(tks.join(' ; ')+' ; '+(d.vc||'')+' ; '+(d.gd||'')).slice(0,3).forEach(t=>{const key='gtv|'+t.name;if(seen.has(key))return;seen.add(key);
+      o.push(`<button data-q="${esc(t.name)}" title="${esc(t.full)}" onclick="event.stopPropagation();aigPg('gtv',this.dataset.q)">💉 ${esc(t.name)}</button>`)})}
+  else tks.forEach(t=>{const q=aigGtv(t);const key='gtv|'+(q||'');if(seen.has(key))return;seen.add(key);
     o.push(`<button data-q="${esc(q||'')}" title="${esc(t)}" onclick="event.stopPropagation();aigPg('gtv',this.dataset.q)">💉 ${esc(q||aigTkName(t))}</button>`)});
-  if((d.tk||[]).length&&PG_ALL().some(e=>e[0]==='rg'))B('🧪 Liều gây tê vùng','aigGoRg()');
+  if((tks.length||[...seen].some(x=>/^gtv\|/.test(x)))&&PG_ALL().some(e=>e[0]==='rg'))B('🧪 Liều gây tê vùng','aigGoRg()');
   try{if(typeof PROTOS!=='undefined'&&PROTOS){
     const M=[['gm','📋',protoMatch('gm',caseTxt,c.khoa,age)],['gd','💊',protoMatch('gd',caseTxt+' '+(d.vc||'')+' '+(d.tk||[]).join(' '),'',age)],['hs','🏥',PROTOS.hs?protoMatch('hs',caseTxt,c.khoa,age):[]]];
     M.forEach(([kind,ic,L])=>(L||[]).slice(0,2).forEach(m=>{const nm=m.p.ten||[m.p.pp,m.p.viTri].filter(Boolean).join(' · ');if(!nm||seen.has('pr|'+kind+m.i))return;seen.add('pr|'+kind+m.i);B(`${ic} ${esc(nm)}`,`aigGoPr('${kind}',${m.i})`,'Phác đồ khoa')}))}}catch(e){}
@@ -11919,6 +11960,7 @@ async function aigTtFetch(date){const st=AIG_TT[date]||(AIG_TT[date]={t:0,n:0,ch
     if(it.st==='ok'){AIG[k]={d:{s:1,lu:it.lu||'',vc:it.vc||'',gd:it.gd||'',tk:it.tk?[it.tk]:[],mm:[]},t:Date.now()};aigPaint(k)}});
   aigSave();st.cho=+r.cho||0;if(st.cho&&st.n<8&&TAB==='lich'&&curDate()===date){clearTimeout(st.tm);st.tm=setTimeout(()=>{if(TAB==='lich'&&curDate()===date)aigPrefetch()},13000)}return st}
 async function aigPrefetch(){const my=++AIG_PF;if(aigIsOff()||!aigCan()||document.body.classList.contains('tv'))return;
+  try{aigGtvLoad()}catch(e){}
   try{await aigTtFetch(curDate())}catch(e){}if(my!==AIG_PF)return;
   try{if(!PROTOS&&typeof protoLoad==='function')protoLoad().then(()=>{document.querySelectorAll('.aig').forEach(b=>aigPaint(b.dataset.k))}).catch(()=>{})}catch(e){}
   const L=(APP.cases||[]).map((c,i)=>[c,i]).filter(([c])=>c&&!c.huy&&c.row&&(c.chanDoan||c.ppPT)&&(v=>!v||(!v.d&&!v.w&&Date.now()-v.t>10*60e3))(AIG[aigKey(c)])&&!AIG_W[aigKey(c)]);
@@ -11942,6 +11984,11 @@ if(typeof mtKhoaTim==='function'){const _mk=mtKhoaTim;mtKhoaTim=function(c){retu
   const rows=[...document.querySelectorAll('#lichBody .ss-table tr.ss-row')],cards=[...document.querySelectorAll('#lichBody .ss-c[id^="ssc-"]')];
   if(rows.length===cards.length)rows.forEach((tr,k)=>{tr.dataset.ai=cards[k].id.replace('ssc-','')});
   clearTimeout(window.__aigPfT);window.__aigPfT=setTimeout(()=>{try{if(TAB==='lich')aigPrefetch()}catch(e){}},900)}catch(e){}return r}}
+
+/* ===== 13cr: bảng chọn tên: hiện tên đầy đủ, viết tắt tên đệm (Nguyễn T.T. Hường) ===== */
+function npShortFull(v){v=String(v||'').trim().replace(/\s+/g,' ');const m=v.match(/^((?:PGS|GS|TS|ThS|BSCKII|BSCKI|BSNT|BS|CN|ĐD|KTV)\.?\s+)/i),t=m?m[1]:'',r=v.slice(t.length).split(' ').filter(Boolean);
+  if(r.length<=2||v.length<=15)return v;return t+r[0]+' '+r.slice(1,-1).map(w=>w.charAt(0).toUpperCase()+'.').join('')+' '+r[r.length-1]}
+{const _nd=npDraw;npDraw=function(){const x=_nd.apply(this,arguments);try{document.querySelectorAll('#nkP .np-o[data-v]').forEach(b=>{const f=b.dataset.v,bb=b.querySelector('b');if(bb){const s=npShortFull(f);if(bb.textContent!==s){bb.textContent=s;b.title=f}}})}catch(e){}return x}}
 
 </script>
 </body>
