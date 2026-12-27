@@ -4326,6 +4326,27 @@ body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2g>.p2c:last-ch
 body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2c>b{display:block}
 body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2c>b .nw{display:inline}
 
+/* ===== 13cy: Sổ PT (điện thoại): chọn tên giống Phân công — hàng tên ngay trên bàn phím ===== */
+#nkP.s2{border-width:1px 0 0;border-color:#cbd5e1;border-radius:0;box-shadow:0 -3px 12px rgba(15,23,42,.12)}
+#nkP.s2 .np-g{display:flex!important;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;padding:6px 9px 0;max-height:none!important;scrollbar-width:none}
+#nkP.s2 .np-g::-webkit-scrollbar{display:none}
+#nkP.s2 .np-o{flex:none;min-width:42px;height:36px;min-height:0;padding:0 9px;border-radius:8px;background:#f1f4f8;justify-content:center}
+#nkP.s2 .np-o b{font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap;display:block;-webkit-line-clamp:unset;overflow:visible}
+#nkP.s2 .np-o small{font-size:10px;font-weight:500;color:#64748b;line-height:1.1}
+#nkP.s2 .np-o.off b,#nkP.s2 .np-o.off small{color:#b45309}
+#nkP.s2 .np-o.on{background:#0f766e}
+#nkP.s2 .np-o.on b,#nkP.s2 .np-o.on small{color:#fff}
+#nkP.s2 .st{position:sticky;right:-9px;margin:0 -9px 0 auto;padding:0 9px 0 7px;display:flex;gap:2px;flex:none;background:#fff;box-shadow:-6px 0 8px #fff}
+#nkP.s2 .st button{height:36px;padding:0 5px;border:0;background:none;color:#0f766e;font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}
+#nkP.s2 .np-e{white-space:nowrap;padding:9px 4px;font-size:13px}
+#nkP.s2 .np-f{display:flex;align-items:center;gap:8px;padding:4px 9px 6px;border-top:0}
+#nkP.s2 .np-f em{flex:1;min-width:0;font-style:normal;font-size:12.5px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nkP.s2 .np-f button{flex:none;height:36px;margin:0;padding:0 13px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#0f5f58;font-size:14.5px;font-weight:700}
+#nkP.s2 .np-f .ok{background:#0f766e;border-color:#0f766e;color:#fff}
+body.np-s2 .tabs-mobile,body.np-s2 .gd-fab,body.np-s2 .spt-fab{display:none!important}
+body.np-s2 #drawerSpt .dbody{padding-bottom:45vh}
+body.np-s2 #view-spt{padding-bottom:45vh}
+
 /* ===== 13ct: mục Tài khoản bố cục lại theo nhóm ===== */
 #modalAcct .acct-h{margin-bottom:10px}
 #modalAcct .acct-h>div:nth-child(2){min-width:0}
@@ -12306,6 +12327,44 @@ const p2S=window.p2Sel;window.p2Sel=g=>{if(E.on)done(true);p2S(g)};
 cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,arguments)}})(cancelPcEdit)}
 }
 
+
+/* ===== 13cy: Sổ PT (điện thoại): chọn tên giống Phân công. Chạm ô tên → bàn phím mở sẵn, hàng tên nằm ngay trên bàn phím:
+   người của phòng đó và người chưa phân công hiện trước, người đã phân chỗ khác / nghỉ ẩn sau nút Thêm. Gõ để tìm; Ô tiếp, Hoàn tất ===== */
+{const S2='#drawerSpt,#sptList,#modalQuick',s2=el=>!!(el&&stTouch()&&el.dataset&&el.dataset.n===undefined&&el.closest&&el.closest(S2));
+  nkArm=(function(_a){return function(el){try{if(s2(el)&&npOk(el)){if(!el.dataset.npl){el.dataset.npl=el.getAttribute('list');el.removeAttribute('list')}el.dataset.npt='1';el.removeAttribute('inputmode');delete el.dataset.np}}catch(e){}return _a(el)}})(nkArm);
+  const _nd=npDraw;
+  npDraw=function(first){const el=NP.el;if(!s2(el))return _nd.apply(this,arguments);
+    if(!NP.ty){npType();return}
+    if(!$('nkP'))_nd.apply(this,arguments);
+    const p=$('nkP'),dl0=npDl(),bs=/^dl_bs/.test(dl0),ht=dl0==='dl_ht',dl=bs?'dl_bs2':dl0,cur=NP.cur=npVal().map(n=>nameKey(n,dl)),B=npBusy(),seen={},dE=$(dl);
+    let L=[...(dE?dE.options:[])].map(o=>o.value.trim()).filter(v=>v&&!seen[v]&&(seen[v]=1)).map(v=>({v,s:npShort(dispName(v)),k:nameKey(v,dl),g:dirGroup(v)}));
+    L.forEach(x=>{const w=B[x.k]||[];x.z=w;x.off=w.some(y=>y[1]);x.w=[...new Set((x.off?w.filter(y=>y[1]):w).map(y=>y[0]))].join(', ');x.on=cur.includes(x.k)});
+    const key=(el.id||(el.closest('[data-k]')||el).dataset.k||'')+'|'+dl;
+    if(NP.mk!==key||!NP.main){NP.mk=key;NP.open={};NP.op0={};const c0=npCase(),room=c0&&c0.phongMo;
+      const ex=x=>bs?x.g==='noiTru':ht?x.g==='phuMe':false,here=x=>!x.off&&x.z.some(y=>ht?/hồi tỉnh/i.test(y[0]):room&&pmOf(y[0])===room);
+      let m=L.filter(x=>x.on||here(x)||(!ex(x)&&!x.w)||(ht&&!ex(x)&&!x.off));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));
+      const K={},R={};L.forEach(x=>{K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':'them';R[x.k]=x.on?0:here(x)?1:x.w?3:2});NP.main=K;NP.rk=R;
+      NP.ord=L.slice().sort((a,b)=>R[a.k]-R[b.k]||a.s.localeCompare(b.s,'vi')).map(x=>x.k)}
+    L.sort((a,b)=>NP.ord.indexOf(a.k)-NP.ord.indexOf(b.k));
+    const chip=(x,a)=>`<button type="button" class="np-o${x.on?' on':''}${x.off?' off':''}" data-v="${esc(x.v)}" data-g="${a}"><b>${esc(x.s)}</b>${x.w&&!x.on?`<small>${esc(x.w)}</small>`:''}</button>`;
+    const raw=el.value,q=raw===NP.q0?'':stripVN(raw.split(/[-–,;+]/).pop().trim()).toLowerCase();let row='',st='';
+    if(q){const sw=x=>stripVN(x.s).toLowerCase().startsWith(q);L=L.filter(x=>stripVN(x.v+' '+x.s).toLowerCase().includes(q)).sort((a,b)=>sw(b)-sw(a));
+      row=L.length?L.map(x=>chip(x,'q')).join(''):'<span class="np-e">Không có tên này trong danh bạ, cứ gõ đủ tên</span>'}
+    else{const S={m:[],phu:[],them:[]};L.forEach(x=>S[NP.main[x.k]||'them'].push(x));const pl=bs?'Nội trú':'Phụ mê';
+      row=S.m.map(x=>chip(x,'m')).join('')||'<span class="np-e">Đã phân hết</span>';
+      if(NP.open.phu)row+=S.phu.map(x=>chip(x,'phu')).join('');if(NP.open.them)row+=S.them.map(x=>chip(x,'them')).join('');
+      st=(S.phu.length?`<button type="button" class="mo" data-a="phu">${NP.open.phu?'Ẩn '+pl.toLowerCase():'+ '+pl}</button>`:'')+(S.them.length?`<button type="button" class="mo" data-a="them">${NP.open.them?'Ẩn bớt':'Thêm '+S.them.length}</button>`:'')}
+    const g0=p.querySelector('.np-g'),left=g0&&!first&&!q&&p.classList.contains('s2')?g0.scrollLeft:0,nx=npNext();
+    p.className='on ty s2';
+    p.innerHTML=`<div class="np-g">${row}${st?`<div class="st">${st}</div>`:''}</div><div class="np-f"><em>${esc(npLabel())}</em>${nx?'<button type="button" data-a="tiep">Ô tiếp</button>':''}<button type="button" class="ok" data-a="ok">Hoàn tất</button></div>`;
+    const g=p.querySelector('.np-g');g.scrollLeft=left;
+    const o0=NP.op0||{};['phu','them'].forEach(a=>{if(NP.open[a]&&!o0[a]){const c=g.querySelector(`.np-o[data-g="${a}"]`);if(c)g.scrollLeft=c.offsetLeft-60}});NP.op0=Object.assign({},NP.open);
+    document.body.classList.add('np-on','np-s2');npPos();if(first)s2See();return p};
+  /* ô đang chọn luôn nằm trên hàng tên */
+  function s2See(){setTimeout(()=>{try{const el=NP.el,p=$('nkP');if(!el||!p||!p.classList.contains('s2'))return;const r=el.getBoundingClientRect(),t=p.getBoundingClientRect().top;let d=0;
+    if(r.bottom>t-10)d=r.bottom-t+16;else if(r.top<64)d=r.top-74;if(!d)return;const sc=el.closest('.dbody,.modal-body,.mbody');if(sc&&sc.scrollHeight>sc.clientHeight)sc.scrollTop+=d;else stBy(d)}catch(e){}},60)}
+  try{visualViewport.addEventListener('resize',()=>{if(document.body.classList.contains('np-s2')){npPos();s2See()}})}catch(e){}
+  const _nh=npHide;npHide=function(){document.body.classList.remove('np-s2');const p=$('nkP');if(p)p.classList.remove('s2');return _nh.apply(this,arguments)}}
 
 /* ===== 13cw: bấm Theo nhân sự → mở đúng nhóm của người đang dùng app (Bác sĩ / Phụ mê / Dụng cụ / Hộ lý / Hồi tỉnh) ===== */
 function pcMyGroup(){try{const u=APP.user&&APP.user.name;if(!u)return'';let g=dirGroup(u)||dirGroup(nameKey(u))||'';
