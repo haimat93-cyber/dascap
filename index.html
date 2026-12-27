@@ -4318,6 +4318,13 @@ body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
 .bdc.on b{font-size:15px}
 /* Hàng sửa tại chỗ của Phân công (điện thoại) không lộ ra ở màn hình rộng */
 @media(min-width:760px){#p2bar{display:none!important}}
+/* 13cx: Hồi tỉnh – hồi sức (điện thoại): ô tên cuối mỗi thẻ kéo dài hết hàng, tên dàn hàng ngang */
+body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2g{display:flex!important;flex-wrap:nowrap;column-gap:12px;align-items:center}
+body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2g>.p2c{flex:0 1 auto;min-width:0}
+body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2g>.p2c:empty{display:none}
+body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2g>.p2c:last-child{flex:1 1 0}
+body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2c>b{display:block}
+body:not(.editing) #view-pc #pcContent:not(.p2ed) .zcard.p2.hs .p2c>b .nw{display:inline}
 
 /* ===== 13ct: mục Tài khoản bố cục lại theo nhóm ===== */
 #modalAcct .acct-h{margin-bottom:10px}
@@ -12209,7 +12216,7 @@ let SEL='';window.p2Sel=g=>{SEL=g;renderPc()};
 function duty(ht){const u=(APP.pc&&APP.pc.duty)||{},can=pcCanEdit(),D=new Map(),n=String(u.ghiChu||'').trim();
   const c=(l,k,t)=>{const v=splitNames(t);return `<div class="p2c"><i data-s="${SH[l]||l}">${l}</i>${v.length?`<b>${line(D,k,v)}</b>`:'<b class="em">–</b>'}</div>`};
   const o=(k,on)=>`<div class="p2c"><i data-s="Oncall">Oncall</i>${can?`<button type="button" class="p2oc${on?' on':''}" onclick="event.stopPropagation();toggleOncall('${k}');renderPc()">${on?'Có':'Không'}</button>`:`<span class="p2oc${on?' on':''}">${on?'Có':'–'}</span>`}</div>`;
-  return `<div class="zcard p2 tr${ht?' hs':''}"><div class="p2t">Trực</div><div class="p2g v">${ht?c('Hồi tỉnh','hanhChinh',htHs(u)):c('Bác sĩ','bsgm',u.bs)+c('Dụng cụ','dungCu',u.dc)+c('Phụ mê','phuMe',u.dd)+(n?`<div class="p2n">${esc(n)}</div>`:'')}</div></div>`}
+  return `<div class="zcard p2 tr${ht?' hs':''}"><div class="p2t">Trực</div><div class="p2g v">${ht?c('HSTC','hanhChinh',htHs(u)):c('Bác sĩ','bsgm',u.bs)+c('Dụng cụ','dungCu',u.dc)+c('Phụ mê','phuMe',u.dd)+(n?`<div class="p2n">${esc(n)}</div>`:'')}</div></div>`}
 {const _d=dutyMin;dutyMin=function(){const x=_d.apply(this,arguments);document.body.classList.toggle('p2zone',ph()&&PC_MODE==='zone');document.body.classList.toggle('p2role',ph()&&PC_MODE==='role');return x}}
 const BAR={};
 {const _r=renderPc;const draw=function(){const x=_r.apply(this,arguments);if(tap()&&PC_MODE!=='lt'){if(PC_EDIT&&BAR[PC_MODE])$('pcBar').innerHTML=BAR[PC_MODE];else if(!PC_EDIT)BAR[PC_MODE]=$('pcBar').innerHTML}if(!ph()||PC_MODE==='lt'||!APP.pc)return x;const c=$('pcContent'),rows=pcRows();if(!c.firstElementChild||!rows.length)return x;
