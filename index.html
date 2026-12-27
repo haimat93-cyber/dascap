@@ -12147,7 +12147,7 @@ function duty(ht){const u=(APP.pc&&APP.pc.duty)||{},can=pcCanEdit(),D=new Map(),
   const o=(k,on)=>`<div class="p2c"><i data-s="Oncall">Oncall</i>${can?`<button type="button" class="p2oc${on?' on':''}" onclick="event.stopPropagation();toggleOncall('${k}');renderPc()">${on?'Có':'Không'}</button>`:`<span class="p2oc${on?' on':''}">${on?'Có':'–'}</span>`}</div>`;
   return `<div class="zcard p2 tr${ht?' hs':''}"><div class="p2t">Trực</div><div class="p2g v">${ht?c('Hồi tỉnh','hanhChinh',htHs(u))+o('ht',u.oncallHT):c('Bác sĩ','bsgm',u.bs)+c('Dụng cụ','dungCu',u.dc)+'<div class="p2c"></div>'+c('Phụ mê','phuMe',u.dd)+o('pm',u.oncallPM)+(n?`<div class="p2n">${esc(n)}</div>`:'')}</div></div>`}
 {const _d=dutyMin;dutyMin=function(){const x=_d.apply(this,arguments);document.body.classList.toggle('p2zone',ph()&&PC_MODE==='zone');document.body.classList.toggle('p2role',ph()&&PC_MODE==='role');return x}}
-{const _r=renderPc;renderPc=function(){const x=_r.apply(this,arguments);if(!ph()||PC_MODE==='lt'||!APP.pc)return x;const c=$('pcContent'),rows=pcRows();if(!c.firstElementChild||!rows.length)return x;
+{const _r=renderPc;const draw=function(){const x=_r.apply(this,arguments);if(!ph()||PC_MODE==='lt'||!APP.pc)return x;const c=$('pcContent'),rows=pcRows();if(!c.firstElementChild||!rows.length)return x;
   const d=pcDups(rows),w=c.querySelector('.pc-warn'),L=[],where={},can=pcCanEdit();if(w)w.remove();
   rows.forEach((r,i)=>{const z=zoneShort(r.khuVuc);if(needBs(r))L.push([`<b>${esc(z)}</b> chưa có bác sĩ`,i,'bsgm']);
     pcTpl(r).forEach(f=>{if(!f.note)pcVals(r,f.k).forEach(n=>{const k=nameKey(n,f.dl);
@@ -12156,7 +12156,12 @@ function duty(ht){const u=(APP.pc&&APP.pc.duty)||{},can=pcCanEdit(),D=new Map(),
   let h='';
   if(L.length&&can&&!PC_EDIT&&PC_MODE==='zone')h=`<button type="button" class="p2b" onclick="this.nextElementSibling.classList.toggle('hide')">${L.length} chỗ cần xem ▾</button><div class="p2a hide">${L.map(a=>`<div><span>${a[0]}</span><button type="button" onclick="startPcEdit(${a[1]},'${a[2]}')">Sửa</button></div>`).join('')}</div>`;
   if(h)c.insertAdjacentHTML('afterbegin',h);fit();
-  return x}}
+  return x};
+  /* giữ yên chỗ đang xem khi vẽ lại: đang ở đầu trang thì ở nguyên đầu trang, đang cuộn thì giữ thẻ đang xem đứng yên */
+  let ed0=false;renderPc=function(){const a=this,g=arguments,was=ed0,y=scrollY;ed0=!!PC_EDIT;if(!ph()||TAB!=='pc')return draw.apply(a,g);
+    if(y<5&&!was&&!PC_EDIT){const x=draw.apply(a,g);window.scrollTo({top:0,left:0,behavior:'instant'});return x}
+    const S='#pcContent .zcard,#pcContent .rcard.editing,#pcContent .p2l';
+    return stHold(S,e=>{const A=[...document.querySelectorAll(S)],i=A.indexOf(e),n=A.length;return()=>{const B=document.querySelectorAll(S);return B.length===n?B[i]:null}},()=>draw.apply(a,g))}}
 }
 </script>
 <!-- ████ HẾT KHỐI PC-2 ████ -->
