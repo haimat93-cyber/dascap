@@ -6872,7 +6872,7 @@ function nameKey(s,dl){if(!dl&&isDrTitle(s))dl='dl_bs';const lc=stripTitle(s).re
   if(!lc||m[lc])return lc;
   if(!NK_C||NK_C.m!==m)NK_C={m,c:{}};const ck=lc+'|'+(dl||'');if(ck in NK_C.c)return NK_C.c[ck];
   let r=lc;const hits=Object.keys(m).filter(f=>String(m[f]).toLowerCase()===lc);
-  if(hits.length===1)r=hits[0];else if(hits.length>1&&dl&&DL_GROUPS[dl]){const gs=DL_GROUPS[dl],h=hits.filter(f=>gs.includes(dirGroup(f)));if(h.length===1)r=h[0];else if(h.length>1){for(const g of gs){const h2=h.filter(f=>(dirGroup(f)||'')===g);if(h2.length===1){r=h2[0];break}}}}
+  if(hits.length===1)r=hits[0];else if(hits.length>1&&dl&&DL_GROUPS[dl]){const gs=DL_GROUPS[dl],h=hits.filter(f=>gs.includes(dirGroup(f)));if(h.length===1)r=h[0]}
   return(NK_C.c[ck]=r)}
 /* Tên hiển thị: tên đầy đủ trong danh bạ → chỉ tên (hoặc tên đệm + tên nếu trùng tên) */
 let DIR_MAP=null;
@@ -12330,9 +12330,18 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 
 /* ===== 13da: tên gọi tắt trùng giữa BS nội trú và ĐD hồi tỉnh / phụ mê: ô Bác sĩ nhận cả bác sĩ lẫn nội trú (bác sĩ trước);
    tên có "NT." đứng trước chỉ khớp BS nội trú ===== */
-{const _nk=nameKey;nameKey=function(s,dl){try{const t=String(s||'').trim(),m=/^(NT|BSNT)\.?\s+/i.exec(t);
+{const _nk=nameKey,NKF={m:null,c:{}};nameKey=function(s,dl){try{const t=String(s||'').trim(),m=/^(NT|BSNT)\.?\s+/i.exec(t);
     if(m){const b=t.slice(m[0].length).replace(/\s+/g,' ').toLowerCase(),M=dirMap(),h=Object.keys(M).filter(f=>dirGroup(f)==='noiTru'&&(f===b||String(M[f]).toLowerCase()===b));if(h.length===1)return h[0];return _nk(t.slice(m[0].length),'dl_bs2')}
-    if(dl==='dl_bs')dl='dl_bs2'}catch(e){}return _nk(s,dl)}}
+    if(dl==='dl_bs')dl='dl_bs2';
+    /* 27/12 anh Hoàng: Hành chính HSTC, chạy ngoài, phụ mê, dụng cụ… đều là điều dưỡng → tên gọi tắt ở các ô này chỉ khớp điều dưỡng,
+       không bao giờ khớp sang bác sĩ / BS nội trú (và ô bác sĩ không khớp sang điều dưỡng) */
+    const gs=dl&&DL_GROUPS[dl];if(gs){const M=dirMap(),lc=stripTitle(t).replace(/\s+/g,' ').toLowerCase();
+      if(lc&&!M[lc]){if(NKF.m!==M){NKF.m=M;NKF.c={}}const ck=lc+'|'+dl;if(ck in NKF.c)return NKF.c[ck];
+        const hits=Object.keys(M).filter(f=>String(M[f]).toLowerCase()===lc),G=f=>dirGroup(f)||'',doc=gs.some(g=>g==='bs'||g==='noiTru'),fam=doc?['bs','noiTru']:gs.includes('hoLy')?['hoLy']:['phuMe','dungCu','hoiTinh'];
+        let r=lc,h=hits.filter(f=>gs.includes(G(f)));
+        if(h.length===1)r=h[0];else if(h.length>1){for(const g of gs){const h2=h.filter(f=>G(f)===g);if(h2.length===1){r=h2[0];break}}}
+        else{h=hits.filter(f=>fam.includes(G(f)));if(h.length===1)r=h[0]}
+        return(NKF.c[ck]=r)}}}catch(e){}return _nk(s,dl)}}
 
 /* ===== 13cy: Sổ PT (điện thoại): chọn tên giống Phân công. Chạm ô tên → bàn phím mở sẵn, hàng tên nằm ngay trên bàn phím:
    người của phòng đó và người chưa phân công hiện trước, người đã phân chỗ khác / nghỉ ẩn sau nút Thêm. Gõ để tìm; Ô tiếp, Hoàn tất ===== */
