@@ -11985,10 +11985,10 @@ if(typeof mtKhoaTim==='function'){const _mk=mtKhoaTim;mtKhoaTim=function(c){retu
   if(rows.length===cards.length)rows.forEach((tr,k)=>{tr.dataset.ai=cards[k].id.replace('ssc-','')});
   clearTimeout(window.__aigPfT);window.__aigPfT=setTimeout(()=>{try{if(TAB==='lich')aigPrefetch()}catch(e){}},900)}catch(e){}return r}}
 
-/* ===== 13cr: bảng chọn tên: hiện tên đầy đủ, viết tắt tên đệm (Nguyễn T.T. Hường) ===== */
-function npShortFull(v){v=String(v||'').trim().replace(/\s+/g,' ');const m=v.match(/^((?:PGS|GS|TS|ThS|BSCKII|BSCKI|BSNT|BS|CN|ĐD|KTV)\.?\s+)/i),t=m?m[1]:'',r=v.slice(t.length).split(' ').filter(Boolean);
-  if(r.length<=2||v.length<=24)return v;return t+r[0]+' '+r.slice(1,-1).map(w=>w.charAt(0).toUpperCase()+'.').join('')+' '+r[r.length-1]}
-{const _nd=npDraw;npDraw=function(){const x=_nd.apply(this,arguments);try{document.querySelectorAll('#nkP .np-o[data-v]').forEach(b=>{const f=b.dataset.v,bb=b.querySelector('b');if(bb){const s=npShortFull(f);if(bb.textContent!==s){bb.textContent=s;b.title=f}}})}catch(e){}return x}}
+/* ===== 13cr: bảng chọn tên ghi đúng tên gọi tắt trong Danh bạ; chỉ khi tên đó dài mới viết tắt tên đệm (Nguyễn Hoàng Anh → H. Anh) ===== */
+function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/^((?:PGS|GS|TS|ThS|BSCKII|BSCKI|BSNT|BS|CN|ĐD|KTV)\.?\s+)/i),t=m?m[1]:'',r=d.slice(t.length).split(' ').filter(Boolean);
+  if(d.length<=12||r.length<2)return d;const mid=r.length>2?r.slice(1,-1):r.slice(0,-1);return t+mid.map(w=>w.charAt(0).toUpperCase()+'.').join('')+' '+r[r.length-1]}
+{const _nd=npDraw;npDraw=function(){const x=_nd.apply(this,arguments);try{document.querySelectorAll('#nkP .np-o[data-v]').forEach(b=>{const f=b.dataset.v,bb=b.querySelector('b');if(bb){const s=npShort(bb.textContent);if(bb.textContent!==s){bb.textContent=s;b.title=f}}})}catch(e){}return x}}
 
 </script>
 </body>
