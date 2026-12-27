@@ -12299,6 +12299,12 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 }
 
 
+/* ===== 13cu: BS nội trú: tên viết tắt luôn kèm chữ NT ===== */
+{const _dn=dispName;dispName=function(n){const r=_dn.apply(this,arguments);try{const raw=String(n||'').trim();if(!r||!raw)return r;
+  const g=typeof dirGroup==='function'?(dirGroup(raw)||dirGroup(stripTitle(raw))):'';
+  if((g?g==='noiTru':/^(bsnt|bs\.?\s*nt)\b/i.test(raw))&&!/(^|\s)NT$/i.test(r)&&!/\bBSNT\b/i.test(r))return r+' NT'}catch(e){}return r}}
+if(typeof npShort==='function'){const _ns=npShort;npShort=function(d){d=String(d||'').trim();const m=/\s+NT$/i.exec(d);return m?_ns(d.slice(0,m.index))+' NT':_ns(d)}}
+
 /* ===== 13ct: mục Tài khoản: Hôm nay của bạn · Quyền của bạn · Trên máy này · Quản trị · Đăng xuất ===== */
 function acctLayout(){const m=$('modalAcct');if(!m)return;const u=APP.user||{},adm=!!u.isAdmin;
   let x=m.querySelector('.acct-x');
