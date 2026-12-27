@@ -6872,7 +6872,7 @@ function nameKey(s,dl){if(!dl&&isDrTitle(s))dl='dl_bs';const lc=stripTitle(s).re
   if(!lc||m[lc])return lc;
   if(!NK_C||NK_C.m!==m)NK_C={m,c:{}};const ck=lc+'|'+(dl||'');if(ck in NK_C.c)return NK_C.c[ck];
   let r=lc;const hits=Object.keys(m).filter(f=>String(m[f]).toLowerCase()===lc);
-  if(hits.length===1)r=hits[0];else if(hits.length>1&&dl&&DL_GROUPS[dl]){const gs=DL_GROUPS[dl],h=hits.filter(f=>gs.includes(dirGroup(f)));if(h.length===1)r=h[0]}
+  if(hits.length===1)r=hits[0];else if(hits.length>1&&dl&&DL_GROUPS[dl]){const gs=DL_GROUPS[dl],h=hits.filter(f=>gs.includes(dirGroup(f)));if(h.length===1)r=h[0];else if(h.length>1){for(const g of gs){const h2=h.filter(f=>(dirGroup(f)||'')===g);if(h2.length===1){r=h2[0];break}}}}
   return(NK_C.c[ck]=r)}
 /* Tên hiển thị: tên đầy đủ trong danh bạ → chỉ tên (hoặc tên đệm + tên nếu trùng tên) */
 let DIR_MAP=null;
@@ -12342,9 +12342,11 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
     const key=(el.id||(el.closest('[data-k]')||el).dataset.k||'')+'|'+dl;
     if(NP.mk!==key||!NP.main){NP.mk=key;NP.open={};NP.op0={};const c0=npCase(),room=c0&&c0.phongMo;
       const ex=x=>bs?x.g==='noiTru':ht?x.g==='phuMe':false,here=x=>!x.off&&x.z.some(y=>ht?/hồi tỉnh/i.test(y[0]):room&&pmOf(y[0])===room);
-      let m=L.filter(x=>x.on||here(x)||(!ex(x)&&!x.w)||(ht&&!ex(x)&&!x.off));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));
-      const K={},R={};L.forEach(x=>{K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':'them';R[x.k]=x.on?0:here(x)?1:x.w?3:2});NP.main=K;NP.rk=R;
-      NP.ord=L.slice().sort((a,b)=>R[a.k]-R[b.k]||a.s.localeCompare(b.s,'vi')).map(x=>x.k)}
+      /* 27/12 theo anh Hoàng: ca đã xếp phòng → người phân vào bàn đó đứng đầu; rồi người đã phân vào các bàn khác; rồi người khác cùng nhiệm vụ; ra trực / nghỉ đứng cuối.
+         Ca chưa xếp phòng → người đã phân vào các bàn đứng đầu, còn lại như trên. Tất cả nằm trên một hàng, không ẩn sau nút Thêm */
+      const bn=x=>{let n=99;x.z.forEach(y=>{const m=String(y[0]).match(/^Bàn\s*(\d+)$/i);if(m&&!y[1])n=Math.min(n,+m[1])});return n};
+      const K={},R={},N={};L.forEach(x=>{K[x.k]=x.on||here(x)||!ex(x)?'m':'phu';N[x.k]=bn(x);R[x.k]=x.on?0:here(x)?1:x.off?4:N[x.k]<99?2:3});NP.main=K;NP.rk=R;
+      NP.ord=L.slice().sort((a,b)=>R[a.k]-R[b.k]||(R[a.k]===2?N[a.k]-N[b.k]:0)||a.s.localeCompare(b.s,'vi')).map(x=>x.k)}
     L.sort((a,b)=>NP.ord.indexOf(a.k)-NP.ord.indexOf(b.k));
     const chip=(x,a)=>`<button type="button" class="np-o${x.on?' on':''}${x.off?' off':''}" data-v="${esc(x.v)}" data-g="${a}"><b>${esc(x.s)}</b>${x.w&&!x.on?`<small>${esc(x.w)}</small>`:''}</button>`;
     const raw=el.value,q=raw===NP.q0?'':stripVN(raw.split(/[-–,;+]/).pop().trim()).toLowerCase();let row='',st='';
