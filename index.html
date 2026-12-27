@@ -4307,6 +4307,19 @@ body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
 .np-o b{font-size:12px;font-weight:600;letter-spacing:-.2px;white-space:normal;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
 .np-o small{font-size:10px;line-height:1.1}
 #nkP.ty .np-o{min-height:36px;padding:2px 10px}#nkP.ty .np-o b{white-space:nowrap;display:block}
+
+/* ===== 13cs: Tổng quan: banner ngày lễ nằm đè chỗ chữ DASCAP; Kíp thường trú trên Truy cập nhanh ===== */
+.brand .bt-bn{display:none}
+body[data-tab="home"] .brand.has-bn .bt{display:none}
+body[data-tab="home"] .brand.has-bn .bt-bn{display:flex}
+.bt-bn{align-items:center;gap:6px;max-width:min(300px,52vw);min-width:0;height:24px;padding:0 4px 0 9px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;line-height:1;cursor:pointer;background-color:#0f766e;background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.bt-bn em{font-style:normal;font-size:14px;flex:none}
+.bt-bn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bt-bn button{flex:none;width:18px;height:18px;border:0;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:18px;padding:0;cursor:pointer}
+#homeBody>.hol{display:none!important}
+/* Hàng sửa tại chỗ của Phân công (điện thoại) không lộ ra ở màn hình rộng */
+@media(min-width:760px){#p2bar{display:none!important}}
+@media(max-width:860px){.hm2 .o-kip{order:1}.hm2 .o-ql{order:2}.hm2 .o-wl{order:2}}
 </style>
 </head>
 <body>
@@ -7480,6 +7493,7 @@ function onBack(fromWrap){
   if(document.body.classList.contains('tv')){tvToggle(false);return}
   if(anyOverlay())return;
   if(ROW_ED){try{ROW_ED.finish(false)}catch(e){}return}
+  if(TAB==='pc'&&PC_EDIT){pcBackEdit();return}
   if(TAB==='pc'&&PC_MODE==='lt'&&!PC_EDIT){switchPcMode(PC_MODE_MAIN||'zone');return}
   if(TAB!=='home'){BACKING=true;try{switchTab('home')}finally{BACKING=false}window.scrollTo(0,0);return}
   if(window.scrollY>200){window.scrollTo({top:0,behavior:'smooth'});return}
@@ -12172,7 +12186,7 @@ let SEL='';window.p2Sel=g=>{SEL=g;renderPc()};
 function duty(ht){const u=(APP.pc&&APP.pc.duty)||{},can=pcCanEdit(),D=new Map(),n=String(u.ghiChu||'').trim();
   const c=(l,k,t)=>{const v=splitNames(t);return `<div class="p2c"><i data-s="${SH[l]||l}">${l}</i>${v.length?`<b>${line(D,k,v)}</b>`:'<b class="em">–</b>'}</div>`};
   const o=(k,on)=>`<div class="p2c"><i data-s="Oncall">Oncall</i>${can?`<button type="button" class="p2oc${on?' on':''}" onclick="event.stopPropagation();toggleOncall('${k}');renderPc()">${on?'Có':'Không'}</button>`:`<span class="p2oc${on?' on':''}">${on?'Có':'–'}</span>`}</div>`;
-  return `<div class="zcard p2 tr${ht?' hs':''}"><div class="p2t">Trực</div><div class="p2g v">${ht?c('Hồi tỉnh','hanhChinh',htHs(u))+o('ht',u.oncallHT):c('Bác sĩ','bsgm',u.bs)+c('Dụng cụ','dungCu',u.dc)+'<div class="p2c"></div>'+c('Phụ mê','phuMe',u.dd)+o('pm',u.oncallPM)+(n?`<div class="p2n">${esc(n)}</div>`:'')}</div></div>`}
+  return `<div class="zcard p2 tr${ht?' hs':''}"><div class="p2t">Trực</div><div class="p2g v">${ht?c('Hồi tỉnh','hanhChinh',htHs(u)):c('Bác sĩ','bsgm',u.bs)+c('Dụng cụ','dungCu',u.dc)+c('Phụ mê','phuMe',u.dd)+(n?`<div class="p2n">${esc(n)}</div>`:'')}</div></div>`}
 {const _d=dutyMin;dutyMin=function(){const x=_d.apply(this,arguments);document.body.classList.toggle('p2zone',ph()&&PC_MODE==='zone');document.body.classList.toggle('p2role',ph()&&PC_MODE==='role');return x}}
 const BAR={};
 {const _r=renderPc;const draw=function(){const x=_r.apply(this,arguments);if(tap()&&PC_MODE!=='lt'){if(PC_EDIT&&BAR[PC_MODE])$('pcBar').innerHTML=BAR[PC_MODE];else if(!PC_EDIT)BAR[PC_MODE]=$('pcBar').innerHTML}if(!ph()||PC_MODE==='lt'||!APP.pc)return x;const c=$('pcContent'),rows=pcRows();if(!c.firstElementChild||!rows.length)return x;
@@ -12261,6 +12275,28 @@ switchTab=(function(_f){return function(t){if(E.on&&t!=='pc')done(true);return _
 const p2S=window.p2Sel;window.p2Sel=g=>{if(E.on)done(true);p2S(g)};
 cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,arguments)}})(cancelPcEdit)}
 }
+
+/* ===== 13cs: Back khi đang sửa Phân công: có thay đổi thì hỏi Lưu / Không lưu / Tiếp tục sửa; không thay đổi thì về màn hình xem ===== */
+let PC_BACK_ASK=false;
+async function pcBackEdit(){if(PC_SAVING||PC_BACK_ASK)return;
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}
+  if(!pcDirty()){cancelPcEdit();return}
+  PC_BACK_ASK=true;let r=null;
+  try{r=await ask('Thoát chế độ sửa?\nPhân công có thay đổi chưa lưu.',{choices:[['save','Lưu'],['drop','Không lưu'],['stay','Tiếp tục sửa']],danger:false})}finally{PC_BACK_ASK=false}
+  if(r==='save')savePc();else if(r==='drop')cancelPcEdit()}
+/* ===== 13cs: Tổng quan: banner ngày lễ hiện thành nhãn nhỏ thay chữ DASCAP (không đẩy bố cục); Kíp thường trú lên trên Truy cập nhanh; bỏ lối tắt Tra liều / Quy trình ===== */
+function hmBrandBanner(){try{const br=document.querySelector('.topbar .brand'),col=br&&br.querySelector('.bcol');if(!col)return;
+  let x=[];try{x=JSON.parse(SS.getItem('DASCAP_BN_X')||'[]')}catch(e){}
+  const b=((typeof DASH!=='undefined'&&DASH&&DASH.banners)||[]).filter(b=>!x.includes(b.row))[0];let el=col.querySelector('.bt-bn');
+  if(!b){br.classList.remove('has-bn');if(el)el.remove();return}
+  const img=typeof driveImg==='function'?driveImg(b.img):'',t=String(b.title||b.msg||'').trim();
+  const h=`<span class="bt-bn th-${esc(b.theme||'xanh')}" title="${esc([b.title,b.msg].filter(Boolean).join(' – '))}" style="${img?`background-image:url('${esc(img)}')`:''}" onclick="showToast(this.title)">${b.icon?`<em>${esc(b.icon)}</em>`:''}<b>${esc(t)}</b><button type="button" title="Ẩn trong phiên này" onclick="event.stopPropagation();hideBanner(${+b.row})">×</button></span>`;
+  if(el)el.outerHTML=h;else col.querySelector('.bt').insertAdjacentHTML('afterend',h);br.classList.add('has-bn')}catch(e){}}
+{const _h=renderHome;renderHome=function(){const x=_h.apply(this,arguments);try{
+  const hb=$('homeBody');hb.querySelectorAll(':scope>.hol').forEach(e=>e.remove());
+  const k=hb.querySelector('.o-kip'),q=hb.querySelector('.o-ql');if(k&&q&&k.nextElementSibling!==q)q.parentNode.insertBefore(k,q);
+  hb.querySelectorAll('.hm-tl').forEach(e=>e.remove());hmBrandBanner()}catch(e){}return x}}
+
 </script>
 <!-- ████ HẾT KHỐI PC-2 ████ -->
 </body>
