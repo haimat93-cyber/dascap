@@ -4317,6 +4317,11 @@ body[data-tab="home"] .brand.has-bn .bt-bn{display:flex}
 .bt-bn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .bt-bn button{flex:none;width:18px;height:18px;border:0;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:18px;padding:0;cursor:pointer}
 #homeBody>.hol{display:none!important}
+.bdc.on{gap:9px;padding:7px 12px;border-radius:12px;margin-bottom:10px}
+.bdc.on .bdi{font-size:22px}
+.bdc.on .bdt{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.bdc.on small{font-size:11px;letter-spacing:.3px}
+.bdc.on b{font-size:15px}
 /* Hàng sửa tại chỗ của Phân công (điện thoại) không lộ ra ở màn hình rộng */
 @media(min-width:760px){#p2bar{display:none!important}}
 @media(max-width:860px){.hm2 .o-kip{order:1}.hm2 .o-ql{order:2}.hm2 .o-wl{order:2}}
@@ -7583,7 +7588,7 @@ function renderHome(){
   const notes=d?((d.notices||[]).length?d.notices.map(n=>`<div class="nt">${esc(String(n).replace(/^[🔴🟠🟡🟢🔵⚠️❗•\-\s]+/u,''))}</div>`).join(''):'<div class="muted">Không có thông báo.</div>'):'<div class="sk" style="height:34px"></div>';
   const canBoard=d&&d.canEditBoard;
   const bd='';
-  const bdCard=bToday.length?`<div class="bdc on"><div class="bdi">🎂</div><div class="bdt"><small>Chúc mừng sinh nhật</small><b>${bToday.map(b=>esc(b.name)).join(', ')}</b><span>Chúc ${bToday.length>1?'các anh chị':'anh/chị'} một tuổi mới thật nhiều sức khỏe và niềm vui! 🎉</span></div></div>`
+  const bdCard=bToday.length?`<div class="bdc on"><div class="bdi">🎂</div><div class="bdt"><small>Chúc mừng sinh nhật</small><b>${bToday.map(b=>esc(b.name)).join(', ')}</b></div></div>`
     :'';
   $('homeBody').innerHTML=`${banners}
     ${GUEST?'':`<div class="hd"><div><div class="hd-k"><span class="k-bv">Bệnh viện ĐH Y Dược (ĐHQGHN) · cơ sở Linh Đàm</span><span class="k-full">Khoa Gây mê hồi sức tích cực ngoại khoa &amp; Quản lí đau</span><span class="k-short">Khoa GMHSTC Ngoại khoa &amp; Quản lí đau</span></div><div class="hd-g">${BOOT_CHECK&&!APP.user?'<span class="hd-chk"><i class="uspin"></i>Đang vào DASCAP…</span>':APP.user?greet()+', '+esc(APP.user.name||APP.user.email)+``:GUEST?greet()+`<br><button class="hd-login" onclick="requireLogin()">🔒 Đăng nhập để xem các mục khác</button><br><div class="hm-qr"><div class="qrw" data-qr="1"></div></div>`:'&nbsp;'}</div></div>
