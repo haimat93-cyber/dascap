@@ -4303,8 +4303,8 @@ body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
 
 /* 13cr: bảng chọn tên gọn hơn, tên đầy đủ viết tắt tên đệm */
 .np-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px}
-.np-o{min-height:30px;padding:2px 4px;border-radius:6px}
-.np-o b{font-size:12.5px;font-weight:600;letter-spacing:-.15px;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+.np-o{min-height:28px;padding:2px 3px;border-radius:6px}
+.np-o b{font-size:12px;font-weight:600;letter-spacing:-.2px;white-space:normal;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
 .np-o small{font-size:10px;line-height:1.1}
 #nkP.ty .np-o{min-height:36px;padding:2px 10px}#nkP.ty .np-o b{white-space:nowrap;display:block}
 </style>
@@ -11546,7 +11546,7 @@ function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=docu
 function npAnchor(){const e=NP.el;return e.closest('.chips,.df')||(e.closest('#drawerSpt,#drawerGd')&&e.closest('.f'))||e}
 function npPos(){const p=$('nkP'),v=window.visualViewport;if(!p||!NP.el)return;const st=p.style;
   if(NP.ty){st.cssText='bottom:'+(v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px';return}
-  const g=p.querySelector('.np-g'),r0=npAnchor().getBoundingClientRect(),W=Math.min(innerWidth-16,268),T=62,Bt=innerHeight-10;st.width=W+'px';st.right='auto';st.bottom='auto';g.style.maxHeight='none';
+  const g=p.querySelector('.np-g'),r0=npAnchor().getBoundingClientRect(),W=Math.min(innerWidth-16,innerWidth<=560?344:268),T=62,Bt=innerHeight-10;st.width=W+'px';st.right='auto';st.bottom='auto';g.style.maxHeight='none';
   const f=p.offsetHeight-g.offsetHeight,h=Math.min(p.offsetHeight,f+186);let r=r0;
   /* Ô kế tiếp nằm dưới → ưu tiên hiện phía trên; phía trên không đủ chỗ thì chừa ra hàng kế tiếp */
   let below=true;const up=r0.top-6-T;{const nx=npNext(),b=nx&&(nx.closest('.chips,.df')||nx).getBoundingClientRect();
@@ -11987,7 +11987,7 @@ if(typeof mtKhoaTim==='function'){const _mk=mtKhoaTim;mtKhoaTim=function(c){retu
 
 /* ===== 13cr: bảng chọn tên: hiện tên đầy đủ, viết tắt tên đệm (Nguyễn T.T. Hường) ===== */
 function npShortFull(v){v=String(v||'').trim().replace(/\s+/g,' ');const m=v.match(/^((?:PGS|GS|TS|ThS|BSCKII|BSCKI|BSNT|BS|CN|ĐD|KTV)\.?\s+)/i),t=m?m[1]:'',r=v.slice(t.length).split(' ').filter(Boolean);
-  if(r.length<=2||v.length<=15)return v;return t+r[0]+' '+r.slice(1,-1).map(w=>w.charAt(0).toUpperCase()+'.').join('')+' '+r[r.length-1]}
+  if(r.length<=2||v.length<=24)return v;return t+r[0]+' '+r.slice(1,-1).map(w=>w.charAt(0).toUpperCase()+'.').join('')+' '+r[r.length-1]}
 {const _nd=npDraw;npDraw=function(){const x=_nd.apply(this,arguments);try{document.querySelectorAll('#nkP .np-o[data-v]').forEach(b=>{const f=b.dataset.v,bb=b.querySelector('b');if(bb){const s=npShortFull(f);if(bb.textContent!==s){bb.textContent=s;b.title=f}}})}catch(e){}return x}}
 
 </script>
