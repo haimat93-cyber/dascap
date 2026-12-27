@@ -11532,12 +11532,12 @@ function npDraw(first){const el=NP.el;if(!el)return;let p=$('nkP');if(!p){p=docu
     if(NP.mk!==key||!NP.main){NP.mk=key;NP.open={};const ht=dl==='dl_ht',c0=pc?null:npCase(),room=c0&&c0.phongMo;
       /* nhóm phụ: BS nội trú ở ô bác sĩ, phụ mê ở ô hồi tỉnh */
       const ex=x=>bs?x.g==='noiTru':ht?x.g==='phuMe':false,here=x=>!x.off&&x.z.some(y=>ht?/hồi tỉnh/i.test(y[0]):room&&pmOf(y[0])===room);
-      let m=L.filter(x=>x.on||(pc?!ex(x)&&!x.w:here(x)||(ht&&!ex(x)&&!x.off)));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));
-      const K={};L.forEach(x=>K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':(pc&&ht&&ex(x))?'khac':'them');NP.main=K}
+      let m=L.filter(x=>x.on||(pc?!ex(x)&&!x.w:here(x)||(ht&&!ex(x)&&!x.off)));if(!m.some(x=>!x.on))m=L.filter(x=>x.on||(!ex(x)&&!x.off));if(pc&&npTruc())m=L.filter(x=>x.on||(!x.off&&(ht||!ex(x))));/* 13cr: hàng Trực/Oncall: hiện cả danh sách ngay, không cần bấm Thêm */
+      const K={};L.forEach(x=>K[x.k]=m.includes(x)?'m':ex(x)&&!x.w?'phu':(pc&&ht&&!npTruc()&&ex(x))?'khac':'them');NP.main=K}
     const S={m:[],phu:[],them:[],khac:[]};L.forEach(x=>S[NP.main[x.k]||'them'].push(x));
     body=S.m.map(x=>chip(x)).join('');
     /* 13cr: ô hồi tỉnh ở Phân công: Thêm = ĐD hồi tỉnh đã phân/nghỉ; + Phụ mê = phụ mê chưa phân công; Khác = phụ mê đã phân/nghỉ */
-    const htpc=pc&&dl==='dl_ht';
+    const htpc=pc&&dl==='dl_ht'&&!npTruc();/* hàng Trực/Oncall: giữ danh sách như cũ */
     (htpc?[['them','Hồi tỉnh đã phân, nghỉ'],['phu','Phụ mê chưa phân công'],['khac','Phụ mê đã phân, nghỉ']]:[['phu',bs?'BS nội trú':'Phụ mê'],['them',pc?'Đã phân, nghỉ':'Người khác']]).forEach(([a,t])=>{if(!S[a].length)return;if(NP.open[a])body+=`<div class="np-s" data-s="${a}">${t}</div>`+S[a].map(x=>chip(x,a==='them')).join('');
       foot+=`<button type="button" data-a="${a}">${NP.open[a]?'Ẩn '+(a==='phu'?(bs?'nội trú':'phụ mê'):a==='khac'?'khác':'bớt'):a==='phu'?'+ '+(bs?'Nội trú':'Phụ mê'):a==='khac'?'Khác '+S[a].length:'Thêm '+S[a].length}</button>`})}
   p.className='on'+(NP.ty?' ty':'');p.innerHTML=`<div class="np-g">${body}</div>`+(NP.ty?'':`<div class="np-f">${foot}${NP.dk?'<span class="go"></span>':'<button type="button" class="go" data-a="go">Gõ</button>'}${npNext()?'<button type="button" class="ok" data-a="tiep">Tiếp ›</button>':''}</div>`);
@@ -11985,6 +11985,7 @@ if(typeof mtKhoaTim==='function'){const _mk=mtKhoaTim;mtKhoaTim=function(c){retu
   if(rows.length===cards.length)rows.forEach((tr,k)=>{tr.dataset.ai=cards[k].id.replace('ssc-','')});
   clearTimeout(window.__aigPfT);window.__aigPfT=setTimeout(()=>{try{if(TAB==='lich')aigPrefetch()}catch(e){}},900)}catch(e){}return r}}
 
+function npTruc(){try{return !!(NP.el&&NP.el.dataset.n!==undefined&&typeof PC_DRAFT!=='undefined'&&PC_DRAFT&&pcIsTruc(PC_DRAFT[+NP.el.dataset.z]))}catch(e){return false}}
 /* ===== 13cr: bảng chọn tên ghi đúng tên gọi tắt trong Danh bạ; chỉ khi tên đó dài mới viết tắt tên đệm (Nguyễn Hoàng Anh → H. Anh) ===== */
 function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/^((?:PGS|GS|TS|ThS|BSCKII|BSCKI|BSNT|BS|CN|ĐD|KTV)\.?\s+)/i),t=m?m[1]:'',r=d.slice(t.length).split(' ').filter(Boolean);
   if(d.length<=12||r.length<2)return d;const mid=r.length>2?r.slice(1,-1):r.slice(0,-1);return t+mid.map(w=>w.charAt(0).toUpperCase()+'.').join('')+' '+r[r.length-1]}
