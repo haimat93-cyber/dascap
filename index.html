@@ -12300,6 +12300,13 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 }
 
 
+/* ===== 13cw: bấm Theo nhân sự → mở đúng nhóm của người đang dùng app (Bác sĩ / Phụ mê / Dụng cụ / Hộ lý / Hồi tỉnh) ===== */
+function pcMyGroup(){try{const u=APP.user&&APP.user.name;if(!u)return'';let g=dirGroup(u)||dirGroup(nameKey(u))||'';
+  if(!g){const k=nameKey(u),d=((APP.staff&&APP.staff.dir)||[]).find(x=>nameKey(x.n)===k);g=d&&d.g||''}
+  return g==='noiTru'?'bs':['bs','phuMe','dungCu','hoLy','hoiTinh'].includes(g)?g:''}catch(e){return''}}
+if(typeof switchPcMode==='function'){const _sm=switchPcMode;switchPcMode=function(m){const was=PC_MODE,x=_sm.apply(this,arguments);
+  try{if(m==='role'&&was!=='role'&&typeof window.p2Sel==='function'){const g=pcMyGroup();if(g)window.p2Sel(g)}}catch(e){}return x}}
+
 /* ===== 13cv: nút Back đóng từng lớp trước: bảng chọn của app, bảng chọn tên, hàng sửa tại chỗ, khung AI gợi ý; Kiểm thuốc mục phụ → Kiểm phòng ===== */
 function backExtra(){try{
   if($('selSheet')&&typeof selClose==='function'){selClose();return true}
