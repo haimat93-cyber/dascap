@@ -12073,6 +12073,21 @@ button.p2oc{min-height:26px;padding:0 9px;margin-left:-2px;border:1px solid #cbd
 .p2l .em{color:#b0bac6;font-weight:400}.p2l .ms{color:#c81e1e}.p2l.fr>div>span{font-weight:500;font-size:14.5px;color:#334155}
 .p2cs{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end}
 .p2cp{min-height:38px;padding:0 2px;border:0;background:none;color:#0f766e;font-size:14px;font-weight:600}
+/* sửa tại chỗ: thanh tên + nút trên bàn phím */
+#view-pc .at{background:#eafaf6!important;box-shadow:inset 0 0 0 2px #0f766e;border-radius:8px}
+#view-pc u#p2ty{text-decoration:none}.ca{display:inline-block;width:2px;height:1.05em;background:#0f766e;vertical-align:-.15em;margin-left:1px;animation:p2ca 1s steps(1) infinite;text-decoration:none}@keyframes p2ca{50%{opacity:0}}
+#view-pc .p2l b,#view-pc .p2o td b{font-weight:600}.p2l>div>span.at{align-self:stretch;display:flex;align-items:center;margin:2px}
+body.p2on #toast{top:auto!important;bottom:calc(var(--kb,0px) + 112px)!important}
+.p2tl{grid-column:1/-1;display:flex;gap:16px;padding:0 5px}.p2tl button{min-height:32px;padding:0;border:0;background:none;color:#0f766e;font-size:13.5px;font-weight:600}.p2tl button.x{color:#c81e1e}
+#p2bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:96;background:#fff;border-top:1px solid #cbd5e1;box-shadow:0 -3px 12px rgba(15,23,42,.12);-webkit-user-select:none;user-select:none}
+body.p2on #p2bar{display:block}body.p2on #editBar,body.p2on .tabs-mobile,body.p2on .pc-fab{display:none!important}body.p2on #view-pc{padding-bottom:62vh!important}
+#p2op{display:flex;gap:7px;overflow-x:auto;padding:7px 9px 2px;scrollbar-width:none}#p2op::-webkit-scrollbar{display:none}#p2op:empty{display:none}
+#p2op button{flex:none;min-width:52px;min-height:42px;padding:2px 13px;border:0;border-radius:9px;background:#f1f4f8;color:#0f172a;font-size:15.5px;font-weight:600;line-height:1.2}
+#p2op button small{display:block;font-size:11px;font-weight:500;color:#64748b}#p2op button.of,#p2op button.of small{color:#b45309}#p2op button.on,#p2op button.on small{background:#0f766e;color:#fff}
+#p2op span{padding:10px 4px;font-size:14px;color:#64748b}
+.p2ac{display:flex;align-items:center;gap:8px;padding:6px 9px 7px}.p2ac em{flex:1;min-width:0;font-style:normal;font-size:12.5px;line-height:1.25;color:#64748b}.p2ac em.er{color:#c81e1e}
+.p2ac button{flex:none;height:40px;padding:0 14px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#0f5f58;font-size:14.5px;font-weight:700}.p2ac #p2un{border:0;padding:0 4px;color:#64748b;font-weight:600}.p2ac #p2ok{background:#0f766e;border-color:#0f766e;color:#fff}
+#p2in{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none}
 body.p2role #pcContent.p2ed .rgrid{display:block}body.p2role #pcContent.p2ed .rcard:not(.editing),body.p2role #pcContent.p2ed .sec-t{display:none}
 #view-pc .rcard.editing>.rhead{background:#f3f6f9!important}#view-pc .rcard.editing>.rhead b{color:#0f172a!important;font-size:16px!important}
 #view-pc .rcard.editing .chip{height:38px;background:#fff}#view-pc .rcard.editing .chip input{height:36px;font-size:15px}#view-pc .rcard.editing .erow{min-height:46px}
@@ -12081,7 +12096,11 @@ body.p2role #pcContent.p2ed .rgrid{display:block}body.p2role #pcContent.p2ed .rc
 </style>
 <script>
 {
-const ph=()=>!pcWide();
+const ph=()=>!pcWide(),tap=()=>ph()&&stTouch(),box=()=>PC_EDIT&&!tap();/* box: kiểu ô nhập cũ, chỉ còn dùng khi không phải màn cảm ứng */
+/* E: ô đang sửa. Trang giữ nguyên như lúc xem, chỉ ô này được tô */
+const E={on:false,i:null,k:'',ord:null};const at=(i,k)=>E.on&&E.i===i&&E.k===k;
+const typ=()=>`<u id="p2ty">${esc(E.on?$('p2in').value:'')}</u><s class="ca"></s>`;
+const val=(d,k,v,i,emp)=>at(i,k)?`<b class="ac">${v.length?line(d,k,v)+', ':''}${typ()}</b>`:v.length?`<b>${line(d,k,v)}</b>`:emp;
 const meK=()=>APP.user&&APP.user.name?nameKey(APP.user.name):'';
 const isMe=(k,x)=>!!meK()&&nameKey(x,K2DL[k])===meK();
 const nm=(d,k,x)=>isMe(k,x)?`<span class="p2me">${esc(dispName(x))}</span>`:namesHtml(d,k,[x]);
@@ -12094,28 +12113,34 @@ const SH={'Bác sĩ':'BS','Phụ mê':'PM','Dụng cụ':'DC','Chạy ngoài':'C
 /* thứ tự ô để đọc theo cột dọc: BS trên phụ mê · dụng cụ trên chạy ngoài · hộ lý */
 const ORD=['bsgm','dungCu','hoLy','phuMe','chayNgoai','ghiChu'];
 function cell(rows,i,k,l,dl,d){const r=rows[i];
-  if(PC_EDIT)return `<div class="p2c"><i data-s="${SH[l]||esc(l)}">${esc(l)}</i>${chips(i,k,r[k],dl,d)}</div>`;
+  if(box())return `<div class="p2c"><i data-s="${SH[l]||esc(l)}">${esc(l)}</i>${chips(i,k,r[k],dl,d)}</div>`;
   const v=pcVals(r,k);
-  return `<div class="p2c"${pcCanEdit()?` onclick="event.stopPropagation();startPcEdit(${i},'${k}')"`:''}><i data-s="${SH[l]||esc(l)}">${esc(l)}</i>${v.length?`<b>${line(d,k,v)}</b>`:k==='bsgm'&&needBs(r)?'<b class="ms">Thiếu</b>':'<b class="em">–</b>'}</div>`}
+  return `<div class="p2c${at(i,k)?' at':''}"${pcCanEdit()?` onclick="event.stopPropagation();startPcEdit(${i},'${k}')"`:''}><i data-s="${SH[l]||esc(l)}">${esc(l)}</i>${val(d,k,v,i,k==='bsgm'&&needBs(r)?'<b class="ms">Thiếu</b>':'<b class="em">–</b>')}</div>`}
 const tile=z=>{const m=String(z).match(/^(Bàn)\s*(\d+)$/i);return `<div class="p2t">${m?`<small>${m[1]}</small><b>${m[2]}</b>`:esc(String(z).replace(/^(Gây mê|Phòng) /i,'').replace(/^./,c=>c.toUpperCase()))}</div>`};
 const zin=i=>`<div class="p2z"><input class="zname" data-zname="${i}" value="${esc(PC_DRAFT[i].khuVuc)}"><button type="button" class="zdel" title="Xóa vị trí này" onclick="removeCustomZone(${i})">&times;</button></div>`;
-const wrap=(i,z,inner,cls)=>{const ed=!PC_EDIT&&pcCanEdit();return `<div class="zcard p2${cls||''}${ed?' can-edit':''}"${ed?` onclick="startPcEdit(${i})"`:''}>${tile(z)}${inner}</div>`};
-function fit(){const t=document.querySelector('#pcContent .p2w');if(!t||PC_MODE!=='zone')return;t.classList.remove('l1','l2');t.style.minHeight='';if(PC_EDIT||!t.offsetHeight)return;
+const wrap=(i,z,inner,cls)=>{const ed=!box()&&pcCanEdit();return `<div class="zcard p2${cls||''}${ed?' can-edit':''}"${ed?` onclick="startPcEdit(${i})"`:''}>${tile(z)}${inner}</div>`};
+let FIT=null;
+function fit(){const t=document.querySelector('#pcContent .p2w');if(!t||PC_MODE!=='zone')return;if(PC_EDIT&&tap()){if(FIT){t.classList.add(...FIT.c);t.style.minHeight=FIT.m}return}t.classList.remove('l1','l2');t.style.minHeight='';if(PC_EDIT||!t.offsetHeight)return;
   const nav=document.querySelector('.tabs-mobile'),max=Math.floor(innerHeight-(t.getBoundingClientRect().top+scrollY)-(nav?nav.offsetHeight:0)-7);
   if(t.offsetHeight>max)t.classList.add('l1');if(t.offsetHeight>max)t.classList.add('l2');
-  const h=t.offsetHeight;if(h<max)t.style.minHeight=Math.min(max,h+t.children.length*16)+'px'}
-addEventListener('resize',()=>{if(TAB==='pc'&&ph())fit()});
+  const h=t.offsetHeight;if(h<max)t.style.minHeight=Math.min(max,h+t.children.length*16)+'px';FIT={c:['l1','l2'].filter(c=>t.classList.contains(c)),m:t.style.minHeight}}
+addEventListener('resize',()=>{if(TAB==='pc'&&ph()&&!PC_EDIT)fit()});
+/* Ghi chú của bàn; vị trí tự thêm: đổi tên, xóa (chỉ hiện ở thẻ đang sửa) */
+const nt=(i,v)=>at(i,'ghiChu')?`<div class="p2n at">${typ()}</div>`:v?`<div class="p2n"${pcCanEdit()?` onclick="event.stopPropagation();p2Open(${i},'ghiChu')"`:''}>${esc(v)}</div>`:'';
+const tools=(i,r)=>{if(!E.on||E.i!==i||PC_MODE!=='zone')return'';const cu=isCustomZone(r),gc=pcTpl(r).some(f=>f.note)&&!String(r.ghiChu||'').trim()&&E.k!=='ghiChu';
+  const b=(t,f,c)=>`<button type="button" class="${c||''}" onclick="event.stopPropagation();${f}">${t}</button>`;
+  return (E.k==='khuVuc'?`<div class="p2n at">${typ()}</div>`:'')+(gc||cu?`<div class="p2tl">${gc?b('+ Ghi chú',`p2Open(${i},'ghiChu')`):''}${cu?b('Đổi tên',`p2Open(${i},'khuVuc')`)+b('Xóa vị trí',`p2Del(${i})`,'x'):''}</div>`:'')};
 pcCard=function(r,i,d){const rows=pcRows(),hs=pcType(r)==='HS'?' hs':'';
-  if(!PC_EDIT&&blank(r))return wrap(i,r.khuVuc,`<div class="p2x">Chưa phân công${needBs(r)?'<b>Thiếu bác sĩ</b>':''}</div>`,hs);
+  if(!box()&&blank(r)&&!(E.on&&E.i===i))return wrap(i,r.khuVuc,`<div class="p2x">Chưa phân công${needBs(r)?'<b>Thiếu bác sĩ</b>':''}</div>`,hs);
   let n='';const T=pcTpl(r),ban=pcType(r)!=='HS',c=(ban?[...T].sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k)):T).map(f=>{if(!f.note)return cell(rows,i,f.k,f.k==='bsgm'?'Bác sĩ':f.l,f.dl,d);const v=String(r[f.k]||'').trim();
-    n=PC_EDIT?`<div class="p2n"><textarea rows="1" data-z="${i}" data-f="${f.k}" placeholder="Ghi chú">${esc(v)}</textarea></div>`:v?`<div class="p2n">${esc(v)}</div>`:'';return''}).join('');
-  return wrap(i,r.khuVuc,`<div class="p2g${ban?' v':''}">${PC_EDIT&&isCustomZone(r)?zin(i):''}${c}${n}</div>`,hs+(!PC_EDIT&&mineIn(r)?' my':''))};
+    n=box()?`<div class="p2n"><textarea rows="1" data-z="${i}" data-f="${f.k}" placeholder="Ghi chú">${esc(v)}</textarea></div>`:nt(i,v);return''}).join('');
+  return wrap(i,r.khuVuc,`<div class="p2g${ban?' v':''}">${box()&&isCustomZone(r)?zin(i):''}${c}${n}${tools(i,r)}</div>`,hs+(!box()&&mineIn(r)?' my':''))};
 grpCard=function(rows,h,ids,d,o){ids=ids.filter(i=>pcRank(rows[i])!==3&&!(pcIsTruc(rows[i])&&pcTrucDuty()));if(!ids.length&&h==null)return'';
-  const c=(h!=null?pcTpl(rows[h]).map(f=>cell(rows,h,f.k,f.k==='bsgm'?'Bác sĩ':f.l,f.dl,d)).join(''):'')+ids.map(i=>(PC_EDIT&&isCustomZone(rows[i])?zin(i):'')+cell(rows,i,'hanhChinh',zoneShort(rows[i].khuVuc).replace(' / ','/'),'dl_ht',d)).join('');
-  const me=!PC_EDIT&&[h,...ids].some(i=>i!=null&&mineIn(rows[i]));
-  return wrap(h!=null?h:ids[0],/hstc/i.test(o.title)?'HSTC':'Hồi tỉnh',`<div class="p2g">${c}</div>`,' hs'+(me?' my':''))+(o.add?addBtnHtml(o.add):'')};
+  const c=(h!=null?pcTpl(rows[h]).map(f=>cell(rows,h,f.k,f.k==='bsgm'?'Bác sĩ':f.l,f.dl,d)).join(''):'')+ids.map(i=>(box()&&isCustomZone(rows[i])?zin(i):'')+cell(rows,i,'hanhChinh',zoneShort(rows[i].khuVuc).replace(' / ','/'),'dl_ht',d)).join('');
+  const me=!box()&&[h,...ids].some(i=>i!=null&&mineIn(rows[i]));
+  return wrap(h!=null?h:ids[0],/hstc/i.test(o.title)?'HSTC':'Hồi tỉnh',`<div class="p2g">${c}${ids.map(i=>tools(i,rows[i])).join('')}</div>`,' hs'+(me?' my':''))+(o.add?addBtnHtml(o.add):'')};
 offCardHtml=function(rows,d){return `<div class="pm-wrap cmp p2o"><table class="pm-table"><thead><tr><th style="width:96px"></th>${PC_OFF_COLS.map(C=>`<th>${C.l}</th>`).join('')}</tr></thead><tbody>${PC_OFF_ROWS.map(R=>`<tr><td class="zn">${PC_OFF_SHORT[R.l]==='BS'?'Bác sĩ':PC_OFF_SHORT[R.l]==='HT–HS'?'ĐD hồi tỉnh':PC_OFF_SHORT[R.l]}</td>${PC_OFF_COLS.map(C=>{const i=offIdx(rows,R.t,C.re);if(i<0)return'<td class="na"></td>';
-  if(PC_EDIT)return `<td>${chips(i,R.k,rows[i][R.k],R.dl,d)}</td>`;return `<td${pcCanEdit()?` onclick="startPcEdit(${i},'${R.k}')"`:''}>${line(d,R.k,pcVals(rows[i],R.k))}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`};
+  if(box())return `<td>${chips(i,R.k,rows[i][R.k],R.dl,d)}</td>`;return `<td class="${at(i,R.k)?'at':''}"${pcCanEdit()?` onclick="startPcEdit(${i},'${R.k}')"`:''}>${val(d,R.k,pcVals(rows[i],R.k),i,'')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`};
 {const _z=pcZones;pcZones=function(){const h=_z.apply(this,arguments);if(!ph())return h;const t=document.createElement('div');t.innerHTML=h;
   t.querySelectorAll('.sec-t.pcs').forEach(e=>{if(e.classList.contains('g'))e.remove();else if(e.classList.contains('o'))e.innerHTML='Ra trực – Nghỉ phép'});
   const g=[...t.querySelectorAll('.zgrid')];g.forEach(e=>e.className='p2w');g[0].insertAdjacentHTML('beforeend',duty());
@@ -12124,19 +12149,19 @@ offCardHtml=function(rows,d){return `<div class="pm-wrap cmp p2o"><table class="
 /* THEO NHÂN SỰ: chọn nhóm → 1 danh sách vị trí – tên. Bấm vào dòng để sửa */
 const GR=[{g:'bs',l:'Bác sĩ',ci:[0],d:['bs']},{g:'phuMe',l:'Phụ mê',ci:[1],d:['dd']},{g:'dungCu',l:'Dụng cụ',ci:[2,3],d:['dc']},{g:'hoLy',l:'Hộ lý',ci:[4],d:[]},{g:'hoiTinh',l:'Hồi tỉnh',ci:[5],d:['ht','hs']}];
 let SEL='';window.p2Sel=g=>{SEL=g;renderPc()};
-{const _o=pcRoleHtml;pcRoleHtml=function(rows,dups){$('pcContent').classList.toggle('p2ed',!!PC_EDIT);if(!ph())return _o.apply(this,arguments);if(PC_EDIT)return _o.apply(this,arguments).replace(/placeholder="Tên"/g,'placeholder="+"');
+{const _o=pcRoleHtml;pcRoleHtml=function(rows,dups){$('pcContent').classList.toggle('p2ed',!!box());if(!ph())return _o.apply(this,arguments);if(box())return _o.apply(this,arguments).replace(/placeholder="Tên"/g,'placeholder="+"');
   const can=pcCanEdit(),du=(APP.pc&&APP.pc.duty)||{},me=meK();
   if(!SEL){const g=me&&dirGroup(me);SEL=g==='noiTru'?'bs':GR.some(x=>x.g===g)?g:'bs'}
   const G=GR.find(x=>x.g===SEL)||GR[0],two=G.ci.length>1,k0=PC_ROLES[G.ci[0]].pick[0][1];
-  const cel=(q,ci)=>{if(!q)return'<span></span>';const v=pcVals(q.r,q.k);return `<span${can?` onclick="startCardEdit(${ci},${q.i},'${q.k}')"`:''}>${v.length?line(dups,q.k,v):q.k==='bsgm'&&needBs(q.r)?'<span class="ms">Thiếu</span>':'<span class="em">–</span>'}</span>`};
+  const cel=(q,ci)=>{if(!q)return'<span></span>';const v=pcVals(q.r,q.k);return `<span class="${at(q.i,q.k)?'at':''}"${can?` onclick="startCardEdit(${ci},${q.i},'${q.k}')"`:''}>${val(dups,q.k,v,q.i,q.k==='bsgm'&&needBs(q.r)?'<span class="ms">Thiếu</span>':'<span class="em">–</span>')}</span>`};
   const A=roleLines(PC_ROLES[G.ci[0]],rows,G.ci[0],true).filter(q=>!isTrucName(q.r.khuVuc)),B=two?roleLines(PC_ROLES[G.ci[1]],rows,G.ci[1],true):[];
   const lb=q=>esc(q.label.replace('GM ngoài','Ngoài').replace('Hành chính · ','HC ').replace(' / ','/'));
   const row=(q,c)=>`<div class="${c||''}"><i>${lb(q)}</i>${cel(q,G.ci[0])}${two?cel(B.find(b=>b.i===q.i),G.ci[1]):''}</div>`;
-  const on=A.filter(q=>!isOffName(q.r.khuVuc)&&(G.g!=='hoLy'||pcVals(q.r,q.k).length)),off=A.filter(q=>isOffName(q.r.khuVuc));
+  const on=A.filter(q=>!isOffName(q.r.khuVuc)&&(G.g!=='hoLy'||PC_EDIT||pcVals(q.r,q.k).length)),off=A.filter(q=>isOffName(q.r.khuVuc));
   const tr=[...new Set([].concat(...G.d.map(f=>splitNames(du[f]))))],used=new Set();
   rows.forEach(x=>PC_NAME_KEYS.forEach(k=>pcVals(x,k).forEach(n=>used.add(nameKey(n,K2DL[k])))));['bs','dd','dc','ht','hs'].forEach(k=>splitNames(du[k]).forEach(n=>used.add(nameKey(n,K2DL[k]))));
   const free=((APP.staff&&APP.staff.dir)||[]).filter(x=>x.n&&(x.g===G.g||G.g==='bs'&&x.g==='noiTru')&&!used.has(nameKey(x.n))).map(x=>x.n);
-  const hs=' g-'+G.g,W=on.map(q=>row(q)).join('')+(can&&G.g==='hoLy'?`<div onclick="PC_SHOW_BAN[4]=true;startCardEdit(4)"><i>+</i><span style="color:#0f766e">Phân bàn</span></div>`:'');
+  const hs=' g-'+G.g,W=on.map(q=>row(q)).join('')+(can&&G.g==='hoLy'&&!PC_EDIT?`<div onclick="startCardEdit(4)"><i>+</i><span style="color:#0f766e">Phân bàn</span></div>`:'');
   return `<div class="p2s">${GR.map(x=>`<button type="button" class="g-${x.g}${x===G?' on':''}" onclick="p2Sel('${x.g}')">${x.l}</button>`).join('')}</div>`
     +(W?`<div class="p2l${hs}${two?' two':''}">${two?'<div class="h0"><i></i><span>Dụng cụ</span><span>Chạy ngoài</span></div>':''}${W}</div>`:'')
     +`<div class="p2l n">${G.d.length?`<div><i>Trực</i><span>${tr.length?line(new Map(),k0,tr):'<span class="em">–</span>'}</span></div>`:''}${off.map(q=>`<div><i>${lb(q)}</i>${cel(q,G.ci[0])}</div>`).join('')}</div>`
@@ -12148,14 +12173,15 @@ function duty(ht){const u=(APP.pc&&APP.pc.duty)||{},can=pcCanEdit(),D=new Map(),
   const o=(k,on)=>`<div class="p2c"><i data-s="Oncall">Oncall</i>${can?`<button type="button" class="p2oc${on?' on':''}" onclick="event.stopPropagation();toggleOncall('${k}');renderPc()">${on?'Có':'Không'}</button>`:`<span class="p2oc${on?' on':''}">${on?'Có':'–'}</span>`}</div>`;
   return `<div class="zcard p2 tr${ht?' hs':''}"><div class="p2t">Trực</div><div class="p2g v">${ht?c('Hồi tỉnh','hanhChinh',htHs(u))+o('ht',u.oncallHT):c('Bác sĩ','bsgm',u.bs)+c('Dụng cụ','dungCu',u.dc)+'<div class="p2c"></div>'+c('Phụ mê','phuMe',u.dd)+o('pm',u.oncallPM)+(n?`<div class="p2n">${esc(n)}</div>`:'')}</div></div>`}
 {const _d=dutyMin;dutyMin=function(){const x=_d.apply(this,arguments);document.body.classList.toggle('p2zone',ph()&&PC_MODE==='zone');document.body.classList.toggle('p2role',ph()&&PC_MODE==='role');return x}}
-{const _r=renderPc;const draw=function(){const x=_r.apply(this,arguments);if(!ph()||PC_MODE==='lt'||!APP.pc)return x;const c=$('pcContent'),rows=pcRows();if(!c.firstElementChild||!rows.length)return x;
+const BAR={};
+{const _r=renderPc;const draw=function(){const x=_r.apply(this,arguments);if(tap()&&PC_MODE!=='lt'){if(PC_EDIT&&BAR[PC_MODE])$('pcBar').innerHTML=BAR[PC_MODE];else if(!PC_EDIT)BAR[PC_MODE]=$('pcBar').innerHTML}if(!ph()||PC_MODE==='lt'||!APP.pc)return x;const c=$('pcContent'),rows=pcRows();if(!c.firstElementChild||!rows.length)return x;
   const d=pcDups(rows),w=c.querySelector('.pc-warn'),L=[],where={},can=pcCanEdit();if(w)w.remove();
   rows.forEach((r,i)=>{const z=zoneShort(r.khuVuc);if(needBs(r))L.push([`<b>${esc(z)}</b> chưa có bác sĩ`,i,'bsgm']);
     pcTpl(r).forEach(f=>{if(!f.note)pcVals(r,f.k).forEach(n=>{const k=nameKey(n,f.dl);
       if(f.k!=='bsgm'&&!isTrucName(r.khuVuc)&&isDup(d,f.k,n)){const o=where[k]=where[k]||{n,z:[]};o.z.push(z);o.i=i;o.k=f.k}})})});
   Object.values(where).forEach(o=>L.push([`<b>${esc(dispName(o.n))}</b> đang ở ${esc([...new Set(o.z)].join(' và '))}`,o.i,o.k]));
   let h='';
-  if(L.length&&can&&!PC_EDIT&&PC_MODE==='zone')h=`<button type="button" class="p2b" onclick="this.nextElementSibling.classList.toggle('hide')">${L.length} chỗ cần xem ▾</button><div class="p2a hide">${L.map(a=>`<div><span>${a[0]}</span><button type="button" onclick="startPcEdit(${a[1]},'${a[2]}')">Sửa</button></div>`).join('')}</div>`;
+  if(L.length&&can&&!box()&&PC_MODE==='zone')h=`<button type="button" class="p2b" onclick="this.nextElementSibling.classList.toggle('hide')">${L.length} chỗ cần xem ▾</button><div class="p2a hide">${L.map(a=>`<div><span>${a[0]}</span><button type="button" onclick="startPcEdit(${a[1]},'${a[2]}')">Sửa</button></div>`).join('')}</div>`;
   if(h)c.insertAdjacentHTML('afterbegin',h);fit();
   return x};
   /* giữ yên chỗ đang xem khi vẽ lại: đang ở đầu trang thì ở nguyên đầu trang, đang cuộn thì giữ thẻ đang xem đứng yên */
@@ -12163,6 +12189,70 @@ function duty(ht){const u=(APP.pc&&APP.pc.duty)||{},can=pcCanEdit(),D=new Map(),
     if(y<5&&!was&&!PC_EDIT){const x=draw.apply(a,g);window.scrollTo({top:0,left:0,behavior:'instant'});return x}
     const S='#pcContent .zcard,#pcContent .rcard.editing,#pcContent .p2l';
     return stHold(S,e=>{const A=[...document.querySelectorAll(S)],i=A.indexOf(e),n=A.length;return()=>{const B=document.querySelectorAll(S);return B.length===n?B[i]:null}},()=>draw.apply(a,g))}}
+/* ===== SỬA TẠI CHỖ (điện thoại): chạm tên → bàn phím + hàng tên, Vị trí tiếp, Hoàn tất ===== */
+document.body.insertAdjacentHTML('beforeend','<div id="p2bar"><div id="p2op"></div><div class="p2ac"><button type="button" id="p2un">Hoàn tác</button><em id="p2st"></em><button type="button" id="p2nx">Vị trí tiếp</button><button type="button" id="p2ok">Hoàn tất</button></div><input id="p2in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-label="Gõ tên"></div>');
+{const I=$('p2in'),KS=['bsgm','phuMe','dungCu','chayNgoai','hoLy','hanhChinh'],TXT=k=>k==='ghiChu'||k==='khuVuc'||k==='_note';
+const dlOf=()=>{const d=pcFieldDl(PC_DRAFT[E.i],E.k)||K2DL[E.k];return /^dl_bs/.test(d)?'dl_bs2':d};
+/* Thứ tự đi khi bấm Vị trí tiếp: hết một nhiệm vụ rồi mới sang nhiệm vụ sau */
+function list(){const R=PC_DRAFT||pcRows();if(PC_MODE==='role'){const G=GR.find(x=>x.g===SEL)||GR[0];return[].concat(...G.ci.map(c=>roleLines(PC_ROLES[c],R,c,true).filter(q=>!isTrucName(q.r.khuVuc)).map(q=>({i:q.i,k:q.k}))))}
+  const o=pcOrder(R);return[].concat(...KS.map(k=>o.filter(i=>!(pcIsTruc(R[i])&&pcTrucDuty())&&pcTpl(R[i]).some(f=>f.k===k)).map(i=>({i,k}))))}
+const nxt=()=>{const L=list(),j=L.findIndex(q=>q.i===E.i&&q.k===E.k);return j<0?null:L[j+1]||null};
+function paint(){renderPc();see()}
+function ty(){const u=$('p2ty');if(u)u.textContent=I.value}
+/* Hàng tên: đang rảnh trước, rồi BS nội trú / phụ mê, rồi người đã phân hoặc nghỉ (ghi rõ đang ở đâu) */
+function opts(first){const P=$('p2op');if(TXT(E.k)){P.innerHTML='';pos();return}
+  const dl=dlOf(),cur=pcVals(PC_DRAFT[E.i],E.k).map(n=>nameKey(n,K2DL[E.k])),B={},seen={};
+  PC_DRAFT.forEach((x,i)=>{if(pcIsTruc(x))return;PC_NAME_KEYS.forEach(k=>{if(i===E.i&&k===E.k)return;pcVals(x,k).forEach(n=>{const y=nameKey(n,K2DL[k]);(B[y]=B[y]||[]).push(x)})})});
+  let L=[...$(dl).options].map(o=>o.value.trim()).filter(v=>v&&!seen[v]&&(seen[v]=1)).map(v=>{const k=nameKey(v,K2DL[E.k]),w=B[k]||[],g=dirGroup(v);return{v,k,s:dispName(v),w:[...new Set(w.map(x=>zoneShort(x.khuVuc)))].join(', '),of:w.some(x=>isOffName(x.khuVuc)),r:w.length?2:(g==='noiTru'||(dl==='dl_ht'&&g==='phuMe'))?1:0}});
+  if(first||!E.ord){L.sort((a,b)=>(cur.includes(b.k)-cur.includes(a.k))||a.r-b.r||a.s.localeCompare(b.s,'vi'));E.ord=L.map(x=>x.v)}else L.sort((a,b)=>E.ord.indexOf(a.v)-E.ord.indexOf(b.v));
+  const q=stripVN(I.value.trim()).toLowerCase();if(q){const st=x=>stripVN(x.s).toLowerCase().startsWith(q);L=L.filter(x=>stripVN(x.v+' '+x.s).toLowerCase().includes(q)).sort((a,b)=>st(b)-st(a))}
+  E.L=L;P.innerHTML=L.length?L.map(x=>`<button type="button" class="${cur.includes(x.k)?'on':x.of?'of':''}" data-v="${esc(x.v)}">${esc(x.s)}${x.w&&!cur.includes(x.k)?`<small>${esc(x.w)}</small>`:''}</button>`).join(''):'<span>Không có tên này trong danh bạ, gõ đủ tên rồi bấm Vị trí tiếp</span>';
+  if(first||q)P.scrollLeft=0;pos()}
+function setL(L){const g=n=>dirGroup(n)==='noiTru'?1:0;if(E.k==='bsgm')L=L.map((n,j)=>[n,j]).sort((a,b)=>g(a[0])-g(b[0])||a[1]-b[1]).map(x=>x[0]);PC_DRAFT[E.i][E.k]=L.length?L:[''];asSched()}
+function pick(v){const L=pcVals(PC_DRAFT[E.i],E.k),k=nameKey(v,K2DL[E.k]),j=L.findIndex(n=>nameKey(n,K2DL[E.k])===k);if(j>=0)L.splice(j,1);else L.push(v);I.value='';setL(L);paint();opts()}
+/* Chữ đang gõ dở: khớp 1 người → điền; không ai → giữ nguyên chữ đã gõ; khớp nhiều người → nhờ chọn */
+function commit(quiet){const t=I.value.trim();if(TXT(E.k)){const d=PC_DRAFT[E.i];
+    if(E.k==='_note')PC_NOTE=t;else if(E.k==='ghiChu')d.ghiChu=t;else{if(!t)return showToast('Nhập tên vị trí'),false;if(PC_DRAFT.some((x,j)=>j!==E.i&&asKey(x)===t.toLowerCase()))return showToast('Vị trí này đã có'),false;d.khuVuc=t}
+    asSched();return true}
+  if(!t)return true;opts();const f=stripVN(t).toLowerCase(),X=(E.L||[]).filter(x=>stripVN(x.s).toLowerCase()===f||stripVN(x.v).toLowerCase()===f),M=X.length===1?X:E.L||[],L=pcVals(PC_DRAFT[E.i],E.k);
+  if(M.length>1){if(quiet){I.value='';return true}showToast('Có '+M.length+' người khớp, chọn tên ở hàng trên bàn phím');return false}
+  const v=M.length?M[0].v:t;if(!L.some(n=>nameKey(n,K2DL[E.k])===nameKey(v,K2DL[E.k])))L.push(v);I.value='';setL(L);return true}
+function focus(up){/* máy Android hạ bàn phím mà ô vẫn đang chọn: chạm ô khác thì bật lại */if(up&&document.activeElement===I&&!kbUp())I.blur();if(document.activeElement!==I)I.focus({preventScroll:true})}
+window.p2Open=function(i,k,go){if(!pcCanEdit())return;if(E.on&&!(E.i===i&&E.k===k)&&!commit(true))return;if(!PC_EDIT){PC_SCOPE=null;pcBegin()}PC_CARD=null;if(i!=null&&!PC_DRAFT[i])return;
+  E.on=true;E.i=i;E.k=k;E.ord=null;document.body.classList.add('p2on');I.value=k==='_note'?PC_NOTE:TXT(k)?String(PC_DRAFT[i][k]||''):'';I.setAttribute('enterkeyhint',TXT(k)?'done':'next');focus(!go);
+  if(!ASV.txt)st('Chọn là tự lưu');$('p2nx').style.display=!TXT(k)&&nxt()?'':'none';paint();opts(true);see()};
+window.p2Del=function(i){const n=PC_DRAFT[i]&&PC_DRAFT[i].khuVuc;off();removeCustomZone(i);showToast('Đã xóa '+n+'. Bấm Hoàn tác nếu nhầm')};
+function off(){E.on=false;E.i=null;E.k='';E.ord=null;I.value='';document.body.classList.remove('p2on');I.blur()}
+function done(quiet){if(!E.on||!commit(quiet))return;const s={i:E.i,k:E.k};asDone();if(PC_EDIT){Object.assign(E,s,{on:true});paint();opts();return}off();renderPc()}
+function next(){if(TXT(E.k))return done();const n=nxt();if(!n)return done();if(commit())p2Open(n.i,n.k,1)}
+function st(t,er){const e=$('p2st');e.textContent=t;e.classList.toggle('er',!!er)}
+asMsg=(function(_a){return function(t,er){_a.apply(this,arguments);st(t,er)}})(asMsg);
+$('p2bar').addEventListener('mousedown',e=>e.preventDefault());
+$('p2op').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&E.on){focus();pick(b.dataset.v)}});
+$('p2nx').onclick=()=>{focus();next()};$('p2ok').onclick=()=>done();$('p2un').onclick=()=>{off();asUndo()};
+I.addEventListener('input',()=>{ty();opts()});
+I.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next()}else if(e.key==='Backspace'&&!I.value&&!TXT(E.k)&&!e.isComposing){const L=pcVals(PC_DRAFT[E.i],E.k);if(L.length){L.pop();setL(L);paint();opts()}}});
+/* Chạm chỗ khác hoặc hạ bàn phím kiểu "Xong" của iPhone → hoàn tất */
+I.addEventListener('blur',()=>setTimeout(()=>{if(E.on&&document.activeElement!==I&&!document.hidden&&document.hasFocus())done(true)},180));
+document.addEventListener('mousedown',e=>{if(E.on&&e.target.closest&&e.target.closest('#pcContent [onclick]'))e.preventDefault()});
+/* Thanh nằm ngay trên bàn phím; ô đang sửa luôn nhìn thấy */
+function pos(){const v=window.visualViewport;const b=(v?Math.max(0,Math.round(innerHeight-v.offsetTop-v.height)):0)+'px';$('p2bar').style.bottom=b;document.body.style.setProperty('--kb',b)}
+function see(){if(!E.on)return;pos();const a=document.querySelector('#pcContent .at');if(!a)return;const z=a.getBoundingClientRect(),t=$('p2bar').getBoundingClientRect().top,top=(document.querySelector('.topbar')||{getBoundingClientRect:()=>({bottom:60})}).getBoundingClientRect().bottom;
+  if(z.bottom>t-34)stBy(z.bottom-t+34);else if(z.top<top+8)stBy(z.top-top-8)}
+try{['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,()=>{if(E.on){pos();if(n==='resize')setTimeout(see,60)}}))}catch(e){}
+startPcEdit=(function(_f){return function(i,k){if(!tap())return _f.apply(this,arguments);PC_MODE='zone';if(i==null){const R=pcRows(),q=list().find(x=>x.k==='bsgm'&&!pcVals(R[x.i],x.k).length)||list()[0];if(q)p2Open(q.i,q.k);return}
+  p2Open(i,k||(pcTpl(pcRows()[i]).find(f=>!f.note)||{}).k)}})(startPcEdit);
+startCardEdit=(function(_f){return function(c,i,k){if(!tap())return _f.apply(this,arguments);PC_MODE='role';if(i==null){const L=roleLines(PC_ROLES[c],pcRows(),c,true),q=L.find(x=>!pcVals(x.r,x.k).length)||L[0];if(q)p2Open(q.i,q.k);return}p2Open(i,k)}})(startCardEdit);
+openAddZone=(function(_f){return function(t){if(!tap())return _f.apply(this,arguments);if(!pcCanEdit())return;if(E.on)done(true);$('newZoneName').value='';$('newZoneType').value=t||'BAN';openEl('modalZone');$('newZoneName').focus()}})(openAddZone);
+confirmAddZone=(function(_f){return function(){if(!tap())return _f.apply(this,arguments);if(!$('newZoneName').value.trim())return showToast('Vui lòng nhập tên vị trí');const was=PC_EDIT;if(!was)pcBegin();PC_CARD=null;const n=PC_DRAFT.length;_f.apply(this,arguments);
+  if(PC_DRAFT&&PC_DRAFT.length>n){asSched();p2Open(n,pcTpl(PC_DRAFT[n])[0].k)}else if(!was)cancelPcEdit()}})(confirmAddZone);
+copyPrevCard=(function(_f){return async function(c){if(!tap())return _f.apply(this,arguments);if(E.on)done(true);if(PC_EDIT)PC_CARD=c;const x=await _f.apply(this,arguments);if(PC_EDIT){PC_CARD=null;renderPc()}return x}})(copyPrevCard);
+noteHtml=(function(_f){return function(){if(!tap())return _f.apply(this,arguments);const n=PC_EDIT?PC_NOTE:(APP.pc&&APP.pc.note)||'',can=pcCanEdit(),a=at(null,'_note');if(!n&&!can)return'';
+  return `<div class="note-card${a?' at':''}"${can?` onclick="p2Open(null,'_note')"`:''}>${a?'<b>Ghi chú khác:</b> '+typ():n?'<b>Ghi chú khác:</b> '+esc(n):'<span style="color:#0f766e;font-weight:600">+ Ghi chú khác</span>'}</div>`}})(noteHtml);
+switchPcMode=(function(_f){return function(m){if(E.on)done(true);return _f.apply(this,arguments)}})(switchPcMode);
+switchTab=(function(_f){return function(t){if(E.on&&t!=='pc')done(true);return _f.apply(this,arguments)}})(switchTab);
+const p2S=window.p2Sel;window.p2Sel=g=>{if(E.on)done(true);p2S(g)};
+cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,arguments)}})(cancelPcEdit)}
 }
 </script>
 <!-- ████ HẾT KHỐI PC-2 ████ -->
