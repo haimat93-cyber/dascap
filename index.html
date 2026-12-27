@@ -4310,12 +4310,17 @@ body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
 
 /* ===== 13cs: Tổng quan: banner ngày lễ nằm đè chỗ chữ DASCAP; Kíp thường trú trên Truy cập nhanh ===== */
 .brand .bt-bn{display:none}
-body[data-tab="home"] .brand.has-bn .bt{display:none}
+body[data-tab="home"] .topbar.has-bn{height:auto;min-height:54px;padding-top:6px;padding-bottom:6px;align-items:center}
+@media(min-width:861px){body[data-tab="home"] .topbar.has-bn{min-height:72px}}
+body[data-tab="home"] .brand.has-bn{flex:1 1 auto;min-width:0;max-width:440px;white-space:normal;padding-right:0;border-right:0}
+body[data-tab="home"] .brand.has-bn>:not(.bt-bn){display:none!important}
 body[data-tab="home"] .brand.has-bn .bt-bn{display:flex}
-.bt-bn{align-items:center;gap:6px;max-width:min(300px,52vw);min-width:0;height:24px;padding:0 4px 0 9px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;line-height:1;cursor:pointer;background-color:#0f766e;background-size:cover;background-position:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.bt-bn em{font-style:normal;font-size:14px;flex:none}
-.bt-bn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.bt-bn button{flex:none;width:18px;height:18px;border:0;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:18px;padding:0;cursor:pointer}
+.bt-bn{flex:1;min-width:0;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:12px;color:#fff;cursor:default;background-color:#0f766e;background-size:cover;background-position:center;box-shadow:0 2px 8px rgba(0,0,0,.15);position:relative}
+.bt-bn>em{font-style:normal;font-size:24px;line-height:1;flex:none}
+.bt-bn>span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bt-bn b{font-size:14.5px;font-weight:800;line-height:1.2;color:#fff}
+.bt-bn small{font-size:12.5px;font-weight:500;line-height:1.3;color:rgba(255,255,255,.95)}
+.bt-bn button{flex:none;align-self:flex-start;width:22px;height:22px;border:0;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:15px;line-height:22px;padding:0;cursor:pointer}
 #homeBody>.hol{display:none!important}
 .bdc.on{gap:9px;padding:7px 12px;border-radius:12px;margin-bottom:10px}
 .bdc.on .bdi{font-size:22px}
@@ -12292,11 +12297,11 @@ async function pcBackEdit(){if(PC_SAVING||PC_BACK_ASK)return;
 /* ===== 13cs: Tổng quan: banner ngày lễ hiện thành nhãn nhỏ thay chữ DASCAP (không đẩy bố cục); Kíp thường trú lên trên Truy cập nhanh; bỏ lối tắt Tra liều / Quy trình ===== */
 function hmBrandBanner(){try{const br=document.querySelector('.topbar .brand'),col=br&&br.querySelector('.bcol');if(!col)return;
   let x=[];try{x=JSON.parse(SS.getItem('DASCAP_BN_X')||'[]')}catch(e){}
-  const b=((typeof DASH!=='undefined'&&DASH&&DASH.banners)||[]).filter(b=>!x.includes(b.row))[0];let el=col.querySelector('.bt-bn');
-  if(!b){br.classList.remove('has-bn');if(el)el.remove();return}
-  const img=typeof driveImg==='function'?driveImg(b.img):'',t=String(b.title||b.msg||'').trim();
-  const h=`<span class="bt-bn th-${esc(b.theme||'xanh')}" title="${esc([b.title,b.msg].filter(Boolean).join(' – '))}" style="${img?`background-image:url('${esc(img)}')`:''}" onclick="showToast(this.title)">${b.icon?`<em>${esc(b.icon)}</em>`:''}<b>${esc(t)}</b><button type="button" title="Ẩn trong phiên này" onclick="event.stopPropagation();hideBanner(${+b.row})">×</button></span>`;
-  if(el)el.outerHTML=h;else col.querySelector('.bt').insertAdjacentHTML('afterend',h);br.classList.add('has-bn')}catch(e){}}
+  const b=((typeof DASH!=='undefined'&&DASH&&DASH.banners)||[]).filter(b=>!x.includes(b.row))[0];let el=br.querySelector('.bt-bn');
+  if(!b){br.classList.remove('has-bn');br.closest('.topbar').classList.remove('has-bn');if(el)el.remove();return}
+  const img=typeof driveImg==='function'?driveImg(b.img):'';
+  const h=`<div class="bt-bn th-${esc(b.theme||'xanh')}" style="${img?`background-image:url('${esc(img)}')`:''}">${b.icon?`<em>${esc(b.icon)}</em>`:''}<span>${b.title?`<b>${esc(b.title)}</b>`:''}${b.msg?`<small>${esc(b.msg)}</small>`:''}</span><button type="button" title="Ẩn trong phiên này" onclick="event.stopPropagation();hideBanner(${+b.row})">×</button></div>`;
+  if(el)el.outerHTML=h;else br.insertAdjacentHTML('beforeend',h);br.classList.add('has-bn');br.closest('.topbar').classList.add('has-bn')}catch(e){}}
 {const _h=renderHome;renderHome=function(){const x=_h.apply(this,arguments);try{
   const hb=$('homeBody');hb.querySelectorAll(':scope>.hol').forEach(e=>e.remove());
   const k=hb.querySelector('.o-kip'),q=hb.querySelector('.o-ql');if(k&&q&&k.nextElementSibling!==q)q.parentNode.insertBefore(k,q);
