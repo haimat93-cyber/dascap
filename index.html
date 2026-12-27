@@ -4329,6 +4329,29 @@ body[data-tab="home"] .brand.has-bn .bt-bn{display:flex}
 .bdc.on b{font-size:15px}
 /* Hàng sửa tại chỗ của Phân công (điện thoại) không lộ ra ở màn hình rộng */
 @media(min-width:760px){#p2bar{display:none!important}}
+
+/* ===== 13ct: mục Tài khoản bố cục lại theo nhóm ===== */
+#modalAcct .acct-h{margin-bottom:10px}
+#modalAcct .acct-h>div:nth-child(2){min-width:0}
+#modalAcct #acctName{font-size:17px;display:block;line-height:1.25}
+#modalAcct .acct-sub{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--sub)}
+#modalAcct .acct-sub .tg{padding:1px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:11.5px}
+#modalAcct .acct-sub .tg.adm{background:#fef3c7;color:#92400e}
+.acct-sec{margin-top:14px}
+.acct-sec>h4{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.acct-sec .acct-pc,.acct-sec .acct-push{margin:0}
+.acct-sec .acct-perm{grid-template-columns:repeat(3,1fr);gap:5px}
+.acct-sec .acct-perm div{flex-direction:column;align-items:flex-start;gap:1px;padding:5px 8px;font-size:12px}
+.acct-sec .acct-perm div b{font-size:12px}
+.acct-list{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.acct-list>*{display:flex!important;align-items:center;gap:10px;width:100%;margin:0!important;padding:11px 12px!important;border:0!important;border-radius:0!important;border-bottom:1px solid var(--border)!important;background:none!important;color:var(--text)!important;font-size:14px;font-weight:600;text-align:left;justify-content:flex-start;box-shadow:none!important;min-height:0}
+.acct-list>*:last-child{border-bottom:0!important}
+.acct-list>button::after{content:'›';margin-left:auto;color:var(--muted);font-size:18px;font-weight:400}
+.acct-list>.hidden{display:none!important}
+.acct-list .acct-push{font-weight:500}
+.acct-list .acct-push button{padding:4px 12px}
+.acct-list .msub{font-size:12px!important;font-weight:400!important;color:var(--muted)!important;padding:8px 12px!important}
+.acct-out{margin-top:14px;width:100%;padding:11px;border:1px solid #fecaca;border-radius:12px;background:#fff5f5;color:#c81e1e;font-weight:700;font-size:14px;cursor:pointer}
 @media(max-width:860px){.hm2 .o-kip{order:1}.hm2 .o-ql{order:2}.hm2 .o-wl{order:2}}
 </style>
 </head>
@@ -12286,6 +12309,40 @@ const p2S=window.p2Sel;window.p2Sel=g=>{if(E.on)done(true);p2S(g)};
 cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,arguments)}})(cancelPcEdit)}
 }
 
+
+/* ===== 13ct: mục Tài khoản: Hôm nay của bạn · Quyền của bạn · Trên máy này · Quản trị · Đăng xuất ===== */
+function acctLayout(){const m=$('modalAcct');if(!m)return;const u=APP.user||{},adm=!!u.isAdmin;
+  let x=m.querySelector('.acct-x');
+  if(!x){x=document.createElement('div');x.className='acct-x';x.innerHTML=
+    '<div class="acct-sec" data-s="pc"><h4>Hôm nay của bạn</h4></div>'+
+    '<div class="acct-sec" data-s="perm"><h4>Quyền của bạn</h4></div>'+
+    '<div class="acct-sec" data-s="dev"><h4>Trên máy này</h4><div class="acct-list" id="acctDev"></div></div>'+
+    '<div class="acct-sec" data-s="adm"><h4>Quản trị</h4><div class="acct-list" id="acctAdm"></div></div>'+
+    '<button type="button" class="acct-out" onclick="doLogout()">Đăng xuất</button>';
+    m.querySelector('.acct-h').after(x)}
+  const sec=k=>x.querySelector(`.acct-sec[data-s="${k}"]`),put=(el,box)=>{if(el&&el.parentNode!==box)box.appendChild(el)};
+  /* tên + nhóm trong danh bạ + quản trị */
+  let sub=m.querySelector('.acct-sub');if(!sub){sub=document.createElement('div');sub.className='acct-sub';$('acctEmail').after(sub)}
+  const g=typeof dirGroup==='function'?dirGroup(u.name||''):'',gl=(typeof G_LABEL!=='undefined'&&G_LABEL[g])||'';
+  $('acctEmail').textContent=u.email||'';
+  sub.innerHTML=(gl?`<span class="tg">${esc(gl)}</span>`:'')+(adm?'<span class="tg adm">Quản trị</span>':'');sub.classList.toggle('hidden',!gl&&!adm);
+  /* Hôm nay */
+  const pc=$('acctPc');put(pc,sec('pc'));sec('pc').classList.toggle('hidden',!pc||pc.classList.contains('hidden'));
+  /* Quyền */
+  const pm=$('acctPerm');put(pm,sec('perm'));if(pm)pm.classList.toggle('hidden',!pm.innerHTML.trim()||adm);sec('perm').classList.toggle('hidden',!pm||!pm.innerHTML.trim()||adm);
+  /* Trên máy này */
+  const dev=$('acctDev');put($('btnWho'),dev);put($('acctPush'),dev);
+  const wl=[...m.querySelectorAll('button')].find(b=>/qrApproveType/.test(b.getAttribute('onclick')||'')&&!b.closest('.acct-x'));put(wl,dev);
+  const sp=$('acctSpeed');put(sp,dev);if(sp)sp.classList.toggle('hidden',!sp.textContent.trim());
+  /* Quản trị */
+  const ad=$('acctAdm');['btnPermAdmin','btnUsers','btnAdmAi','btnAdmDich'].forEach(id=>put($(id),ad));
+  let bn=$('btnBanners');if(!bn){bn=document.createElement('button');bn.type='button';bn.id='btnBanners';bn.className='btn ghost block';bn.textContent='🎉 Banner ngày lễ';bn.onclick=()=>{closeAll();openBanners()};}
+  put(bn,ad);if($('btnUsers'))ad.insertBefore(bn,$('btnAdmAi')||null);bn.classList.toggle('hidden',!(adm&&typeof DASH!=='undefined'&&DASH&&DASH.canBanner&&typeof openBanners==='function'));
+  sec('adm').classList.toggle('hidden',!adm);
+  /* nút cũ (lưới 2 cột, Đăng xuất cũ) không dùng nữa */
+  m.querySelectorAll(':scope>.g2').forEach(e=>{if(!e.querySelector('button:not(.hidden)')||[...e.querySelectorAll('button')].every(b=>/doLogout/.test(b.getAttribute('onclick')||'')))e.style.display='none'});
+  m.querySelectorAll(':scope>.g2 button').forEach(b=>{if(/doLogout/.test(b.getAttribute('onclick')||''))b.remove()})}
+{const _oa=openAcct;openAcct=function(){const x=_oa.apply(this,arguments);try{acctLayout();setTimeout(()=>{try{acctLayout()}catch(e){}},400)}catch(e){}return x}}
 /* ===== 13cs: Back khi đang sửa Phân công: có thay đổi thì hỏi Lưu / Không lưu / Tiếp tục sửa; không thay đổi thì về màn hình xem ===== */
 let PC_BACK_ASK=false;
 async function pcBackEdit(){if(PC_SAVING||PC_BACK_ASK)return;
