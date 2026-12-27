@@ -12328,6 +12328,12 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 }
 
 
+/* ===== 13da: tên gọi tắt trùng giữa BS nội trú và ĐD hồi tỉnh / phụ mê: ô Bác sĩ nhận cả bác sĩ lẫn nội trú (bác sĩ trước);
+   tên có "NT." đứng trước chỉ khớp BS nội trú ===== */
+{const _nk=nameKey;nameKey=function(s,dl){try{const t=String(s||'').trim(),m=/^(NT|BSNT)\.?\s+/i.exec(t);
+    if(m){const b=t.slice(m[0].length).replace(/\s+/g,' ').toLowerCase(),M=dirMap(),h=Object.keys(M).filter(f=>dirGroup(f)==='noiTru'&&(f===b||String(M[f]).toLowerCase()===b));if(h.length===1)return h[0];return _nk(t.slice(m[0].length),'dl_bs2')}
+    if(dl==='dl_bs')dl='dl_bs2'}catch(e){}return _nk(s,dl)}}
+
 /* ===== 13cy: Sổ PT (điện thoại): chọn tên giống Phân công. Chạm ô tên → bàn phím mở sẵn, hàng tên nằm ngay trên bàn phím:
    người của phòng đó và người chưa phân công hiện trước, người đã phân chỗ khác / nghỉ ẩn sau nút Thêm. Gõ để tìm; Ô tiếp, Hoàn tất ===== */
 {const S2='#drawerSpt,#sptList,#modalQuick',s2=el=>!!(el&&stTouch()&&el.dataset&&el.dataset.n===undefined&&el.closest&&el.closest(S2));
