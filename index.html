@@ -11856,15 +11856,19 @@ function aigOnBtn(){const bar=document.querySelector('#view-lich .ss-bar');if(!b
     b.onclick=()=>{try{LS.removeItem('DASCAP_AIG_OFF')}catch(e){}b.remove();try{showToast('Đã mở lại AI gợi ý')}catch(e){}try{aigPrefetch()}catch(e){}};
     const t=bar.querySelector('.ss-total');bar.insertBefore(b,t||null)}}
 /* Điện thoại: bấm vào khung AI gợi ý (ngoài các nút) → thu lại thành nút "AI gợi ý"; bấm nút → mở ra. Nhớ trên máy. */
-function aigMin(){try{return LS.getItem('DASCAP_AIG_MIN')==='1'}catch(e){return false}}
-function aigCardInner(i){const h=aigInner(i);if(!h)return'';const c=APP.cases[i],v=c&&AIG[aigKey(c)];
-  return aigMin()&&v&&v.d?'<i class="aig-x"></i>':h}
-function aigBox(i,card){const c=APP.cases[i];return `<div class="aig${card?' ac'+(aigMin()?' mn':''):''}" data-k="${esc(aigKey(c))}" data-i="${i}" onclick="event.stopPropagation();aigTap(event,this)">${card?aigCardInner(i):aigInner(i)}</div>`}
+/* Điện thoại: bấm vào khung AI gợi ý (ngoài các nút) → ẩn khung của riêng ca đó; nút 🤖 AI của ca đó mở lại. Nhớ trên máy. */
+try{LS.removeItem('DASCAP_AIG_MIN')}catch(e){}
+function aigHid(){try{return JSON.parse(LS.getItem('DASCAP_AIG_HID')||'[]')}catch(e){return[]}}
+function aigMin(k){return !!k&&aigHid().includes(k)}
+function aigSetMin(k,on){let L=aigHid().filter(x=>x!==k);if(on)L.push(k);const lim=addDays(todayStr(),-3);L=L.filter(x=>String(x).slice(0,10)>=lim).slice(-300);try{LS.setItem('DASCAP_AIG_HID',JSON.stringify(L))}catch(e){}}
+function aigCardInner(i){const h=aigInner(i);if(!h)return'';const c=APP.cases[i],k=c&&aigKey(c),v=c&&AIG[k];
+  return aigMin(k)&&v&&v.d?'<i class="aig-x"></i>':h}
+function aigBox(i,card){const c=APP.cases[i],k=aigKey(c);return `<div class="aig${card?' ac'+(aigMin(k)?' mn':''):''}" data-k="${esc(k)}" data-i="${i}" onclick="event.stopPropagation();aigTap(event,this)">${card?aigCardInner(i):aigInner(i)}</div>`}
 function aigTap(e,b){if(!b||!b.classList.contains('ac'))return;const t=e.target;if(t&&t.closest&&t.closest('.ach button,.ax,a'))return;
-  try{LS.setItem('DASCAP_AIG_MIN',b.classList.contains('mn')?'0':'1')}catch(x){}document.querySelectorAll('.aig.ac').forEach(x=>aigPaint(x.dataset.k))}
-/* Đang thu gọn: nút 🤖 AI sẵn có của ca mở lại khung AI gợi ý (bài AI đầy đủ vẫn có nút "Xem đủ bài AI" trong khung) */
-document.addEventListener('click',e=>{const t=e.target;const btn=t&&t.closest&&t.closest('.ss-c .ai-btn');if(!btn||!aigMin())return;const cd=btn.closest('.ss-c'),b=cd&&cd.querySelector('.aig.ac.mn');if(!b)return;
-  e.stopPropagation();e.preventDefault();try{LS.setItem('DASCAP_AIG_MIN','0')}catch(x){}document.querySelectorAll('.aig.ac').forEach(x=>aigPaint(x.dataset.k))},true);
+  aigSetMin(b.dataset.k,!b.classList.contains('mn'));aigPaint(b.dataset.k)}
+/* Khung của ca đang ẩn: nút 🤖 AI sẵn có của ca đó mở lại (bài AI đầy đủ vẫn có nút "Xem đủ bài AI" trong khung) */
+document.addEventListener('click',e=>{const t=e.target;const btn=t&&t.closest&&t.closest('.ss-c .ai-btn');if(!btn)return;const cd=btn.closest('.ss-c'),b=cd&&cd.querySelector('.aig.ac.mn');if(!b)return;
+  e.stopPropagation();e.preventDefault();aigSetMin(b.dataset.k,false);aigPaint(b.dataset.k)},true);
 function aigPaint(k){document.querySelectorAll('.aig').forEach(b=>{if(b.dataset.k!==k)return;const ac=b.classList.contains('ac'),h=ac?aigCardInner(+b.dataset.i):aigInner(+b.dataset.i);
   if(!h){const pp=b.closest('#aigPop');b.remove();if(pp)aigHide(1);return}b.innerHTML=h;if(ac)b.classList.toggle('mn',/aig-x/.test(h));if(b.closest('#aigPop')&&AIG_CUR)aigPlace()})}
 function aigCan(){return !GUEST&&!!APP.user&&typeof call==='function'}
@@ -11879,7 +11883,10 @@ async function aigGet(i,force){const c=APP.cases[i];if(!c||!aigCan())return;cons
 function aigCard(el){if(aigIsOff())return;if(!el||!el.classList.contains('open')||el.querySelector('.aig'))return;const i=+String(el.id||'').replace('ssc-','');if(!APP.cases[i]||!aigCan())return;
   const v=AIG[aigKey(APP.cases[i])];if(v&&!v.w&&!v.d&&!v.e&&Date.now()-v.t<10*60e3)return;
   const box=el.querySelector('.more')||el;box.insertAdjacentHTML('beforeend',aigBox(i,1));aigGet(i)}
-document.addEventListener('click',e=>{const el=e.target&&e.target.closest&&e.target.closest('.ss-c[id^="ssc-"]');if(el)setTimeout(()=>aigCard(el),0)});
+document.addEventListener('click',e=>{const el=e.target&&e.target.closest&&e.target.closest('.ss-c[id^="ssc-"]');if(el)setTimeout(()=>{
+  /* Lịch PT: mở ca này thì thu các ca khác */
+  try{if(el.classList.contains('open'))document.querySelectorAll('#lichBody .ss-c.open').forEach(x=>{if(x!==el)x.classList.remove('open','edo')})}catch(x){}
+  aigCard(el)},0)});
 /* Máy tính: rê chuột vào dòng ca → khung nổi */
 const AIG_HOV=()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){return false}};
 let AIG_T=0,AIG_HT=0,AIG_CUR=null;
@@ -11925,7 +11932,10 @@ document.addEventListener('focusout',e=>{const t=e.target;if(!t||t.id!=='searchL
 /* Mổ tim: ca khoa tim mạch nhưng là can thiệp (vành, điện quang, qua da…) thì không tính là mổ tim */
 const AIG_CT=/can thiep|\bpci\b|nong (va |dat )?(stent|bong|dong mach|mach vanh)|dat stent|\bstent\b|chup (dong mach|mach)|\bdsa\b|nut mach|dien quang|thong tim|dien sinh ly|\bablation\b|dot (bang )?(song cao tan|dien|lanh)|tao nhip|\bicd\b|\bcrt\b|qua da|qua ong thong|\btavi\b|\btavr\b|\bevar\b|\btevar\b/;
 function aigCanThiep(c){try{return AIG_CT.test(prNorm([c.khoa,c.chanDoan,c.ppPT,c.loaiPT].join(' ')).replace(/\s+/g,' '))}catch(e){return false}}
-if(typeof mtKhoaTim==='function'){const _mk=mtKhoaTim;mtKhoaTim=function(c){return _mk(c)&&!aigCanThiep(c)}}
+/* Khoa ngoại tim mạch nhưng phải đọc đúng nội dung là mổ tim mới gắn nút Mổ tim */
+const AIG_MT=/mo tim|phau thuat tim|tim ho\b|tuan hoan ngoai co the|\bthnct\b|\bcpb\b|\bcabg\b|\bopcab\b|bac cau (noi )?(chu vanh|dong mach vanh|mach vanh)|cau noi chu vanh|(thay|sua|tao hinh|nong) (lai )?van|van (hai la|ba la|dong mach chu|dong mach phoi)\b|\bavr\b|\bmvr\b|\btvr\b|thong lien (nhi|that)|\basd\b|\bvsd\b|tu chung fallot|\btof\b|con ong dong mach|\bpda\b|kenh nhi that|chuyen goc dong mach|u nhay (nhi|tim)|(phinh|tach|boc tach) (quai |goc |thanh )?dong mach chu (ngoc|nguc|lên|len|quai|goc)|(quai|goc) dong mach chu|bentall|david|ghep tim|mang ngoai tim|tran dich mang tim|ep tim|vet thuong tim|hep eo dong mach chu|bat thuong tinh mach phoi|ebstein|fontan|glenn/;
+function aigLaMoTim(c){try{return AIG_MT.test(prNorm([c.chanDoan,c.ppPT,c.loaiPT].join(' ')).replace(/\s+/g,' '))}catch(e){return false}}
+if(typeof mtKhoaTim==='function'){const _mk=mtKhoaTim;mtKhoaTim=function(c){return _mk(c)&&!aigCanThiep(c)&&aigLaMoTim(c)}}
 /* Gắn số ca vào dòng bảng (dòng bảng và thẻ cùng thứ tự) */
 {const _rl13=renderLich;renderLich=function(){try{const d=$('ssDept');if(d&&d.value&&matchMedia('(max-width:860px)').matches)d.value=''}catch(e){}
   const r=_rl13.apply(this,arguments);try{aigHide(1);aigOnBtn();
