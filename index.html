@@ -12010,7 +12010,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
 .p2g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px 4px 3px 6px;align-content:center;row-gap:0}
 .p2c{padding:3px 5px;min-width:0;min-height:42px}
 .p2c>i{display:block;font-style:normal;font-size:12px;color:#5b6778;line-height:1.35}
-.p2c>b{display:block;font-size:16px;font-weight:600;line-height:1.3;color:#0f172a}
+.p2c>b{display:block;font-size:15px;font-weight:600;line-height:1.3;color:#0f172a}
 .p2c>b.em{color:#a3afbd;font-weight:400}.p2c>b.ms{color:#c81e1e}
 .nw{white-space:nowrap}.nw s{text-decoration:none}
 #view-pc .p2me{background:#0f766e;color:#fff;border-radius:6px;padding:0 6px}
@@ -12054,22 +12054,23 @@ button.p2oc{min-height:26px;padding:0 9px;margin-left:-2px;border:1px solid #cbd
 #view-pc .p2o{box-shadow:none;border:1px solid #dde4ec;border-radius:12px;overflow:hidden}
 #view-pc .p2o table{table-layout:fixed;width:100%}
 #view-pc .p2o th{background:#f3f6f9!important;color:#334155!important;font-size:13px;padding:8px 9px}
-#view-pc .p2o td{padding:7px 9px;height:40px;font-size:16px;font-weight:600}
+#view-pc .p2o td{padding:7px 9px;height:38px;font-size:15px;font-weight:600}
 #view-pc .p2o td.zn{background:#fff!important;color:#5b6778!important;font-size:13px;font-weight:500!important;min-width:0;white-space:nowrap}
 #view-pc .note-card{font-size:14.5px;box-shadow:none;border:1px solid #dde4ec}
 /* theo nhân sự: chọn nhóm, mỗi người 1 ô */
+.g-bs{--t:#e3eefc;--c:#1d4f91}.g-phuMe{--t:#e0f3ea;--c:#0b6b4f}.g-dungCu{--t:#eee8fb;--c:#5b3a9e}.g-hoLy{--t:#fbefdc;--c:#8a4b10}.g-hoiTinh{--t:#dff3f7;--c:#0f6477}
 .p2s{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:2px 0 12px;border-bottom:1px solid #dde4ec}
 .p2s button{height:42px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:#5b6778;font-size:14.5px;font-weight:600;white-space:nowrap}
-.p2s button.on{border-bottom-color:#0f766e;color:#0f766e;font-weight:700}
-.p2l{--t:#e6f4f1;--c:#0f5f58;background:linear-gradient(90deg,var(--t) 88px,#fff 88px);border:1px solid #dde4ec;border-radius:12px;overflow:hidden;margin-bottom:10px}
-.p2l.b{--t:#e8eff9;--c:#274c86}.p2l.n{--t:#f1f4f7;--c:#475569}
-.p2l>div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;min-height:46px;font-size:17px;font-weight:600;line-height:1.3;color:#0f172a}
+.p2s button.on{border-bottom-color:var(--c);color:var(--c);font-weight:700}
+.p2l{background:linear-gradient(90deg,var(--t) 88px,#fff 88px);border:1px solid #dde4ec;border-radius:12px;overflow:hidden;margin-bottom:10px}
+#view-pc .p2l.n{--t:#f1f4f7;--c:#475569}
+.p2l>div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;min-height:42px;font-size:15px;font-weight:600;line-height:1.3;color:#0f172a}
 .p2l.two>div{grid-template-columns:88px minmax(0,1.1fr) minmax(0,1fr)}
 .p2l>div+div{border-top:1px solid #e3e9ef}
-.p2l i{font-style:normal;font-size:14px;font-weight:700;color:var(--c);text-align:center;padding:4px 5px;line-height:1.25}
+.p2l i{font-style:normal;font-size:13px;font-weight:700;color:var(--c);text-align:center;padding:4px 5px;line-height:1.25}
 .p2l>div>span{padding:5px 6px 5px 14px;min-width:0}
 .p2l>div.h0{min-height:30px;font-size:13px;font-weight:500;color:#5b6778}
-.p2l .em{color:#b0bac6;font-weight:400}.p2l .ms{color:#c81e1e}.p2l.fr>div>span{font-weight:500;font-size:16px;color:#334155}
+.p2l .em{color:#b0bac6;font-weight:400}.p2l .ms{color:#c81e1e}.p2l.fr>div>span{font-weight:500;font-size:14.5px;color:#334155}
 .p2cs{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end}
 .p2cp{min-height:38px;padding:0 2px;border:0;background:none;color:#0f766e;font-size:14px;font-weight:600}
 body.p2role #pcContent.p2ed .rgrid{display:block}body.p2role #pcContent.p2ed .rcard:not(.editing),body.p2role #pcContent.p2ed .sec-t{display:none}
@@ -12135,8 +12136,8 @@ let SEL='';window.p2Sel=g=>{SEL=g;renderPc()};
   const tr=[...new Set([].concat(...G.d.map(f=>splitNames(du[f]))))],used=new Set();
   rows.forEach(x=>PC_NAME_KEYS.forEach(k=>pcVals(x,k).forEach(n=>used.add(nameKey(n,K2DL[k])))));['bs','dd','dc','ht','hs'].forEach(k=>splitNames(du[k]).forEach(n=>used.add(nameKey(n,K2DL[k]))));
   const free=((APP.staff&&APP.staff.dir)||[]).filter(x=>x.n&&(x.g===G.g||G.g==='bs'&&x.g==='noiTru')&&!used.has(nameKey(x.n))).map(x=>x.n);
-  const hs=G.g==='hoiTinh'?' b':'',W=on.map(q=>row(q)).join('')+(can&&G.g==='hoLy'?`<div onclick="PC_SHOW_BAN[4]=true;startCardEdit(4)"><i>+</i><span style="color:#0f766e">Phân bàn</span></div>`:'');
-  return `<div class="p2s">${GR.map(x=>`<button type="button" class="${x===G?'on':''}" onclick="p2Sel('${x.g}')">${x.l}</button>`).join('')}</div>`
+  const hs=' g-'+G.g,W=on.map(q=>row(q)).join('')+(can&&G.g==='hoLy'?`<div onclick="PC_SHOW_BAN[4]=true;startCardEdit(4)"><i>+</i><span style="color:#0f766e">Phân bàn</span></div>`:'');
+  return `<div class="p2s">${GR.map(x=>`<button type="button" class="g-${x.g}${x===G?' on':''}" onclick="p2Sel('${x.g}')">${x.l}</button>`).join('')}</div>`
     +(W?`<div class="p2l${hs}${two?' two':''}">${two?'<div class="h0"><i></i><span>Dụng cụ</span><span>Chạy ngoài</span></div>':''}${W}</div>`:'')
     +`<div class="p2l n">${G.d.length?`<div><i>Trực</i><span>${tr.length?line(new Map(),k0,tr):'<span class="em">–</span>'}</span></div>`:''}${off.map(q=>`<div><i>${lb(q)}</i>${cel(q,G.ci[0])}</div>`).join('')}</div>`
     +(free.length?`<div class="p2l n fr"><div><i>Chưa phân</i><span>${free.map(n=>esc(dispName(n))).join(', ')}</span></div></div>`:'')
