@@ -7515,6 +7515,7 @@ function onBack(fromWrap){
   if(document.body.classList.contains('tv')){tvToggle(false);return}
   if(anyOverlay())return;
   if(ROW_ED){try{ROW_ED.finish(false)}catch(e){}return}
+  if(backExtra())return;
   if(TAB==='pc'&&PC_EDIT){pcBackEdit();return}
   if(TAB==='pc'&&PC_MODE==='lt'&&!PC_EDIT){switchPcMode(PC_MODE_MAIN||'zone');return}
   if(TAB!=='home'){BACKING=true;try{switchTab('home')}finally{BACKING=false}window.scrollTo(0,0);return}
@@ -12299,11 +12300,20 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 }
 
 
-/* ===== 13cu: BS nội trú: tên viết tắt luôn kèm chữ NT ===== */
+/* ===== 13cv: nút Back đóng từng lớp trước: bảng chọn của app, bảng chọn tên, hàng sửa tại chỗ, khung AI gợi ý; Kiểm thuốc mục phụ → Kiểm phòng ===== */
+function backExtra(){try{
+  if($('selSheet')&&typeof selClose==='function'){selClose();return true}
+  if(document.body.classList.contains('np-on')){try{if(NP.el&&NP.el.blur)NP.el.blur()}catch(e){}if(document.body.classList.contains('np-on')&&typeof npHide==='function')npHide();return true}
+  if(document.body.classList.contains('p2on')&&$('p2ok')){$('p2ok').click();return true}
+  const ap=$('aigPop');if(ap&&ap.classList.contains('on')){if(typeof aigHide==='function')aigHide(1);else ap.classList.remove('on');return true}
+  if(TAB==='kt'&&typeof KT_SEG!=='undefined'&&KT_SEG!=='check'&&typeof ktRender==='function'){KT_SEG='check';ktRender();return true}
+  }catch(e){}return false}
+
+/* ===== 13cu: BS nội trú: tên viết tắt luôn có chữ NT đứng trước (NT. Hằng) ===== */
 {const _dn=dispName;dispName=function(n){const r=_dn.apply(this,arguments);try{const raw=String(n||'').trim();if(!r||!raw)return r;
   const g=typeof dirGroup==='function'?(dirGroup(raw)||dirGroup(stripTitle(raw))):'';
-  if((g?g==='noiTru':/^(bsnt|bs\.?\s*nt)\b/i.test(raw))&&!/(^|\s)NT$/i.test(r)&&!/\bBSNT\b/i.test(r))return r+' NT'}catch(e){}return r}}
-if(typeof npShort==='function'){const _ns=npShort;npShort=function(d){d=String(d||'').trim();const m=/\s+NT$/i.exec(d);return m?_ns(d.slice(0,m.index))+' NT':_ns(d)}}
+  if(g?g==='noiTru':/^(bsnt|bs\.?\s*nt)\b/i.test(raw)){const b=String(r).replace(/^(NT|BSNT)\.?\s+/i,'').replace(/\s+(NT|BSNT)$/i,'').trim();return 'NT. '+(b||r)}}catch(e){}return r}}
+if(typeof npShort==='function'){const _ns=npShort;npShort=function(d){d=String(d||'').trim();const m=/^NT\.\s*/.exec(d);return m?'NT. '+_ns(d.slice(m[0].length)):_ns(d)}}
 
 /* ===== 13ct: mục Tài khoản: Hôm nay của bạn · Quyền của bạn · Trên máy này · Quản trị · Đăng xuất ===== */
 function acctLayout(){const m=$('modalAcct');if(!m)return;const u=APP.user||{},adm=!!u.isAdmin;
