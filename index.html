@@ -12630,6 +12630,12 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
   addEventListener('resize',()=>{if(SD_ED)SD_ED.finish(true);else sdClose()});
   document.addEventListener('scroll',e=>{if(SD_POP&&!SD_POP.contains(e.target)&&SD_ED)sdPlace(SD_POP,SD_ED.td);else if(SD_POP&&!SD_POP.contains(e.target))sdClose()},true);
 }
+/* ===== 13de: Radio đọc thiếu ca (28/12, anh Hoàng: "nhiều khi nó ko đọc hết ca của khoa"). Mỗi khoa trước đây là 1 đoạn gửi AI đọc;
+   khoa nhiều ca thì đoạn dài, AI hay đọc cụt phần cuối (máy chủ còn cắt ở 4500 ký tự). Nay chia mỗi đoạn dài thành các đoạn ngắn
+   (tối đa ~600 ký tự, cắt ở cuối câu), đọc nối tiếp nhau nên không mất ca nào ===== */
+{const _sf=radScriptFor;
+  const radChunk=(t,max)=>{const Q=String(t).split(/(?<=[.!?])\s+(?=[A-Z])/).filter(x=>x.trim()),out=[];let cur='';Q.forEach(q=>{if(cur&&(cur+' '+q).length>max){out.push(cur);cur=q}else cur=cur?cur+' '+q:q});if(cur)out.push(cur);return out.length?out:[t]};
+  radScriptFor=function(d,L){const r=_sf.apply(this,arguments);try{if(r&&r.S)r.S=[].concat(...r.S.map(t=>String(t||'').length>600?radChunk(t,600):[t]))}catch(e){}return r}}
 /* ===== 13cy: Sổ PT (điện thoại): chọn tên giống Phân công. Chạm ô tên → bàn phím mở sẵn, hàng tên nằm ngay trên bàn phím:
    người của phòng đó và người chưa phân công hiện trước, người đã phân chỗ khác / nghỉ ẩn sau nút Thêm. Gõ để tìm; Ô tiếp, Hoàn tất ===== */
 {const S2='#drawerSpt,#sptList,#modalQuick',s2=el=>!!(el&&el.dataset&&el.dataset.n===undefined&&el.closest&&el.closest(S2));
