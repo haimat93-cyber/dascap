@@ -12167,7 +12167,7 @@ body.p2role #pcContent.p2ed .rgrid{display:block}body.p2role #pcContent.p2ed .rc
 }
 /* ===== WEB (từ 760px), chỉ mục Theo khu vực: hai cột thẻ trắng, bảng kẻ ô. Theo nhân sự / Lịch trực trên web dùng giao diện cũ (p2sync tắt lớp CSS này) ===== */
 @media(min-width:760px){
-body.p2zone:has(#view-pc:not(.hidden)){background:#f0f5fd}body.p2zone:has(#view-pc:not(.hidden)) main.container{max-width:1760px}
+body.p2zone:has(#view-pc:not(.hidden)){background:#f0f5fd}body.p2zone:has(#view-pc:not(.hidden)) main.container{max-width:1200px}
 body.p2zone #dutyCard,body.p2zone .pc-fab,.p2tip,.p2b{display:none!important}
 #view-pc #pcBar .toolbar{margin:0 0 10px!important;align-items:center}
 #view-pc #pcBar .toolbar,#view-pc #pcBar .pcseg{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
@@ -12212,8 +12212,16 @@ body.p2zone #dutyCard,body.p2zone .pc-fab,.p2tip,.p2b{display:none!important}
 #view-pc .p2D .p2o td{height:31px;padding:3px 10px!important;border:0!important;border-top:1px solid var(--ln)!important;border-left:1px solid var(--ln)!important}
 #view-pc .p2D .p2o td.zn{border-left:0!important;color:#1f2f4d!important;font-size:14px;font-weight:500!important}
 #view-pc .p2D .p2o td b{font-weight:500}#view-pc .p2D .p2o td.zn{background:#fff!important}
-/* màn cao thoáng hơn */
-@media(min-width:1600px){#view-pc .p2D .p2c>b,#view-pc .p2D .p2o td{font-size:17px}.p2r .p2t,.p2r .p2t small,.p2r .p2t b,#view-pc .p2D aside .p2t{font-size:16.5px}.p2r.h{font-size:15.5px;min-height:44px}.p2hd{font-size:22px}#view-pc .p2D .p2o td{height:34px}#view-pc .p2D .p2o td.zn,#view-pc .p2D .p2o th{font-size:15px}}
+/* gọn */
+.p2D{gap:12px;grid-template-columns:minmax(0,1fr) 340px}.p2K{border-radius:12px;padding:8px 10px 10px}.p2K+.p2K{margin-top:10px}
+.p2hd{min-height:30px;margin-bottom:6px;gap:8px;font-size:16px}.p2hd>u{width:28px;height:28px}.p2hd>u .ic{width:16px;height:16px}
+#view-pc .p2hd .add-row button{height:28px;padding:0 12px;font-size:13px}#view-pc .p2D aside .add-row button{height:22px;font-size:13px}#view-pc .p2D aside .add-row{padding-top:3px!important}
+.p2r{grid-template-columns:88px 1.25fr 1.2fr 1.15fr 1fr .75fr 1.15fr}.p2r.h{min-height:30px;font-size:13px}.p2r.h span{gap:5px;padding-left:10px}.p2r.h .ic{width:14px;height:14px}
+.p2r .p2t{margin:3px;border-radius:6px}.p2r .p2t,.p2r .p2t small,.p2r .p2t b,#view-pc .p2D aside .p2t{font-size:13.5px}.p2r .p2c{padding:1px 6px 1px 10px}.p2r .p2c.p2k{font-size:13px;line-height:1.2}
+#view-pc .p2D .p2c>b,#view-pc .p2D .p2o td{font-size:14.5px;line-height:1.25}
+#view-pc .p2D .note-card{margin-top:8px;min-height:34px;padding:5px 12px;font-size:14px;border-radius:17px}#view-pc .p2D .note-card::before{width:18px;height:18px;line-height:17px;font-size:15px;margin-right:4px}
+#view-pc .p2D aside .zcard.p2{grid-template-columns:78px minmax(0,1fr)}#view-pc .p2D aside .p2t{margin:3px 0;border-radius:6px;padding:2px}#view-pc .p2D aside .p2g{padding:1px 0 1px 6px!important}#view-pc .p2D aside .p2c{min-height:36px;padding:1px 6px}#view-pc .p2D aside .p2c>i{font-size:12px;line-height:1.2}
+#view-pc .p2D .p2o th{font-size:13px;padding:4px 9px!important}#view-pc .p2D .p2o td{height:27px;padding:1px 9px!important}#view-pc .p2D .p2o td.zn{font-size:13px}
 @media(max-width:1199px){.p2r.h .ic{display:none}.p2D{gap:10px}.p2K{padding:10px}.p2r.h span,.p2r .p2c{padding-left:8px}#view-pc .p2D .p2c>b,#view-pc .p2D .p2o td{font-size:14.5px}.p2r .p2t,.p2r .p2t small,.p2r .p2t b{font-size:13.5px}}
 @media(max-width:999px){.p2D{grid-template-columns:minmax(0,1fr)}.p2D aside{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.p2K+.p2K{margin-top:0}}
 /* ô chọn tên mở ngay dưới ô đang sửa */
@@ -12257,7 +12265,7 @@ function fit(){if(web())return fitW();const t=document.querySelector('#pcContent
   if(t.offsetHeight>max)t.classList.add('l1');if(t.offsetHeight>max)t.classList.add('l2');
   const h=t.offsetHeight;if(h<max)t.style.minHeight=Math.min(max,h+t.children.length*16)+'px';FIT={c:['l1','l2'].filter(c=>t.classList.contains(c)),m:t.style.minHeight}}
 function fitW(){const t=document.querySelector('.p2T');if(!t||PC_MODE!=='zone')return;const nc=document.querySelector('#pcContent>.note-card');if(nc)t.parentNode.appendChild(nc);const R=t.querySelectorAll('.p2r:not(.h)').length;
-  if(!PC_EDIT||!FIT)FIT={w:Math.max(38,Math.min(54,Math.floor((innerHeight-(t.getBoundingClientRect().top+scrollY)-44-56-40)/R)))};t.style.setProperty('--rh',(FIT.w||42)+'px')}
+  if(!PC_EDIT||!FIT)FIT={w:Math.max(34,Math.min(36,Math.floor((innerHeight-(t.getBoundingClientRect().top+scrollY)-44-56-40)/R)))};t.style.setProperty('--rh',(FIT.w||42)+'px')}
 addEventListener('resize',()=>{p2sync();if(TAB==='pc'&&!PC_EDIT){FIT=null;renderPc()}});
 /* WEB: phòng mổ thành bảng, mỗi bàn 1 hàng */
 const WI={kit:'<rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V5h6v3M12 11v5.5M9.2 13.7h5.6"/>',swap:'<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',hand:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.600 12 20 12 20z"/>'};
