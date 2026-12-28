@@ -4524,6 +4524,17 @@ body.gmd #gmnFab,body.gmd #gmnFab2{display:none!important}
 @media(max-width:1200px){.gmd-w .gd-aside{flex-basis:260px}.gmd-w .gd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{body.gmd header,body.gmd nav,body.gmd .mob-sync,body.gmd .gd-act,body.gmd .gd-addr,body.gmd .gd-aside,body.gmd .gd-hint,body.gmd .gd-x,body.gmd tr.gd-new,body.gmd #obPill{display:none!important}
   body.gmd main.container{max-width:none!important;padding:0!important}.gmd-w .gd-tb th{position:static}.gmd-w .gd-tb tr.dup td{background:#fffbeb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 13dg: chiếu lịch mổ – động chuột chỉ hiện ✕ Thoát; gần Thoát mới hiện cả thanh; menu app chỉ hiện khi chuột ở mép trên */
+body.tv:not(.tv-near) #view-lich .ss-bar>:not(.tv-ctl){display:none!important}
+body.tv:not(.tv-near) #view-lich .tv-ctl>:not(.tv-x){display:none!important}
+body.tv:not(.tv-top) .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
+body.tv .topbar{transition:transform .2s ease,opacity .2s}
+/* 13dh: Sổ PT bảng – cố định 3 cột đầu (Phòng, #, Bệnh nhân) khi cuộn ngang */
+#sptList .sd-t tr>:nth-child(-n+3){position:sticky;z-index:2;background:#fff}
+#sptList .sd-t thead tr>:nth-child(-n+3){z-index:4;background:#f8fafc}
+#sptList .sd-t tr>:nth-child(1){left:var(--sdl0,0)}#sptList .sd-t tr>:nth-child(2){left:var(--sdl1,0)}#sptList .sd-t tr>:nth-child(3){left:var(--sdl2,0);box-shadow:inset -1px 0 0 #e2e8f0,6px 0 8px -6px rgba(15,23,42,.18)}
+#sptList .sd-t tr.editing>:nth-child(-n+3),#sptList .sd-t td.sd-ed{z-index:3}
+#sptList .sd-t tr>td.sd-ed:nth-child(-n+3){box-shadow:inset 0 0 0 2px #0f766e;background:#fff}
 </style>
 </head>
 <body>
@@ -5290,7 +5301,7 @@ function migrateOld(){
      Không tải lại khi đang nhập dở, đang lưu, đang đăng nhập (kể cả lúc sang Mail lấy mã). Tối đa 1 lần / 3 phút. */
   try{const had=!!navigator.serviceWorker.controller;let reloaded=false,want=false,chk=Date.now();
     const vis=id=>{const e=document.getElementById(id);return !!(e&&!e.classList.contains('hidden')&&e.offsetParent)};
-    const busyEdit=()=>document.querySelector('.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    const busyEdit=()=>document.fullscreenElement||document.querySelector('.view-modal.open,.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
     const go=()=>{if(!want||reloaded||busyEdit())return;if(!document.hidden&&!(TAB==='home'&&Date.now()-LAST_ACT>3000))return;
       if(Date.now()-(+SS.getItem('DASCAP_UPD')||0)<180000)return;reloaded=true;SS.setItem('DASCAP_UPD',Date.now());location.reload()};
     const mark=()=>{want=true;setTimeout(()=>{try{go()}catch(e){}},50)};
@@ -12433,6 +12444,24 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   {let w0=gdOn();addEventListener('resize',()=>{const w=gdOn();if(w!==w0){w0=w;try{if(TAB==='gmn')gmnRender()}catch(e){}}})}
   if(gdOn()&&!LS.getItem('gmnView'))GMN.view='tbl';
 }
+/* ===== 13dg: Chiếu lịch mổ (28/12, anh Hoàng): động chuột chỉ hiện nút ✕ Thoát; rê chuột tới gần Thoát mới hiện cả thanh điều khiển;
+   rê chuột lên phần đầu màn hình (chỗ SURGICAL SCHEDULE) mới hiện menu Tổng quan, Lịch PT…, rời khỏi là ẩn ngay, không chờ. Chạm màn hình thì hiện đủ như cũ. ===== */
+{
+  const B=document.body;let tT=0;
+  const near=(r,x,y,m)=>x>=r.left-m&&x<=r.right+m&&y>=r.top-m&&y<=r.bottom+m;
+  function tvTopOff(){if(!tT)tT=setTimeout(()=>{tT=0;B.classList.remove('tv-top')},300)}
+  function tvZone(e){if(!B.classList.contains('tv'))return;const x=e.clientX,y=e.clientY;
+    const xb=document.querySelector('#view-lich .tv-x'),bar=document.querySelector('#view-lich .ss-bar'),on=B.classList.contains('tv-near');
+    if(xb&&bar){const r=(on?bar:xb).getBoundingClientRect();if(r.width)B.classList.toggle('tv-near',near(r,x,y,on?60:110))}
+    const tb=document.querySelector('.topbar'),th=tb?tb.offsetHeight||70:70,top=B.classList.contains('tv-top'),t=e.target;
+    const keep=t&&t.closest&&t.closest('.topbar,.modal.open,.drawer.open,#backdrop.open');
+    if(y<=(top?th+24:Math.max(80,th+10))||(top&&keep)){clearTimeout(tT);tT=0;B.classList.add('tv-top')}else if(top)tvTopOff()}
+  window.addEventListener('mousemove',tvZone,{passive:true});
+  document.addEventListener('mouseleave',()=>{if(B.classList.contains('tv')){B.classList.remove('tv-near');tvTopOff()}});
+  window.addEventListener('pointerdown',e=>{if(B.classList.contains('tv')&&e.pointerType==='touch'){clearTimeout(tT);tT=0;B.classList.add('tv-near','tv-top')}},{passive:true});
+  {const _ti=tvIdle;tvIdle=function(){const r=_ti.apply(this,arguments);clearTimeout(tvIdle._t);tvIdle._t=setTimeout(()=>{if(B.classList.contains('tv-idle'))B.classList.remove('tv-near','tv-top')},4100);return r}}
+  {const _tg=tvToggle;tvToggle=function(){const r=_tg.apply(this,arguments);if(!B.classList.contains('tv'))B.classList.remove('tv-near','tv-top');return r}}
+}
 
 
 </script>
@@ -12890,6 +12919,7 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
   function sdSugg(c,k){
     if(k==='phongMo'){const rs=sdDl('dl_room');return [''].concat(rs.length?rs:['PM 1','PM 2','PM 3','PM 4','PM 5','PM 6']).map(x=>{const kp=sdRoomKip(x);return{v:x,l:x||'Chưa xếp',s:x&&(kp.bsGM||kp.ddGM)?[kp.bsGM?'BS '+shortNames(kp.bsGM):'',kp.ddGM?'PM '+shortNames(kp.ddGM):''].filter(Boolean).join(' · '):''}})}
     if(k==='loaiPT')return [{v:'Mổ phiên',l:'Mổ phiên'},{v:'Cấp cứu',l:'Cấp cứu'}];
+    if(k==='khoa')return (APP.khoaList||[]).map(x=>({v:x,l:x}));
     if(k==='guiGPB')return sdDl('dl_gpb').map(x=>({v:x,l:x}));
     if(k==='ppGiamDau')return sdDl('dl_gd').map(x=>({v:x,l:x}));
     if(SD_PPL[k]){const dl=SD_PPL[k],B=sdBusy(),kp=sdRoomKip(c.phongMo),mine=splitNames(kp[k]||'').map(x=>nameKey(x,dl));
@@ -12901,9 +12931,9 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
     if(k==='st')return sdStMenu(td,c);
     const F=SD_FIELDS[k]||[[k,SD_HEAD[k]||'']],keep=td.innerHTML;
     tr.classList.add('editing');td.classList.add('sd-ed');
-    td.innerHTML=`<div class="sd-in${F.length>2?' g':''}">${F.map((f,j)=>`<input data-f="${f[0]}" value="${esc(c[f[0]]||'')}" placeholder="${esc(/^gio[VR]/.test(f[0])?'hh:mm':f[1])}" ${/^gio[VR]/.test(f[0])||f[0]==='tuoi'?'inputmode="numeric"':''} ${f[0]==='khoa'?'list="sd_khoa"':f[0]==='gioi'?'list="dl_gioi"':''} autocomplete="off" spellcheck="false" class="${j?'s':''}">`).join('')}</div>`;
+    td.innerHTML=`<div class="sd-in${F.length>2?' g':''}">${F.map((f,j)=>`<input data-f="${f[0]}" value="${esc(c[f[0]]||'')}" placeholder="${esc(/^gio[VR]/.test(f[0])?'hh:mm':f[1])}" ${/^gio[VR]/.test(f[0])||f[0]==='tuoi'?'inputmode="numeric"':''} ${f[0]==='gioi'?'list="dl_gioi"':''} autocomplete="off" spellcheck="false" class="${j?'s':''}">`).join('')}</div>`;
     const ins=[...td.querySelectorAll('input')];let act=ins[0],hi=-1,list=[],typed=false,done=false;
-    const draw=()=>{const f=act.dataset.f,S=sdSugg(c,f);if(!S||(SD_PPL[f]&&!typed)){sdClose();list=[];return}
+    const draw=()=>{const f=act.dataset.f,S=sdSugg(c,f);if(!S){sdClose();list=[];return}
       const multi=!!SD_PPL[f],raw=act.value,tok=multi?raw.split(/[,;]|\s-\s/).pop().trim():raw.trim(),q=typed?stripVN(tok).toLowerCase():'';
       list=q?S.filter(o=>stripVN(o.v+' '+o.l).toLowerCase().includes(q)).sort((a,b)=>stripVN(b.l).toLowerCase().startsWith(q)-stripVN(a.l).toLowerCase().startsWith(q)):S;
       if(!list.length){sdClose();return}
@@ -12950,6 +12980,13 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
     if(SD_ED&&!SD_ED.td.contains(e.target))SD_ED.finish(true);else if(SD_POP&&!SD_ED)sdClose()},true);
   addEventListener('resize',()=>{if(SD_ED)SD_ED.finish(true);else sdClose()});
   document.addEventListener('scroll',e=>{if(SD_POP&&!SD_POP.contains(e.target)&&SD_ED)sdPlace(SD_POP,SD_ED.td);else if(SD_POP&&!SD_POP.contains(e.target))sdClose()},true);
+}
+/* ===== 13dh: Sổ PT bảng trên máy tính: cố định các cột Phòng, #, Bệnh nhân khi cuộn ngang (28/12, anh Hoàng) ===== */
+{
+  function sdFreeze(){const t=document.querySelector('#sptList .sd-t');if(!t)return;const th=t.querySelectorAll('thead th');let l=0;
+    for(let i=0;i<3;i++){t.style.setProperty('--sdl'+i,l+'px');l+=th[i]?th[i].getBoundingClientRect().width:0}}
+  {const _r=renderSptTable;renderSptTable=function(){const r=_r.apply(this,arguments);try{sdFreeze()}catch(e){}return r}}
+  addEventListener('resize',()=>{try{sdFreeze()}catch(e){}});
 }
 /* ===== 13de: Radio đọc thiếu ca (28/12, anh Hoàng: "nhiều khi nó ko đọc hết ca của khoa"). Mỗi khoa trước đây là 1 đoạn gửi AI đọc;
    khoa nhiều ca thì đoạn dài, AI hay đọc cụt phần cuối (máy chủ còn cắt ở 4500 ký tự). Nay chia mỗi đoạn dài thành các đoạn ngắn
