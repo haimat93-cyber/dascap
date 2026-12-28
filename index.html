@@ -12328,6 +12328,13 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 }
 
 
+/* ===== 13db: 28/12 anh Hoàng: người có nhiệm vụ nào chỉ được phân công vào nhiệm vụ đó (điều dưỡng cũng vậy, bỏ ngoại lệ "vẫn lưu được").
+   Trưởng khoa (chức vụ trong danh bạ, không tính phó trưởng khoa) phân công được mọi người vào mọi vị trí ===== */
+function pcIsHead(){try{const u=APP.user||{},r=[u.role,u.chucVu,u.cv,u.group,u.chucvu].filter(Boolean).join(' ');return /trưởng khoa/i.test(r)&&!/phó\s*trưởng khoa/i.test(r)}catch(e){return false}}
+{const _ce=chipErr;chipErr=function(){if(pcIsHead())return '';const e=_ce.apply(this,arguments);return e?String(e).replace(/\s*\(vẫn lưu được\)$/,''):e}}
+pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEach(r=>{const t=pcType(r);PC_NAME_KEYS.forEach(k=>{const dl=pcFieldDl(r,k);if(!dl)return;const a=pcVals(r,k);
+  a.forEach((n,j)=>{const e=chipErr(dl,j,t,n,a);if(e)out.push(r.khuVuc+': '+e)})})});return out};
+
 /* ===== 13da: tên gọi tắt trùng giữa BS nội trú và ĐD hồi tỉnh / phụ mê: ô Bác sĩ nhận cả bác sĩ lẫn nội trú (bác sĩ trước);
    tên có "NT." đứng trước chỉ khớp BS nội trú ===== */
 {const _nk=nameKey,NKF={m:null,c:{}};nameKey=function(s,dl){try{const t=String(s||'').trim(),m=/^(NT|BSNT)\.?\s+/i.exec(t);
