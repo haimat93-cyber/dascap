@@ -12328,6 +12328,19 @@ cancelPcEdit=(function(_f){return function(){if(E.on)off();return _f.apply(this,
 }
 
 
+/* ===== 13dc: Gây mê ngoài PM: chẩn đoán AI đọc từ ảnh gọn lại — bỏ phần lặp ("Viêm dạ dày khác/ Viêm dạ dày khác"),
+   bỏ đuôi mã bệnh kiểu "khác và/hoặc không xác định". Áp dụng khi AI điền ca mới và khi hiện thẻ / dòng tóm tắt (dữ liệu trong Sheet giữ nguyên) ===== */
+function gmnDx(s){try{s=String(s==null?'':s).replace(/\s+/g,' ').trim();if(!s)return s;
+  s=s.replace(/\s*,?\s*(khác\s+)?(và\s*\/\s*hoặc|hoặc|và)\s+không\s+(xác\s+định|đặc\s+hiệu|rõ)\b/gi,'').replace(/\s*,?\s*không\s+(xác\s+định|đặc\s+hiệu)\b/gi,'');
+  const k=t=>stripVN(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  let L=s.split(/\s*[\/;|]\s*/).map(t=>t.replace(/\s+khác\s*$/i,'').replace(/^[\s,.\-–]+|[\s,.\-–]+$/g,'').trim()).filter(Boolean);
+  const out=[];L.forEach(t=>{const a=k(t);if(!a)return;const j=out.findIndex(o=>{const b=k(o);return b===a||(' '+b+' ').includes(' '+a+' ')||(' '+a+' ').includes(' '+b+' ')});
+    if(j<0)out.push(t);else if(k(t).length>k(out[j]).length)out[j]=t});
+  return out.join(' / ')}catch(e){return s}}
+if(typeof call==='function'){call=(function(_c){return async function(fn){const r=await _c.apply(this,arguments);try{if(fn==='waGmnAnh'&&r&&r.chanDoan)r.chanDoan=gmnDx(r.chanDoan)}catch(e){}return r}})(call)}
+{const W=f=>function(x){if(!x||!x.chanDoan)return f.apply(this,arguments);const o=x.chanDoan;x.chanDoan=gmnDx(o);try{return f.apply(this,arguments)}finally{x.chanDoan=o}};
+  if(typeof gmnCard==='function')gmnCard=W(gmnCard);if(typeof gmnSumHtml==='function')gmnSumHtml=W(gmnSumHtml)}
+
 /* ===== 13db: 28/12 anh Hoàng: người có nhiệm vụ nào chỉ được phân công vào nhiệm vụ đó (điều dưỡng cũng vậy, bỏ ngoại lệ "vẫn lưu được").
    Trưởng khoa (chức vụ trong danh bạ, không tính phó trưởng khoa) phân công được mọi người vào mọi vị trí ===== */
 function pcIsHead(){try{const u=APP.user||{},r=[u.role,u.chucVu,u.cv,u.group,u.chucvu].filter(Boolean).join(' ');return /trưởng khoa/i.test(r)&&!/phó\s*trưởng khoa/i.test(r)}catch(e){return false}}
