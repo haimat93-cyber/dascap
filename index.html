@@ -12169,7 +12169,7 @@ function aigShow(row,x){AIG_X=x;const i=+row.dataset.ai;if(!APP.cases[i])return;
   aigPlace();aigGet(i)}
 /* Chỉ hiện khi rê vào ô Phẫu thuật, PTV chính, Phụ mổ hoặc nút AI (anh Hoàng chọn) */
 function aigHotRow(t){const tr=t.closest('.ss-row[data-ai]');if(!tr)return null;if(t.closest('.ai-btn'))return tr;const td=t.closest('td');if(!td||td.parentElement!==tr)return null;
-  const k=[...tr.children].indexOf(td);return k>=8&&k<=10?tr:null}
+  const k=[...tr.children].indexOf(td);return k===tr.children.length-2?tr:null}
 document.addEventListener('mouseover',e=>{if(aigIsOff())return;if(!AIG_HOV()||document.body.classList.contains('tv'))return;const t=e.target;if(!t||!t.closest)return;
   if(t.closest('#aigPop')){clearTimeout(AIG_HT);return}
   const row=aigHotRow(t);if(!row){if(AIG_CUR||AIG_T)aigHide();clearTimeout(AIG_T);AIG_T=0;return}
@@ -12459,6 +12459,16 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   window.addEventListener('pointerdown',e=>{if(B.classList.contains('tv')&&e.pointerType==='touch'){clearTimeout(tT);tT=0;B.classList.add('tv-near','tv-top')}},{passive:true});
   {const _ti=tvIdle;tvIdle=function(){const r=_ti.apply(this,arguments);clearTimeout(tvIdle._t);tvIdle._t=setTimeout(()=>{if(B.classList.contains('tv-idle'))B.classList.remove('tv-near','tv-top')},4100);return r}}
   {const _tg=tvToggle;tvToggle=function(){const r=_tg.apply(this,arguments);if(!B.classList.contains('tv'))B.classList.remove('tv-near','tv-top');return r}}
+}
+/* ===== 13dj: Slide giao ban đang chiếu không bị đóng ngang (29/12, anh Hoàng: "slide quay về tổng quan").
+   Trước: phím Esc (bút trình chiếu hay gửi Esc, hoặc Esc thoát toàn màn hình), nút Back, bấm ra nền tối… đều gọi closeAll() → đóng luôn slide.
+   Nay khung slide chỉ đóng khi bấm nút × của khung; các lệnh đóng khác chỉ đóng cửa sổ phụ khác, slide vẫn chiếu. ===== */
+{
+  let VCLOSE=0;const vOpen=()=>{const v=$('viewModal');return !!(v&&v.classList.contains('open'))};
+  {const _ca=closeAll;closeAll=function(){if(VCLOSE||!vOpen())return _ca.apply(this,arguments);
+    document.querySelectorAll('.drawer.open,.modal.open,.ai-modal.open').forEach(e=>e.classList.remove('open'));try{$('backdrop').classList.add('open')}catch(e){}}}
+  window.viewClose=function(){VCLOSE=1;try{closeAll()}finally{VCLOSE=0}};
+  const x=document.querySelector('#viewModal .xbtn');if(x)x.setAttribute('onclick','viewClose()');
 }
 
 
@@ -12903,7 +12913,7 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
         ${SD_COLS.slice(2,-1).map(x=>sdCell(c,x[0],E)).join('')}
         <td data-k="st" class="x st" style="color:${stc[c._st]||stc.wait}"${ed&&!c.archived?'':' data-ro="1"'}>${past?(sptPm6(c)?'–':'?'):stl[c._st]||''}</td></tr>`}).join('');
     $('sptList').innerHTML=`<div class="sd-w"><table class="sd-t"><colgroup>${SD_COLS.map(x=>`<col style="width:${x[2]}%">`).join('')}</colgroup><thead><tr>${SD_COLS.map(x=>`<th scope="col" style="box-shadow:inset 0 3px ${SD_GC[x[3]]}">${x[1]}</th>`).join('')}</tr></thead><tbody id="sptTb">${body||`<tr><td colspan="${SD_COLS.length}" class="sd-e">Chưa có ca nào</td></tr>`}</tbody></table></div>
-      <div class="sd-f">${ed?'<button class="btn ghost sm" onclick="sptQuickAdd()">＋ Thêm ca</button>':''}<span class="sd-lg"><i style="background:#94a3b8"></i>Bệnh nhân<i style="background:#8b5cf6"></i>Kíp mổ<i style="background:#14b8a6"></i>Kíp gây mê<i style="background:#3b82f6"></i>Giờ<i style="background:#f59e0b"></i>Sau mổ</span><span class="sd-h1">${ed?'Bấm ô là gõ như Excel · Enter lưu và xuống ô dưới · Tab sang phải · mũi tên đi giữa các ô · Esc bỏ · bấm ▾ (hoặc Alt+↓) mở danh sách · ô cam là còn thiếu'+(miss?` · <b>${miss} ca còn thiếu</b>`:''):''}</span></div>`;
+      <div class="sd-f">${ed?'<button class="btn ghost sm" onclick="sptQuickAdd()">＋ Thêm ca</button>':''}<span class="sd-lg"><i style="background:#94a3b8"></i>Bệnh nhân<i style="background:#8b5cf6"></i>Kíp mổ<i style="background:#14b8a6"></i>Kíp gây mê<i style="background:#3b82f6"></i>Giờ<i style="background:#f59e0b"></i>Sau mổ</span><span class="sd-h1">${ed?'Bấm ô là gõ như Excel · Enter lưu và xuống ô dưới · Tab sang phải · mũi tên đi giữa các ô · Esc bỏ · ô có ▾ bấm là hiện danh sách, gõ để lọc · ô cam là còn thiếu'+(miss?` · <b>${miss} ca còn thiếu</b>`:''):''}</span></div>`;
     sdFreeze()};
   function sdFreeze(){const t=document.querySelector('#sptList .sd-t');if(!t)return;const th=t.querySelectorAll('thead th');let l=0;
     for(let i=0;i<3;i++){t.style.setProperty('--sdl'+i,l+'px');l+=th[i]?th[i].getBoundingClientRect().width:0}}
@@ -12987,7 +12997,7 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
     const tr=td.closest('tr'),c=APP.cases[+tr.dataset.i],k=td.dataset.k;if(!c)return;e.stopPropagation();
     if(td.dataset.ro){if(k==='hoTen')openSptEdit(c._i);return}
     const now=e.target.closest('.sd-now');if(now&&/^gio[VR]/.test(k)){if(SD_ED)SD_ED.finish(true);const nw=nowHM();sdSave(c,{[k]:nw},'Đã ghi '+(SD_HEAD[k]||'giờ').toLowerCase()+' '+nw+' · '+nameCase(c.hoTen));return}
-    if(td.classList.contains('sd-ed'))return;sdEdit(td,null,!!e.target.closest('.sd-arr'))},true);
+    if(td.classList.contains('sd-ed'))return;sdEdit(td,null,SD_LIST.includes(k))},true);
   document.addEventListener('dblclick',e=>{const td=e.target.closest&&e.target.closest('#sptList .sd-t td[data-k="hoTen"][data-ro]');if(td){const c=APP.cases[+td.closest('tr').dataset.i];if(c)openSptEdit(c._i)}});
   document.addEventListener('mousedown',e=>{if(SD_POP&&SD_POP.contains(e.target))return;
     if(SD_ED&&!SD_ED.td.contains(e.target))SD_ED.finish(true);else if(SD_POP&&!SD_ED)sdClose()},true);
