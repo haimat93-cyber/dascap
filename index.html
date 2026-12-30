@@ -4570,6 +4570,44 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 .sv2-gd{display:flex;align-items:center;gap:8px;min-height:34px;flex-wrap:wrap}.sv2-gdt{font-weight:700;color:#b45309}.sv2-gd0{color:#94a3b8}
 .sv2-gdo{border:0;background:none;color:#0f766e;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:0}
 #drawerSpt.sv2 #spRooms #spRoomSel{min-width:150px;height:36px;border:1.5px solid var(--rc-bd,#cbd5e1)!important;background-color:var(--rc-bg,#fff)!important;-webkit-appearance:menulist!important;appearance:auto!important}
+/* 13dn (30/12): gọn hơn trên điện thoại; GPB thành ô tích; dòng "+ Mã BA · + Đối tượng" riêng để không che tên */
+.sb-phl{display:none}
+@media(max-width:720px){.room .case.open .sb-phl{display:block;font-size:12.5px;margin:3px 0 0 18px;line-height:1.4}}
+.sv2-ck{display:flex;gap:14px;flex-wrap:wrap;align-items:center;min-height:32px}
+.sv2-cb{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#334155;cursor:pointer;margin:0!important}
+.sv2-cb input{width:19px;height:19px;margin:0;accent-color:#0f766e;cursor:pointer}
+#drawerSpt.sv2 .spc{padding:8px 12px!important;margin-bottom:6px!important}
+#drawerSpt.sv2 .spc>.gsec{font-size:12px;margin-bottom:4px!important}
+#drawerSpt.sv2 .sg{gap:5px 10px!important}
+#drawerSpt.sv2 .sg label{font-size:11.5px;margin-bottom:1px}
+#drawerSpt.sv2 .sg input,#drawerSpt.sv2 .sg select{height:32px;font-size:14px}
+#drawerSpt.sv2.sp-ed .fl:not(:focus):not(:hover){padding-left:2px!important}
+#drawerSpt.sv2 .sv2-c{min-height:30px;padding:0 11px}
+#drawerSpt.sv2 #spRooms{padding:6px 12px;margin-bottom:6px}
+#drawerSpt.sv2 #spRooms #spRoomSel{height:32px;min-width:120px}
+@media(max-width:720px){
+  #drawerSpt.sv2 .sp-body{padding:8px 8px 84px!important}
+  #drawerSpt.sv2 .spc{padding:7px 10px!important;margin-bottom:5px!important;border-radius:10px}
+  #drawerSpt.sv2 .sg{gap:3px 8px!important}
+  #drawerSpt.sv2 .sg label{font-size:11px}
+  #drawerSpt.sv2 .sg input,#drawerSpt.sv2 .sg select{height:30px;font-size:13.5px}
+  #drawerSpt.sv2 .sv2-c{min-height:28px;padding:0 10px;font-size:12.5px}
+  #drawerSpt.sv2 .scanbtn{width:30px;height:30px}
+  #drawerSpt.sv2 .nowbtn{height:30px;padding:0 6px}
+  #drawerSpt.sv2 .dhead{padding:8px 12px}#sptTitle b{font-size:15px}
+  /* xem chi tiết ca trên thẻ: gọn hơn */
+  #view-spt .case.open .d-room{margin:0 0 4px}#view-spt .case.open .d-room .pm-sel{height:28px;min-width:0;font-size:13px;padding:0 24px 0 8px}
+  #sptList .dfs:not(.t) .df{min-height:24px!important;padding:1px 0}
+  #sptList .dfs:not(.t) .dfl{width:64px;font-size:11.5px}
+  #sptList .dfs .dfv{font-size:13px}
+  #sptList .dfs.t{margin-bottom:4px;padding-top:2px}
+  #sptList .dfs.t .dfv{font-size:13.5px!important}
+  #sptList .dfs.t .dfl{font-size:11px}
+  #sptList .case.open .dbtns{gap:6px}#sptList .case.open .dbtns .mini{height:30px;font-size:12.5px;padding:0 10px}
+}
+#drawerSpt.sv2 .sg label.sv2-cb{display:inline-flex!important;align-items:center;font-size:14px;margin:0!important;color:#334155}
+#drawerSpt.sv2 .sg .sv2-cb input{width:19px!important;height:19px!important;flex:none;padding:0}
+@media(max-width:720px){#drawerSpt.sv2 .sg label small{display:none}}
 </style>
 </head>
 <body>
@@ -12516,7 +12554,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     try{mk('dl_sbKhoa',(APP.khoaList||[]).slice());mk('dl_sbBn',['BHYT','Dịch vụ','Yêu cầu'])}catch(e){}}
   /* Thẻ đang mở rộng: bấm thẳng vào khoa, tên, tuổi · giới · BA, chẩn đoán, phẫu thuật, PTV ở phần đầu thẻ là sửa ngay tại chỗ */
   const SB_T=[['.khoa-tag',['khoa']],['.l1 .name',['hoTen']],['.m1 .mn',['hoTen']],['.l1 .meta',['tuoi','gioi','maBA','loaiBN']],['.m1 .ma',['tuoi','gioi','maBA','loaiBN']],
-    ['.ln .diag-up',['chanDoan']],['.ln .pp-txt',['ppPT']],['.ln:not(.sub) > div',['chanDoan','ppPT']],['.ln.sub',['ptv','phuMo']]];
+    ['.ln .diag-up',['chanDoan']],['.ln .pp-txt',['ppPT']],['.ln:not(.sub) > div',['chanDoan','ppPT']],['.ln.sub',['ptv','phuMo']],['.sb-phl',['tuoi','gioi','maBA','loaiBN']]];
   const SB_L={hoTen:'Họ tên',tuoi:'Tuổi',gioi:'Giới',maBA:'Mã BA',loaiBN:'Đối tượng',khoa:'Khoa',chanDoan:'Chẩn đoán',ppPT:'Phẫu thuật',ptv:'PTV chính',phuMo:'Phụ mổ'};
   const SB_D={gioi:'dl_gioi',loaiBN:'dl_sbBn',khoa:'dl_sbKhoa'};
   let SB_ED=null;
@@ -12535,13 +12573,16 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       if(e.key==='Enter'){e.preventDefault();if(j<ins.length-1){ins[j+1].focus();ins[j+1].select()}else fin(true)}else if(e.key==='Escape'){e.preventDefault();fin(false)}})});
     el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))setTimeout(()=>{if(!el.contains(document.activeElement))fin(true)},120)});
     const f0=ins.find(x=>x.dataset.f===fk)||ins[0];f0.focus();f0.select()}
+  /* chạm để mở thẻ thì không tự vào sửa: chỉ sửa khi thẻ đã mở sẵn trước lần chạm này */
+  document.addEventListener('pointerdown',e=>{const t=e.target,cd=t&&t.closest&&t.closest('#sptList .case');if(cd)cd.dataset.pdo=cd.classList.contains('open')?'1':'0'},true);
   document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const card=t.closest('#sptList .case.open');if(!card||t.closest('input,select,button,.sb-ed'))return;
+    if(card.dataset.pdo==='0')return;
     if(!t.closest('.case-main'))return;const i=+String(card.id||'').replace('spt-',''),c=APP.cases[i];if(!c||c.huy||c.archived||!canEdit('spt'))return;
     for(const [sel,F] of SB_T){const el=t.closest(sel);if(el&&card.contains(el)){e.stopPropagation();e.preventDefault();const ph=t.closest('.sb-ph');sbHead(el,c,F,ph&&ph.dataset.f);return}}},true);
   /* thẻ mở rộng: Mã BA, Đối tượng còn trống vẫn hiện chỗ để điền */
   {const _cr=caseRow;caseRow=function(c){let h=_cr.apply(this,arguments);try{if(!canEdit('spt')||c.huy||c.archived)return h;
     const ph=(c.maBA?'':'<span class="sb-ph" data-f="maBA"> · + Mã BA</span>')+(c.loaiBN?'':'<span class="sb-ph" data-f="loaiBN"> · + Đối tượng</span>');if(!ph)return h;
-    h=h.replace(/(<span class="meta">[\s\S]*?)(<\/span><\/div>)/,(m,a,b)=>a+ph+b).replace(/(<span class="ma">[^<]*)(<\/span>)/,(m,a,b)=>a+ph+b)}catch(e){}return h}}
+    h=h.replace(/(<span class="meta">[\s\S]*?)(<\/span><\/div>)/,(m,a,b)=>a+ph+b).replace(/(<div class="m1">[\s\S]*?<\/span><\/div>)/,(m)=>m+'<div class="sb-phl">'+ph.replace(/^<span class="sb-ph" data-f="(\w+)"> · /,'<span class="sb-ph" data-f="$1">')+'</div>')}catch(e){}return h}}
   document.addEventListener('mousedown',e=>{if(SB_ED&&!SB_ED.el.contains(e.target))SB_ED.fin(true)},true);
   /* Sửa ca mổ: ô đã điền trông như chữ thường */
   const SPF='#drawerSpt input:not([type=hidden]):not([type=checkbox]):not([type=radio]),#drawerSpt select,#drawerSpt textarea';
@@ -12572,26 +12613,35 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     /* 1. Bệnh nhân */
     const s1=secs[0],pf=$('spPatForm');$('spPatSec').textContent='👤 Bệnh nhân';
     const ph=F('f_phongMo'),dw=$('f_dateWrap');
-    put(pf,'f_hoTen',3,6);put(pf,'f_tuoi',1,2);put(pf,'f_gioi',2,4);put(pf,'f_maBA',3,6);put(pf,'f_loaiBN',3,6);put(pf,'f_khoa',6,6);
+    put(pf,'f_hoTen',3,6);put(pf,'f_tuoi',1,2);put(pf,'f_gioi',2,4);put(pf,'f_maBA',3,3);put(pf,'f_loaiBN',3,3);put(pf,'f_khoa',6,6);
     if(ph)ph.classList.add('hidden');
     let dup=$('spDup');if(!dup){dup=document.createElement('div');dup.id='spDup';dup.className='sp-dup hidden'}s1.appendChild(dup);
     /* 2. Phẫu thuật */
     const og=$('spOpForm').querySelector('.sg');
-    put(og,'f_chanDoan',6,6);put(og,'f_ppPT',6,6);put(og,'f_ptv',3,6);put(og,'f_phuMo',3,6);put(og,'f_loaiPT',3,6);put(og,'f_yeuCau',3,6);
+    put(og,'f_chanDoan',6,6);put(og,'f_ppPT',6,6);put(og,'f_ptv',3,3);put(og,'f_phuMo',3,3);put(og,'f_loaiPT',3,3);put(og,'f_yeuCau',3,3);
+    /* Gửi GPB / Vi sinh: 2 ô tích (lưu như cũ: "GPB", "Vi sinh", "GPB + Vi sinh", để trống là không gửi) */
+    {const el=$('f_guiGPB');el.classList.add('sv2-hid');const c=document.createElement('div');c.className='sv2-ck';c.id='spGpbCk';el.after(c);
+      const parse=v=>{v=String(v||'').trim();const g=/gpb/i.test(v),m=/vi\s*sinh/i.test(v);return {g,m,x:(!g&&!m&&v&&!/^không$/i.test(v))?v:''}};
+      c.addEventListener('change',()=>{const q=k=>{const i=c.querySelector('input[data-k="'+k+'"]');return !!(i&&i.checked)},g=q('g'),m=q('m'),x=q('x');
+        el.value=g&&m?'GPB + Vi sinh':g?'GPB':m?'Vi sinh':(x?el.dataset.x||'':'');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));gpbR()});
+      const gpbR=window.spGpb=()=>{const p=parse(el.value),k=JSON.stringify(p);if(c.dataset.k===k)return;c.dataset.k=k;if(p.x)el.dataset.x=p.x;
+        const box=(kk,t,on)=>`<label class="sv2-cb"><input type="checkbox" data-k="${kk}"${on?' checked':''}><span>${esc(t)}</span></label>`;
+        c.innerHTML=box('g','GPB',p.g)+box('m','Vi sinh',p.m)+(p.x?box('x',p.x,true):'')};
+      setInterval(()=>{if(D.classList.contains('open'))try{gpbR()}catch(e){}},500);}
     /* Phòng mổ lên đầu khung, dạng danh sách xổ (anh Hoàng 30/12); 3. Thời gian */
     const rm=$('spRooms');rm.classList.add('sv2-top');D.querySelector('.dbody').insertBefore(rm,s1);
     const s3=document.createElement('div');s3.className='spc';s3.innerHTML='<div class="gsec">⏱ Thời gian</div><div class="sg" id="spTimeG"></div>';
     secs[1].after(s3);const tg=$('spTimeG');
     put(tg,'f_gioVao',2,2);put(tg,'f_gioRaPM',2,2);put(tg,'f_gioRaHT',2,2);
     /* 4. Ekip: giữ nguyên, chỉ đặt lại bề rộng */
-    const eg=secs[2].querySelector('.sg');['f_bsGM','f_ddGM','f_dungCu','f_chayNgoai','f_hoLy','f_ddHoiTinh'].forEach(id=>put(eg,id,2,3));
+    const eg=secs[2].querySelector('.sg');['f_bsGM','f_ddGM','f_dungCu','f_chayNgoai','f_hoLy','f_ddHoiTinh'].forEach(id=>put(eg,id,2,2));
     /* 5. Sau mổ */
     const s5=secs[3];s5.querySelector('.gsec').textContent='🩹 Sau mổ';const ag=s5.querySelector('.sg');
-    const gv=document.createElement('div');gv.className='f';gv.id='spGdF';gv.dataset.w=3;gv.dataset.mw=6;gv.innerHTML='<label>Giảm đau</label><div class="sv2-gd" id="spGdV"></div>';ag.prepend(gv);
-    put(ag,'f_guiGPB',3,6);put(ag,'f_ghiChu',6,6);
+    const gv=document.createElement('div');gv.className='f';gv.id='spGdF';gv.dataset.w=3;gv.dataset.mw=3;gv.innerHTML='<label>Giảm đau</label><div class="sv2-gd" id="spGdV"></div>';ag.prepend(gv);
+    put(ag,'f_guiGPB',3,3);put(ag,'f_ghiChu',6,6);
     const lb=(id,t)=>{const f=F(id),l=f&&f.querySelector('label');if(l)l.textContent=t};lb('f_loaiPT','Loại mổ');lb('f_gioRaPM','Rời phòng mổ');
     /* Nút chọn nhanh thay cho ô chọn (ô gốc vẫn giữ để lưu) */
-    const CH={f_gioi:{},f_loaiBN:{clr:1},f_loaiPT:{red:'Cấp cứu'},f_guiGPB:{dl:'dl_gpb',clr:1}};
+    const CH={f_gioi:{},f_loaiBN:{clr:1},f_loaiPT:{red:'Cấp cứu'}};
     Object.keys(CH).forEach(id=>{const el=$(id);if(!el)return;el.classList.add('sv2-hid');const c=document.createElement('div');c.className='sv2-ch';c.dataset.for=id;el.after(c);
       c.addEventListener('mousedown',e=>e.preventDefault());
       c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const cur=el.value,v=b.dataset.v;el.value=(CH[id].clr&&cur===v)?'':v;
@@ -12615,7 +12665,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     /* Luôn hiện dạng ô (bỏ phần tóm tắt cũ), sau mỗi lần mở thì vẽ lại */
     const _pm=spPatMode;spPatMode=function(){const r=_pm.call(this,false);try{head()}catch(e){}return r};
     const _om=spOpMode;spOpMode=function(){return _om.call(this,false)};
-    const after=()=>{try{spPatMode(false);spOpMode(false);spRoomsRender();chips();gd();head();spDupRender&&spDupRender()}catch(e){}};
+    const after=()=>{try{spPatMode(false);spOpMode(false);spRoomsRender();chips();spGpb();gd();head();spDupRender&&spDupRender()}catch(e){}};
     {const _e=openSptEdit;openSptEdit=function(){const r=_e.apply(this,arguments);after();setTimeout(after,0);return r}}
     {const _n=openSptNew;openSptNew=function(){const r=_n.apply(this,arguments);after();return r}}
     setInterval(()=>{if(D.classList.contains('open'))try{chips()}catch(e){}},500);
