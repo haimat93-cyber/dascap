@@ -4620,6 +4620,18 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 /* 13dr: nút đổi ngôn ngữ màn hình VAS */
 #vasPt .vp-lang{margin-left:auto;height:32px;padding:0 12px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#475569;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 #vasPt .vp-lang+.vp-x{margin-left:8px}
+/* 13ds: danh sách chọn nhanh giảm đau dễ đọc hơn */
+#modalGdDs{width:min(780px,96vw)}
+#modalGdDs .gds-k{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:7px 16px!important;margin:0!important;background:#ecfdf5;border-top:1px solid #bbf7d0;border-bottom:1px solid #bbf7d0;font-size:13.5px!important;color:#166534!important}
+#modalGdDs .gds-k b{font-weight:800}#modalGdDs .gds-k .gds-n{margin-left:auto;font-size:12px;font-weight:600;color:#15803d}
+#modalGdDs .gds-c{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;grid-template-areas:"pm nm" "pm dx";align-items:center;column-gap:12px!important;row-gap:2px!important;padding:9px 16px!important;border-bottom:1px solid #eef2f6!important}
+#modalGdDs .gds-c .or-pill{grid-area:pm!important;justify-self:start;font-size:12.5px;padding:3px 8px}
+#modalGdDs .gds-c .nm{grid-area:nm;display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+#modalGdDs .gds-c .nm b{font-size:15.5px!important;font-weight:700;color:#0f172a}
+#modalGdDs .gds-c .nm small{margin:0!important;font-size:13px!important;color:#64748b}
+#modalGdDs .gds-c .dx{grid-area:dx!important;grid-column:auto!important;font-size:14px!important;color:#334155!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+#modalGdDs .gds-c:hover{background:#f0fdf4}
+@media(max-width:760px){#modalGdDs .gds-c{grid-template-columns:48px minmax(0,1fr)!important;padding:8px 14px!important;column-gap:10px!important}#modalGdDs .gds-k{padding:7px 14px!important}}
 </style>
 </head>
 <body>
@@ -12720,6 +12732,13 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     const b=document.createElement('button');b.type='button';b.className='vp-lang';b.textContent=VPL==='vi'?'English':'Tiếng Việt';
     b.setAttribute('aria-label',VPL==='vi'?'Switch to English':'Chuyển sang tiếng Việt');b.onclick=()=>{VPL=VPL==='vi'?'en':'vi';vpDraw()};
     if(x)t.insertBefore(b,x);else t.appendChild(b)}}
+}
+/* ===== 13ds (30/12, anh Hoàng: danh sách chọn nhanh giảm đau khó nhìn): mỗi khoa là một dải tiêu đề có số người,
+   bám đầu khi cuộn; mỗi BN: phòng mổ bên trái, tên + tuổi/BA dòng trên, phẫu thuật đầy đủ dòng dưới ===== */
+{
+  const _d=gdDsDraw;gdDsDraw=function(){const r=_d.apply(this,arguments);try{const b=$('gdsL');if(!b)return r;
+    b.querySelectorAll('.gds-k').forEach(k=>{if(k.querySelector('.gds-n'))return;let n=0,e=k.nextElementSibling;while(e&&e.classList.contains('gds-c')){n++;e=e.nextElementSibling}
+      k.insertAdjacentHTML('beforeend',`<span class="gds-n">${n} người</span>`)})}catch(e){}return r};
 }
 
 
