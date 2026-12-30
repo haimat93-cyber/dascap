@@ -4629,9 +4629,17 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 #modalGdDs .gds-c .nm{grid-area:nm;display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
 #modalGdDs .gds-c .nm b{font-size:15.5px!important;font-weight:700;color:#0f172a}
 #modalGdDs .gds-c .nm small{margin:0!important;font-size:13px!important;color:#64748b}
-#modalGdDs .gds-c .dx{grid-area:dx!important;grid-column:auto!important;font-size:14px!important;color:#334155!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+#modalGdDs .gds-c .dx{grid-area:dx!important;font-size:14px!important;color:#334155!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 #modalGdDs .gds-c:hover{background:#f0fdf4}
 @media(max-width:760px){#modalGdDs .gds-c{grid-template-columns:48px minmax(0,1fr)!important;padding:8px 14px!important;column-gap:10px!important}#modalGdDs .gds-k{padding:7px 14px!important}}
+/* 13dt: dòng không có phòng mổ → 1 cột; chữ nhỏ hơn trên điện thoại */
+#modalGdDs .gds-c.nopm{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"nm" "dx"}
+#modalGdDs .gds-c .nm{grid-column:auto}
+#modalGdDs .gds-c.nopm .nm{grid-area:nm!important}#modalGdDs .gds-c.nopm .dx{grid-area:dx!important}
+@media(max-width:760px){#modalGdDs .gds-c .nm b{font-size:14.5px!important}#modalGdDs .gds-c .nm small{font-size:12px!important}#modalGdDs .gds-c .dx{font-size:13px!important}#modalGdDs .gds-k{font-size:12.5px!important}#modalGdDs .gds-c{padding:7px 14px!important}}
+/* 13dt: phòng mổ nằm cuối dòng tên (mọi dòng thẳng hàng dù có hay không có phòng) */
+#modalGdDs .gds-c,#modalGdDs .gds-c.nopm{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"nm pm" "dx dx"!important}
+#modalGdDs .gds-c .or-pill{justify-self:end!important;font-size:12px}
 </style>
 </head>
 <body>
@@ -12737,9 +12745,11 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
    bám đầu khi cuộn; mỗi BN: phòng mổ bên trái, tên + tuổi/BA dòng trên, phẫu thuật đầy đủ dòng dưới ===== */
 {
   const _d=gdDsDraw;gdDsDraw=function(){const r=_d.apply(this,arguments);try{const b=$('gdsL');if(!b)return r;
-    b.querySelectorAll('.gds-k').forEach(k=>{if(k.querySelector('.gds-n'))return;let n=0,e=k.nextElementSibling;while(e&&e.classList.contains('gds-c')){n++;e=e.nextElementSibling}
+    b.querySelectorAll('.gds-c').forEach(c=>c.classList.toggle('nopm',!c.querySelector('.or-pill')));b.querySelectorAll('.gds-k').forEach(k=>{if(k.querySelector('.gds-n'))return;let n=0,e=k.nextElementSibling;while(e&&e.classList.contains('gds-c')){n++;e=e.nextElementSibling}
       k.insertAdjacentHTML('beforeend',`<span class="gds-n">${n} người</span>`)})}catch(e){}return r};
 }
+/* 13dt (31/12): mở "Chọn từ danh sách mổ" trên điện thoại không tự vào ô tìm (khỏi bật bàn phím) */
+{const _o=gdDsOpen;gdDsOpen=function(){const r=_o.apply(this,arguments);try{if(stTouch()){const q=$('gdsQ');[0,80,200].forEach(t=>setTimeout(()=>{if(document.activeElement===q&&!q.value)q.blur()},t))}}catch(e){}return r}}
 
 
 </script>
