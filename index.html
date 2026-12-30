@@ -4608,6 +4608,13 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 #drawerSpt.sv2 .sg label.sv2-cb{display:inline-flex!important;align-items:center;font-size:14px;margin:0!important;color:#334155}
 #drawerSpt.sv2 .sg .sv2-cb input{width:19px!important;height:19px!important;flex:none;padding:0}
 @media(max-width:720px){#drawerSpt.sv2 .sg label small{display:none}}
+/* 13do: bàn phím mở → khung Sửa ca mổ vừa phần phía trên bàn phím */
+#drawerSpt.kbfit{transition:none!important}
+#drawerSpt.kbfit .sp-bar{display:none!important}
+#drawerSpt.kbfit .sp-body{padding-bottom:70px!important}
+#drawerSpt.kbfit .dhead{padding-top:4px;padding-bottom:4px}
+/* 13dp: thẻ ca trên điện thoại – tên BN luôn giữ chỗ tối thiểu */
+@media(max-width:720px){.room .m1 .mn{min-width:5.5em}}
 </style>
 </head>
 <body>
@@ -12582,7 +12589,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   /* thẻ mở rộng: Mã BA, Đối tượng còn trống vẫn hiện chỗ để điền */
   {const _cr=caseRow;caseRow=function(c){let h=_cr.apply(this,arguments);try{if(!canEdit('spt')||c.huy||c.archived)return h;
     const ph=(c.maBA?'':'<span class="sb-ph" data-f="maBA"> · + Mã BA</span>')+(c.loaiBN?'':'<span class="sb-ph" data-f="loaiBN"> · + Đối tượng</span>');if(!ph)return h;
-    h=h.replace(/(<span class="meta">[\s\S]*?)(<\/span><\/div>)/,(m,a,b)=>a+ph+b).replace(/(<div class="m1">[\s\S]*?<\/span><\/div>)/,(m)=>m+'<div class="sb-phl">'+ph.replace(/^<span class="sb-ph" data-f="(\w+)"> · /,'<span class="sb-ph" data-f="$1">')+'</div>')}catch(e){}return h}}
+    h=h.replace(/(<span class="meta">[\s\S]*?)(<\/span><\/div>)/,(m,a,b)=>a+ph+b).replace('<div class="l-khoa">',()=>'<div class="sb-phl">'+ph.replace(/^<span class="sb-ph" data-f="(\w+)"> · /,'<span class="sb-ph" data-f="$1">')+'</div><div class="l-khoa">')}catch(e){}return h}}
   document.addEventListener('mousedown',e=>{if(SB_ED&&!SB_ED.el.contains(e.target))SB_ED.fin(true)},true);
   /* Sửa ca mổ: ô đã điền trông như chữ thường */
   const SPF='#drawerSpt input:not([type=hidden]):not([type=checkbox]):not([type=radio]),#drawerSpt select,#drawerSpt textarea';
@@ -12675,6 +12682,28 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   document.addEventListener('input',e=>{const t=e.target;if(!t||t.tagName!=='INPUT')return;
     if(!(t.id==='f_hoTen'||(t.classList.contains('sbi')&&t.dataset.f==='hoTen')))return;
     const u=t.value.toLocaleUpperCase('vi');if(u===t.value)return;const a=t.selectionStart,b=t.selectionEnd;t.value=u;try{t.setSelectionRange(a,b)}catch(x){}},true);
+}
+/* ===== 13do (30/12, anh Hoàng: điền Sửa ca mổ trên điện thoại bị bàn phím che, màn hình nhảy):
+   bàn phím mở → khung thu vừa phần màn hình phía trên bàn phím (bám theo vùng nhìn thấy), ẩn thanh Lưu dưới đáy,
+   ô đang điền được cuộn lên gần đầu khung, chừa chỗ cho bảng chọn tên ===== */
+{
+  const v=window.visualViewport;
+  if(v){
+    const kbOn=()=>{try{return innerHeight-v.height*v.scale>130}catch(e){return false}};
+    const reveal=d=>{const a=document.activeElement;if(!a||!d.contains(a)||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;const b=d.querySelector('.dbody');if(!b)return;
+      const f=a.closest('.f')||a,br=b.getBoundingClientRect(),fr=f.getBoundingClientRect();
+      let pick=0;try{const p=$('nkP');if(p&&NP.el===a&&NP.ty&&p.offsetParent)pick=p.offsetHeight}catch(e){}
+      if(fr.top<br.top+4||fr.bottom>br.bottom-pick-4)b.scrollTop+=Math.round(fr.top-br.top-8)};
+    const fit=()=>{const d=document.querySelector('#drawerSpt.open');if(!d)return;let on=false;try{on=stTouch()&&kbOn()}catch(e){}
+      if(on){d.classList.add('kbfit');d.style.top=Math.round(v.offsetTop)+'px';d.style.height=Math.round(v.height)+'px';reveal(d)}
+      else if(d.classList.contains('kbfit')){d.classList.remove('kbfit');d.style.top='';d.style.height=''}};
+    let q=0;const go=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fit()})};
+    v.addEventListener('resize',go);v.addEventListener('scroll',go);
+    document.addEventListener('focusin',e=>{if(e.target&&e.target.closest&&e.target.closest('#drawerSpt')){setTimeout(fit,80);setTimeout(fit,350)}},true);
+    /* đóng khung thì trả lại kích thước thường */
+    {const _ca=closeAll;closeAll=function(){const r=_ca.apply(this,arguments);const d=$('drawerSpt');if(d){d.classList.remove('kbfit');d.style.top='';d.style.height=''}return r}}
+    window.spFit=fit;
+  }
 }
 
 
