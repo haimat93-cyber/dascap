@@ -4534,10 +4534,14 @@ body.tv:not(.tv-near) #view-lich .tv-ctl>:not(.tv-x){display:none!important}
 body.tv:not(.tv-top) .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
 body.tv .topbar{transition:transform .2s ease,opacity .2s}
 /* 13dk: Sổ PT – mục Bệnh nhân trong thẻ mở rộng; Sửa ca mổ: ô đã điền hiện như chữ */
-#sptList .dfs.sbd .df.sbw{grid-column:1/-1}
 #drawerSpt.sp-ed .fl:not(:focus):not(:hover){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
 #drawerSpt.sp-ed select.fl:not(:focus):not(:hover){-webkit-appearance:none;appearance:none;background-image:none!important}
 #drawerSpt.sp-ed .fl:hover:not(:focus){border-color:#cbd5e1!important;background:#fff!important}
+#sptList .case.open .case-main .khoa-tag,#sptList .case.open .case-main .l1 .name,#sptList .case.open .case-main .l1 .meta,#sptList .case.open .case-main .ln .diag-up,#sptList .case.open .case-main .ln .pp-txt,#sptList .case.open .case-main .ln.sub{cursor:text;border-radius:4px}
+#sptList .case.open .case-main .khoa-tag:hover,#sptList .case.open .case-main .l1 .name:hover,#sptList .case.open .case-main .l1 .meta:hover,#sptList .case.open .case-main .ln .diag-up:hover,#sptList .case.open .case-main .ln .pp-txt:hover,#sptList .case.open .case-main .ln.sub:hover{box-shadow:0 0 0 1px #5eb5a6;background:#f0fdfa}
+#sptList .sb-ed{display:inline-flex!important;flex-wrap:wrap;gap:4px;background:none!important;box-shadow:none!important;padding:0!important}
+#sptList .sb-ed .sbi{height:28px;box-sizing:border-box;border:1px solid #0f766e;border-radius:6px;padding:0 6px;font:inherit;font-size:14px;font-weight:600;color:#0f172a;background:#fff;max-width:100%}
+#sptList .sb-ed .sbi:not(:focus){border-color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -12482,25 +12486,36 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   const sbTxt=(k,v)=>!v?'':k==='tuoi'?ageTxt(v):k==='chanDoan'?softCase(v):v;
   function sbDl(){const mk=(id,a)=>{let d=document.getElementById(id);if(!d){d=document.createElement('datalist');d.id=id;document.body.appendChild(d)}const h=a.map(x=>`<option value="${esc(x)}">`).join('');if(d.innerHTML!==h)d.innerHTML=h};
     try{mk('dl_sbKhoa',(APP.khoaList||[]).slice());mk('dl_sbBn',['BHYT','Dịch vụ','Yêu cầu'])}catch(e){}}
-  {const _df=dFields;dFields=function(c,ed){const r=_df.apply(this,arguments);try{if(ed)sbDl();
-    const cell=([k,l,dl])=>{const v=c[k]||'',w=k==='chanDoan'||k==='ppPT';return `<div class="df${ed?' ed':''}${w?' sbw':''}" data-k="${k}" ${ed?`onclick="event.stopPropagation();sbEdit(this,${c._i},'${k}','${dl||''}')"`:''}><span class="dfl">${l}</span><span class="dfv${v?'':' na'}">${esc(sbTxt(k,v)||'—')}</span></div>`};
-    return `<div class="dsec">Bệnh nhân</div><div class="dfs sbd">${SB_F.map(cell).join('')}</div>`+r}catch(e){return r}}}
-  window.sbEdit=function(box,i,k,dl){if(box.querySelector('input'))return;const c=APP.cases[i];if(!c)return;const old=c[k]||'',lbl=box.querySelector('.dfl').textContent;
-    box.classList.add('editing');box.querySelector('.dfv').outerHTML=`<input value="${esc(old)}" ${dl?`list="${dl}"`:''} ${k==='tuoi'?'inputmode="numeric"':''} autocomplete="off" spellcheck="false">`;
-    const inp=box.querySelector('input');inp.focus();inp.select();inp.onclick=e=>e.stopPropagation();
-    const restore=v=>{box.classList.remove('editing');box.innerHTML=`<span class="dfl">${esc(lbl)}</span><span class="dfv${v?'':' na'}">${esc(sbTxt(k,v)||'—')}</span>`};
-    let done=false;const fin=async save=>{if(done)return;done=true;let v=inp.value.trim();if(k==='hoTen'&&v)v=nameCase(v);
-      if(!save||v===old||(k==='hoTen'&&!v)){restore(old);return}
-      const oldName=c.hoTen;c[k]=v;restore(v);sptRefreshSoon();
-      try{await call('waSetCaseFields',c.row,oldName,{[k]:v},getToken());showToast('Đã lưu · '+nameCase(c.hoTen));delete DCACHE[curDate()]}
-      catch(e){c[k]=old;restore(old);sptRefreshSoon();showToast(errMsg(e))}};
-    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}});
-    inp.addEventListener('blur',()=>setTimeout(()=>fin(true),150))};
+  /* Thẻ đang mở rộng: bấm thẳng vào khoa, tên, tuổi · giới · BA, chẩn đoán, phẫu thuật, PTV ở phần đầu thẻ là sửa ngay tại chỗ */
+  const SB_T=[['.khoa-tag',['khoa']],['.l1 .name',['hoTen']],['.m1 .mn',['hoTen']],['.l1 .meta',['tuoi','gioi','maBA','loaiBN']],['.m1 .ma',['tuoi','gioi','maBA','loaiBN']],
+    ['.ln .diag-up',['chanDoan']],['.ln .pp-txt',['ppPT']],['.ln:not(.sub) > div',['chanDoan','ppPT']],['.ln.sub',['ptv','phuMo']]];
+  const SB_L={hoTen:'Họ tên',tuoi:'Tuổi',gioi:'Giới',maBA:'Mã BA',loaiBN:'Đối tượng',khoa:'Khoa',chanDoan:'Chẩn đoán',ppPT:'Phẫu thuật',ptv:'PTV chính',phuMo:'Phụ mổ'};
+  const SB_D={gioi:'dl_gioi',loaiBN:'dl_sbBn',khoa:'dl_sbKhoa'};
+  let SB_ED=null;
+  function sbHead(el,c,F){if(SB_ED)SB_ED.fin(true);sbDl();const card=el.closest('.case'),mk=document.createElement('i');mk.className='df editing';mk.style.display='none';card.appendChild(mk);
+    const keep=el.innerHTML;el.classList.add('sb-ed');
+    el.innerHTML=F.map(k=>`<input class="sbi" data-f="${k}" value="${esc(c[k]||'')}" placeholder="${SB_L[k]}" title="${SB_L[k]}" ${SB_D[k]?`list="${SB_D[k]}"`:''} ${k==='tuoi'?'inputmode="numeric"':''} size="${Math.max(k==='tuoi'||k==='gioi'?4:8,Math.min(48,String(c[k]||SB_L[k]).length+2))}" autocomplete="off" spellcheck="false">`).join('');
+    const ins=[...el.querySelectorAll('input')];let done=false;
+    const fin=async save=>{if(done)return;done=true;SB_ED=null;mk.remove();el.classList.remove('sb-ed');const f={},oldName=c.hoTen;
+      if(save)ins.forEach(i=>{let v=i.value.trim();const k=i.dataset.f;if(k==='hoTen')v=v?nameCase(v):c.hoTen;if(v!==String(c[k]||''))f[k]=v});
+      if(!Object.keys(f).length){el.innerHTML=keep;return}
+      const old={};Object.keys(f).forEach(k=>{old[k]=c[k];c[k]=f[k]});quickRender();
+      try{await call('waSetCaseFields',c.row,oldName,f,getToken());showToast('Đã lưu · '+nameCase(c.hoTen));delete DCACHE[curDate()];sptRefreshSoon()}
+      catch(e){Object.keys(old).forEach(k=>c[k]=old[k]);quickRender();showToast(errMsg(e))}};
+    SB_ED={fin,el};
+    ins.forEach((i,j)=>{i.addEventListener('click',e=>e.stopPropagation());i.addEventListener('keydown',e=>{e.stopPropagation();
+      if(e.key==='Enter'){e.preventDefault();if(j<ins.length-1){ins[j+1].focus();ins[j+1].select()}else fin(true)}else if(e.key==='Escape'){e.preventDefault();fin(false)}})});
+    el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget))setTimeout(()=>{if(!el.contains(document.activeElement))fin(true)},120)});
+    ins[0].focus();ins[0].select()}
+  document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const card=t.closest('#sptList .case.open');if(!card||t.closest('input,select,button,.sb-ed'))return;
+    if(!t.closest('.case-main'))return;const i=+String(card.id||'').replace('spt-',''),c=APP.cases[i];if(!c||c.huy||c.archived||!canEdit('spt'))return;
+    for(const [sel,F] of SB_T){const el=t.closest(sel);if(el&&card.contains(el)){e.stopPropagation();e.preventDefault();sbHead(el,c,F);return}}},true);
+  document.addEventListener('mousedown',e=>{if(SB_ED&&!SB_ED.el.contains(e.target))SB_ED.fin(true)},true);
   /* Sửa ca mổ: ô đã điền trông như chữ thường */
   const SPF='#drawerSpt input:not([type=hidden]):not([type=checkbox]):not([type=radio]),#drawerSpt select,#drawerSpt textarea';
   const spMark=()=>{const d=$('drawerSpt');if(!d)return;d.querySelectorAll(SPF).forEach(f=>f.classList.toggle('fl',!!String(f.value||'').trim()))};
   const spMode=ed=>{const d=$('drawerSpt');if(d)d.classList.toggle('sp-ed',!!ed);setTimeout(spMark,0);setTimeout(spMark,300)};
-  {const _o=openSptEdit;openSptEdit=function(){const r=_o.apply(this,arguments);try{spMode(true)}catch(e){}return r}}
+  {const _o=openSptEdit;openSptEdit=function(){const r=_o.apply(this,arguments);try{spPatMode(false);spOpMode(false);spMode(true)}catch(e){}return r}}
   try{const _n=openSptNew;openSptNew=function(){const r=_n.apply(this,arguments);try{spMode(false)}catch(e){}return r}}catch(e){}
   ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.closest&&t.closest('#drawerSpt.sp-ed'))t.classList.toggle('fl',!!String(t.value||'').trim())},true));
 }
