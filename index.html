@@ -4533,6 +4533,11 @@ body.tv:not(.tv-near) #view-lich .ss-bar>:not(.tv-ctl){display:none!important}
 body.tv:not(.tv-near) #view-lich .tv-ctl>:not(.tv-x){display:none!important}
 body.tv:not(.tv-top) .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
 body.tv .topbar{transition:transform .2s ease,opacity .2s}
+/* 13dk: Sổ PT – mục Bệnh nhân trong thẻ mở rộng; Sửa ca mổ: ô đã điền hiện như chữ */
+#sptList .dfs.sbd .df.sbw{grid-column:1/-1}
+#drawerSpt.sp-ed .fl:not(:focus):not(:hover){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+#drawerSpt.sp-ed select.fl:not(:focus):not(:hover){-webkit-appearance:none;appearance:none;background-image:none!important}
+#drawerSpt.sp-ed .fl:hover:not(:focus){border-color:#cbd5e1!important;background:#fff!important}
 </style>
 </head>
 <body>
@@ -12469,6 +12474,35 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     document.querySelectorAll('.drawer.open,.modal.open,.ai-modal.open').forEach(e=>e.classList.remove('open'));try{$('backdrop').classList.add('open')}catch(e){}}}
   window.viewClose=function(){VCLOSE=1;try{closeAll()}finally{VCLOSE=0}};
   const x=document.querySelector('#viewModal .xbtn');if(x)x.setAttribute('onclick','viewClose()');
+}
+/* ===== 13dk (30/12, anh Hoàng): Sổ PT dạng thẻ – mở rộng ca thì sửa thẳng tại chỗ cả thông tin bệnh nhân và khoa (như các ô ekip, giờ);
+   Sửa ca mổ: ô đã điền hiện như chữ thường, rê chuột / bấm vào mới hiện khung ô để sửa ===== */
+{
+  const SB_F=[['hoTen','Họ tên'],['tuoi','Tuổi'],['gioi','Giới','dl_gioi'],['maBA','Mã BA'],['loaiBN','Đối tượng','dl_sbBn'],['khoa','Khoa','dl_sbKhoa'],['chanDoan','Chẩn đoán'],['ppPT','Phẫu thuật']];
+  const sbTxt=(k,v)=>!v?'':k==='tuoi'?ageTxt(v):k==='chanDoan'?softCase(v):v;
+  function sbDl(){const mk=(id,a)=>{let d=document.getElementById(id);if(!d){d=document.createElement('datalist');d.id=id;document.body.appendChild(d)}const h=a.map(x=>`<option value="${esc(x)}">`).join('');if(d.innerHTML!==h)d.innerHTML=h};
+    try{mk('dl_sbKhoa',(APP.khoaList||[]).slice());mk('dl_sbBn',['BHYT','Dịch vụ','Yêu cầu'])}catch(e){}}
+  {const _df=dFields;dFields=function(c,ed){const r=_df.apply(this,arguments);try{if(ed)sbDl();
+    const cell=([k,l,dl])=>{const v=c[k]||'',w=k==='chanDoan'||k==='ppPT';return `<div class="df${ed?' ed':''}${w?' sbw':''}" data-k="${k}" ${ed?`onclick="event.stopPropagation();sbEdit(this,${c._i},'${k}','${dl||''}')"`:''}><span class="dfl">${l}</span><span class="dfv${v?'':' na'}">${esc(sbTxt(k,v)||'—')}</span></div>`};
+    return `<div class="dsec">Bệnh nhân</div><div class="dfs sbd">${SB_F.map(cell).join('')}</div>`+r}catch(e){return r}}}
+  window.sbEdit=function(box,i,k,dl){if(box.querySelector('input'))return;const c=APP.cases[i];if(!c)return;const old=c[k]||'',lbl=box.querySelector('.dfl').textContent;
+    box.classList.add('editing');box.querySelector('.dfv').outerHTML=`<input value="${esc(old)}" ${dl?`list="${dl}"`:''} ${k==='tuoi'?'inputmode="numeric"':''} autocomplete="off" spellcheck="false">`;
+    const inp=box.querySelector('input');inp.focus();inp.select();inp.onclick=e=>e.stopPropagation();
+    const restore=v=>{box.classList.remove('editing');box.innerHTML=`<span class="dfl">${esc(lbl)}</span><span class="dfv${v?'':' na'}">${esc(sbTxt(k,v)||'—')}</span>`};
+    let done=false;const fin=async save=>{if(done)return;done=true;let v=inp.value.trim();if(k==='hoTen'&&v)v=nameCase(v);
+      if(!save||v===old||(k==='hoTen'&&!v)){restore(old);return}
+      const oldName=c.hoTen;c[k]=v;restore(v);sptRefreshSoon();
+      try{await call('waSetCaseFields',c.row,oldName,{[k]:v},getToken());showToast('Đã lưu · '+nameCase(c.hoTen));delete DCACHE[curDate()]}
+      catch(e){c[k]=old;restore(old);sptRefreshSoon();showToast(errMsg(e))}};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}});
+    inp.addEventListener('blur',()=>setTimeout(()=>fin(true),150))};
+  /* Sửa ca mổ: ô đã điền trông như chữ thường */
+  const SPF='#drawerSpt input:not([type=hidden]):not([type=checkbox]):not([type=radio]),#drawerSpt select,#drawerSpt textarea';
+  const spMark=()=>{const d=$('drawerSpt');if(!d)return;d.querySelectorAll(SPF).forEach(f=>f.classList.toggle('fl',!!String(f.value||'').trim()))};
+  const spMode=ed=>{const d=$('drawerSpt');if(d)d.classList.toggle('sp-ed',!!ed);setTimeout(spMark,0);setTimeout(spMark,300)};
+  {const _o=openSptEdit;openSptEdit=function(){const r=_o.apply(this,arguments);try{spMode(true)}catch(e){}return r}}
+  try{const _n=openSptNew;openSptNew=function(){const r=_n.apply(this,arguments);try{spMode(false)}catch(e){}return r}}catch(e){}
+  ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.closest&&t.closest('#drawerSpt.sp-ed'))t.classList.toggle('fl',!!String(t.value||'').trim())},true));
 }
 
 
