@@ -4545,6 +4545,31 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 #sptList .case:not(.open) .sb-ph{display:none}
 #sptList .case.open .sb-ph{color:#c2410c;font-weight:600;cursor:text}
 #sptList .case.open .sb-ph:hover{text-decoration:underline}
+/* 13dm: khung Sửa ca mổ mới */
+#drawerSpt.sv2 .sg{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px 12px}
+#drawerSpt.sv2 .sg>.f{order:0!important;grid-column:span 6!important}
+#drawerSpt.sv2 .sg>.f[data-w="1"]{grid-column:span 1!important}#drawerSpt.sv2 .sg>.f[data-w="2"]{grid-column:span 2!important}#drawerSpt.sv2 .sg>.f[data-w="3"]{grid-column:span 3!important}
+@media(max-width:520px){#drawerSpt.sv2 .sg>.f[data-mw="2"]{grid-column:span 2!important}#drawerSpt.sv2 .sg>.f[data-mw="3"]{grid-column:span 3!important}#drawerSpt.sv2 .sg>.f[data-mw="4"]{grid-column:span 4!important}#drawerSpt.sv2 .sg>.f[data-mw="6"]{grid-column:span 6!important}}
+#drawerSpt.sv2 .sg>.f.hidden{display:none!important}
+#drawerSpt.sv2 #spPatView,#drawerSpt.sv2 #spOpView{display:none!important}
+#drawerSpt.sv2 #spPatSec,#drawerSpt.sv2 #spOpForm{display:block!important}#drawerSpt.sv2 #spPatSec.hidden{display:flex!important}
+#drawerSpt.sv2 .spc>.gsec{font-size:13px;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:.03em}
+#drawerSpt.sv2 #f_hoTen{text-transform:uppercase;font-weight:700}
+#drawerSpt .sv2-hid{display:none!important}
+.sv2-ch{display:flex;gap:6px;flex-wrap:wrap}
+.sv2-c{min-height:34px;padding:0 13px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#334155;cursor:pointer}
+.sv2-c:hover{border-color:#0f766e}.sv2-c.on{background:#0f766e;border-color:#0f766e;color:#fff}.sv2-c.red.on{background:#dc2626;border-color:#dc2626}
+#drawerSpt.sv2 #spRooms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:12px}
+#drawerSpt.sv2 #spRooms .spr-l{font-size:13px;font-weight:800;color:#0f766e;text-transform:uppercase;letter-spacing:.03em}
+.sv2-rm{height:34px;min-width:50px;padding:0 9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#334155;cursor:pointer}
+.sv2-rm:hover{border-color:#16a34a}.sv2-rm.on{background:#dcfce7;border-color:#16a34a;color:#15803d}.sv2-rm0{font-weight:600;color:#64748b}
+.sv2-stt{margin-left:auto;font-size:12.5px;color:#64748b}.sv2-stt b{color:#0f172a;font-size:14px}
+#sptTitle .sv2-sub{display:block;font-size:12.5px;font-weight:500;color:#64748b;margin-top:2px}
+#sptTitle .sv2-dl{position:relative;display:inline-block;color:#0f766e;font-weight:700;cursor:pointer}#sptTitle .sv2-dl span{text-decoration:underline}
+#sptTitle .sv2-dl input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;border:0;padding:0}
+.sv2-gd{display:flex;align-items:center;gap:8px;min-height:34px;flex-wrap:wrap}.sv2-gdt{font-weight:700;color:#b45309}.sv2-gd0{color:#94a3b8}
+.sv2-gdo{border:0;background:none;color:#0f766e;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:0}
+#drawerSpt.sv2 #spRooms #spRoomSel{min-width:150px;height:36px;border:1.5px solid var(--rc-bd,#cbd5e1)!important;background-color:var(--rc-bg,#fff)!important;-webkit-appearance:menulist!important;appearance:auto!important}
 </style>
 </head>
 <body>
@@ -12500,7 +12525,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     el.innerHTML=F.map(k=>`<input class="sbi" data-f="${k}" value="${esc(c[k]||'')}" placeholder="${SB_L[k]}" title="${SB_L[k]}" ${SB_D[k]?`list="${SB_D[k]}"`:''} ${k==='tuoi'?'inputmode="numeric"':''} size="${Math.max(k==='tuoi'||k==='gioi'?4:8,Math.min(48,String(c[k]||SB_L[k]).length+2))}" autocomplete="off" spellcheck="false">`).join('');
     const ins=[...el.querySelectorAll('input')];let done=false;
     const fin=async save=>{if(done)return;done=true;SB_ED=null;mk.remove();el.classList.remove('sb-ed');const f={},oldName=c.hoTen;
-      if(save)ins.forEach(i=>{let v=i.value.trim();const k=i.dataset.f;if(k==='hoTen')v=v?nameCase(v):c.hoTen;if(v!==String(c[k]||''))f[k]=v});
+      if(save)ins.forEach(i=>{let v=i.value.trim();const k=i.dataset.f;if(k==='hoTen')v=v?v.toLocaleUpperCase('vi'):c.hoTen;if(v!==String(c[k]||''))f[k]=v});
       if(!Object.keys(f).length){el.innerHTML=keep;return}
       const old={};Object.keys(f).forEach(k=>{old[k]=c[k];c[k]=f[k]});quickRender();
       try{await call('waSetCaseFields',c.row,oldName,f,getToken());showToast('Đã lưu · '+nameCase(c.hoTen));delete DCACHE[curDate()];sptRefreshSoon()}
@@ -12534,6 +12559,72 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   const all=()=>{try{document.querySelectorAll('input,textarea').forEach(acOff)}catch(e){}};
   all();if(document.readyState!=='complete')addEventListener('load',all);
   ['focusin','mousedown','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>acOff(e.target),true));
+}
+/* ===== 13dm (30/12, anh Hoàng duyệt bản thiết kế): khung Sửa ca mổ xếp lại theo thứ tự làm việc
+   Phòng mổ (đầu khung) → Bệnh nhân → Phẫu thuật → Thời gian → Ekip gây mê → Sau mổ. Giữ nguyên id các ô (lưu như cũ), chỉ chuyển chỗ.
+   Giới / Đối tượng / Loại mổ / Gửi GPB chọn bằng nút; phòng mổ là một hàng nút; tiêu đề "Sửa ca mổ" + ngày mổ; tên BN viết hoa ===== */
+{
+  const D=$('drawerSpt');
+  if(D&&!D.dataset.v2)try{D.dataset.v2='1';D.classList.add('sv2');
+    const F=id=>{const e=$(id);return e?e.closest('.f'):null};
+    const put=(sg,id,w,mw)=>{const f=F(id);if(!f)return;f.className='f';f.classList.remove('hidden');f.dataset.w=w;if(mw)f.dataset.mw=mw;sg.appendChild(f)};
+    const secs=[...D.querySelectorAll('.dbody > .spc')];
+    /* 1. Bệnh nhân */
+    const s1=secs[0],pf=$('spPatForm');$('spPatSec').textContent='👤 Bệnh nhân';
+    const ph=F('f_phongMo'),dw=$('f_dateWrap');
+    put(pf,'f_hoTen',3,6);put(pf,'f_tuoi',1,2);put(pf,'f_gioi',2,4);put(pf,'f_maBA',3,6);put(pf,'f_loaiBN',3,6);put(pf,'f_khoa',6,6);
+    if(ph)ph.classList.add('hidden');
+    let dup=$('spDup');if(!dup){dup=document.createElement('div');dup.id='spDup';dup.className='sp-dup hidden'}s1.appendChild(dup);
+    /* 2. Phẫu thuật */
+    const og=$('spOpForm').querySelector('.sg');
+    put(og,'f_chanDoan',6,6);put(og,'f_ppPT',6,6);put(og,'f_ptv',3,6);put(og,'f_phuMo',3,6);put(og,'f_loaiPT',3,6);put(og,'f_yeuCau',3,6);
+    /* Phòng mổ lên đầu khung, dạng danh sách xổ (anh Hoàng 30/12); 3. Thời gian */
+    const rm=$('spRooms');rm.classList.add('sv2-top');D.querySelector('.dbody').insertBefore(rm,s1);
+    const s3=document.createElement('div');s3.className='spc';s3.innerHTML='<div class="gsec">⏱ Thời gian</div><div class="sg" id="spTimeG"></div>';
+    secs[1].after(s3);const tg=$('spTimeG');
+    put(tg,'f_gioVao',2,2);put(tg,'f_gioRaPM',2,2);put(tg,'f_gioRaHT',2,2);
+    /* 4. Ekip: giữ nguyên, chỉ đặt lại bề rộng */
+    const eg=secs[2].querySelector('.sg');['f_bsGM','f_ddGM','f_dungCu','f_chayNgoai','f_hoLy','f_ddHoiTinh'].forEach(id=>put(eg,id,2,3));
+    /* 5. Sau mổ */
+    const s5=secs[3];s5.querySelector('.gsec').textContent='🩹 Sau mổ';const ag=s5.querySelector('.sg');
+    const gv=document.createElement('div');gv.className='f';gv.id='spGdF';gv.dataset.w=3;gv.dataset.mw=6;gv.innerHTML='<label>Giảm đau</label><div class="sv2-gd" id="spGdV"></div>';ag.prepend(gv);
+    put(ag,'f_guiGPB',3,6);put(ag,'f_ghiChu',6,6);
+    const lb=(id,t)=>{const f=F(id),l=f&&f.querySelector('label');if(l)l.textContent=t};lb('f_loaiPT','Loại mổ');lb('f_gioRaPM','Rời phòng mổ');
+    /* Nút chọn nhanh thay cho ô chọn (ô gốc vẫn giữ để lưu) */
+    const CH={f_gioi:{},f_loaiBN:{clr:1},f_loaiPT:{red:'Cấp cứu'},f_guiGPB:{dl:'dl_gpb',clr:1}};
+    Object.keys(CH).forEach(id=>{const el=$(id);if(!el)return;el.classList.add('sv2-hid');const c=document.createElement('div');c.className='sv2-ch';c.dataset.for=id;el.after(c);
+      c.addEventListener('mousedown',e=>e.preventDefault());
+      c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const cur=el.value,v=b.dataset.v;el.value=(CH[id].clr&&cur===v)?'':v;
+        el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));chips()})});
+    const opts=id=>{const el=$(id),o=CH[id];let L=o.dl?[...($(o.dl)||{options:[]}).options].map(x=>x.value):[...el.options].map(x=>x.value);L=L.filter(Boolean);if(el.value&&!L.includes(el.value))L.push(el.value);return L};
+    const chips=window.spChips=()=>{Object.keys(CH).forEach(id=>{const el=$(id),c=D.querySelector('.sv2-ch[data-for="'+id+'"]');if(!el||!c)return;const L=opts(id),cur=el.value,k=L.join('|')+'#'+cur;if(c.dataset.k===k)return;c.dataset.k=k;
+      c.innerHTML=L.map(v=>`<button type="button" class="sv2-c${v===cur?' on':''}${CH[id].red===v?' red':''}" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(v)}</button>`).join('')})};
+    /* Phòng mổ: một hàng nút + STT */
+    /* Tiêu đề + ngày mổ */
+    const WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+    const head=window.spHead=()=>{const t=$('sptTitle'),d=($('f_ngayMo').value||''),ed=!!$('f_row').value;let wd='';try{if(d)wd=WD[new Date(d+'T12:00:00').getDay()]+' '}catch(e){}
+      t.innerHTML=`<b>${ed?'Sửa ca mổ':'Thêm ca mổ'}</b><span class="sv2-sub">${d?esc(wd+fmtVN(d)):''}${d?' · ':''}<label class="sv2-dl"><span>Đổi ngày mổ</span><input type="date" id="spDateQ" value="${esc(d)}" aria-label="Đổi ngày mổ"></label></span>`;
+      const q=$('spDateQ');q.addEventListener('change',()=>{if(!q.value)return;$('f_ngayMo').value=q.value;$('f_ngayMo').dispatchEvent(new Event('change',{bubbles:true}));head()});
+      q.addEventListener('click',()=>{try{q.showPicker()}catch(e){}})};
+    /* Giảm đau: phương pháp đã nhập + nút mở hồ sơ giảm đau của BN */
+    const nk=x=>String(x||'').toLowerCase().normalize('NFC').replace(/\s+/g,' ').trim();
+    const gd=()=>{const v=$('spGdV');if(!v)return;const pp=($('f_ppGiamDau').value||'').trim(),ma=($('f_maBA').value||'').trim(),nm=nk($('f_origHoTen').value||$('f_hoTen').value);
+      let i=-1;try{const G=(APP&&APP.gd)||[];i=G.findIndex(g=>g&&((ma&&String(g.maBA||'').trim()===ma)||(nm&&nk(g.hoTen)===nm)))}catch(e){}
+      v.innerHTML=(pp?`<span class="sv2-gdt">${esc(pp)}</span>`:'<span class="sv2-gd0">Chưa có</span>')+(i>=0?`<button type="button" class="sv2-gdo" onclick="closeAll();setTimeout(()=>openGdEdit(${i}),60)">Mở hồ sơ ›</button>`:'');
+      $('spGdF').classList.toggle('hidden',!pp&&i<0)};
+    /* Luôn hiện dạng ô (bỏ phần tóm tắt cũ), sau mỗi lần mở thì vẽ lại */
+    const _pm=spPatMode;spPatMode=function(){const r=_pm.call(this,false);try{head()}catch(e){}return r};
+    const _om=spOpMode;spOpMode=function(){return _om.call(this,false)};
+    const after=()=>{try{spPatMode(false);spOpMode(false);spRoomsRender();chips();gd();head();spDupRender&&spDupRender()}catch(e){}};
+    {const _e=openSptEdit;openSptEdit=function(){const r=_e.apply(this,arguments);after();setTimeout(after,0);return r}}
+    {const _n=openSptNew;openSptNew=function(){const r=_n.apply(this,arguments);after();return r}}
+    setInterval(()=>{if(D.classList.contains('open'))try{chips()}catch(e){}},500);
+    D.addEventListener('change',e=>{if(e.target&&(e.target.id==='f_maBA'||e.target.id==='f_hoTen'))gd()});
+  }catch(e){console.warn('13dm',e)}
+  /* Tên bệnh nhân viết hoa toàn bộ khi gõ (khung Sửa ca mổ và ô tên trên thẻ ca) */
+  document.addEventListener('input',e=>{const t=e.target;if(!t||t.tagName!=='INPUT')return;
+    if(!(t.id==='f_hoTen'||(t.classList.contains('sbi')&&t.dataset.f==='hoTen')))return;
+    const u=t.value.toLocaleUpperCase('vi');if(u===t.value)return;const a=t.selectionStart,b=t.selectionEnd;t.value=u;try{t.setSelectionRange(a,b)}catch(x){}},true);
 }
 
 
