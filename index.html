@@ -4615,6 +4615,8 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 #drawerSpt.kbfit .dhead{padding-top:4px;padding-bottom:4px}
 /* 13dp: thẻ ca trên điện thoại – tên BN luôn giữ chỗ tối thiểu */
 @media(max-width:720px){.room .m1 .mn{min-width:5.5em}}
+/* 13dq: nút Thu gọn cuối thẻ ca */
+.dbtns .sb-col{order:9;margin-left:auto;color:#475569}
 </style>
 </head>
 <body>
@@ -12560,7 +12562,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   function sbDl(){const mk=(id,a)=>{let d=document.getElementById(id);if(!d){d=document.createElement('datalist');d.id=id;document.body.appendChild(d)}const h=a.map(x=>`<option value="${esc(x)}">`).join('');if(d.innerHTML!==h)d.innerHTML=h};
     try{mk('dl_sbKhoa',(APP.khoaList||[]).slice());mk('dl_sbBn',['BHYT','Dịch vụ','Yêu cầu'])}catch(e){}}
   /* Thẻ đang mở rộng: bấm thẳng vào khoa, tên, tuổi · giới · BA, chẩn đoán, phẫu thuật, PTV ở phần đầu thẻ là sửa ngay tại chỗ */
-  const SB_T=[['.khoa-tag',['khoa']],['.l1 .name',['hoTen']],['.m1 .mn',['hoTen']],['.l1 .meta',['tuoi','gioi','maBA','loaiBN']],['.m1 .ma',['tuoi','gioi','maBA','loaiBN']],
+  const SB_T=[['.khoa-tag',['khoa']],['.l1 .name',['hoTen']],['.l1 .meta',['tuoi','gioi','maBA','loaiBN']],
     ['.ln .diag-up',['chanDoan']],['.ln .pp-txt',['ppPT']],['.ln:not(.sub) > div',['chanDoan','ppPT']],['.ln.sub',['ptv','phuMo']],['.sb-phl',['tuoi','gioi','maBA','loaiBN']]];
   const SB_L={hoTen:'Họ tên',tuoi:'Tuổi',gioi:'Giới',maBA:'Mã BA',loaiBN:'Đối tượng',khoa:'Khoa',chanDoan:'Chẩn đoán',ppPT:'Phẫu thuật',ptv:'PTV chính',phuMo:'Phụ mổ'};
   const SB_D={gioi:'dl_gioi',loaiBN:'dl_sbBn',khoa:'dl_sbKhoa'};
@@ -12587,7 +12589,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     if(!t.closest('.case-main'))return;const i=+String(card.id||'').replace('spt-',''),c=APP.cases[i];if(!c||c.huy||c.archived||!canEdit('spt'))return;
     for(const [sel,F] of SB_T){const el=t.closest(sel);if(el&&card.contains(el)){e.stopPropagation();e.preventDefault();const ph=t.closest('.sb-ph');sbHead(el,c,F,ph&&ph.dataset.f);return}}},true);
   /* thẻ mở rộng: Mã BA, Đối tượng còn trống vẫn hiện chỗ để điền */
-  {const _cr=caseRow;caseRow=function(c){let h=_cr.apply(this,arguments);try{if(!canEdit('spt')||c.huy||c.archived)return h;
+  {const _cr=caseRow;caseRow=function(c){let h=_cr.apply(this,arguments);try{h=h.replace('<div class="dbtns">',()=>`<div class="dbtns"><button class="mini sb-col" onclick="event.stopPropagation();toggleItem('spt-${c._i}')"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>Thu gọn</button>`);if(!canEdit('spt')||c.huy||c.archived)return h;
     const ph=(c.maBA?'':'<span class="sb-ph" data-f="maBA"> · + Mã BA</span>')+(c.loaiBN?'':'<span class="sb-ph" data-f="loaiBN"> · + Đối tượng</span>');if(!ph)return h;
     h=h.replace(/(<span class="meta">[\s\S]*?)(<\/span><\/div>)/,(m,a,b)=>a+ph+b).replace('<div class="l-khoa">',()=>'<div class="sb-phl">'+ph.replace(/^<span class="sb-ph" data-f="(\w+)"> · /,'<span class="sb-ph" data-f="$1">')+'</div><div class="l-khoa">')}catch(e){}return h}}
   document.addEventListener('mousedown',e=>{if(SB_ED&&!SB_ED.el.contains(e.target))SB_ED.fin(true)},true);
