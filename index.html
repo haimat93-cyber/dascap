@@ -12526,6 +12526,15 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   try{const _n=openSptNew;openSptNew=function(){const r=_n.apply(this,arguments);try{spMode(false)}catch(e){}return r}}catch(e){}
   ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.closest&&t.closest('#drawerSpt.sp-ed'))t.classList.toggle('fl',!!String(t.value||'').trim())},true));
 }
+/* ===== 13dl (30/12, anh Hoàng): trình duyệt hay tự hiện danh sách chữ đã gõ trước đây (tự hoàn thành của Chrome) đè lên bảng chọn tên của app.
+   Tắt tự hoàn thành của trình duyệt ở mọi ô nhập trong app (ô mật khẩu, mã đăng nhập không đụng tới) ===== */
+{
+  const acOff=el=>{if(!el||el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')return;const t=(el.type||'').toLowerCase();if(/password|email|hidden|checkbox|radio|file/.test(t)||el.autocomplete==='one-time-code'||/auth/i.test(el.id||''))return;
+    if(el.getAttribute('autocomplete')!=='off')el.setAttribute('autocomplete','off')};
+  const all=()=>{try{document.querySelectorAll('input,textarea').forEach(acOff)}catch(e){}};
+  all();if(document.readyState!=='complete')addEventListener('load',all);
+  ['focusin','mousedown','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>acOff(e.target),true));
+}
 
 
 </script>
