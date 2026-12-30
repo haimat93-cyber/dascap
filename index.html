@@ -4617,6 +4617,9 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 @media(max-width:720px){.room .m1 .mn{min-width:5.5em}}
 /* 13dq: nút Thu gọn cuối thẻ ca */
 .dbtns .sb-col{order:9;margin-left:auto;color:#475569}
+/* 13dr: nút đổi ngôn ngữ màn hình VAS */
+#vasPt .vp-lang{margin-left:auto;height:32px;padding:0 12px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#475569;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#vasPt .vp-lang+.vp-x{margin-left:8px}
 </style>
 </head>
 <body>
@@ -12706,6 +12709,17 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     {const _ca=closeAll;closeAll=function(){const r=_ca.apply(this,arguments);const d=$('drawerSpt');if(d){d.classList.remove('kbfit');d.style.top='';d.style.height=''}return r}}
     window.spFit=fit;
   }
+}
+/* ===== 13dr (30/12, anh Hoàng): màn hình bệnh nhân tự chấm điểm VAS chỉ hiện tiếng Việt;
+   nút nhỏ "English" (cạnh nút đóng) đổi sang tiếng Anh cho bệnh nhân nước ngoài, bấm "Tiếng Việt" để quay lại. Mỗi lần mở lại là tiếng Việt ===== */
+{
+  let VPL='vi';
+  {const _o=vasPt;vasPt=function(){VPL='vi';return _o.apply(this,arguments)}}
+  {const _d=vpDraw;vpDraw=function(){const keep=LANG;LANG=VPL;try{_d.apply(this,arguments)}finally{LANG=keep}
+    const el=$('vasPt'),t=el&&el.querySelector('.vp-top');if(!t)return;const x=t.querySelector('.vp-x');
+    const b=document.createElement('button');b.type='button';b.className='vp-lang';b.textContent=VPL==='vi'?'English':'Tiếng Việt';
+    b.setAttribute('aria-label',VPL==='vi'?'Switch to English':'Chuyển sang tiếng Việt');b.onclick=()=>{VPL=VPL==='vi'?'en':'vi';vpDraw()};
+    if(x)t.insertBefore(b,x);else t.appendChild(b)}}
 }
 
 
