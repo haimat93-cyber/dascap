@@ -9073,7 +9073,7 @@ function openContact(i){
   $('btnDelCt').classList.toggle('hidden',!c);openEl('drawerContact');ctPermRender();
 }
 async function saveContact(del){
-  const it={row:+$('ct_row').value||0,_origName:$('ct__origName').value};CT_KEYS.forEach(k=>it[k]=$('ct_'+k).value.trim());
+  const it={row:+$('ct_row').value||0,_origName:$('ct__origName').value};CT_KEYS.forEach(k=>it[k]=$('ct_'+k).value.trim());if(window.__ctStk!==undefined&&!del&&DB_BOOK==='dascap')it.stk=window.__ctStk;
   if(del){if(!await ask('Xóa liên hệ '+it._origName+'?'))return;it._delete=true}else if(!it.name)return showToast('Vui lòng nhập tên');
   const back=closeKeep();
   try{const r=await call('waSaveContact',DB_BOOK,it,getToken());let msg=r.message;
@@ -10532,12 +10532,12 @@ nkOpen=function(){};
 /* ----- 13ae: Danh bạ – lưu cập nhật tại chỗ, không xoá danh bạ rồi tải lại (hết nháy) ----- */
 function dbLocal(it,r,del){const B=dbBook();if(!B||!B.list)return false;const L=B.list;
   if(del){const i=L.findIndex(c=>c.row===it.row);if(i<0)return false;L.splice(i,1);L.forEach(c=>{if(c.row>it.row)c.row--});return true}
-  const ph=String(it.phone||''),fix=c=>{CT_KEYS.forEach(k=>c[k]=it[k]||'');c.phoneRaw=ph;c.phone=ph.replace(/[^\d+]/g,'').replace(/^(\d{9})$/,'0$1')};
+  const ph=String(it.phone||''),fix=c=>{CT_KEYS.forEach(k=>c[k]=it[k]||'');if(it.stk!==undefined)c.stk=it.stk;c.phoneRaw=ph;c.phone=ph.replace(/[^\d+]/g,'').replace(/^(\d{9})$/,'0$1')};
   if(it.row){const c=L.find(x=>x.row===it.row);if(!c)return false;fix(c);return true}
   if(!(r&&r.row))return false;const c={row:r.row,group:L.length?L[L.length-1].group:''};fix(c);L.push(c);return true}
 function dbBgRefresh(){call('waGetContacts',getToken()).then(d=>{if(!d)return;const ch=cacheLS('DB',d);if(ch||!DB){DB=d;if(TAB==='db'&&!$('dbGrid'))renderDb()}}).catch(()=>{})}
 saveContact=async function(del){
-  const it={row:+$('ct_row').value||0,_origName:$('ct__origName').value};CT_KEYS.forEach(k=>it[k]=$('ct_'+k).value.trim());
+  const it={row:+$('ct_row').value||0,_origName:$('ct__origName').value};CT_KEYS.forEach(k=>it[k]=$('ct_'+k).value.trim());if(window.__ctStk!==undefined&&!del&&DB_BOOK==='dascap')it.stk=window.__ctStk;
   if(del){if(!await ask('Xóa liên hệ '+it._origName+'?'))return;it._delete=true}else if(!it.name)return showToast('Vui lòng nhập tên');
   const back=closeKeep();
   try{const r=await call('waSaveContact',DB_BOOK,it,getToken());let msg=r.message;
@@ -13385,25 +13385,28 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
    Mặc định: bấm "STK" ở người nào mới hiện số tài khoản người đó. Tài khoản được cấp quyền "Số tài khoản: Sửa" (và quản trị): hiện luôn của mọi người.
    Số tài khoản chỉ giữ trong bộ nhớ lúc đang mở app, không lưu lại máy. Cần file máy chủ DanhBaSTK. ----- */
 {
-  const ST={all:null,one:{},loading:false,lv:null};
+  const ST={all:null,one:{},sh:{},loading:false,lv:null};
+  /* 13es: máy chủ mới gửi số tài khoản kèm danh bạ (c.stk) → không phải tải riêng */
+  const inl=()=>{try{return (DB.dascap.list||[]).some(c=>c&&('stk' in c))}catch(e){return false}};
+  const byRow=r=>{try{return (DB.dascap.list||[]).find(c=>c.row===r)}catch(e){return null}};
   const lv=()=>{try{if(!APP.user||(typeof GUEST!=='undefined'&&GUEST))return 'Ẩn';const p=APP.perms||{};if(p.stk===undefined)return 'Ẩn';if(APP.user.isAdmin)return 'Sửa';if(p.db==='Ẩn')return 'Ẩn';return p.stk==='Sửa'||p.stk==='Ẩn'?p.stk:'Xem'}catch(e){return 'Ẩn'}};
   const num=v=>{const m=String(v||'').match(/\d[\d .\-]{4,}\d/);return m?m[0].replace(/[ .\-]/g,''):String(v||'').trim()};
   const show=v=>`<span class="stk-v" title="Bấm để chép số tài khoản" onclick="event.stopPropagation();copyTxt('${esc(num(v)).replace(/'/g,'')}')"><i>STK</i>${esc(v)}</span>`;
   const paint=()=>{try{if(typeof DB_BOOK==='undefined'||DB_BOOK!=='dascap'||!DB||!DB.dascap)return;const L=lv();if(L==='Ẩn')return;const list=DB.dascap.list||[];
     document.querySelectorAll('#dbBody .dbr[data-i]').forEach(r=>{const c=list[+r.dataset.i];if(!c||!c.row)return;const ph=r.querySelector('.ph');if(!ph)return;let s=ph.querySelector('.stk');if(!s){s=document.createElement('span');s.className='stk';ph.appendChild(s)}
-      const v=ST.all?ST.all[c.row]:ST.one[c.row];
+      const v=inl()?((L==='Sửa'||ST.sh[c.row])?(c.stk||''):undefined):(ST.all?ST.all[c.row]:ST.one[c.row]);
       if(v!==undefined)s.innerHTML=v?show(v):'<span class="stk-n">Chưa có STK</span>';
       else if(L==='Sửa')s.innerHTML='<span class="stk-n">…</span>';
       else s.innerHTML=`<button type="button" class="stk-b" onclick="event.stopPropagation();dbStk(${+r.dataset.i},this)">Xem STK</button>`})}catch(e){}};
-  window.__stkGet=row=>ST.all?ST.all[row]:ST.one[row];window.__stkSet=(row,v)=>{if(ST.all)ST.all[row]=v;ST.one[row]=v};
-  window.dbStk=async function(i,b){const c=DB&&DB.dascap&&DB.dascap.list[i];if(!c)return;if(b){b.disabled=true;b.textContent='Đang lấy…'}
+  window.__stkGet=row=>{if(inl()){const c=byRow(row);return c?(c.stk||''):undefined}return ST.all?ST.all[row]:ST.one[row]};window.__stkSet=(row,v)=>{const c=byRow(row);if(c&&inl()){c.stk=v;ST.sh[row]=1;try{cacheLS('DB',DB)}catch(e){}}if(ST.all)ST.all[row]=v;ST.one[row]=v};
+  window.dbStk=async function(i,b){const c=DB&&DB.dascap&&DB.dascap.list[i];if(!c)return;if(inl()){ST.sh[c.row]=1;renderDb();return}if(b){b.disabled=true;b.textContent='Đang lấy…'}
     try{const r=await call('waGetStk',c.row,c.name,getToken());ST.one[c.row]=r&&r.stk||'';renderDb()}
     catch(e){showToast(errMsg(e));if(b){b.disabled=false;b.textContent='Xem STK'}}};
-  const loadAll=async()=>{if(ST.all||ST.loading||lv()!=='Sửa')return;ST.loading=true;try{const r=await call('waGetStkAll',getToken());ST.all=(r&&r.map)||{};renderDb()}catch(e){ST.all=null;showToast(errMsg(e))}finally{ST.loading=false}};
+  const loadAll=async()=>{if(ST.all||ST.loading||lv()!=='Sửa'||inl())return;ST.loading=true;try{const r=await call('waGetStkAll',getToken());ST.all=(r&&r.map)||{};renderDb()}catch(e){ST.all=null;showToast(errMsg(e))}finally{ST.loading=false}};
   {const _r=renderDb;renderDb=function(){const r=_r.apply(this,arguments);try{if(lv()==='Sửa')loadAll();paint()}catch(e){}return r}}
   /* đăng xuất / đổi người: quên số đã xem */
-  {const _l=typeof doLogout==='function'?doLogout:null;if(_l)doLogout=function(){ST.all=null;ST.one={};return _l.apply(this,arguments)}}
-  setInterval(()=>{try{const k=(APP.user&&APP.user.email)||'';if(ST.lv!==k){ST.lv=k;ST.all=null;ST.one={}}}catch(e){}},3000);
+  {const _l=typeof doLogout==='function'?doLogout:null;if(_l)doLogout=function(){ST.all=null;ST.one={};ST.sh={};return _l.apply(this,arguments)}}
+  setInterval(()=>{try{const k=(APP.user&&APP.user.email)||'';if(ST.lv!==k){ST.lv=k;ST.all=null;ST.one={};ST.sh={}}}catch(e){}},3000);
   /* Phân quyền: cột "Số tài khoản" – ghi rõ nghĩa từng mức; quản trị mở thì máy chủ tự thêm cột nếu chưa có */
   {const _o=openPermAdmin;openPermAdmin=async function(){try{if(APP.user&&APP.user.isAdmin&&!window.__stkSetup){window.__stkSetup=1;await call('waStkSetup',getToken())}}catch(e){}return _o.apply(this,arguments)}}
   {const _rp=renderPerm;renderPerm=function(){const r=_rp.apply(this,arguments);try{document.querySelectorAll('#permBody select.psel[data-k="stk"] option').forEach(o=>{const L={'Sửa':'Hiện tất cả','Xem':'Bấm từng người','Ẩn':'Ẩn'};
@@ -13416,12 +13419,15 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   const ek=e=>{let x=String(e||'').toLowerCase().trim();const m=x.match(/^([^@\s]+)@(gmail\.com|googlemail\.com)$/);if(m)x=m[1].split('+')[0].replace(/\./g,'')+'@gmail.com';return x};
   const own=c=>{try{const me=ek(APP.user.email);return (String(c.email||'').match(/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/gi)||[]).some(e=>ek(e)===me)}catch(e){return false}};
   const CT={row:0,name:'',orig:null};
+  const inl0=()=>{try{return (DB.dascap.list||[]).some(c=>c&&('stk' in c))}catch(e){return false}};
   {const _o=openContact;openContact=function(i){const r=_o.apply(this,arguments);try{let f=$('ctStkF');const B=dbBook(),c=i!=null?B.list[i]:null;
       if(DB_BOOK!=='dascap'||!c||!c.row||lv()==='Ẩn'){if(f)f.remove();CT.row=0;return r}
       if(!f){f=document.createElement('div');f.className='f';f.id='ctStkF';f.innerHTML='<label>Số tài khoản - Ngân hàng</label><input id="ct_stk" autocomplete="off" placeholder="Đang tải…">';const n=$('ct_note');(n?n.closest('.f'):$('ctColsNote')).before(f)}
       const inp=$('ct_stk');inp.value='';inp.disabled=true;CT.row=c.row;CT.name=c.name;CT.orig=null;
+      if('stk' in c){CT.orig=c.stk||'';inp.value=CT.orig;inp.disabled=false;inp.placeholder='VD: 0123456789 - Vietcombank';return r}
       call('waGetStk',c.row,c.name,getToken()).then(x=>{if(CT.row!==c.row)return;CT.orig=(x&&x.stk)||'';inp.value=CT.orig;inp.disabled=false;inp.placeholder='VD: 0123456789 - Vietcombank'}).catch(e=>{inp.placeholder=errMsg(e)})}catch(e){}return r}}
-  {const _s=saveContact;saveContact=async function(del){try{const inp=$('ct_stk');if(!del&&inp&&CT.row&&CT.orig!==null){const v=inp.value.trim();
+  {const _s=saveContact;saveContact=async function(del){window.__ctStk=undefined;try{const inp=$('ct_stk');if(!del&&inp&&CT.row&&CT.orig!==null){const v=inp.value.trim();
+        if(v!==CT.orig&&inl0()){window.__ctStk=v;try{return await _s.apply(this,arguments)}finally{window.__ctStk=undefined}}
         if(v!==CT.orig){const x=await call('waSaveStk',CT.row,CT.name,v,getToken());window.__stkSet&&window.__stkSet(CT.row,x&&x.stk!=null?x.stk:v);CT.orig=v}}}
       catch(e){showToast('Chưa lưu được số tài khoản: '+errMsg(e));return}
     return _s.apply(this,arguments)}}
