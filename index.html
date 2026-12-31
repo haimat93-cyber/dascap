@@ -4903,6 +4903,13 @@ body.lt-on .lt-top{gap:4px;padding:0 6px}
 body.lt-on #pcContent .lt2-bar>button.btn.ghost[aria-label="Tháng trước"],body.lt-on #pcContent .lt2-bar>button.btn.ghost[aria-label="Tháng sau"],body.lt-on #pcContent .lt2-bar>b,
 body.lt-on #pcBar .lt2-bar>button.btn.ghost[aria-label="Tháng trước"],body.lt-on #pcBar .lt2-bar>button.btn.ghost[aria-label="Tháng sau"],body.lt-on #pcBar .lt2-bar>b{display:none!important}
 @media(max-width:760px){.lt-tm{font-size:14px;padding:5px 11px}.lt-tb{width:30px}}
+/* 13eq: số tài khoản trong danh bạ */
+#dbBody .dbr .ph .stk{display:inline-flex;align-items:center}
+.stk-b{border:1px dashed #94a3b8;background:#fff;color:#475569;border-radius:7px;font-size:11.5px;font-weight:600;padding:2px 8px;cursor:pointer;font-family:inherit}
+.stk-b:hover{border-color:#0f766e;color:#0f766e}
+.stk-v{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#0f172a;cursor:copy;font-variant-numeric:tabular-nums}
+.stk-v i{font-style:normal;font-size:10px;font-weight:800;color:#64748b;background:#f1f5f9;border-radius:4px;padding:1px 4px}
+.stk-n{font-size:11.5px;color:#94a3b8}
 </style>
 </head>
 <body>
@@ -9023,7 +9030,7 @@ function renderDb(){
   const ed=DB.canEdit;
   $('dbBody').innerHTML=Object.keys(groups).map(k=>`<div class="dbs ${tone(k)}">${k?`<div class="dbs-h khd"><b>${esc(capFirst(k))}</b><span>${groups[k].length}</span></div>`:''}<div class="dbl">${groups[k].map(c=>{
     const bd=bdayIn(c.dob),i=B.list.indexOf(c),sub=[c.role,c.dept,c.note].filter(Boolean).map(esc).join(' · ');
-    return `<div class="dbr"><div class="av">${esc(initials(c.name))}</div>
+    return `<div class="dbr" data-i="${i}"><div class="av">${esc(initials(c.name))}</div>
       <div class="who"><div class="nm">${esc(c.name)}${c.short?` <small>(${esc(c.short)})</small>`:''}${bd===0?'<span class="bdg">🎂</span>':''}</div>${sub?`<div class="rl">${sub}</div>`:''}</div>
       <div class="ph">${c.phone?`<a class="num" href="tel:${esc(c.phone)}" title="Gọi ${esc(c.phone)}">${esc(fmtPhone(c.phoneRaw||c.phone))}</a>`:'<span class="num none">—</span>'}${c.ext?`<span class="ext" onclick="copyTxt('${esc(c.ext)}')" title="Máy lẻ – bấm để chép">☎ ${esc(c.ext)}</span>`:''}${c.email?ctEmails(c.email).map(e=>`<a class="em" href="mailto:${esc(e)}" title="${esc(e)}">${esc(e)}</a>`).join(''):''}</div>
       <div class="acts">${c.phone?`<a class="ab call" href="tel:${esc(c.phone)}" title="Gọi điện">${ic('phone',15)}</a><a class="ab zalo" href="https:\/\/zalo.me/${esc(c.phone)}" target="_blank" title="Nhắn Zalo">Z</a>`:''}${ed?`<button class="ab ed" title="Sửa" onclick="openContact(${i})">${ic('edit',14)}</button>`:''}</div></div>`}).join('')}</div></div>`).join('');
@@ -13312,8 +13319,13 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
 {
   const SC=()=>{const L=[];try{if(typeof canView==='function'&&canView('pc'))L.push({k:'lt',t:'Lịch trực tháng',on:TAB==='pc'&&typeof PC_MODE!=='undefined'&&PC_MODE==='lt',
       ic:'<svg class="ic2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>',
-      go:()=>{switchTab('pc');try{if(PC_MODE!=='lt')switchPcMode('lt')}catch(e){}}})}catch(e){}return L};
-  window.__navSC={lt:()=>{const x=SC().find(y=>y.k==='lt');if(x)x.go()}};
+      go:()=>{switchTab('pc');try{if(PC_MODE!=='lt')switchPcMode('lt')}catch(e){}}})}catch(e){}
+    /* 13ep (31/12, anh Hoàng): Xem nhanh KQXN (bật bằng window.XN_ON khi trang đã lên GitHub) – mở trang cài nút XN sáng (dùng trên máy trong mạng bệnh viện) */
+    try{if(window.XN_ON&&typeof APP!=='undefined'&&APP.user&&!(typeof GUEST!=='undefined'&&GUEST))L.push({k:'xn',t:'Xem nhanh KQXN',on:false,
+      ic:'<svg class="ic2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>',
+      go:()=>{const w=window.open('trang/xet-nghiem.html','_blank');if(w)try{w.opener=null}catch(e){}}})}catch(e){}
+    return L};
+  window.__navSC={lt:()=>{const x=SC().find(y=>y.k==='lt');if(x)x.go()},xn:()=>{const x=SC().find(y=>y.k==='xn');if(x)x.go()}};
   let HT=0;
   const close=()=>{const m=$('nvMenu');if(m){m.classList.remove('open');delete m.dataset.hv}};
   const later=()=>{clearTimeout(HT);HT=setTimeout(close,260)};
@@ -13365,6 +13377,34 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       const p=m.querySelector('.acts .pri');if(p)p.insertAdjacentHTML('afterend','<button class="sec" onclick="gpaKipOne()">Chỉ sửa ca này<small>Chỉ ca đang nhập, các ca sau vẫn theo kíp của ngày</small></button>')}}catch(e){}return r};
   window.gpaKipOne=function(){const G=window.GPA||(window.GPA={});G.bs=($('gmT_bs').value||'').trim();G.dd=($('gmT_dd').value||'').trim();G.open=true;closeAll();
     try{GD_FORCE_R()}catch(e){try{gmnRender()}catch(x){}}setTimeout(()=>{const n=$('gpa_ten');if(n&&!n.value)n.focus()},30);showToast('Kíp riêng cho ca đang nhập')};
+}
+
+/* ----- 13eq (31/12, anh Hoàng): Danh bạ DASCAP – số tài khoản.
+   Mặc định: bấm "STK" ở người nào mới hiện số tài khoản người đó. Tài khoản được cấp quyền "Số tài khoản: Sửa" (và quản trị): hiện luôn của mọi người.
+   Số tài khoản chỉ giữ trong bộ nhớ lúc đang mở app, không lưu lại máy. Cần file máy chủ DanhBaSTK. ----- */
+{
+  const ST={all:null,one:{},loading:false,lv:null};
+  const lv=()=>{try{if(!APP.user||(typeof GUEST!=='undefined'&&GUEST))return 'Ẩn';const p=APP.perms||{};if(p.stk===undefined)return 'Ẩn';if(APP.user.isAdmin)return 'Sửa';if(p.db==='Ẩn')return 'Ẩn';return p.stk==='Sửa'||p.stk==='Ẩn'?p.stk:'Xem'}catch(e){return 'Ẩn'}};
+  const num=v=>{const m=String(v||'').match(/\d[\d .\-]{4,}\d/);return m?m[0].replace(/[ .\-]/g,''):String(v||'').trim()};
+  const show=v=>`<span class="stk-v" title="Bấm để chép số tài khoản" onclick="event.stopPropagation();copyTxt('${esc(num(v)).replace(/'/g,'')}')"><i>STK</i>${esc(v)}</span>`;
+  const paint=()=>{try{if(typeof DB_BOOK==='undefined'||DB_BOOK!=='dascap'||!DB||!DB.dascap)return;const L=lv();if(L==='Ẩn')return;const list=DB.dascap.list||[];
+    document.querySelectorAll('#dbBody .dbr[data-i]').forEach(r=>{const c=list[+r.dataset.i];if(!c||!c.row)return;const ph=r.querySelector('.ph');if(!ph)return;let s=ph.querySelector('.stk');if(!s){s=document.createElement('span');s.className='stk';ph.appendChild(s)}
+      const v=ST.all?ST.all[c.row]:ST.one[c.row];
+      if(v!==undefined)s.innerHTML=v?show(v):'<span class="stk-n">Chưa có STK</span>';
+      else if(L==='Sửa')s.innerHTML='<span class="stk-n">…</span>';
+      else s.innerHTML=`<button type="button" class="stk-b" onclick="event.stopPropagation();dbStk(${+r.dataset.i},this)">Xem STK</button>`})}catch(e){}};
+  window.dbStk=async function(i,b){const c=DB&&DB.dascap&&DB.dascap.list[i];if(!c)return;if(b){b.disabled=true;b.textContent='Đang lấy…'}
+    try{const r=await call('waGetStk',c.row,c.name,getToken());ST.one[c.row]=r&&r.stk||'';paint()}
+    catch(e){showToast(errMsg(e));if(b){b.disabled=false;b.textContent='Xem STK'}}};
+  const loadAll=async()=>{if(ST.all||ST.loading||lv()!=='Sửa')return;ST.loading=true;try{const r=await call('waGetStkAll',getToken());ST.all=(r&&r.map)||{};paint()}catch(e){ST.all=null;showToast(errMsg(e))}finally{ST.loading=false}};
+  {const _r=renderDb;renderDb=function(){const r=_r.apply(this,arguments);try{if(lv()==='Sửa')loadAll();paint()}catch(e){}return r}}
+  /* đăng xuất / đổi người: quên số đã xem */
+  {const _l=typeof doLogout==='function'?doLogout:null;if(_l)doLogout=function(){ST.all=null;ST.one={};return _l.apply(this,arguments)}}
+  setInterval(()=>{try{const k=(APP.user&&APP.user.email)||'';if(ST.lv!==k){ST.lv=k;ST.all=null;ST.one={}}}catch(e){}},3000);
+  /* Phân quyền: cột "Số tài khoản" – ghi rõ nghĩa từng mức; quản trị mở thì máy chủ tự thêm cột nếu chưa có */
+  {const _o=openPermAdmin;openPermAdmin=async function(){try{if(APP.user&&APP.user.isAdmin&&!window.__stkSetup){window.__stkSetup=1;await call('waStkSetup',getToken())}}catch(e){}return _o.apply(this,arguments)}}
+  {const _rp=renderPerm;renderPerm=function(){const r=_rp.apply(this,arguments);try{document.querySelectorAll('#permBody select.psel[data-k="stk"] option').forEach(o=>{const L={'Sửa':'Hiện tất cả','Xem':'Bấm từng người','Ẩn':'Ẩn'};
+      o.textContent=o.textContent.replace(/^(Sửa|Xem|Ẩn)\b/,m=>L[m]).replace(/(→ )(Sửa|Xem|Ẩn)$/,(m,a,b)=>a+L[b]).replace('Mặc định (Xem)','Mặc định (Bấm từng người)')})}catch(e){}return r}}
 }
 
 
