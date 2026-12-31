@@ -4826,6 +4826,15 @@ body.lt-on .lt-top{display:flex;align-items:center;justify-content:center;font-w
 .lt3-ft .lt-note{cursor:pointer}
 .lt2-t td.lt2-dt{white-space:nowrap}
 .lt3-g{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+/* 13ef: Ngoài PM máy tính – ô số thống kê nằm ở cột phải */
+.gmd-w .gd-aside .gd-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.gmd-w .gd-aside .gd-cards .gd-sc{min-width:0;padding:10px 12px}
+.gmd-w .gd-aside .gd-cards .gd-cv{font-size:22px}
+.gmd-w .gd-aside .gd-cards .gd-kc{grid-column:1/-1}
+.gmd-w .gd-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gmd-w .gd-meta .gd-addc{margin-left:auto}
+.gmd-w .gd-aside .gd-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gmd-w .gd-aside .gd-cards .gd-sc{padding:9px 10px}.gmd-w .gd-aside .gd-cards .gd-cl1{font-size:11px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -5592,7 +5601,7 @@ function migrateOld(){
      Không tải lại khi đang nhập dở, đang lưu, đang đăng nhập (kể cả lúc sang Mail lấy mã). Tối đa 1 lần / 3 phút. */
   try{const had=!!navigator.serviceWorker.controller;let reloaded=false,want=false,chk=Date.now();
     const vis=id=>{const e=document.getElementById(id);return !!(e&&!e.classList.contains('hidden')&&e.offsetParent)};
-    const busyEdit=()=>document.fullscreenElement||document.querySelector('.view-modal.open,.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    const busyEdit=()=>document.fullscreenElement||document.body.classList.contains('tv')||(innerWidth>=screen.width-8&&innerHeight>=screen.height-8)||(!document.hidden&&innerWidth>=1024)||document.querySelector('.view-modal.open,.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
     const go=()=>{if(!want||reloaded||busyEdit())return;if(!document.hidden&&!(TAB==='home'&&Date.now()-LAST_ACT>3000))return;
       if(Date.now()-(+SS.getItem('DASCAP_UPD')||0)<180000)return;reloaded=true;SS.setItem('DASCAP_UPD',Date.now());location.reload()};
     const mark=()=>{want=true;setTimeout(()=>{try{go()}catch(e){}},50)};
@@ -12599,16 +12608,15 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         <div style="flex:1;min-width:0"><b>Kéo ảnh bệnh án vào đây</b><span class="gd-sub">Mỗi ảnh một bệnh nhân. AI điền tên, tuổi, giới, mã BA, chẩn đoán, anh chị xem lại rồi bấm Lưu.</span></div>
         <button type="button" class="gd-btn pri" data-a="img">Chọn ảnh</button></div>
       <div class="gd-addb"><button type="button" class="gd-btn" data-a="dan">${GMN_IC.dan}Dán thông tin</button><button type="button" class="gd-btn" data-a="man">${GMN_IC.man}Chụp màn hình</button></div></div>`:'';
-    const meta=`<div class="gd-meta"><b>${L.length} ca</b>${tb?' · xếp theo giờ':''}${D.size&&tb?' · <span class="gd-lg"><i></i>ca có thể bị trùng</span>':''}${GMN.loading?' · <span class="gd-ld">đang cập nhật…</span>':''}</div>`;
+    const meta=`<div class="gd-meta"><b>${L.length} ca</b>${tb?' · xếp theo giờ':''}${D.size&&tb?' · <span class="gd-lg"><i></i>ca có thể bị trùng</span>':''}${GMN.loading?' · <span class="gd-ld">đang cập nhật…</span>':''}${!tb&&can?'<button type="button" class="gd-btn pri gd-addc" onclick="gmnForm(-1)">+ Thêm ca</button>':''}</div>`;
     const W=document.createElement('div');W.id='gmdW';W.className='gmd-w';
     W.innerHTML=`<div class="gd-bar"><h2>Gây mê ngoài phòng mổ</h2><div class="gd-act">
         <label class="gd-s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gmdQ" placeholder="Tìm tên, mã BA, thủ thuật…" value="${esc(GD.q)}" autocomplete="off"></label>
         <div class="gd-seg"><button type="button" class="${tb?'':'on'}" data-v="card">Dạng thẻ</button><button type="button" class="${tb?'on':''}" data-v="tbl">Dạng bảng</button></div>
         <button type="button" class="gd-btn" data-a="in">In</button><button type="button" class="gd-btn" data-a="xls">Tải Excel</button></div></div>
-      <div class="gd-cards"><div class="gd-sc"><span class="gd-cl1">${l1}</span><div class="gd-cv">${L.length}</div></div>
-        <div class="gd-sc"><span class="gd-cl1">Dịch vụ · BHYT</span><div class="gd-cv">${nd} <small>·</small> ${nb}</div></div><div class="gd-sc">${c3}</div>${c4}</div>
       <div class="gd-row"><div class="gd-main">${drop}${meta}<div id="gmdBody"></div>${tb&&can?`<div class="gd-hint">Bấm ô nào là gõ thẳng trong ô, Enter lưu, Tab sang ô kế, Esc bỏ. Đối tượng bấm để đổi, Thủ thuật bấm để chọn. Nút bút mở cả ca.</div>`:''}</div>
-        <aside class="gd-aside">${gdAside(L)}</aside></div>`;
+        <aside class="gd-aside"><div class="gd-cards"><div class="gd-sc"><span class="gd-cl1">${l1}</span><div class="gd-cv">${L.length}</div></div>
+        <div class="gd-sc"><span class="gd-cl1">Dịch vụ · BHYT</span><div class="gd-cv">${nd} <small>·</small> ${nb}</div></div><div class="gd-sc">${c3}</div>${c4}</div>${gdAside(L)}</aside></div>`;
     const body=W.querySelector('#gmdBody');
     if(GMN.loading&&!L.length)body.innerHTML='<div class="sk"></div>';
     else if(tb)body.innerHTML=gdTable(L,can);
