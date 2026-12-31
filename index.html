@@ -4640,6 +4640,19 @@ body.tv .topbar{transition:transform .2s ease,opacity .2s}
 /* 13dt: phòng mổ nằm cuối dòng tên (mọi dòng thẳng hàng dù có hay không có phòng) */
 #modalGdDs .gds-c,#modalGdDs .gds-c.nopm{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"nm pm" "dx dx"!important}
 #modalGdDs .gds-c .or-pill{justify-self:end!important;font-size:12px}
+/* 13du: ghi chú lịch trực – ai sửa ghi rất nhỏ cuối dòng */
+.lt-table td.lt-note{min-width:160px}
+.lt-table td.lt-note .lt-by{margin-left:6px;font-size:10px;color:#94a3b8;font-weight:400;white-space:nowrap}
+.lt-table td.lt-note .lt-add{font-size:11.5px;color:#94a3b8}
+.lt-table td.lt-note.ed{cursor:text}.lt-table td.lt-note.ed:hover{background:#f0fdfa}
+.lt-table td.lt-note input{width:100%;min-width:140px;height:30px;font-size:13px}
+@media(hover:hover){.lt-table tr:not(:hover) td.lt-note .lt-add{visibility:hidden}}
+/* 13dv: Lịch trực tháng */
+body.lt-on #dutyCard{display:none!important}
+body.lt-on #dateCtl{display:none!important}
+.lt-top{display:none}
+body.lt-on .lt-top{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#0f172a;white-space:nowrap;padding:0 10px}
+@media(max-width:760px){body[data-tab=pc].pcm-lt.lt-on .topbar{display:flex!important}body.lt-on .lt-top{flex:1;font-size:15px}}
 </style>
 </head>
 <body>
@@ -12750,6 +12763,48 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
 }
 /* 13dt (31/12): mở "Chọn từ danh sách mổ" trên điện thoại không tự vào ô tìm (khỏi bật bàn phím) */
 {const _o=gdDsOpen;gdDsOpen=function(){const r=_o.apply(this,arguments);try{if(stTouch()){const q=$('gdsQ');[0,80,200].forEach(t=>setTimeout(()=>{if(document.activeElement===q&&!q.value)q.blur()},t))}}catch(e){}return r}}
+/* ===== 13du (31/12, anh Hoàng): Lịch trực tháng – ai xem được lịch trực đều thêm / sửa được ô Ghi chú;
+   cuối ghi chú có chữ rất nhỏ: ai sửa / thêm và lúc nào. Máy chủ: file riêng LichTrucGhiChu.gs (waSaveLtNote, waGetLtNoteBy) ===== */
+{
+  const BY={};let NOTE_SRV=true;
+  const ymOf=()=>LT?LT.nam+'-'+pad(LT.thang):'';
+  const byLoad=(m,y)=>{const ym=y+'-'+pad(m);if(!BY[ym]){const c=cacheLS('LTBY_'+ym);if(c)BY[ym]=c}
+    call('waGetLtNoteBy',m,y,getToken()).then(r=>{BY[ym]=(r&&r.by)||{};cacheLS('LTBY_'+ym,BY[ym]);NOTE_SRV=true;if(PC_MODE==='lt')try{ltPaint()}catch(e){}}).catch(e=>{if(/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e))){NOTE_SRV=false;if(PC_MODE==='lt')try{ltPaint()}catch(x){}}})};
+  {const _l=_loadLt;_loadLt=async function(ym){const r=await _l.apply(this,arguments);try{const [y,m]=String(ym).split('-').map(Number);byLoad(m,y)}catch(e){}return r}}
+  const can=()=>{try{return !GUEST&&!!APP.user&&canView('pc')}catch(e){return false}};
+  const byTxt=b=>b?`<small class="lt-by">${esc(dispName(b.n||''))}${b.t?' · '+esc(b.t):''}</small>`:'';
+  window.ltNoteDeco=function(){const tb=document.querySelector('#pcContent .lt-table tbody');if(!tb||!LT)return;const by=BY[ymOf()]||{},ok=can()&&(NOTE_SRV||canEdit('pc'));
+    tb.querySelectorAll('tr').forEach(tr=>{const b=tr.querySelector('.dcol b'),td=tr.lastElementChild;if(!b||!td||td.querySelector('input'))return;const day=+b.textContent,d=LT.days.find(x=>x.ngay===day);if(!d)return;
+      const t=String(d.ghiChu||'');td.innerHTML=(t?`<span class="lt-nt">${esc(t)}</span>`:'')+(t?byTxt(by[day]):'');td.classList.add('lt-note');
+      if(ok){td.classList.add('ed');td.onclick=e=>{e.stopPropagation();ltNoteEdit(td,day)};td.removeAttribute('onclick');if(!t)td.innerHTML='<span class="lt-add">+ Ghi chú</span>'}})};
+  {const _p=ltPaint;ltPaint=function(){const r=_p.apply(this,arguments);try{ltNoteDeco()}catch(e){}return r}}
+  window.ltNoteEdit=function(td,day){if(td.querySelector('input'))return;const d=LT.days.find(x=>x.ngay===day);if(!d)return;const old=String(d.ghiChu||''),ym=ymOf();
+    td.innerHTML=`<input value="${esc(old)}" placeholder="Ghi chú ngày ${pad(day)}" autocomplete="off" maxlength="500">`;const inp=td.querySelector('input');inp.focus();inp.select();
+    let done=false;const fin=async save=>{if(done)return;done=true;const v=inp.value.trim();td.innerHTML='';
+      if(!save||v===old){ltNoteDeco();return}
+      d.ghiChu=v;const prev=(BY[ym]||{})[day];(BY[ym]=BY[ym]||{});if(v)BY[ym][day]={n:(APP.user&&APP.user.name)||'',t:''};else delete BY[ym][day];ltNoteDeco();td.classList.add('saving');
+      try{let r;if(NOTE_SRV)try{r=await call('waSaveLtNote',LT.thang,LT.nam,day,v,getToken())}catch(e){if(/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e))){NOTE_SRV=false}else throw e}
+        if(!NOTE_SRV){if(!canEdit('pc'))throw new Error('Máy chủ chưa cập nhật phần ghi chú lịch trực');r=await call('waSaveLtCell',LT.thang,LT.nam,day,7,v,getToken())}
+        if(r&&r.by!==undefined){if(r.by)BY[ym][day]=r.by;else delete BY[ym][day]}cacheLS('LTBY_'+ym,BY[ym]);td.classList.remove('saving');showToast('Đã lưu ghi chú ngày '+pad(day)+'/'+pad(LT.thang));DASH_AT=0;Object.keys(DCACHE).forEach(x=>delete DCACHE[x]);ltNoteDeco()}
+      catch(e){td.classList.remove('saving');d.ghiChu=old;if(prev)BY[ym][day]=prev;else delete BY[ym][day];ltNoteDeco();showToast(errMsg(e))}};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}});
+    inp.addEventListener('blur',()=>fin(true))};
+}
+/* ===== 13dv (31/12, anh Hoàng): Lịch trực tháng – không hiện ô "kíp trực ngày" ở trên; thanh DASCAP ghi "Lịch trực tháng MM/YYYY"
+   thay cho ô chọn ngày; mở lịch là tự cuộn tới ngày hôm nay ===== */
+{
+  let SCR=false;
+  const ttl=()=>{let t=$('ltTopTitle');const c=$('dateCtl');if(!t&&c){t=document.createElement('div');t.id='ltTopTitle';t.className='lt-top';c.after(t)}
+    if(t)t.textContent=LT?`Lịch trực tháng ${pad(LT.thang)}/${LT.nam}`:'Lịch trực tháng'};
+  const upd=()=>{const on=typeof TAB!=='undefined'&&TAB==='pc'&&PC_MODE==='lt';document.body.classList.toggle('lt-on',on);if(on)ttl()};
+  const toToday=()=>{if(!SCR)return;const r=document.querySelector('#pcContent .lt-table tr.td');if(!r)return;SCR=false;
+    setTimeout(()=>{try{r.scrollIntoView({block:'center'})}catch(e){}},30)};
+  {const _s=switchPcMode;switchPcMode=function(m){if(m==='lt'&&PC_MODE!=='lt')SCR=true;const r=_s.apply(this,arguments);upd();toToday();return r}}
+  {const _t=switchTab;switchTab=function(t){const was=typeof TAB!=='undefined'?TAB:'';const r=_t.apply(this,arguments);if(t==='pc'&&was!=='pc'&&PC_MODE==='lt')SCR=true;upd();toToday();return r}}
+  {const _p=ltPaint;ltPaint=function(){const r=_p.apply(this,arguments);upd();toToday();return r}}
+  {const _r=renderPc;renderPc=function(){const r=_r.apply(this,arguments);upd();return r}}
+  {const _sh=shiftLt;shiftLt=function(){SCR=false;return _sh.apply(this,arguments)}}
+}
 
 
 </script>
