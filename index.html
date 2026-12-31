@@ -4870,6 +4870,28 @@ body.lt-on .lt-top{display:flex;align-items:center;justify-content:center;font-w
 .gmd-w .gd-kc .gd-kv{display:flex;flex-wrap:wrap;gap:4px 0;margin:3px 0}.gmd-w .gd-kc .gd-kv .gk{font-size:15px}
 body.gmd #gmnFab:not([style*="none"]){display:grid!important;right:28px;bottom:28px}
 .gmd-w .gpa~.gd-meta .gd-addc{display:none}
+/* 13ej: Ngoài PM máy tính – thanh nút như trên điện thoại (+ Thêm ca | Chụp màn hình | Dán thông tin, Xem dạng Thẻ/Bảng); bấm Thêm ca mới mở các ô; kíp chữ thường */
+.gmd-w .gpa.gpa-c{background:none;border:0;box-shadow:none;padding:0}
+.gmd-w .gpa{padding:0;overflow:visible}
+.gmd-w .gpa:not(.gpa-c){border:1.5px solid #99f6e4;background:#fff}
+.gmd-w .gpa:not(.gpa-c) .gpa-bar{padding:10px 12px 0}
+.gpa-p{padding:8px 12px 12px}
+.gpa-p .gpa-h{margin-bottom:6px}
+.gpa-cl{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:8px;height:28px;padding:0 12px;font-weight:600;color:#475569;cursor:pointer;font-family:inherit}
+.gpa-bar{display:flex;align-items:flex-end;gap:14px}
+.gpa-grp{flex:1;max-width:760px;display:flex;border:1px solid #99f6e4;border-radius:14px;overflow:hidden;background:#fff;height:58px}
+.gpa-grp button{border:0;background:none;cursor:pointer;font-family:inherit}
+.gpa-add{flex:1.15;display:flex;align-items:center;justify-content:center;gap:8px;background:#0f766e!important;color:#fff;font-size:16px;font-weight:700}
+.gpa-add:hover{background:#115e59!important}.gpa-add.on{background:#134e4a!important}
+.gpa-o{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#0f766e;font-size:13px;font-weight:600;border-left:1px solid #ccfbf1!important}
+.gpa-o svg{width:19px;height:19px}.gpa-o span{color:#0f172a}.gpa-o:hover{background:#f0fdfa!important}
+.gpa-vw{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto}.gpa-vw small{font-size:12px;color:#64748b}
+.gpa-sw{display:flex;background:#e2e8f0;border-radius:11px;padding:3px}
+.gpa-sw button{border:0;background:none;padding:7px 16px;border-radius:8px;font-weight:600;color:#475569;cursor:pointer;font-family:inherit;font-size:13.5px}
+.gpa-sw button.on{background:#fff;color:#0f766e;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.gmd-w:has(.gpa-bar) .gd-bar .gd-seg{display:none}
+.gpa-kt{font-size:13.5px;color:#0f172a}
+.gmd-w .gd-seg[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -12639,12 +12661,12 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       c4=`<div class="gd-sc gd-kc"><div style="min-width:0"><span class="gd-cl1">Kíp ${GMN.d===td?'hôm nay':'ngày này'} (${df.ovr?'đã sửa tay':t.tr?'kíp trực':'theo Phân công'})</span><div class="gd-kv">${k?gdKipH(t):'Chưa có trong Phân công'}</div><span class="gd-sub">${df.ovr?'Áp cho các ca thêm sau':tr?'Từ 17h tự lấy kíp trực: '+esc(gdKip({bs:df.trBs,dd:df.trDd})):'Từ 17h tự lấy kíp trực'}</span></div>${can?'<button type="button" class="gd-btn" onclick="gmnTeamEdit()">Đổi</button>':''}</div>`}
     else{const nday=new Set(L.map(x=>x.ngay)).size;c4=`<div class="gd-sc"><span class="gd-cl1">Số ngày có ca</span><div class="gd-cv">${nday} <small>ngày</small></div></div>`}
     const D=gdDups(L);
-    const drop=can&&M==='day'?gpaHtml(df):'';
+    const drop=can?gpaHtml(df,M==='day',tb):'';
     const meta=`<div class="gd-meta"><b>${L.length} ca</b>${tb?' · xếp theo giờ':''}${D.size&&tb?' · <span class="gd-lg"><i></i>ca có thể bị trùng</span>':''}${GMN.loading?' · <span class="gd-ld">đang cập nhật…</span>':''}${!tb&&can?'<button type="button" class="gd-btn pri gd-addc" onclick="gmnForm(-1)">+ Thêm ca</button>':''}</div>`;
     const W=document.createElement('div');W.id='gmdW';W.className='gmd-w';
     W.innerHTML=`<div class="gd-bar"><div class="gd-act">
         <label class="gd-s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gmdQ" placeholder="Tìm tên, mã BA, thủ thuật…" value="${esc(GD.q)}" autocomplete="off"></label>
-        <div class="gd-seg"><button type="button" class="${tb?'':'on'}" data-v="card">Dạng thẻ</button><button type="button" class="${tb?'on':''}" data-v="tbl">Dạng bảng</button></div>
+        <div class="gd-seg"${can?' hidden':''}><button type="button" class="${tb?'':'on'}" data-v="card">Dạng thẻ</button><button type="button" class="${tb?'on':''}" data-v="tbl">Dạng bảng</button></div>
         <button type="button" class="gd-btn" data-a="in">In</button><button type="button" class="gd-btn" data-a="xls">Tải Excel</button></div></div>
       <div class="gd-row"><div class="gd-main">${drop}${meta}<div id="gmdBody"></div>${tb&&can?`<div class="gd-hint">Bấm ô nào là gõ thẳng trong ô, Enter lưu, Tab sang ô kế, Esc bỏ. Đối tượng bấm để đổi, Thủ thuật bấm để chọn. Nút bút mở cả ca.</div>`:''}</div>
         <aside class="gd-aside"><div class="gd-cards"><div class="gd-sc"><span class="gd-cl1">${l1}</span><div class="gd-cv">${L.length}</div></div>
@@ -13234,15 +13256,18 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   window.GPA=window.GPA||{};
   const gn=v=>String(v||'').trim();
   window.gdKipH=function(x){const b=x&&x.bs?shortNames(x.bs).replace(/^BS\.?\s+/i,''):'',d=x&&x.dd?shortNames(x.dd).replace(/^(ĐD|PM)\.?\s+/i,''):'';
-    return (b?`<span class="gk"><i>BS</i>${esc(b)}</span>`:'')+(d?`<span class="gk dd"><i>ĐD</i>${esc(d)}</span>`:'')};
-  window.gpaHtml=function(df){const G=window.GPA,td=todayStr(),now=GMN.d===td?gmnNowHM():'';const gio=G.gio!=null?G.gio:now;
+    return esc([b?'BS '+b:'',d?'ĐD '+d:''].filter(Boolean).join(' · '))};
+  window.gpaHtml=function(df,day,tb){const G=window.GPA,td=todayStr(),now=GMN.d===td?gmnNowHM():'';const gio=G.gio!=null?G.gio:now;
     const t=gmnTeamAt(df||{},gio||now||'08:00');
     const seg=(k,opts,def)=>{const v=G[k]||def;return `<div class="gpa-sg" data-k="${k}">${opts.map(o=>`<button type="button" class="${v===o?'on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`};
     const ctv=G.canThiep||GMN_CT_OPT[0][0],more=((GMN.sug&&GMN.sug.ct)||[]).filter(v=>!GMN_CT_OPT.some(o=>o[0]===v||(gmnCtKey(o[0])===gmnCtKey(v)&&gmnCtKey(v)!=='k'))).slice(0,6);
     const ctl=GMN_CT_OPT.map(o=>[o[0],o[1]]).concat(more.map(v=>[v,gmnShort(v)]));if(!ctl.some(o=>o[0]===ctv))ctl.push([ctv,gmnShort(ctv)]);
     const inp=(k,ph,ex)=>`<input id="gpa_${k}" data-g="${k}" value="${esc(G[k]!=null?G[k]:'')}" placeholder="${ph}" autocomplete="off" ${ex||''}>`;
-    return `<div class="gpa" id="gmdDrop"><div class="gpa-h"><b>+ Thêm ca</b><span class="gpa-tip">Enter để lưu, con trỏ quay về ô Họ tên để nhập ca tiếp. Kéo thả ảnh bệnh án vào trang này cũng được.</span>
-      <div class="gpa-b"><button type="button" class="gpa-x c1" data-a="img">${GMN_IC.img}Ảnh bệnh án</button><button type="button" class="gpa-x c2" data-a="dan">${GMN_IC.dan}Dán thông tin</button><button type="button" class="gpa-x c3" data-a="man">${GMN_IC.man}Chụp màn hình</button></div></div>
+    const bar=`<div class="gpa-bar"><div class="gpa-grp"><button type="button" class="gpa-add${G.open&&day?' on':''}" data-gpa="open" aria-expanded="${G.open&&day?'true':'false'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ca</button>
+      <button type="button" class="gpa-o" data-a="man">${GMN_IC.man}<span>Chụp màn hình</span></button><button type="button" class="gpa-o" data-a="dan">${GMN_IC.dan}<span>Dán thông tin</span></button></div>
+      <div class="gpa-vw"><small>Xem dạng</small><div class="gpa-sw"><button type="button" class="${tb?'':'on'}" data-v="card">Thẻ</button><button type="button" class="${tb?'on':''}" data-v="tbl">Bảng</button></div></div></div>`;
+    if(!(G.open&&day))return `<div class="gpa gpa-c" id="gmdDrop">${bar}</div>`;
+    return `<div class="gpa" id="gmdDrop">${bar}<div class="gpa-p"><div class="gpa-h"><span class="gpa-tip">Enter để lưu, con trỏ quay về ô Họ tên để nhập ca tiếp. Esc để đóng. Kéo thả ảnh bệnh án vào trang cũng được.</span><button type="button" class="gpa-cl" data-gpa="close" aria-label="Đóng ô Thêm ca">Đóng</button></div>
       <div class="gpa-r r1"><label><span>Giờ</span><input id="gpa_gio" data-g="gio" value="${esc(gio)}" placeholder="hh:mm" inputmode="numeric" autocomplete="off"></label>
         <label><span>Họ tên</span>${inp('hoTen','Họ và tên bệnh nhân','autocapitalize="words" spellcheck="false"').replace('id="gpa_hoTen"','id="gpa_ten"')}</label>
         <label><span>Tuổi</span>${inp('tuoi','','inputmode="numeric"')}</label>
@@ -13251,8 +13276,8 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         <div class="gpa-f"><span>Đối tượng</span>${seg('doiTuong',['Dịch vụ','BHYT'],'Dịch vụ')}</div></div>
       <div class="gpa-r r2"><label><span>Thủ thuật</span><select id="gpa_ct" data-g="canThiep">${ctl.map(o=>`<option value="${esc(o[0])}"${o[0]===ctv?' selected':''}>${esc(o[1])}</option>`).join('')}<option value="__k">Khác…</option></select></label>
         <label><span>Chẩn đoán</span>${inp('chanDoan','Nếu có')}</label><label><span>Ghi chú</span>${inp('ghiChu','Nếu có')}</label>
-        <div class="gpa-f gpa-kip"><span>Kíp${df&&df.ovr?' (đã sửa tay)':t.tr?' (kíp trực)':' (theo Phân công)'}</span><div class="gpa-kv">${gdKipH(t)||'<i class="gd-mu">Chưa có trong Phân công</i>'}<button type="button" class="gpa-dk" onclick="gmnTeamEdit()">Đổi</button></div></div>
-        <button type="button" class="gd-btn pri gpa-sv" data-gpa="sv">Lưu ca</button></div></div>`};
+        <div class="gpa-f gpa-kip"><span>Kíp${df&&df.ovr?' (đã sửa tay)':t.tr?' (kíp trực)':' (theo Phân công)'}</span><div class="gpa-kv"><span class="gpa-kt">${gdKipH(t)||'<i class="gd-mu">Chưa có trong Phân công</i>'}</span><button type="button" class="gpa-dk" onclick="gmnTeamEdit()">Đổi</button></div></div>
+        <button type="button" class="gd-btn pri gpa-sv" data-gpa="sv">Lưu ca</button></div></div></div>`};
   const inGpa=e=>e.target&&e.target.closest&&e.target.closest('.gpa');
   document.addEventListener('input',e=>{const el=e.target;if(!inGpa(e)||!el.dataset.g)return;GPA[el.dataset.g]=el.value});
   document.addEventListener('change',e=>{const el=e.target;if(!inGpa(e)||el.id!=='gpa_ct')return;
@@ -13260,11 +13285,14 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   const save=()=>{const G=GPA,ten=gn(G.hoTen);if(!ten){const n=$('gpa_ten');if(n)n.focus();showToast('Gõ họ tên bệnh nhân');return}
     const gio=gn(G.gio!=null?G.gio:(GMN.d===todayStr()?gmnNowHM():''));
     const ex={tuoi:G.tuoi,gioi:G.gioi,maBA:G.maBA,doiTuong:G.doiTuong||'Dịch vụ',canThiep:G.canThiep||GMN_CT_OPT[0][0],chanDoan:G.chanDoan,ghiChu:G.ghiChu};
-    window.GPA={doiTuong:G.doiTuong,canThiep:G.canThiep};try{gdAddX(gio,ten,ex)}catch(x){console.error(x);showToast(errMsg(x))}};
+    window.GPA={open:true,doiTuong:G.doiTuong,canThiep:G.canThiep};try{gdAddX(gio,ten,ex)}catch(x){console.error(x);showToast(errMsg(x))}};
   document.addEventListener('click',e=>{if(!inGpa(e))return;const b=e.target.closest('.gpa-sg button');
     if(b){const k=b.parentNode.dataset.k;GPA[k]=GPA[k]===b.dataset.v&&k==='gioi'?'':b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',GPA[k]===x.dataset.v));return}
-    if(e.target.closest('[data-gpa="sv"]'))save()});
-  document.addEventListener('keydown',e=>{if(!inGpa(e)||e.key!=='Enter'||e.isComposing)return;const el=e.target;if(el.tagName!=='INPUT'&&el.tagName!=='SELECT')return;e.preventDefault();
+    if(e.target.closest('[data-gpa="sv"]'))return save();
+    if(e.target.closest('[data-gpa="close"]')){GPA.open=false;return gmnRender()}
+    const op=e.target.closest('[data-gpa="open"]');if(op){if(GMN.mode!=='day'){return gmnForm(-1)}GPA.open=!GPA.open;gmnRender();if(GPA.open)setTimeout(()=>{const n=$('gpa_ten');if(n)n.focus()},30);return}
+    const v=e.target.closest('.gpa-sw button');if(v){e.stopPropagation();gmnSetView(v.dataset.v)}},true);
+  document.addEventListener('keydown',e=>{if(inGpa(e)&&e.key==='Escape'&&GPA.open){e.preventDefault();GPA.open=false;gmnRender();return}if(!inGpa(e)||e.key!=='Enter'||e.isComposing)return;const el=e.target;if(el.tagName!=='INPUT'&&el.tagName!=='SELECT')return;e.preventDefault();
     if(el.id==='gpa_gio'){const n=$('gpa_ten');if(n)n.focus();return}save()});
 }
 
