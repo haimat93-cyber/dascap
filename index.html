@@ -4892,6 +4892,7 @@ body.gmd #gmnFab:not([style*="none"]){display:grid!important;right:28px;bottom:2
 .gmd-w:has(.gpa-bar) .gd-bar .gd-seg{display:none}
 .gpa-kt{font-size:13.5px;color:#0f172a}
 .gmd-w .gd-seg[hidden]{display:none!important}
+.nv-menu .nv-sep{height:1px;background:#e2e8f0;margin:4px 6px}
 </style>
 </head>
 <body>
@@ -13294,6 +13295,32 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     const v=e.target.closest('.gpa-sw button');if(v){e.stopPropagation();gmnSetView(v.dataset.v)}},true);
   document.addEventListener('keydown',e=>{if(inGpa(e)&&e.key==='Escape'&&GPA.open){e.preventDefault();GPA.open=false;gmnRender();return}if(!inGpa(e)||e.key!=='Enter'||e.isComposing)return;const el=e.target;if(el.tagName!=='INPUT'&&el.tagName!=='SELECT')return;e.preventDefault();
     if(el.id==='gpa_gio'){const n=$('gpa_ten');if(n)n.focus();return}save()});
+}
+
+/* ----- 13ek (31/12, anh Hoàng): máy tính – menu "Thêm" có mục Lịch trực tháng; rê chuột qua nút Thêm là mở menu, không cần bấm ----- */
+{
+  const SC=()=>{const L=[];try{if(typeof canView==='function'&&canView('pc'))L.push({k:'lt',t:'Lịch trực tháng',on:TAB==='pc'&&typeof PC_MODE!=='undefined'&&PC_MODE==='lt',
+      ic:'<svg class="ic2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>',
+      go:()=>{switchTab('pc');try{if(PC_MODE!=='lt')switchPcMode('lt')}catch(e){}}})}catch(e){}return L};
+  window.__navSC={lt:()=>{const x=SC().find(y=>y.k==='lt');if(x)x.go()}};
+  let HT=0;
+  const close=()=>{const m=$('nvMenu');if(m){m.classList.remove('open');delete m.dataset.hv}};
+  const later=()=>{clearTimeout(HT);HT=setTimeout(close,260)};
+  navMenu=function(btn,hover){let m=$('nvMenu');if(!m){m=document.createElement('div');m.id='nvMenu';m.className='nv-menu';document.body.appendChild(m);document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.nv-more')))close()});
+      m.addEventListener('mouseenter',()=>clearTimeout(HT));m.addEventListener('mouseleave',()=>{if(m.dataset.hv)later()})}
+    clearTimeout(HT);
+    if(m.classList.contains('open')){if(hover)return;if(m.dataset.hv){delete m.dataset.hv;return}close();return}
+    const L=[...document.querySelectorAll('.tabs-desk .tab.nv-ov[data-tab]')],S=SC();if(!L.length&&!S.length)return;
+    m.innerHTML=L.map(t=>{const c=t.cloneNode(true);c.querySelectorAll('.tl-s').forEach(x=>x.remove());const name=(t.getAttribute('title')||c.textContent).trim();const ic=t.querySelector('svg.icc')||t.querySelector('svg.ic');
+      return `<button type="button" class="${t.dataset.tab===TAB?'active':''}" onclick="document.getElementById('nvMenu').classList.remove('open');switchTab('${t.dataset.tab}')">${ic?ic.outerHTML.replace('class="ic"','class="ic2"'):''}<span>${esc(name)}</span></button>`}).join('')
+      +(L.length&&S.length?'<div class="nv-sep"></div>':'')
+      +S.map(x=>`<button type="button" class="${x.on?'active':''}" onclick="document.getElementById('nvMenu').classList.remove('open');__navSC.${x.k}()">${x.ic}<span>${esc(x.t)}</span></button>`).join('');
+    const r=btn.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-220))+'px';if(hover)m.dataset.hv='1';else delete m.dataset.hv;m.classList.add('open')};
+  {const _b=navMoreBtn;navMoreBtn=function(){const b=_b.apply(this,arguments);if(b&&!b.dataset.hov){b.dataset.hov='1';
+      b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)navMenu(b,true)});
+      b.addEventListener('mouseleave',()=>{const m=$('nvMenu');if(m&&m.dataset.hv)later()})}return b}}
+  {const _nf=navFit;navFit=function(){const r=_nf.apply(this,arguments);try{const nav=document.querySelector('.tabs-desk');if(nav&&nav.offsetParent&&SC().length){const b=navMoreBtn();if(b){b.classList.add('on');if(TAB==='pc'&&PC_MODE==='lt'&&!nav.querySelector('.tab.active[data-tab]:not(.nv-ov)'))b.classList.add('active')}}}catch(e){}return r}}
+  setTimeout(()=>{try{navFit()}catch(e){}},0);
 }
 
 
