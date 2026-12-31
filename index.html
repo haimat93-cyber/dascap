@@ -4769,6 +4769,8 @@ body.lt-on .lt-top{display:flex;align-items:center;justify-content:center;font-w
   #view-pc #pcBar .seg.pcm .ic,#view-pc #pcBar .seg.pcm svg{display:none}
   .lt2-h{top:calc(var(--pcTop,54px) + var(--pcBarH,60px) - 1px)}
 }
+/* 13dz: tắt thông báo đẩy – không còn thanh / nút bật */
+#pushBar,#acctPush{display:none!important}
 </style>
 </head>
 <body>
@@ -13109,6 +13111,15 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     if(!same&&c){void c.offsetWidth;c.classList.add('pc-fade');setTimeout(()=>{c.style.minHeight=''},350);
       const y=top();if(window.scrollY>y)try{window.scrollTo({top:y,behavior:'smooth'})}catch(e){window.scrollTo(0,y)}}
     return r}}
+}
+/* ===== 13dz (31/12, anh Hoàng: "tắt các thông báo hiện tại (VAS, nhắc phụ mê...)", không bắt người dùng bật thông báo nữa)
+   Không hiện thanh "Bật thông báo từ DASCAP", bỏ nút bật trong Tài khoản. Máy nào đã bật: lần mở app tới tự huỷ đăng ký
+   (gỡ cả trên máy chủ qua waPushUnsub) → không nhận thông báo VAS / nhắc Sổ PT nữa ===== */
+{
+  pushInit=async function(){try{if(GUEST||!pushOk())return;try{pushBar(false)}catch(e){}
+    const s=await pushSub();if(s){try{if(getToken())await call('waPushUnsub',s.endpoint,getToken())}catch(e){}try{await s.unsubscribe()}catch(e){}}
+    LS.removeItem('DASCAP_PUSH_D');LS.setItem('DASCAP_PUSH_X','1')}catch(e){}};
+  pushBar=function(){const b=$('pushBar');if(b)b.remove()};
 }
 
 
