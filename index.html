@@ -13270,7 +13270,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   window.gdKipH=function(x){const b=x&&x.bs?shortNames(x.bs).replace(/^BS\.?\s+/i,''):'',d=x&&x.dd?shortNames(x.dd).replace(/^(ĐD|PM)\.?\s+/i,''):'';
     return esc([b?'BS '+b:'',d?'ĐD '+d:''].filter(Boolean).join(' · '))};
   window.gpaHtml=function(df,day,tb){const G=window.GPA,td=todayStr(),now=GMN.d===td?gmnNowHM():'';const gio=G.gio!=null?G.gio:now;
-    const t=gmnTeamAt(df||{},gio||now||'08:00');
+    const t0=gmnTeamAt(df||{},gio||now||'08:00'),one=!!(G.bs||G.dd),t=one?{bs:G.bs,dd:G.dd}:t0;
     const seg=(k,opts,def)=>{const v=G[k]||def;return `<div class="gpa-sg" data-k="${k}">${opts.map(o=>`<button type="button" class="${v===o?'on':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`};
     const ctv=G.canThiep||GMN_CT_OPT[0][0],more=((GMN.sug&&GMN.sug.ct)||[]).filter(v=>!GMN_CT_OPT.some(o=>o[0]===v||(gmnCtKey(o[0])===gmnCtKey(v)&&gmnCtKey(v)!=='k'))).slice(0,6);
     const ctl=GMN_CT_OPT.map(o=>[o[0],o[1]]).concat(more.map(v=>[v,gmnShort(v)]));if(!ctl.some(o=>o[0]===ctv))ctl.push([ctv,gmnShort(ctv)]);
@@ -13288,7 +13288,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         <div class="gpa-f"><span>Đối tượng</span>${seg('doiTuong',['Dịch vụ','BHYT'],'Dịch vụ')}</div></div>
       <div class="gpa-r r2"><label><span>Thủ thuật</span><select id="gpa_ct" data-g="canThiep">${ctl.map(o=>`<option value="${esc(o[0])}"${o[0]===ctv?' selected':''}>${esc(o[1])}</option>`).join('')}<option value="__k">Khác…</option></select></label>
         <label><span>Chẩn đoán</span>${inp('chanDoan','Nếu có')}</label><label><span>Ghi chú</span>${inp('ghiChu','Nếu có')}</label>
-        <div class="gpa-f gpa-kip"><span>Kíp${df&&df.ovr?' (đã sửa tay)':t.tr?' (kíp trực)':' (theo Phân công)'}</span><div class="gpa-kv"><span class="gpa-kt">${gdKipH(t)||'<i class="gd-mu">Chưa có trong Phân công</i>'}</span><button type="button" class="gpa-dk" onclick="gmnTeamEdit()">Đổi</button></div></div>
+        <div class="gpa-f gpa-kip"><span>Kíp${one?' (riêng ca này)':df&&df.ovr?' (đã sửa tay)':t0.tr?' (kíp trực)':' (theo Phân công)'}</span><div class="gpa-kv"><span class="gpa-kt">${gdKipH(t)||'<i class="gd-mu">Chưa có trong Phân công</i>'}</span><button type="button" class="gpa-dk" onclick="window.__gpaKip=1;gmnTeamEdit()">Đổi</button></div></div>
         <button type="button" class="gd-btn pri gpa-sv" data-gpa="sv">Lưu ca</button></div></div></div>`};
   const inGpa=e=>e.target&&e.target.closest&&e.target.closest('.gpa');
   document.addEventListener('input',e=>{const el=e.target;if(!inGpa(e)||!el.dataset.g)return;GPA[el.dataset.g]=el.value});
@@ -13296,7 +13296,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     if(el.value==='__k'){const v=(prompt('Thủ thuật khác:','')||'').trim();if(v)GPA.canThiep=v;GMN._df=0;try{gmnRender()}catch(x){}return}GPA.canThiep=el.value});
   const save=()=>{const G=GPA,ten=gn(G.hoTen);if(!ten){const n=$('gpa_ten');if(n)n.focus();showToast('Gõ họ tên bệnh nhân');return}
     const gio=gn(G.gio!=null?G.gio:(GMN.d===todayStr()?gmnNowHM():''));
-    const ex={tuoi:G.tuoi,gioi:G.gioi,maBA:G.maBA,doiTuong:G.doiTuong||'Dịch vụ',canThiep:G.canThiep||GMN_CT_OPT[0][0],chanDoan:G.chanDoan,ghiChu:G.ghiChu};
+    const ex={bs:G.bs,dd:G.dd,tuoi:G.tuoi,gioi:G.gioi,maBA:G.maBA,doiTuong:G.doiTuong||'Dịch vụ',canThiep:G.canThiep||GMN_CT_OPT[0][0],chanDoan:G.chanDoan,ghiChu:G.ghiChu};
     window.GPA={open:true,doiTuong:G.doiTuong,canThiep:G.canThiep};try{gdAddX(gio,ten,ex)}catch(x){console.error(x);showToast(errMsg(x))}};
   document.addEventListener('click',e=>{if(!inGpa(e))return;const b=e.target.closest('.gpa-sg button');
     if(b){const k=b.parentNode.dataset.k;GPA[k]=GPA[k]===b.dataset.v&&k==='gioi'?'':b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',GPA[k]===x.dataset.v));return}
@@ -13356,6 +13356,15 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   document.addEventListener('focusin',e=>{const el=e.target;if(!touch()||!ok(el))return;clearTimeout(UT);cur=el;plan()},true);
   document.addEventListener('focusout',e=>{if(e.target!==cur)return;cur=null;clearTimeout(UT);UT=setTimeout(()=>{if(!cur)unpad()},400)},true);
   try{visualViewport.addEventListener('resize',()=>{if(cur)plan()})}catch(e){}
+}
+
+/* ----- 13eo (31/12, anh Hoàng): đổi kíp từ ô Thêm ca có thêm "Chỉ sửa ca này" ----- */
+{
+  const _e=gmnTeamEdit;gmnTeamEdit=function(){const fromAdd=window.__gpaKip;window.__gpaKip=0;const r=_e.apply(this,arguments);
+    try{const m=$('modalGmnT');if(fromAdd&&m){const G=window.GPA||{};if(G.bs||G.dd){const b=$('gmT_bs'),d=$('gmT_dd');if(b)b.value=G.bs||'';if(d)d.value=G.dd||''}
+      const p=m.querySelector('.acts .pri');if(p)p.insertAdjacentHTML('afterend','<button class="sec" onclick="gpaKipOne()">Chỉ sửa ca này<small>Chỉ ca đang nhập, các ca sau vẫn theo kíp của ngày</small></button>')}}catch(e){}return r};
+  window.gpaKipOne=function(){const G=window.GPA||(window.GPA={});G.bs=($('gmT_bs').value||'').trim();G.dd=($('gmT_dd').value||'').trim();G.open=true;closeAll();
+    try{GD_FORCE_R()}catch(e){try{gmnRender()}catch(x){}}setTimeout(()=>{const n=$('gpa_ten');if(n&&!n.value)n.focus()},30);showToast('Kíp riêng cho ca đang nhập')};
 }
 
 
