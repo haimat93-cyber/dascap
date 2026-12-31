@@ -4653,6 +4653,41 @@ body.lt-on #dateCtl{display:none!important}
 .lt-top{display:none}
 body.lt-on .lt-top{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#0f172a;white-space:nowrap;padding:0 10px}
 @media(max-width:760px){body[data-tab=pc].pcm-lt.lt-on .topbar{display:flex!important}body.lt-on .lt-top{flex:1;font-size:15px}}
+/* 13dw: Lịch trực tháng dạng thẻ (điện thoại) */
+.ltc-list{display:flex;flex-direction:column;gap:6px}
+.ltc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:#fff;border:1px solid var(--border,#e2e8f0);border-radius:12px;padding:8px 10px}
+.ltc-d{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;background:#f1f5f9;font-weight:800;font-size:17px;color:#0f172a;min-height:44px}
+.ltc-d small{font-size:10.5px;font-weight:700;color:#64748b}
+.ltc.wk .ltc-d{background:#fef3c7}.ltc.wk .ltc-d small{color:#b45309}
+.ltc.td{border:2px solid #0f766e;background:#f0fdfa}.ltc.td .ltc-d{background:#0f766e;color:#fff}.ltc.td .ltc-d small{color:#ccfbf1}
+.ltc-g{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:13px}
+.ltc-r{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltc-r span{color:#94a3b8;font-size:11px;margin-right:4px}.ltc-r b{font-weight:600;color:#0f172a}.ltc-r b i{color:#cbd5e1;font-style:normal;font-weight:400}
+.ltc-r b.ed{cursor:pointer}.ltc-r input{width:100%;height:28px;font-size:13px}
+.ltc-ocs{display:flex;gap:6px;margin-top:4px}
+.ltc-oc{border:1px solid #cbd5e1;background:#fff;color:#64748b;border-radius:999px;font:inherit;font-size:11px;font-weight:700;padding:1px 8px;min-height:24px}
+.ltc-oc.on{background:#ccfbf1;border-color:#5eead4;color:#0f766e}
+.ltc-n{margin-top:4px;font-size:12.5px;color:#334155;border-top:1px dashed #e2e8f0;padding-top:4px;min-height:18px}
+.ltc-n .lt-by{margin-left:5px;font-size:9.5px;color:#94a3b8;white-space:nowrap}.ltc-n .lt-add{color:#94a3b8;font-size:12px}
+.ltc-n input{width:100%;height:30px;font-size:13px}
+.lt-imp{white-space:nowrap;color:#0f766e;border-color:#0f766e}
+/* hộp Thêm nhanh */
+#ltImp{width:min(760px,96vw);max-height:min(760px,calc(var(--vvh,100vh) - 40px));display:none;flex-direction:column;gap:10px;padding:14px 14px 12px;z-index:72}
+#ltImp.open{display:flex}
+.lti-hd{display:flex;align-items:center;justify-content:space-between}.lti-hd b{font-size:17px}
+.lti-btn{display:flex;gap:8px}.lti-btn>*{flex:1;justify-content:center;cursor:pointer}
+.lti-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.lti-h{font-size:13px;color:#475569;line-height:1.45}.lti-h .k{padding:0 4px;border-radius:3px}.lti-h .k.ch{background:#fef9c3}.lti-h .k.bad{background:#fee2e2;color:#b91c1c}
+#ltiTxt{width:100%;font:inherit;font-size:13px;border:1px solid #cbd5e1;border-radius:10px;padding:8px;box-sizing:border-box}
+.lti-t{flex:1;min-height:0;overflow:auto;border:1px solid #e2e8f0;border-radius:10px}
+.lti-t table{width:100%;border-collapse:collapse;font-size:12.5px}.lti-t th{position:sticky;top:0;background:#f1f5f9;color:#475569;text-align:left;padding:5px 6px;font-size:11.5px}
+.lti-t td{padding:5px 6px;border-bottom:1px solid #eef2f6;white-space:nowrap}.lti-t td.ch{background:#fef9c3}.lti-t td.bad{background:#fee2e2;color:#b91c1c}.lti-t td.skip{color:#94a3b8;text-decoration:line-through}.lti-t td.na{color:#cbd5e1}
+.lti-o{display:flex;align-items:center;gap:8px;font-size:13px;color:#334155}
+.lti-f{display:flex;gap:8px;justify-content:flex-end}.lti-f .btn{min-width:110px}
+@media(max-width:760px){#ltImp{width:100vw;height:calc(100dvh - 34px);max-height:none;top:auto;bottom:0;left:0;transform:none;border-radius:18px 18px 0 0}.lti-f .lti-go{flex:2}.lti-f .btn{flex:1}}
+/* thẻ: chỉ hiện Oncall đang bật; người sửa bấm ô ngày để hiện nút bật / tắt */
+.ltc-ocs:not(.has){display:none}.ltc-ocs .ltc-oc:not(.on){display:none}
+.ltc.ocx .ltc-ocs{display:flex}.ltc.ocx .ltc-ocs .ltc-oc{display:inline-block}
+.ltc-d[onclick]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -12766,7 +12801,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
 /* ===== 13du (31/12, anh Hoàng): Lịch trực tháng – ai xem được lịch trực đều thêm / sửa được ô Ghi chú;
    cuối ghi chú có chữ rất nhỏ: ai sửa / thêm và lúc nào. Máy chủ: file riêng LichTrucGhiChu.gs (waSaveLtNote, waGetLtNoteBy) ===== */
 {
-  const BY={};let NOTE_SRV=true;
+  const BY={};let NOTE_SRV=true;window.__ltBy=()=>BY[LT?LT.nam+'-'+pad(LT.thang):'']||{};
   const ymOf=()=>LT?LT.nam+'-'+pad(LT.thang):'';
   const byLoad=(m,y)=>{const ym=y+'-'+pad(m);if(!BY[ym]){const c=cacheLS('LTBY_'+ym);if(c)BY[ym]=c}
     call('waGetLtNoteBy',m,y,getToken()).then(r=>{BY[ym]=(r&&r.by)||{};cacheLS('LTBY_'+ym,BY[ym]);NOTE_SRV=true;if(PC_MODE==='lt')try{ltPaint()}catch(e){}}).catch(e=>{if(/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e))){NOTE_SRV=false;if(PC_MODE==='lt')try{ltPaint()}catch(x){}}})};
@@ -12793,7 +12828,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
 /* ===== 13dv (31/12, anh Hoàng): Lịch trực tháng – không hiện ô "kíp trực ngày" ở trên; thanh DASCAP ghi "Lịch trực tháng MM/YYYY"
    thay cho ô chọn ngày; mở lịch là tự cuộn tới ngày hôm nay ===== */
 {
-  let SCR=false;
+  let SCR=false;window.__ltScr=()=>SCR;window.__ltScrDone=()=>{SCR=false};
   const ttl=()=>{let t=$('ltTopTitle');const c=$('dateCtl');if(!t&&c){t=document.createElement('div');t.id='ltTopTitle';t.className='lt-top';c.after(t)}
     if(t)t.textContent=LT?`Lịch trực tháng ${pad(LT.thang)}/${LT.nam}`:'Lịch trực tháng'};
   const upd=()=>{const on=typeof TAB!=='undefined'&&TAB==='pc'&&PC_MODE==='lt';document.body.classList.toggle('lt-on',on);if(on)ttl()};
@@ -12804,6 +12839,98 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   {const _p=ltPaint;ltPaint=function(){const r=_p.apply(this,arguments);upd();toToday();return r}}
   {const _r=renderPc;renderPc=function(){const r=_r.apply(this,arguments);upd();return r}}
   {const _sh=shiftLt;shiftLt=function(){SCR=false;return _sh.apply(this,arguments)}}
+}
+/* ===== 13dw (31/12, anh Hoàng duyệt bản mẫu): Lịch trực tháng trên điện thoại – mỗi ngày 1 thẻ (không kéo ngang),
+   ghi chú trong thẻ; nút "Thêm nhanh" (người có quyền sửa phân công): chọn file Excel hoặc dán bảng đã copy → xem trước → Ghi vào lịch ===== */
+{
+  const narrow=()=>{try{return matchMedia('(max-width:760px)').matches}catch(e){return false}};
+  const LTK=[['bs','BS',0,'dl_bs'],['dd','ĐD',1,'dl_pm'],['dc','DC',2,'dl_dc'],['hths','HT',3,'dl_ht']];
+  {const _h=ltHtml;ltHtml=function(){let h=_h.apply(this,arguments);if(!LT)return h;
+    try{const ed=pcCanEditLt();
+      if(ed)h=h.replace('<div class="search-box">','<button class="btn ghost lt-imp" onclick="ltImpOpen()" title="Thêm lịch nhanh từ file Excel hoặc bảng đã copy">⤓ Thêm nhanh</button><div class="search-box">');
+      if(!narrow())return h;
+      const a=h.indexOf('<div class="lt-wrap">'),b=h.indexOf('</table></div>',a);if(a<0||b<0)return h;
+      const q=LT_Q.toLowerCase(),hit=d=>q&&LT_COLS.some(([k])=>ltVal(d,k).toLowerCase().includes(q)),days=LT.days.filter(d=>!q||hit(d)),today=todayStr();
+      const hl=v=>{const s=esc(v||'');return q&&String(v).toLowerCase().includes(q)?`<span class="hl">${s}</span>`:s};
+      const cards=days.map(d=>{const i=LT.days.indexOf(d);
+        const role=([k,l,idx,dl])=>{const v=ltVal(d,k);return `<div class="ltc-r"><span>${l}</span><b${ed?` class="ed" onclick="event.stopPropagation();ltEdit(this,${i},'${k}',${idx},'${dl}')"`:''}>${v?hl(shortNames(v)):'<i>—</i>'}</b></div>`};
+        const oc=(k,l,on)=>ed?`<button type="button" class="ltc-oc${on?' on':''}" onclick="event.stopPropagation();ltOncall(${i},'${k}')" aria-pressed="${!!on}">${l}</button>`:(on?`<span class="ltc-oc on">${l}</span>`:'');
+        return `<div class="ltc${d.iso===today?' td':d.weekend?' wk':''}" data-day="${d.ngay}"><div class="ltc-d"${ed?` onclick="this.closest('.ltc').classList.toggle('ocx')" title="Bấm để bật / tắt Oncall"`:''}><small>${esc(d.thu)}</small>${pad(d.ngay)}</div><div class="ltc-b"><div class="ltc-g">${LTK.map(role).join('')}</div>
+          ${(ed||d.oncallPM||d.oncallHT)?`<div class="ltc-ocs${d.oncallPM||d.oncallHT?' has':''}">${oc('pm','Oncall PM',d.oncallPM)}${oc('ht','Oncall HT',d.oncallHT)}</div>`:''}<div class="ltc-n lt-note" data-day="${d.ngay}"></div></div></div>`}).join('');
+      h=h.slice(0,a)+`<div class="ltc-list">${cards}</div>`+h.slice(b+'</table></div>'.length)}catch(e){}
+    return h}}
+  /* ghi chú trong thẻ: dùng chung cách hiện / sửa với bảng */
+  {const _d=ltNoteDeco;ltNoteDeco=function(){_d.apply(this,arguments);try{const L=document.querySelector('#pcContent .ltc-list');if(!L||!LT)return;
+    L.querySelectorAll('.ltc-n').forEach(n=>{if(n.querySelector('input'))return;const day=+n.dataset.day,d=LT.days.find(x=>x.ngay===day);if(!d)return;const t=String(d.ghiChu||'');
+      n.innerHTML=t?`<span class="lt-nt">${esc(t)}</span>`:'';n.dataset.t=t?'1':'';
+      ltNoteMark(n,day,t)})}catch(e){}}}
+  window.ltNoteMark=function(n,day,t){try{const by=(window.__ltBy&&window.__ltBy())||{};const b=by[day];if(t&&b)n.insertAdjacentHTML('beforeend',`<small class="lt-by">${esc(dispName(b.n||''))}${b.t?' · '+esc(b.t):''}</small>`);
+    const ok=!GUEST&&APP.user&&canView('pc');if(ok){n.classList.add('ed');n.onclick=e=>{e.stopPropagation();ltNoteEdit(n,day)};if(!t)n.innerHTML='<span class="lt-add">+ Ghi chú</span>'}}catch(e){}};
+  /* tự cuộn tới hôm nay cả khi xem dạng thẻ */
+  {const _p=ltPaint;ltPaint=function(){const r=_p.apply(this,arguments);try{if(window.__ltScr&&window.__ltScr()){const c=document.querySelector('#pcContent .ltc.td');if(c){window.__ltScrDone();setTimeout(()=>{try{c.scrollIntoView({block:'center'})}catch(e){}},30)}}}catch(e){}return r}}
+  addEventListener('resize',()=>{try{if(typeof TAB!=='undefined'&&TAB==='pc'&&PC_MODE==='lt'){LT_HTML='';ltPaint()}}catch(e){}});
+}
+/* ----- 13dw: Thêm nhanh lịch trực từ Excel / dán ----- */
+{
+  const IMP={rows:[],m:0,y:0,only:true};
+  const XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+  const loadX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement('script');s.src=XLSX_URL;s.onload=()=>window.XLSX?ok(window.XLSX):no(new Error('Không mở được file Excel'));s.onerror=()=>no(new Error('Không tải được phần đọc Excel, anh thử dán bảng đã copy'));document.head.appendChild(s)});
+  const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
+  const COLS=[[0,'bs',/^(bs|bac si|bsgm|bs gmhs|bs gm)/],[1,'dd',/^(dd gm|dd gmhs|dieu duong gm|phu me|dd$|dieu duong$)/],[2,'dc',/^(dc|dung cu|dd dung cu|dd dc)/],[3,'ht',/^(ht|hoi tinh|hoi suc|hs)/],[7,'gc',/^(ghi chu|note|gc)/]];
+  /* đọc 1 ô ngày: số 1–31, dd/mm(/yyyy), yyyy-mm-dd, số ngày kiểu Excel */
+  const dayOf=v=>{if(v==null||v==='')return null;if(v instanceof Date)return {d:v.getDate(),m:v.getMonth()+1,y:v.getFullYear()};const s=String(v).trim();
+    let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?$/);if(m)return {d:+m[1],m:+m[2],y:m[3]?(+m[3]<100?2000+(+m[3]):+m[3]):0};
+    m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return {d:+m[3],m:+m[2],y:+m[1]};
+    m=s.match(/^(?:t\d|cn|th[uứ]\s*\w+)?\s*(\d{1,2})$/i);if(m&&+m[1]>=1&&+m[1]<=31)return {d:+m[1],m:0,y:0};
+    if(/^\d{5}$/.test(s)){const dt=new Date(Math.round((+s-25569)*864e5));return {d:dt.getUTCDate(),m:dt.getUTCMonth()+1,y:dt.getUTCFullYear()}}return null};
+  /* bảng 2 chiều → các dòng {day, v:{0,1,2,3,7}} */
+  const parse=G=>{G=G.map(r=>r.map(c=>c==null?'':(c instanceof Date?c:String(c).trim())));let hi=-1,map=null;
+    for(let i=0;i<Math.min(G.length,12)&&hi<0;i++){const f=G[i].map(fold),mp={};let dc=-1;f.forEach((x,j)=>{if(dc<0&&/^(ngay|date|ngay truc)$/.test(x))dc=j;COLS.forEach(([idx,,re])=>{if(!(idx in mp)&&re.test(x))mp[idx]=j})});
+      if(dc>=0&&Object.keys(mp).length>=2){hi=i;map=Object.assign({d:dc},mp)}}
+    if(!map){map={d:0,0:1,1:2,2:3,3:4,7:5};hi=-1}
+    const out=[];for(let i=hi+1;i<G.length;i++){const r=G[i],dy=dayOf(r[map.d]);if(!dy||dy.d<1||dy.d>31)continue;const v={};[0,1,2,3,7].forEach(k=>{if(map[k]!=null)v[k]=String(r[map[k]]==null?'':r[map[k]]).trim()});
+      if(!Object.values(v).some(Boolean))continue;out.push({day:dy.d,m:dy.m,y:dy.y,v})}
+    return out};
+  const tsv=t=>String(t||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()).map(l=>l.split('\t'));
+  /* tên chưa có trong danh bạ */
+  const known=(v,dl)=>{const L=splitNames(v);if(!L.length)return true;const opts=[...(($(dl)||{}).options||[])].map(o=>fold(o.value)),sh=opts.map(o=>o.split(' ').pop());
+    return L.every(n=>{const f=fold(n).replace(/^(bs|ths|ts|pgs|gs|nt)\.?\s+/,'');return opts.includes(f)||opts.some(o=>o.endsWith(' '+f))||sh.includes(f)})};
+  const DL={0:'dl_bs',1:'dl_pm',2:'dl_dc',3:'dl_ht'},CUR=(d,k)=>{const x=LT.days.find(z=>z.ngay===d);if(!x)return '';return k===0?x.bs||'':k===1?x.dd||'':k===2?x.dc||'':k===3?htHs(x):x.ghiChu||''};
+  const sameV=(a,b)=>fold(splitNames(a).map(dispName).join('-'))===fold(splitNames(b).map(dispName).join('-'));
+  function draw(){const m=$('ltImp');if(!m)return;const b=m.querySelector('.lti-b');
+    if(!IMP.rows.length){b.innerHTML=`<div class="lti-h">Chọn file Excel, hoặc copy bảng lịch (từ Excel, Google Sheet) rồi bấm <b>Dán</b>. Cột cần có: Ngày, BS, ĐD, Dụng cụ, Hồi tỉnh, Ghi chú (không có tiêu đề thì đọc theo đúng thứ tự này).</div>
+      <textarea id="ltiTxt" placeholder="Hoặc dán bảng vào đây…" rows="5"></textarea>`;m.querySelector('.lti-go').disabled=true;m.querySelector('.lti-go').textContent='Ghi vào lịch';return}
+    const other=IMP.rows.filter(r=>r.m&&(r.m!==LT.thang||(r.y&&r.y!==LT.nam))).length,R=IMP.rows.filter(r=>!(r.m&&(r.m!==LT.thang||(r.y&&r.y!==LT.nam))));
+    let n=0;const rows=R.map(r=>{let ch=false;const td=[0,1,2,3,7].map(k=>{const v=r.v[k];if(v==null)return '<td class="na">·</td>';const cur=CUR(r.day,k),diff=!sameV(v,cur),fill=!String(cur).trim();
+        const use=diff&&(!IMP.only||fill);if(use)ch=true;const bad=k!==7&&v&&!known(v,DL[k]);
+        return `<td class="${bad?'bad ':''}${use?'ch':diff?'skip':''}" title="${diff&&cur?'Đang có: '+esc(cur):''}">${esc(k===7?v:shortNames(v))}</td>`}).join('');if(ch)n++;return `<tr><td>${pad(r.day)}</td>${td}</tr>`}).join('');
+    b.innerHTML=`<div class="lti-h">Đọc được <b>${R.length} ngày</b> cho tháng ${pad(LT.thang)}/${LT.nam}${other?` (bỏ ${other} dòng của tháng khác)`:''}. <span class="k ch">Ô vàng</span> sẽ được ghi, <span class="k bad">ô đỏ</span> là tên chưa có trong danh bạ${IMP.only?', ô gạch là ngày đã có người (giữ nguyên)':''}.</div>
+      <div class="lti-t"><table><thead><tr><th>Ngày</th><th>BS</th><th>ĐD</th><th>DC</th><th>HT</th><th>Ghi chú</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    const go=m.querySelector('.lti-go');go.disabled=!n;go.textContent=n?`Ghi vào lịch (${n} ngày)`:'Không có gì mới để ghi';IMP.n=n}
+  window.ltImpOpen=function(){if(!LT||!pcCanEditLt())return;IMP.rows=[];let m=$('ltImp');if(!m){m=document.createElement('div');m.id='ltImp';m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-label','Thêm nhanh lịch trực');document.body.appendChild(m)}
+    m.innerHTML=`<div class="lti-hd"><b>Thêm nhanh lịch tháng ${pad(LT.thang)}/${LT.nam}</b><button type="button" class="xbtn" onclick="ltImpClose()" aria-label="Đóng">&times;</button></div>
+      <div class="lti-btn"><label class="btn ghost">Chọn file Excel<input type="file" accept=".xlsx,.xls,.csv,.ods" hidden onchange="ltImpFile(this.files[0])"></label><button type="button" class="btn ghost" onclick="ltImpPaste()">Dán từ bảng đã copy</button></div>
+      <div class="lti-b"></div><label class="lti-o"><input type="checkbox" ${IMP.only?'checked':''} onchange="ltImpOnly(this.checked)"> Chỉ ghi vào ô còn trống</label>
+      <div class="lti-f"><button type="button" class="btn ghost" onclick="ltImpClose()">Hủy</button><button type="button" class="btn primary lti-go" onclick="ltImpSave()" disabled>Ghi vào lịch</button></div>`;
+    draw();openEl('ltImp')};
+  window.ltImpClose=()=>{const m=$('ltImp');if(m)m.classList.remove('open');try{if(!document.querySelector('.drawer.open,.modal.open'))$('backdrop').classList.remove('open')}catch(e){}};
+  window.ltImpOnly=v=>{IMP.only=!!v;draw()};
+  const take=(G,src)=>{IMP.rows=parse(G);if(!IMP.rows.length){showToast('Không đọc được ngày nào trong '+src+'. Cột đầu cần là Ngày.');return}draw()};
+  window.ltImpFile=async f=>{if(!f)return;try{if(/\.csv$/i.test(f.name)){const t=await f.text();take(t.split(/\r?\n/).map(l=>l.split(/[,;\t]/)),'file');return}
+    const X=await loadX(),wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:true});let best=null;
+    wb.SheetNames.forEach(n=>{const G=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:'dd/mm/yyyy',defval:''});const r=parse(G);if(!best||r.length>best.length)best=r});
+    IMP.rows=best||[];if(!IMP.rows.length)showToast('Không đọc được ngày nào trong file');draw()}catch(e){showToast(errMsg(e))}};
+  window.ltImpPaste=async()=>{const ta=$('ltiTxt');let t=ta?ta.value:'';if(!t.trim())try{t=await navigator.clipboard.readText()}catch(e){}
+    if(!t.trim()){showToast('Chưa có gì để dán. Copy bảng lịch rồi dán vào ô bên dưới.');if(ta)ta.focus();return}take(tsv(t),'bảng đã dán')};
+  document.addEventListener('paste',e=>{const m=$('ltImp');if(!m||!m.classList.contains('open'))return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t&&/\t|\n/.test(t)){e.preventDefault();take(tsv(t),'bảng đã dán')}});
+  window.ltImpSave=async function(){const go=$('ltImp').querySelector('.lti-go');if(go.disabled)return;
+    const m=LT.thang,y=LT.nam,R=IMP.rows.filter(r=>!(r.m&&(r.m!==m||(r.y&&r.y!==y)))),send=[];
+    R.forEach(r=>{const v={};[0,1,2,3,7].forEach(k=>{const x=r.v[k];if(x==null)return;const cur=CUR(r.day,k);if(!sameV(x,cur)&&(!IMP.only||!String(cur).trim()))v[k]=x});if(Object.keys(v).length)send.push({day:r.day,v})});
+    if(!send.length)return;go.disabled=true;go.textContent='Đang ghi…';
+    try{let done=false;try{await call('waImportLt',m,y,send,getToken());done=true}catch(e){if(!/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e)))throw e}
+      if(!done){let i=0;const tot=send.reduce((a,r)=>a+Object.keys(r.v).length,0);for(const r of send)for(const k of Object.keys(r.v)){i++;go.textContent=`Đang ghi ${i}/${tot}…`;await call('waSaveLtCell',m,y,r.day,+k,r.v[k],getToken())}}
+      showToast(`Đã ghi lịch ${send.length} ngày`);ltImpClose();try{LS.removeItem('DASCAP_C_LT_'+y+'-'+pad(m))}catch(e){}DASH_AT=0;Object.keys(DCACHE).forEach(x=>delete DCACHE[x]);loadLt(y+'-'+pad(m))}
+    catch(e){go.disabled=false;go.textContent='Ghi vào lịch';showToast(errMsg(e))}};
 }
 
 
