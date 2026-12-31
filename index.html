@@ -12804,7 +12804,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
   const BY={};let NOTE_SRV=true;window.__ltBy=()=>BY[LT?LT.nam+'-'+pad(LT.thang):'']||{};
   const ymOf=()=>LT?LT.nam+'-'+pad(LT.thang):'';
   const byLoad=(m,y)=>{const ym=y+'-'+pad(m);if(!BY[ym]){const c=cacheLS('LTBY_'+ym);if(c)BY[ym]=c}
-    call('waGetLtNoteBy',m,y,getToken()).then(r=>{BY[ym]=(r&&r.by)||{};cacheLS('LTBY_'+ym,BY[ym]);NOTE_SRV=true;if(PC_MODE==='lt')try{ltPaint()}catch(e){}}).catch(e=>{if(/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e))){NOTE_SRV=false;if(PC_MODE==='lt')try{ltPaint()}catch(x){}}})};
+    call('waGetLtNoteBy',m,y,getToken()).then(r=>{BY[ym]=(r&&r.by)||{};cacheLS('LTBY_'+ym,BY[ym]);NOTE_SRV=true;if(PC_MODE==='lt')try{ltPaint()}catch(e){}}).catch(e=>{if(/not found|không tìm thấy|Script function|Lệnh không hợp lệ/i.test(String(e&&e.message||e))){NOTE_SRV=false;if(PC_MODE==='lt')try{ltPaint()}catch(x){}}})};
   {const _l=_loadLt;_loadLt=async function(ym){const r=await _l.apply(this,arguments);try{const [y,m]=String(ym).split('-').map(Number);byLoad(m,y)}catch(e){}return r}}
   const can=()=>{try{return !GUEST&&!!APP.user&&canView('pc')}catch(e){return false}};
   const byTxt=b=>b?`<small class="lt-by">${esc(dispName(b.n||''))}${b.t?' · '+esc(b.t):''}</small>`:'';
@@ -12818,7 +12818,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     let done=false;const fin=async save=>{if(done)return;done=true;const v=inp.value.trim();td.innerHTML='';
       if(!save||v===old){ltNoteDeco();return}
       d.ghiChu=v;const prev=(BY[ym]||{})[day];(BY[ym]=BY[ym]||{});if(v)BY[ym][day]={n:(APP.user&&APP.user.name)||'',t:''};else delete BY[ym][day];ltNoteDeco();td.classList.add('saving');
-      try{let r;if(NOTE_SRV)try{r=await call('waSaveLtNote',LT.thang,LT.nam,day,v,getToken())}catch(e){if(/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e))){NOTE_SRV=false}else throw e}
+      try{let r;if(NOTE_SRV)try{r=await call('waSaveLtNote',LT.thang,LT.nam,day,v,getToken())}catch(e){if(/not found|không tìm thấy|Script function|Lệnh không hợp lệ/i.test(String(e&&e.message||e))){NOTE_SRV=false}else throw e}
         if(!NOTE_SRV){if(!canEdit('pc'))throw new Error('Máy chủ chưa cập nhật phần ghi chú lịch trực');r=await call('waSaveLtCell',LT.thang,LT.nam,day,7,v,getToken())}
         if(r&&r.by!==undefined){if(r.by)BY[ym][day]=r.by;else delete BY[ym][day]}cacheLS('LTBY_'+ym,BY[ym]);td.classList.remove('saving');showToast('Đã lưu ghi chú ngày '+pad(day)+'/'+pad(LT.thang));DASH_AT=0;Object.keys(DCACHE).forEach(x=>delete DCACHE[x]);ltNoteDeco()}
       catch(e){td.classList.remove('saving');d.ghiChu=old;if(prev)BY[ym][day]=prev;else delete BY[ym][day];ltNoteDeco();showToast(errMsg(e))}};
@@ -12927,7 +12927,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     const m=LT.thang,y=LT.nam,R=IMP.rows.filter(r=>!(r.m&&(r.m!==m||(r.y&&r.y!==y)))),send=[];
     R.forEach(r=>{const v={};[0,1,2,3,7].forEach(k=>{const x=r.v[k];if(x==null)return;const cur=CUR(r.day,k);if(!sameV(x,cur)&&(!IMP.only||!String(cur).trim()))v[k]=x});if(Object.keys(v).length)send.push({day:r.day,v})});
     if(!send.length)return;go.disabled=true;go.textContent='Đang ghi…';
-    try{let done=false;try{await call('waImportLt',m,y,send,getToken());done=true}catch(e){if(!/not found|không tìm thấy|Script function/i.test(String(e&&e.message||e)))throw e}
+    try{let done=false;try{await call('waImportLt',m,y,send,getToken());done=true}catch(e){if(!/not found|không tìm thấy|Script function|Lệnh không hợp lệ/i.test(String(e&&e.message||e)))throw e}
       if(!done){let i=0;const tot=send.reduce((a,r)=>a+Object.keys(r.v).length,0);for(const r of send)for(const k of Object.keys(r.v)){i++;go.textContent=`Đang ghi ${i}/${tot}…`;await call('waSaveLtCell',m,y,r.day,+k,r.v[k],getToken())}}
       showToast(`Đã ghi lịch ${send.length} ngày`);ltImpClose();try{LS.removeItem('DASCAP_C_LT_'+y+'-'+pad(m))}catch(e){}DASH_AT=0;Object.keys(DCACHE).forEach(x=>delete DCACHE[x]);loadLt(y+'-'+pad(m))}
     catch(e){go.disabled=false;go.textContent='Ghi vào lịch';showToast(errMsg(e))}};
