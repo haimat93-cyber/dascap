@@ -11557,14 +11557,14 @@ function gmnTeamEdit(){const df=GMN.def||{},m=(()=>{let x=$('modalGmnT');if(!x){
   m.innerHTML=`<h3>Kíp gây mê ngoài PM</h3><div class="msub">${gmnDow(GMN.d)}, ${fmtVN(GMN.d)}${df.ovr?' · đã sửa tay':' · theo phân công'}</div>
     <div class="g2-f"><label>BS gây mê</label><input id="gmT_bs" list="dl_bs" value="${esc(df.bs||'')}"></div>
     <div class="g2-f"><label>ĐD gây mê</label><input id="gmT_dd" list="dl_pm" value="${esc(df.dd||'')}"></div>
-    <div class="acts"><button class="pri" onclick="gmnTeamSave('all')">Sửa cả ngày<small>Đổi luôn ${n} ca đã nhập hôm nay và các ca thêm sau</small></button>
-      <button class="sec" onclick="gmnTeamSave('next')">Sửa từ ca tiếp theo<small>Giữ nguyên các ca đã nhập</small></button>
+    <div class="acts"><button class="pri" onclick="gmnTeamSave('next')">Sửa từ ca tiếp theo<small>Áp cho các ca thêm sau đến hết ngày, giữ nguyên các ca đã nhập</small></button>
+      <button class="sec" onclick="gmnTeamSave('all')">Sửa cả ngày<small>Đổi luôn ${n} ca đã nhập hôm nay và các ca thêm sau</small></button>
       ${df.ovr?'<button onclick="gmnTeamSave(\'reset\')">Về theo phân công</button>':''}<button onclick="closeAll()">Huỷ</button></div>`;
   openEl('modalGmnT')}
 async function gmnTeamSave(how){const d=GMN.d,bs=($('gmT_bs').value||'').trim(),dd=($('gmT_dd').value||'').trim(),old=GMN.def||{};
   if(how==='reset'){gmnOvSet(d,null);closeAll();showToast('Kíp về theo phân công');gmnLoad();return}
   gmnOvSet(d,{bs,dd});
-  if(how==='all'){const L=GMN.list.filter(x=>x.ngay===d&&((x.bs||'')!==bs||(x.dd||'')!==dd));let k=0;const btn=document.querySelector('#modalGmnT .pri');if(btn)btn.disabled=true;
+  if(how==='all'){const L=GMN.list.filter(x=>x.ngay===d&&((x.bs||'')!==bs||(x.dd||'')!==dd));let k=0;const btn=document.querySelector('#modalGmnT .sec');if(btn)btn.disabled=true;
     for(const x of L){if(btn)btn.firstChild.textContent=`Đang sửa ${k+1}/${L.length}…`;const o={};['ngay','gio','hoTen','tuoi','gioi','maBA','doiTuong','canThiep','chanDoan','ghiChu'].forEach(f=>o[f]=x[f]||'');o.bs=bs;o.dd=dd;o.row=x.row;o.oldTen=x.hoTen;
       try{await call('waGmnSave',o,getToken());k++}catch(e){showToast(errMsg(e));break}}
     closeAll();showToast(L.length?`Đã sửa kíp cho ${k} ca`:'Đã sửa kíp')}
