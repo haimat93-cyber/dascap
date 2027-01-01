@@ -4999,7 +4999,7 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
   body.lt-blue #pcContent .lt2-t th{background:#dfe9fb!important;color:#0f2a5c!important;font-size:14.5px!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;border-bottom:1px solid #c7d7f3!important;padding:13px 14px!important}
   body.lt-blue #pcContent .lt2-t th.lt2-ck{font-size:12px!important;text-transform:uppercase!important;text-align:center}
   body.lt-blue #pcContent .lt2-t td{border-bottom:1px solid #e8eef8;font-size:14.5px;color:#1e293b}
-  body.lt-blue #pcContent .lt2-t tr.we td{background:#fff!important}
+  body.lt-blue #pcContent .lt2-t tr.we td,body.lt-blue #pcContent .lt2-t tr.we td.lt2-dt{background:#fffbea!important}
   body.lt-blue #pcContent .lt2-t td.lt2-dt{background:#fff!important;padding:5px 8px!important;width:96px}
   body.lt-blue #pcContent .lt2-t td.lt2-dt .dp{display:inline-flex;align-items:baseline;gap:8px;min-width:68px;padding:4px 12px;border-radius:9px;background:#e6effc;color:#1e3a8a}
   body.lt-blue #pcContent .lt2-t td.lt2-dt .dp small{color:#3b6fd4!important;font-weight:700;font-size:12.5px}
@@ -5055,11 +5055,9 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
   #pcBar .lt-mb .mb-m svg{color:#1d4ed8}
   #pcBar .lt2-r2{align-items:center}
   /* lịch trực: dòng hôm nay nhẹ nhàng, có vạch xanh bên trái và chữ "Hôm nay" */
-  body.lt-blue #pcContent .lt2-t tr.td td{background:#eef4ff!important;border-bottom:1px solid #d3e2fb!important}
-  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt{background:#eef4ff!important;box-shadow:inset 4px 0 0 #1d4ed8}
+  body.lt-blue #pcContent .lt2-t tr.td td{background:#dbe7fd!important;border-top:1px solid #bcd1f6!important;border-bottom:1px solid #bcd1f6!important;font-weight:600;color:#0f2a5c}
+  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt{background:#dbe7fd!important;box-shadow:inset 5px 0 0 #1d4ed8}
   body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt .dp{box-shadow:0 3px 8px rgba(29,78,216,.28)}
-  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt::after{content:'Hôm nay';display:block;margin:3px 0 0 2px;font-size:11px;font-weight:700;color:#1d4ed8}
-  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt .lt-lun{display:inline-block;margin-right:6px}
 }
 @keyframes pcFade{from{opacity:.55}to{opacity:1}}
 /* Theo khu vực: cột đang sửa */
@@ -5104,6 +5102,48 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
 #modalAcct .acct-today .acct-pc b{color:#0f172a!important;font-size:14.5px}
 #modalAcct .acct-today .acct-pc small{color:#475569!important}
 #modalAcct .acct-today .at-e{font-size:13px;color:#64748b!important;padding:2px 0 0}
+/* 13fa */
+@media(max-width:760px){.hm2 .o-lich{order:0!important}#homeBody .o-lich.lich-off{display:none!important}}
+/* 13fa: lịch trực – chữ ghi chú nhỏ hơn; thanh 3 nút đứng yên một chỗ ở cả 3 chế độ */
+#pcContent .lt2-t td.lt-note,#pcContent .lt2-t td.lt-note .lt-nt{font-size:12.5px!important;color:#475569}
+.lt3-d .lt-note,.lt3-d .lt-nt{font-size:12px!important}
+@media(min-width:761px){
+  body.pc-on #view-pc #pcBar .toolbar.pcm{margin-top:0!important;margin-bottom:0!important}
+  html{scrollbar-gutter:stable}
+}
+/* 13fa: lịch trực trên cửa sổ máy tính thu hẹp: bỏ cột trống bên phải khi ẩn lịch nhỏ, bảng co theo cửa sổ */
+@media(min-width:761px) and (max-width:1100px){
+  #pcContent .lt2{grid-template-columns:minmax(0,1fr)!important}
+  #pcContent .lt2-t{min-width:640px!important}
+  body.lt-blue #pcContent .lt2-t th:nth-child(1){width:112px!important}
+  body.lt-blue #pcContent .lt2-t td.lt2-dt .dp{padding:4px 9px;gap:6px;min-width:0}
+  #pcContent .lt2-t th:nth-child(6),#pcContent .lt2-t .lt2-ck{width:62px!important}
+  body.lt-blue #pcContent .lt2-t th{padding:11px 10px!important}
+  body.lt-blue #pcContent .lt2-t td{padding-left:10px;padding-right:10px}
+  #pcBar .lt2-row{flex-wrap:wrap;row-gap:10px}
+  body.lt-blue #pcBar .lt-imp{height:40px!important;padding:0 14px!important}
+  #pcBar .pcm.lt2-row .lt2-bar .search-box{width:180px}
+}
+/* 13fa: nút Sửa thông tin danh bạ nhỏ gọn, màu nhạt, nằm bên phải */
+#modalAcct .acct-me .am-b{display:inline-flex!important;align-self:flex-end;width:auto!important;min-height:0!important;height:30px;margin:0 12px 10px auto!important;padding:0 12px;border:1px solid #cfe3df!important;border-radius:9px!important;background:#f3faf8!important;color:#0f766e!important;font-size:12.5px!important;font-weight:600!important;gap:6px}
+#modalAcct .acct-me .am-b:hover{background:#e6f6f3!important}
+#modalAcct .acct-me .am-b svg{width:13px;height:13px}
+/* 13fb */
+#modalAcct .acct-today.only-next{display:block!important;padding:4px 14px!important}
+#modalAcct .acct-today.only-next>.acct-pc{border-top:0!important}
+#modalAcct .acct-today>h4[hidden],#modalAcct .acct-today>.at-d[hidden]{display:none!important}
+#modalAcct .acct-btm{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;margin-top:14px}
+#modalAcct .acct-btm>button{margin:0!important;width:100%!important;min-height:42px;height:auto;padding:6px 10px!important;border-radius:12px!important;font-family:inherit;font-size:13.5px!important;font-weight:700;display:flex!important;align-items:center;justify-content:center;gap:6px;cursor:pointer;line-height:1.2;text-align:center}
+#modalAcct .acct-btm .acct-wb{border:1px solid #c7d7f3!important;background:#f3f7fe!important;color:#1e3a8a!important}
+#modalAcct .acct-btm .acct-wb svg,#modalAcct .acct-btm .acct-wb .ai{flex:none}
+#modalAcct .acct-btm .acct-wb>*:last-child:not(span){display:none}
+#modalAcct .acct-btm .acct-cl{border:1px solid #e2e8f0;background:#fff;color:#334155}
+#modalAcct .acct-btm .acct-cl:hover{background:#f8fafc}
+#modalAcct .acct-btm>button span{white-space:normal}
+@media(max-width:520px){#modalAcct .acct-btm{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr);gap:6px}#modalAcct .acct-btm>button{font-size:12.5px!important;padding:6px 6px!important}#modalAcct .acct-btm .acct-out svg{display:none}}
+/* 13fb: chữ Hôm nay dưới nhãn ngày */
+.lt2-t td.lt2-dt .lt-tdl{display:block;margin:3px 0 0 2px;font-size:11px;font-weight:800;color:#1d4ed8;line-height:1.2}
+.lt2-t td.lt2-dt .lt-lun{display:block!important;margin-right:0!important}
 </style>
 </head>
 <body>
@@ -13695,7 +13735,17 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         let dt=sp.querySelector('.at-d');if(!dt){dt=document.createElement('div');dt.className='at-d';sp.prepend(dt)}
         dt.innerHTML=`<small>${WD[td.getDay()]}</small><b>${p2(td.getDate())}</b><small>Tháng ${td.getMonth()+1}</small>`;
         const pc=$('acctPc');let e0=sp.querySelector('.at-e');if(!e0){e0=document.createElement('div');e0.className='at-e';sp.appendChild(e0)}
-        e0.hidden=!!(iso||(pc&&!pc.classList.contains('hidden')));e0.textContent='Hôm nay bạn chưa có phân công.'}
+        e0.hidden=true;e0.textContent='';
+        /* 13fb (anh Hoàng): hôm nay không có phân công thì không ghi "Hôm nay của bạn", chỉ còn dòng Ca trực tới; không có gì thì ẩn cả khung */
+        const hasPc=!!(pc&&!pc.classList.contains('hidden'));sp.classList.toggle('only-next',!hasPc);if(h)h.hidden=!hasPc;dt.hidden=!hasPc;if(!hasPc&&!iso)sp.classList.add('hidden')}
+      /* 13fb: bỏ chữ "Trên máy này"; 3 nút cùng hàng: Đăng nhập web bằng mã – Đăng xuất – Đóng */
+      {const dv=x.querySelector('.acct-sec[data-s="dev"]'),lo=x.querySelector('.acct-out');
+        let row=x.querySelector('.acct-btm');if(!row&&lo){row=document.createElement('div');row.className='acct-btm';lo.before(row)}
+        if(row){const wb=[...x.querySelectorAll('button')].find(b=>/qrApproveType/.test(b.getAttribute('onclick')||''));
+          let cl=row.querySelector('.acct-cl');if(!cl){cl=document.createElement('button');cl.type='button';cl.className='acct-cl';cl.textContent='Đóng';cl.onclick=()=>closeAll()}
+          [wb,lo,cl].forEach(b=>{if(b&&(b.parentNode!==row||row.lastElementChild!==b))row.appendChild(b)});
+          if(wb){wb.classList.add('acct-wb');if(wb.dataset.btm!=='1'){wb.dataset.btm='1';wb.dataset.ic='1';wb.innerHTML='<span>Đăng nhập web bằng mã</span>'}}}
+        if(dv){const hh=dv.querySelector('h4');if(hh)hh.hidden=true;const L=dv.querySelector('#acctDev');const any=L&&[...L.children].some(c=>!c.classList.contains('hidden')&&!c.hidden&&c.offsetParent!==null);dv.classList.toggle('hidden',!any)}}
       /* biểu tượng tiêu đề các phần */
       [['dev','laptop'],['adm','shield']].forEach(([k,ic])=>{const h=x.querySelector(`.acct-sec[data-s="${k}"] h4`);if(h&&!h.querySelector('svg'))h.insertAdjacentHTML('afterbegin',AI(ic))});
       const lo=x.querySelector('.acct-out');if(lo&&!lo.querySelector('svg'))lo.insertAdjacentHTML('afterbegin',AI('out'));
@@ -13792,7 +13842,9 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       /* máy tính: cột ngày thành nhãn */
       root.querySelectorAll('table.lt2-t td.lt2-dt').forEach(td=>{const b=td.querySelector('b');if(!b)return;const d=+b.textContent;
         if(!td.querySelector('.dp')){const sp=document.createElement('span');sp.className='dp';[...td.childNodes].forEach(n=>sp.appendChild(n));td.appendChild(sp)}
-        mark(td.querySelector('.dp'),d);const lu=td.querySelector('.dp .lt-lun');if(lu)td.appendChild(lu)});
+        mark(td.querySelector('.dp'),d);const lu=td.querySelector('.dp .lt-lun');if(lu)td.appendChild(lu);
+        /* 13fb: chữ "Hôm nay" là dòng riêng dưới nhãn ngày (trước là ::after, lệch khi có nhãn Nghỉ) */
+        const isT=!!td.closest('tr.td');let tl=td.querySelector('.lt-tdl');const dp0=td.querySelector('.dp');if(isT&&!tl&&dp0)dp0.insertAdjacentHTML('afterend','<span class="lt-tdl">Hôm nay</span>');else if(!isT&&tl)tl.remove();else if(tl&&dp0&&tl.previousElementSibling!==dp0)dp0.after(tl)});
       /* điện thoại */
       root.querySelectorAll('.lt3-d[data-day] .lt3-dt').forEach(el=>mark(el,+el.closest('[data-day]').dataset.day));
       /* lịch nhỏ bên phải */
@@ -13932,6 +13984,18 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
       if(o0)return o1?td:tm;
       if(o1)return td;
       return h>=16?tm:td}catch(e){return _a.apply(this,arguments)}};
+}
+/* ===== 13fa (01/01 21:05, anh Hoàng): Tổng quan điện thoại – thẻ tóm tắt Lịch mổ nằm ngay trên Kíp thường trú hôm nay.
+   Hôm nay là ngày nghỉ (T7, CN, lễ) thì bỏ mục Hôm nay; ngày mai nghỉ thì bỏ mục Ngày mai; cả 2 đều nghỉ thì ẩn thẻ Lịch mổ ===== */
+{
+  const mob=()=>innerWidth<761;
+  const off=iso=>{try{return !!(iso&&window.__dayOff&&window.__dayOff(iso))}catch(e){return false}};
+  if(typeof khoaViews==='function'){const _k=khoaViews;khoaViews=function(){const v=_k.apply(this,arguments);try{if(!mob()||!DASH)return v;
+      const t0=off(DASH.today),t1=off(DASH.tomorrow);if(t0&&t1)return [];return v.filter(x=>!((x[0]==='today'&&t0)||(x[0]==='tomorrow'&&t1)||(x[0]==='sum'&&!t0)))}catch(e){return v}}}
+  if(typeof renderKhoa==='function'){const _r=renderKhoa;renderKhoa=function(){const c=document.querySelector('#homeBody .o-lich');
+      try{if(DASH&&$('khoaBody')){const vs=khoaViews();if(!vs.length){if(c)c.classList.add('lich-off');return}if(!vs.some(x=>x[0]===KHOA_VIEW))KHOA_VIEW=vs[0][0]}}catch(e){}
+      if(c)c.classList.remove('lich-off');return _r.apply(this,arguments)}}
+  addEventListener('resize',()=>{try{if(TAB==='home'&&DASH)renderKhoa()}catch(e){}});
 }
 
 
