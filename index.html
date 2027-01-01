@@ -5176,6 +5176,8 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
   body.lt-blue #pcContent .lt2-cal span.t.x{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #16a34a!important}
   body.lt-blue #pcContent .lt2-lg i.d{box-shadow:inset 0 0 0 2px #16a34a!important}
 }
+/* 13fe: danh bạ điện thoại vẫn có nút gọi */
+#dbBody .dbr .acts .ab.call{display:inline-flex!important;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -13669,7 +13671,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       const ac=r.querySelector('.acts');let kb=ac&&ac.querySelector('.ab.stkb');
       if(v!==undefined){if(kb)kb.remove();s.innerHTML=v?show(v):'<span class="stk-n">Chưa có STK</span>'}
       else if(L==='Sửa'){if(kb)kb.remove();s.innerHTML='<span class="stk-n">…</span>'}
-      else{s.innerHTML='';if(ac&&!kb){ac.insertAdjacentHTML('afterbegin',`<button type="button" class="ab stkb" title="Xem số tài khoản" aria-label="Xem số tài khoản" onclick="event.stopPropagation();dbStk(${+r.dataset.i},this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></button>`)}}})}catch(e){}};
+      else{s.innerHTML='';if(ac&&!kb){const zl=ac.querySelector('.ab.zalo')||ac.querySelector('.ab.call');(zl||ac).insertAdjacentHTML(zl?'afterend':'beforeend',`<button type="button" class="ab stkb" title="Xem số tài khoản" aria-label="Xem số tài khoản" onclick="event.stopPropagation();dbStk(${+r.dataset.i},this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></button>`)}}})}catch(e){}};
   window.__stkGet=row=>{if(inl()){const c=byRow(row);return c?(c.stk||''):undefined}return ST.all?ST.all[row]:ST.one[row]};window.__stkSet=(row,v)=>{const c=byRow(row);if(c&&inl()){c.stk=v;ST.sh[row]=1;try{cacheLS('DB',DB)}catch(e){}}if(ST.all)ST.all[row]=v;ST.one[row]=v};
   window.dbStk=async function(i,b){const c=DB&&DB.dascap&&DB.dascap.list[i];if(!c)return;if(inl()){ST.sh[c.row]=1;renderDb();return}if(b){b.disabled=true;if(!b.classList.contains('stkb'))b.textContent='Đang lấy…'}
     try{const r=await call('waGetStk',c.row,c.name,getToken());ST.one[c.row]=r&&r.stk||'';renderDb()}
