@@ -4928,6 +4928,22 @@ body.lt-on #pcBar .lt2-bar>button.btn.ghost[aria-label="Tháng trước"],body.l
 #dbBody .dbr.me{background:#f0fdfa}
 #dbBody .me-bdg{display:inline-block;padding:0 7px;border-radius:999px;background:#0f766e;color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
 #dbBody .ab.me-ed{width:auto;padding:0 12px;font-weight:700;font-size:13px;color:#0f766e;border:1px solid #0f766e;background:#fff;border-radius:10px}
+/* 13ev: phần Quản trị dạng thẻ */
+#modalAcct #acctAdm.adm-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;background:none;overflow:visible}
+#modalAcct #acctAdm.adm-g>*{display:flex!important;align-items:center;gap:10px;padding:10px 11px!important;border:1px solid var(--border,#e2e8f0)!important;border-radius:12px!important;background:#fff!important;min-height:58px;text-align:left}
+#modalAcct #acctAdm.adm-g>.hidden{display:none!important}
+#modalAcct #acctAdm.adm-g>button::after{display:none}
+#modalAcct #acctAdm .adm-t i{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;background:#f1f5f9}
+#modalAcct #acctAdm .adm-t.c1 i{background:#ccfbf1}#modalAcct #acctAdm .adm-t.c2 i{background:#e0f2fe}#modalAcct #acctAdm .adm-t.c3 i{background:#fef3c7}#modalAcct #acctAdm .adm-t.c4 i{background:#ede9fe}
+#modalAcct #acctAdm .adm-t span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#modalAcct #acctAdm .adm-t b{font-size:13.5px;font-weight:700;color:var(--text,#0f172a)}
+#modalAcct #acctAdm .adm-t small{font-size:11.5px;font-weight:500;color:#64748b;margin-top:2px}
+#modalAcct #acctAdm .adm-t:hover{border-color:#5eb5a6!important;background:#f0fdfa!important}
+#modalAcct .adm-spd{margin-top:8px;font-size:12px;color:#64748b}
+#modalAcct #acctSpeed[hidden]{display:none!important}
+@media(max-width:360px){#modalAcct #acctAdm.adm-g{grid-template-columns:minmax(0,1fr)}}
+#modalAcct #acctAdm.adm-g>*{min-width:0!important;width:auto!important;white-space:normal!important;overflow:hidden}
+#modalAcct #acctAdm .adm-t small,#modalAcct #acctAdm .adm-t b{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -13505,8 +13521,13 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       const sp=x.querySelector('.acct-sec[data-s="pc"]');if(sp){let n=$('acctNext');if(!n){n=document.createElement('div');n.id='acctNext';n.className='acct-pc';sp.appendChild(n)}
         const iso=nextDuty();n.classList.toggle('hidden',!iso);n.innerHTML=iso?`<span>📅 Ca trực tới</span><b>${esc(dutyTxt(iso))}</b>`:'';
         const pc=$('acctPc');sp.classList.toggle('hidden',!iso&&(!pc||pc.classList.contains('hidden')))}
+      /* tốc độ mở app: chỉ quản trị, nằm cuối phần Quản trị */
+      const spd=$('acctSpeed'),sa=x.querySelector('.acct-sec[data-s="adm"]');if(spd){if(adm&&sa){if(spd.parentNode!==sa)sa.appendChild(spd);spd.classList.add('adm-spd')}spd.hidden=!adm}
+      /* phần Quản trị: thẻ có biểu tượng + mô tả ngắn */
+      const AD={btnPermAdmin:['🔐','Phân quyền','Ai được xem, sửa mục nào','c1'],btnUsers:['👥','Người dùng app','Ai đang dùng, tài khoản treo','c2'],btnBanners:['🎉','Banner ngày lễ','Lời chúc hiện ở Tổng quan','c3'],btnAdmAi:['🤖','Phân tích AI bù','Chạy AI cho ca còn thiếu','c4'],btnAdmDich:['🔤','Dịch AI bù','Dịch các ca còn thiếu','c4']};
+      const aa=$('acctAdm');if(aa&&adm){aa.classList.add('adm-g');Object.keys(AD).forEach(id=>{const b=$(id);if(!b||b.dataset.adm)return;const [ic,t,d,c]=AD[id];b.dataset.adm='1';b.classList.add('adm-t',c);b.innerHTML=`<i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span>`})}
       /* quyền: chỉ quản trị */
-      const pm=$('acctPerm'),sq=x.querySelector('.acct-sec[data-s="perm"]');const has=!!(pm&&pm.innerHTML.trim());if(pm)pm.classList.toggle('hidden',!adm||!has);if(sq)sq.classList.toggle('hidden',!adm||!has);
+      const pm=$('acctPerm'),sq=x.querySelector('.acct-sec[data-s="perm"]');const has=!!(pm&&pm.innerHTML.trim());if(pm)pm.classList.add('hidden');if(sq)sq.classList.add('hidden');/* anh Hoàng 01/01: bỏ hẳn Quyền của bạn ở trang này */
     }catch(e){}}
   window.__paintMe=paintMe;
   if(typeof openAcct==='function'){const _oa=openAcct;openAcct=function(){const r=_oa.apply(this,arguments);paintMe();setTimeout(paintMe,450);setTimeout(paintMe,1000);return r}}
