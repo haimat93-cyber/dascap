@@ -3977,7 +3977,7 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #modalGmn .gm-foot{margin-top:10px}
 /* 13bx */
 .hdr-gd{display:none}
-@media(max-width:860px){
+@media(max-width:760px){
   body[data-tab="gd"] .topbar{gap:8px!important;padding:0 8px 0 10px!important}
   body[data-tab="gd"] .topbar .bcol,body[data-tab="gd"] .topbar .acct-corner,body[data-tab="gd"] .topbar .hdr-add{display:none!important}
   body[data-tab="gd"] .hdr-gd{display:block;flex:1;min-width:0}
@@ -3989,7 +3989,7 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
   .gd-fab svg{width:26px;height:26px}
   body:not([data-tab="gd"]) .gd-fab{display:none!important}
   body[data-tab="gd"] #view-gd{padding-bottom:84px}}
-@media(min-width:861px){.gd-fab{right:24px;bottom:24px;width:56px;height:56px;z-index:55}.g2-fab{right:24px;bottom:24px;z-index:55}}
+@media(min-width:761px){.gd-fab{right:24px;bottom:24px;width:56px;height:56px;z-index:55}.g2-fab{right:24px;bottom:24px;z-index:55}}
 /* 13by */
 #gmnCtl .gmn-mid{display:flex;align-items:center;gap:4px}
 .tabs-desk .tab.nv-ov{display:none!important}
@@ -4028,7 +4028,7 @@ body.gmn-duty .tabs-mobile .mt-spt{display:none!important}
 #modalGmnT .acts{display:grid;gap:8px;margin-top:12px}#modalGmnT .acts button{height:40px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid #cbd5e1;background:#fff}
 #modalGmnT .acts .pri{background:#0f766e;border-color:#0f766e;color:#fff}#modalGmnT .acts small{display:block;font-weight:400;font-size:11.5px;opacity:.85}
 #modalGmnT .acts .pri,#modalGmnT .acts .sec{height:auto;padding:8px 10px}
-@media(max-width:860px){.hdr-gd #gdSeg .seg{white-space:normal!important;height:44px!important;font-size:10.5px!important;line-height:1.12!important}
+@media(max-width:760px){.hdr-gd #gdSeg .seg{white-space:normal!important;height:44px!important;font-size:10.5px!important;line-height:1.12!important}
   .hdr-gd #gdSeg .seg .gs{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
   .hdr-gd #gdSeg .seg b{font-size:10px!important;line-height:13px!important}}
 /* 13cd */
@@ -5144,6 +5144,38 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
 /* 13fb: chữ Hôm nay dưới nhãn ngày */
 .lt2-t td.lt2-dt .lt-tdl{display:block;margin:3px 0 0 2px;font-size:11px;font-weight:800;color:#1d4ed8;line-height:1.2}
 .lt2-t td.lt2-dt .lt-lun{display:block!important;margin-right:0!important}
+/* 13fc: Ngoài PM trên cửa sổ hẹp (máy tính): ô thống kê lên trên, bảng dùng hết bề ngang, các ô thống kê khác xuống dưới */
+@media(max-width:1150px){
+  .gmd-w .gd-row{flex-direction:column;align-items:stretch}
+  .gmd-w .gd-aside{display:contents}
+  .gmd-w .gd-aside>.gd-cards{order:-1;grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:0!important}
+  .gmd-w .gd-aside>.gd-cards .gd-kc{grid-column:auto!important}
+  .gmd-w .gd-aside>:not(.gd-cards){order:2}
+  .gmd-w .gd-main{order:1;width:100%}
+}
+.gmd-w #gmdTbl td .gd-dt,.gmd-w #gmdTbl td [class*="dt"],.gmd-w #gmdTbl td.v-dt{white-space:nowrap}
+@media(max-width:1000px){
+  .gmd-w .gd-tb td[data-k="doiTuong"]{overflow-wrap:normal;padding-left:6px;padding-right:6px}
+  .gmd-w .gd-tb td[data-k="doiTuong"] .gd-chip{white-space:nowrap;font-size:12px;padding:1px 7px}
+  .gmd-w #gmdBody{overflow-x:auto}
+  .gmd-w .gd-tb{min-width:760px}
+  .gmd-w .gd-aside>.gd-cards .gd-sc{padding:9px 10px}
+}
+.gmd-w .gd-aside>.gd-cards .gd-kc .gd-kv{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* 13fc: danh bạ cửa sổ hẹp: 1 cột để tên không bị cắt */
+@media(min-width:761px) and (max-width:1100px){#dbBody .dbl{grid-template-columns:minmax(0,1fr)!important}}
+/* 13fd (anh Hoàng: "tô nền hôm nay cho xanh lá", "Hôm nay và Nghỉ lễ cùng 1 hàng") */
+@media(min-width:761px){
+  body.lt-blue #pcContent .lt2-t tr.td td,body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt{background:#dcf5e3!important;border-top:1px solid #a7dfb8!important;border-bottom:1px solid #a7dfb8!important;color:#14532d}
+  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt{box-shadow:inset 5px 0 0 #16a34a!important}
+  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt .dp{display:flex!important;width:fit-content;background:#15803d!important;color:#fff!important;box-shadow:0 3px 8px rgba(21,128,61,.3)!important}
+  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt .dp small{color:#dcfce7!important}
+  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt .lt-tdl{display:inline-block;color:#15803d;margin-right:6px}
+  body.lt-blue #pcContent .lt2-t tr.td td.lt2-dt .lt-lun{display:inline-block!important}
+  body.lt-blue #pcContent .lt2-cal span.t{box-shadow:inset 0 0 0 2px #16a34a!important}
+  body.lt-blue #pcContent .lt2-cal span.t.x{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #16a34a!important}
+  body.lt-blue #pcContent .lt2-lg i.d{box-shadow:inset 0 0 0 2px #16a34a!important}
+}
 </style>
 </head>
 <body>
@@ -11719,7 +11751,7 @@ function radDichC(base,self,args){const u=args[1],miss=u.filter(t=>!RAD_DC[t]),d
 /* ----- 13bx ----- */
 {const br=document.querySelector('.topbar .brand');if(br&&!$('hdrGd')){const d=document.createElement('div');d.className='hdr-gd';d.id='hdrGd';br.after(d)}
   const sg=$('gdSeg');if(sg&&!$('gdSegHome')){const m=document.createElement('span');m.id='gdSegHome';m.hidden=true;sg.before(m)}}
-const GD_MQ=window.matchMedia?matchMedia('(max-width:860px)'):{matches:false};
+const GD_MQ=window.matchMedia?matchMedia('(max-width:760px)'):{matches:false};
 function gdSegPlace(){try{const sg=$('gdSeg'),h=$('hdrGd'),home=$('gdSegHome');if(!sg||!h||!home)return;const up=GD_MQ.matches&&TAB==='gd';
   if(up&&sg.parentNode!==h)h.appendChild(sg);else if(!up&&sg.parentNode===h)home.after(sg);
   let f=$('gdFab');const can=canEdit('gd');if(!f&&can){f=document.createElement('button');f.id='gdFab';f.className='gd-fab';f.title='Thêm bệnh nhân giảm đau';f.setAttribute('aria-label','Thêm bệnh nhân giảm đau');
@@ -12835,7 +12867,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
    Điện thoại, máy tính bảng cảm ứng giữ nguyên giao diện cũ. Lưu vẫn qua waGmnSave / waGmnDel như cũ (không đổi máy chủ). ===== */
 {
   const GD={q:'',wk:{},force:0};
-  const gdOn=()=>!GMN_MQ6.matches&&innerWidth>=900&&!stTouch();
+  const gdOn=()=>!GMN_MQ6.matches&&innerWidth>=800&&!stTouch();
   const GD_KEYS=['ngay','gio','hoTen','tuoi','gioi','maBA','doiTuong','canThiep','chanDoan','bs','dd','ghiChu'];
   const GD_ORDER=['gio','bn','chanDoan','kip','ghiChu'];
   const GD_FIELDS={gio:[['gio','hh:mm']],bn:[['hoTen','Họ tên'],['tuoi','Tuổi / năm sinh'],['gioi','Giới'],['maBA','Mã BA']],chanDoan:[['chanDoan','Chẩn đoán']],kip:[['bs','Bác sĩ'],['dd','Điều dưỡng']],ghiChu:[['ghiChu','Ghi chú']]};
