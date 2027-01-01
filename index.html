@@ -4983,8 +4983,6 @@ body.lt-on #pcBar .lt2-bar>button.btn.ghost[aria-label="Tháng trước"],body.l
 .lt-off em{font-style:normal;font-weight:600;color:#b45309;background:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}
 .lt-off em::before{content:' · ';color:#dc2626}
 .lt3-dt .lt-off strong,.lt3-dt .lt-off em{display:block}.lt3-dt .lt-off em::before{content:none}
-.lt3-d.lt-hd{background:#fff6f6!important}
-body.lt-blue #pcContent .lt2-t tr.lt-hd td{background:#fff6f6!important}
 body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp{background:#fde7ea;color:#b91c1c}
 body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!important}
 /* 13ex: Lịch trực tháng (máy tính) theo ảnh mẫu */
@@ -13919,6 +13917,22 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
     const D=(typeof DB!=='undefined'&&DB&&DB.dascap)?DB:cacheLS('DB');const L=(D&&D.dascap&&D.dascap.list)||[];
     const c=L.find(c=>(String(c.email||'').toLowerCase().match(/[^\s,;]+@[^\s,;]+/g)||[]).some(e=>e.replace(/\.(?=[^@]*@gmail)/g,'')===em.replace(/\.(?=[^@]*@gmail)/g,'')));
     const r=c?String(c.role||''):'';return /trưởng khoa/i.test(r)&&!/phó\s*trưởng khoa/i.test(r)}catch(e){return false}}},0);
+/* ===== 13ez (01/01 20:24, anh Hoàng): ngày tự chọn khi mở Lịch mổ và Phân công
+   "T6, ngày nghỉ lịch mổ và phân công để yên cả ngày. CN hoặc trước ngày đi làm lại sau nghỉ lễ thì lịch mổ và phân công để cả ngày là ngày hôm sau. Sổ PT thì luôn hiện today"
+   - Hôm nay là ngày làm, mai cũng là ngày làm: như cũ, từ 16h hiện ngày mai.
+   - Hôm nay là ngày làm, mai nghỉ (T6, trước kỳ nghỉ lễ): giữ hôm nay cả ngày.
+   - Hôm nay nghỉ, mai nghỉ (T7, giữa kỳ nghỉ): giữ hôm nay cả ngày.
+   - Hôm nay nghỉ, mai đi làm (CN, ngày cuối kỳ nghỉ): hiện ngày mai cả ngày.
+   Ngày nghỉ = T7, CN và ngày nghỉ lễ, Tết trong lịch (13ex). Sổ PT luôn hôm nay. Chỉ đổi ngày mặc định, không đụng dữ liệu lịch mổ ===== */
+{
+  const off=iso=>{try{const d=new Date(iso+'T00:00:00'),w=d.getDay();if(w===0||w===6)return true;return !!(window.__holOf&&window.__holOf(d.getFullYear(),d.getMonth()+1,d.getDate()))}catch(e){return false}};
+  window.__dayOff=off;
+  const _a=autoTarget;
+  autoTarget=function(t){try{if(t!=='lich'&&t!=='pc')return todayStr();const td=todayStr(),tm=addDays(td,1),h=new Date().getHours(),o0=off(td),o1=off(tm);
+      if(o0)return o1?td:tm;
+      if(o1)return td;
+      return h>=16?tm:td}catch(e){return _a.apply(this,arguments)}};
+}
 
 
 </script>
