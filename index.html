@@ -5178,6 +5178,17 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
 }
 /* 13fe: danh bạ điện thoại vẫn có nút gọi */
 #dbBody .dbr .acts .ab.call{display:inline-flex!important;align-items:center;justify-content:center}
+/* 13ff (anh Hoàng: "hơi màu sắc quá, hơi hoa mắt"): nhãn ngày không nền (chỉ hôm nay có nền xanh lá), T7/CN chữ đỏ, tiêu đề bảng xám nhạt */
+@media(min-width:761px){
+  body.lt-blue #pcContent .lt2-t tr:not(.td) td.lt2-dt .dp{background:transparent!important;box-shadow:none!important;padding-left:4px;padding-right:4px;color:#0f172a}
+  body.lt-blue #pcContent .lt2-t tr:not(.td) td.lt2-dt .dp small{color:#64748b!important}
+  body.lt-blue #pcContent .lt2-t tr.we:not(.td) td.lt2-dt .dp,body.lt-blue #pcContent .lt2-t tr.we:not(.td) td.lt2-dt .dp small,
+  body.lt-blue #pcContent .lt2-t tr.lt-hd:not(.td) td.lt2-dt .dp,body.lt-blue #pcContent .lt2-t tr.lt-hd:not(.td) td.lt2-dt .dp small{color:#dc2626!important}
+  body.lt-blue #pcContent .lt2-t th{background:#f1f5f9!important;color:#1e293b!important;border-bottom:1px solid #e2e8f0!important}
+  body.lt-blue #pcContent .lt2-t td{border-color:#edf1f6}
+  body.lt-blue #pcContent .lt2-wrap{border-color:#e2e8f0!important}
+}
+@media(min-width:761px){body.lt-blue #pcContent .lt2-t th,body.lt-blue #pcContent .lt2-t td{border-left-color:#e8edf3!important;border-right-color:#e8edf3!important}}
 </style>
 </head>
 <body>
