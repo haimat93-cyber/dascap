@@ -14477,7 +14477,7 @@ pcRoleErrors=function(){if(pcIsHead())return[];const out=[];(PC_DRAFT||[]).forEa
   const SD_LIST=['phongMo','khoa','loaiPT','gioi','bsGM','ddGM','dungCu','chayNgoai','hoLy','ddHoiTinh','ppGiamDau','guiGPB'];
   const SD_RC=['#22c55e','#3b82f6','#f59e0b','#a855f7','#ec4899','#14b8a6'],SD_RB=['#f0fdf4','#eff6ff','#fffbeb','#faf5ff','#fdf2f8','#f0fdfa'];
   const sdRi=r=>{const m=String(r||'').match(/(\d+)/);return m?(+m[1]-1)%6:-1};
-  const sdOn=()=>{try{return !stTouch()&&innerWidth>=900}catch(e){return false}};
+  const sdOn=()=>{try{return !stTouch()&&innerWidth>=761}catch(e){return false}};
   const sdDl=id=>{const d=$(id),s={};return d?[...d.options].map(o=>o.value.trim()).filter(v=>v&&!s[v]&&(s[v]=1)):[]};
   const sdMiss=c=>!c.huy&&(!c.phongMo||!c.bsGM||!c.ddGM||!c.dungCu||!c.gioVao||!c.gioRaPM||!c.ppGiamDau||!c.guiGPB);
   const sdNeed=(c,k)=>{if(c.huy)return false;if(['phongMo','khoa','bsGM','ddGM','dungCu','gioVao'].includes(k))return true;if(k==='gioRaPM')return !!c.gioVao;if(['ddHoiTinh','ppGiamDau','guiGPB'].includes(k))return !!c.gioRaPM;return false};
