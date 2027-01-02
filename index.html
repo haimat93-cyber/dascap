@@ -5404,6 +5404,16 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .pd-tabs button.on{border-color:var(--c);color:var(--c);background:rgba(var(--r),.08)}.pd-tabs button.on span{background:var(--c);color:#fff}
 .pd-sg h5{margin:12px 0 0;font-size:12px;font-weight:600;color:#64748b}
 .pd-e{color:#64748b;font-size:14px;padding:12px 4px}
+.ti-tabs{display:flex;gap:4px;margin:0 14px 12px;border-bottom:1px solid #e2e8f0;overflow:hidden}
+.ti-tabs button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:10px 16px 9px;font:inherit;font-size:15px;font-weight:600;color:#64748b;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.ti-tabs button.on{color:#0f766e;border-bottom-color:#0f766e}.ti-tabs button svg{color:#0f766e}
+.tm-inf{border:1px solid var(--border)!important;border-radius:16px!important;background:#fff!important;padding:0 0 6px!important;overflow:hidden}
+.ti-h{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:12px 16px;background:#ecfdf5;color:#0f766e;font-size:17px;font-weight:700}
+.ti-h i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0f766e;color:#fff;font:italic 700 14px/1 Georgia,serif}
+.tm-inf .tm-i{display:flex;gap:12px;margin:0;padding:10px 16px;border:0!important;background:none!important}
+.tm-inf .tm-i>i{flex:none;width:22px;padding-top:2px}.ti-f>i{color:#0891b2}.ti-k>i{color:#0d9488}.ti-c>i{color:#d97706}
+.tm-inf .tm-i b{font-size:15px;color:#0f172a;font-weight:700}.tm-inf .tm-i p{margin:3px 0 0;font-size:15px;line-height:1.5;color:#334155}
+@media(max-width:780px){.ti-tabs{margin:0 10px 10px;gap:0}.ti-tabs button{flex:1;justify-content:center;padding:9px 4px 8px;font-size:13.5px;gap:5px}.ti-tabs button svg{width:16px;height:16px}}
 .stl-w{margin:0 14px 12px}.stl-b{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;padding:10px 14px;border:1px solid #bae6fd;border-radius:14px;background:#f0f9ff;font:inherit;color:#0f172a;text-align:left;cursor:pointer}.stl-b>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e0f2fe;color:#0369a1}.stl-b span{flex:1;display:flex;flex-direction:column;gap:1px}.stl-b b{font-size:15px;font-weight:650}.stl-b small{font-size:12.5px;color:#64748b}.stl-b em{font-style:normal;font-size:22px;color:#0369a1}
 @media (max-width:780px){.stl-w{margin:0 10px 10px}}
 @media (max-width:780px){
@@ -9505,7 +9515,7 @@ function thView(x){const {L,dr,groups,w,amt,vol,dose,c,isIns,over,marks}=x,u=esc
       <div class="tm-s"><div class="tm-h"><b>Liều</b>${kh?`<span>Khoảng ${kh}</span>`:''}</div>
         <div class="tm-p">${f('th_dose',fmtN(dose,4),dr.donViLieu,'Nhập liều, '+u,'d'+(over?' over':''))}</div>
         ${over?`<div class="tm-ov">Vượt liều tối đa ${esc(dr.lieuMax)} ${u}</div>`:''}
-        ${ms.length||!kg?`<div class="tm-m">${ms.length?'<span>Liều mốc</span>':''}${ms.map(v=>`<button type="button" class="${num(v)===dose?'on':''}" onclick="$('th_dose').value='${esc(v)}';renderThuocKeep()">${esc(v)}</button>`).join('')}${kg?'':'<span class="r">Không tính theo cân nặng</span>'}</div>`:''}</div>
+        ${kg?'':'<div class="tm-m"><span class="r">Không tính theo cân nặng</span></div>'}</div>
       <div class="tm-out${over?' over':''}" aria-live="polite"><span>Tốc độ bơm</span><div class="th2-rate"><b>${fmtN(c.rate,2)}</b><i>mL/h</i></div></div></div>
     <div class="tm-rv"><span>Bơm đang chạy</span><input id="th_rr" inputmode="decimal" autocomplete="off" aria-label="Tốc độ bơm đang chạy, mL/h" value="${esc(TH_RR)}" oninput="TH_RR=this.value;renderThuocKeep()"><span>mL/h =</span><b id="th_rrOut">${fmtN(drugCalc(dr,w,amt,vol,0).doseFromRate(num(TH_RR)),3)}</b><span>${u}</span></div>`}
     </div><div class="tm-r">${thMore(x)}</div></div>`)}
@@ -9532,9 +9542,10 @@ function dpKey(e){if(e.key==='Enter'){e.preventDefault();dpPick(DP_I);return}if(
 /* Bàn phím mở trên máy màn hình thấp: kéo lên cho thấy cả ô nhập lẫn tốc độ bơm */
 try{visualViewport.addEventListener('resize',()=>{const a=document.activeElement,o=document.querySelector('.tm-out');if(!o||!a||!a.closest||!a.closest('.tm-l')||a.id==='th_rr')return;const d=o.getBoundingClientRect().bottom+8-visualViewport.offsetTop-visualViewport.height;if(d>0)scrollBy(0,Math.min(d,a.getBoundingClientRect().top-8))})}catch(e){}
 /* phần đọc thêm: nằm sẵn bên dưới màn hình đầu, lướt xuống là thấy */
-function thMore(x){const dr=x.dr,row=(t,v)=>v?`<div class="tm-i"><b>${t}</b><p>${v}</p></div>`:'';
-  const h=x.isIns?insulinHtml('i'):[row('Cách pha',esc(dr.cachPha)),row('Khuyến cáo',esc(dr.khuyenCao)),row('Chú ý',esc(dr.luuY))].join('');
-  return (!x.isIns&&isHep(dr)?hepHtml(dr,x.w,x.amt,x.vol):'')+(h?(x.isIns?h:`<section class="tm-inf">${h}</section>`):'')+(x.ed?`<div class="tm-ed"><button type="button" onclick="openDrug('${esc(dr.ten)}')">Sửa thuốc này</button><button type="button" onclick="openDrug()">Thêm thuốc</button></div>`:'')}
+const TI_IC={f:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9"/>',k:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',c:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'};
+function thMore(x){const dr=x.dr,row=(t,v,k)=>v?`<div class="tm-i ti-${k}"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TI_IC[k]}</svg></i><div><b>${t}</b><p>${v}</p></div></div>`:'';
+  const h=x.isIns?insulinHtml('i'):[row('Cách pha',esc(dr.cachPha),'f'),row('Khuyến cáo',esc(dr.khuyenCao),'k'),row('Chú ý',esc(dr.luuY),'c')].join('');
+  return (!x.isIns&&isHep(dr)?hepHtml(dr,x.w,x.amt,x.vol):'')+(h?(x.isIns?h:`<section class="tm-inf"><h4 class="ti-h"><i>i</i>Thông tin tham khảo</h4>${h}</section>`):'')+(x.ed?`<div class="tm-ed"><button type="button" onclick="openDrug('${esc(dr.ten)}')">Sửa thuốc này</button><button type="button" onclick="openDrug()">Thêm thuốc</button></div>`:'')}
 function thInsMob(){return `<div class="tm-ip">Pha <b>40 UI/40 mL</b> hoặc <b>50 UI/50 mL</b> (1 UI/mL). Đích đường huyết dưới <b>8,25 mmol/L</b>.</div>${insulinHtml('t')}`}
 function insulinHtml(part){
   const T=[['< 7 (126)','Không','Ngừng'],['7 - 8.2 (126 - 148)','Không','0.2'],['8.3 - 9.5 (149 - 171)','0.5','0.5'],['9.6 - 11 (173 - 198)','1','1'],['11.1 - 14 (200 - 252)','2','2'],['14.1 - 17 (254 - 306)','3','3'],['17.1 - 20 (308 - 360)','4','4'],['> 20 (> 360)','6','6']];
@@ -14749,7 +14760,7 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
  const CR=k=>IMG[k]?`<div id="dascap-cr" style="max-width:1180px;margin:18px auto 14px;padding:0 14px;font:12px/1.5 system-ui,sans-serif;color:#64748b"><button type="button" onclick="var p=this.nextElementSibling;p.hidden=!p.hidden" aria-label="Nguồn hình" style="width:22px;height:22px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;color:#64748b;font:italic 700 12px/1 Georgia,serif;cursor:pointer;padding:0">i</button><p hidden style="margin:6px 0 0">Hình minh họa chỉnh sửa từ <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (tách nền, thu nhỏ).${IMG[k]>1?' Một số hình tạo bằng <a href="https://BioRender.com" target="_blank" rel="noopener">BioRender</a>.':''}</p></div>`:'';
  const _doc=tpDoc;tpDoc=function(k,h){if(!PG_TOP[k]){const x=_doc(k,h),c=CR(k);return !c?x:/<\/body>/i.test(x)?x.replace(/<\/body>(?![\s\S]*<\/body>)/i,c+'</body>'):x+c}const sel=PG_TOP[k],add=`<style id="dascap-x">${sel}{padding-right:48px!important;box-sizing:border-box}</style>`;const x=_doc(k,h);return /<\/head>/i.test(x)?x.replace(/<\/head>/i,add+'</head>'):add+x}}
 /* 13fp-5: Chỉnh liều thuốc theo suy thận nằm trong Tính liều thuốc, cả khoa dùng (anh Hoàng 02/01) */
-{const _mb5=thModeBar;thModeBar=function(){const h=_mb5.apply(this,arguments);return TH_MODE!=='inf'?h:h+`<div class="stl-w"><button type="button" class="stl-b" onclick="tpOpen('stl')"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-3 0-4.5 3.2-4.5 7 0 4.2 1.6 8.5 4.6 8.5 1.9 0 2.4-1.6 2.4-3.4 0-2-1.5-2.6-1.5-5S10.5 7.3 10.5 6C10.5 4.6 9.5 3.5 8 3.5zM16 3.5c3 0 4.5 3.2 4.5 7 0 4.2-1.6 8.5-4.6 8.5-1.9 0-2.4-1.6-2.4-3.4 0-2 1.5-2.6 1.5-5S13.5 7.3 13.5 6c0-1.4 1-2.5 2.5-2.5z"/></svg></i><span><b>Chỉnh liều theo suy thận</b></span><em>›</em></button></div>`}}
+{const _mb5=thModeBar;thModeBar=function(){const h=_mb5.apply(this,arguments);return TH_MODE!=='inf'?h:h+`<div class="ti-tabs" role="tablist"><button type="button" class="on" role="tab" aria-selected="true">Tính tốc độ thuốc</button><button type="button" role="tab" aria-selected="false" onclick="tpOpen('stl')"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-3 0-4.5 3.2-4.5 7 0 4.2 1.6 8.5 4.6 8.5 1.9 0 2.4-1.6 2.4-3.4 0-2-1.5-2.6-1.5-5S10.5 7.3 10.5 6C10.5 4.6 9.5 3.5 8 3.5zM16 3.5c3 0 4.5 3.2 4.5 7 0 4.2-1.6 8.5-4.6 8.5-1.9 0-2.4-1.6-2.4-3.4 0-2 1.5-2.6 1.5-5S13.5 7.3 13.5 6c0-1.4 1-2.5 2.5-2.5z"/></svg><span>Tra liều theo suy thận</span></button></div>`}}
 
 
 </script>
