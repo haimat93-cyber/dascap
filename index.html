@@ -5217,6 +5217,70 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
 #modalAcct #acctAdm .adm-t i{width:24px!important;height:24px!important;font-size:13px!important;border-radius:7px!important}
 #modalAcct #acctAdm .adm-t b{font-size:13px!important;white-space:nowrap}
 #modalAcct #acctAdm .adm-t small,#acctSpeed{display:none!important}
+/* 13fj: Phân quyền mới */
+#drawerPerm{width:min(1120px,100vw)!important}
+.pq{display:flex;flex-direction:column;gap:12px}
+.pq-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pq-head p{flex:1;min-width:240px;margin:0;font-size:13px;color:#475569}
+.pq-tabs{display:flex;background:#e2e8f0;border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.pq-tabs button{border:0;border-radius:9px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:#475569;cursor:pointer;min-height:36px}
+.pq-tabs button.on{background:#fff;color:#0f766e;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.pq-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pq-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px;height:40px;color:#64748b}
+.pq-search input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:transparent;min-width:0;color:#0f172a}
+.pq-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pq-chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
+.pq-chip.on{border-color:#0f766e;background:#f0fdfa;color:#0f766e}
+.pq-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#475569;align-items:center}.pq-leg span{display:inline-flex;align-items:center;gap:5px}
+.pq-leg i{width:12px;height:12px;border-radius:4px;display:inline-block}.pq-leg i.h{background:#e2e8f0}.pq-leg i.v{background:#dbeafe}.pq-leg i.e{background:#ccfbf1}.pq-leg i.p{background:#fef3c7}
+.pq-tw{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow-x:auto}
+.pq-t{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}
+.pq-t th{background:#f8fafc;color:#475569;text-align:left;font-weight:600;padding:9px 6px;position:sticky;top:0}.pq-t th:first-child{padding-left:14px;width:230px}
+.pq-t td{border-top:1px solid #eef2f6;padding:7px 6px;vertical-align:middle}.pq-t td:first-child{padding-left:14px}
+.pq-t td b,.pq-card b{display:block;font-weight:700}.pq-t td small,.pq-card small,.pq-gh small,.pq-ar small{display:block;font-size:12px;color:#64748b;margin-top:1px}
+.pq-treo{display:inline!important;color:#b91c1c}
+.pqc{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:8px;padding:6px 9px;font:inherit;font-size:12.5px;white-space:nowrap;font-style:italic;font-weight:500;cursor:pointer;min-height:30px}
+.pqc.own{font-style:normal;font-weight:700}
+.pqc.h{background:#e2e8f0;color:#475569}.pqc.v{background:#dbeafe;color:#1e40af}.pqc.e{background:#ccfbf1;color:#115e59}.pqc.p{background:#fef3c7;color:#92400e}
+span.pqc{cursor:default}span.pqc::after{content:''}
+.pqc:hover{filter:brightness(.96)}
+.pq-empty{color:#64748b;text-align:center;padding:16px!important}
+.pq-add{align-self:flex-start;border:1.5px dashed #0f766e;background:#f0fdfa;color:#0f766e;border-radius:10px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pq-note{margin:0;font-size:12px;color:#64748b}
+.pq-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start}
+.pq-gc{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.pq-gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pq-gh b{font-size:15px}
+.pq-gl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#334155}
+.pq-gs .pq-add{align-self:start;min-height:44px}
+.pq-ad{background:#fff;border:1px solid #e2e8f0;border-radius:14px;max-width:720px}
+.pq-ar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid #eef2f6}.pq-ar:first-child{border-top:0}.pq-ar>div{flex:1}.pq-ar b{font-size:14px}
+.pq-as{margin:10px 16px 12px}
+.pq-tg{position:relative;width:48px;height:28px;border-radius:999px;border:0;padding:0;background:#cbd5e1;cursor:pointer;flex:none;display:inline-block}
+.pq-tg i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.pq-tg.on{background:#0f766e}.pq-tg.on i{left:23px}.pq-tg.dis,.pq-tg[disabled]{opacity:.55;cursor:not-allowed}
+#pqPop{position:fixed;z-index:2000;width:320px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.2);padding:10px;display:flex;flex-direction:column;gap:9px;font-size:13px}
+#pqPop[hidden]{display:none}
+#pqPop.mob{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;padding:14px;border-radius:16px}
+.pq-ph{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pq-ph span{color:#64748b;font-size:12px}
+.pq-seg{display:flex;gap:3px;background:#f1f5f9;border-radius:9px;padding:3px}
+.pq-seg button{flex:1;border:0;border-radius:7px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;background:transparent;color:#475569;cursor:pointer;min-height:36px}
+.pq-seg button.on{background:#0f766e;color:#fff}.pq-seg button[disabled]{opacity:.4;cursor:not-allowed}
+.pq-pl{font-size:12px;color:#475569;font-weight:600}.pq-parts{display:flex;flex-wrap:wrap;gap:6px}
+.pq-pf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pq-lnk{border:0;background:none;color:#0f766e;font:inherit;font-size:12.5px;font-weight:600;padding:6px 0;cursor:pointer}.pq-lnk0{font-size:12px;color:#64748b}
+.pq-ok{border:0;background:#0f766e;color:#fff;border-radius:8px;font:inherit;font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer;min-height:36px}
+.pq-list{display:flex;flex-direction:column;gap:10px}
+.pq-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.pq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.pq-g{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;color:#334155}.pq-g .pqc{min-height:34px}
+@media(max-width:760px){
+  .pq-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .pq-tabs button{padding:8px 4px;font-size:12.5px;line-height:1.2}
+  .pq-head p{min-width:0}
+  #permBody{overflow-x:hidden}
+  .pq,.pq-card,.pq-grid,.pq-g{min-width:0}
+  .pq-g .pqc{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .pq-search{min-width:0;flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -14141,6 +14205,126 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
   const fit=()=>{if(innerWidth<761)return;document.querySelectorAll('#view-pc .rcard.editing .chip input').forEach(i=>{const n=Math.max(3,Math.min(16,(i.value||i.placeholder||'').length+1));const w=n+'ch';if(i.style.width!==w)i.style.width=w})};
   document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.closest('#view-pc .rcard.editing'))fit()},true);
   const st=()=>{const c=$('pcContent');if(!c){setTimeout(st,500);return}new MutationObserver(()=>{if(c.querySelector('.rcard.editing'))fit()}).observe(c,{childList:true,subtree:true})};st();
+}
+/* ===== 13fj (02/01, anh Hoàng duyệt bản mẫu): màn hình Phân quyền mới – ô màu bấm là đổi; Phân công 4 mức (Ẩn/Xem/Sửa mục/Sửa hết);
+   tab Người được phân quyền. Cần file máy chủ PhanQuyenMoi.gs (chưa có thì vẫn dùng được phần cũ) ===== */
+{
+  const PQ_COLS=[['lich','Lịch PT'],['spt','Sổ PT'],['gd','Giảm đau'],['pc','Phân công'],['db','Danh bạ'],['slide','Slide GB']];
+  const PQ_PARTS=[['bs','Bác sĩ'],['pm','Phụ mê'],['dc','Dụng cụ'],['cn','Chạy ngoài'],['hl','Hộ lý'],['ht','Hồi tỉnh'],['lt','Lịch trực']];
+  const LB={'Ẩn':'Ẩn','Xem':'Xem','Sửa':'Sửa'};
+  const S={tab:'people',f:'all',pop:null,q:''};
+  const pqOf=k=>(PERM&&PERM.pq&&PERM.pq[String(k||'').toLowerCase()])||{parts:[],deleg:false};
+  const gOf=(email,group,role)=>{const roles=(PERM.rows||[]).filter(r=>r.email.startsWith('@'));const who=(String(role||'')+' | '+String(group||'')).toLowerCase();const bi=roleMatch(who,roles.map(r=>r.email.slice(1).trim()));return bi>-1?roles[bi]:null};
+  /* giá trị hiển thị 1 ô: {v:'Ẩn'|'Xem'|'Sửa'|'parts'|'all', own:bool, parts:[]} */
+  function cell(key,k,isRole,st){
+    const row=permRowOf(key),ownV=row&&row.perms[k]||'';let v,own=!!ownV,src=row;
+    if(isRole){v=ownV||'Xem'}
+    else if(key===PERM.admin){return{v:k==='pc'?'all':'Sửa',own:true,parts:[],admin:true}}
+    else{const g=gOf(key,st&&st.group,st&&st.role);v=ownV||(g&&g.perms[k])||'Xem';if(!ownV)src=g}
+    let parts=[];
+    if(k==='pc'&&v==='Sửa'){parts=pqOf(src?src.email:key).parts||[];if(!isRole&&own&&!parts.length){const g=gOf(key,st&&st.group,st&&st.role);/* riêng Sửa, không ghi mục → sửa hết */}
+      return{v:parts.length&&parts[0]!=='all'?'parts':'all',own,parts:parts[0]==='all'?[]:parts,group:isRole?'':gTxt(key,k,st)}}
+    return{v,own,parts:[],group:isRole?'':gTxt(key,k,st)}}
+  function gTxt(key,k,st){const g=gOf(key,st&&st.group,st&&st.role);if(!g)return 'Xem';const v=g.perms[k]||'Xem';if(k==='pc'&&v==='Sửa'){const p=pqOf(g.email).parts||[];return p.length&&p[0]!=='all'?'Sửa mục':'Sửa hết'}return v}
+  const txt=c=>c.v==='parts'?(c.parts.length>2?'Sửa '+c.parts.length+' mục':'Sửa '+c.parts.map(x=>(PQ_PARTS.find(p=>p[0]===x)||[,x])[1].toLowerCase()).join(', ')):c.v==='all'?'Sửa hết':c.v;
+  const cls=c=>c.v==='Ẩn'?'h':c.v==='Xem'?'v':c.v==='parts'?'p':'e';
+  const btn=(key,k,isRole,st,name)=>{const c=cell(key,k,isRole,st);if(c.admin)return `<span class="pqc e own">${k==='pc'?'Sửa hết':'Sửa'}</span>`;
+    return `<button type="button" class="pqc ${cls(c)} ${c.own||isRole?'own':''}" data-key="${esc(key)}" data-k="${k}" data-role="${isRole?1:''}" data-name="${esc(name||'')}" aria-label="${esc((name||key)+' – '+(PQ_COLS.find(x=>x[0]===k)||[,k])[1]+': '+txt(c))}">${esc(txt(c))}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`};
+  const stOf=key=>(PERM.staff||[]).find(s=>s.email===key);
+  function keepS(s){const q=S.q.toLowerCase();if(q&&!`${s.name} ${s.email} ${s.group} ${s.role}`.toLowerCase().includes(q))return false;
+    const w=(s.group+' '+s.role).toLowerCase();
+    if(S.f==='own'){const r=permRowOf(s.email);return !!(r&&Object.values(r.perms).some(Boolean))||(pqOf(s.email).parts||[]).length}
+    if(S.f==='bs')return /bác sĩ|bs|nội trú/.test(w);if(S.f==='dd')return /điều dưỡng|đd|phụ mê|dụng cụ|hồi tỉnh|hộ lý/.test(w);return true}
+  function people(){const P=PERM,mob=innerWidth<761;
+    const L=P.staff.filter(s=>s.name&&s.email&&keepS(s));
+    const extra=P.rows.filter(r=>!r.email.startsWith('@')&&!P.staff.some(s=>s.email===r.email)&&(!S.q||`${r.name} ${r.email}`.toLowerCase().includes(S.q.toLowerCase())));
+    const sub=s=>esc(s.role||s.group||'')+(permSt(s.email)?' · <b class="pq-treo">Đang treo</b>':'')+(s.email===P.admin?' · Quản trị chính':'');
+    const all=[...L.map(s=>({key:s.email,name:s.name,sub:sub(s),st:s})),...extra.map(r=>({key:r.email,name:r.name||r.email,sub:'Ngoài danh bạ'+(r.email===P.admin?' · Quản trị chính':` · <a href="#" onclick="event.preventDefault();delPerm('${esc(r.email)}')">xóa</a>`),st:null}))];
+    const filt=[['all','Tất cả'],['own','Có quyền riêng'],['bs','Bác sĩ'],['dd','Điều dưỡng']].map(([k,l])=>`<button type="button" class="pq-chip ${S.f===k?'on':''}" onclick="window.__pqF('${k}')">${l}</button>`).join('');
+    const top=`<div class="pq-bar"><label class="pq-search">${ic('search')}<input placeholder="Tìm tên, nhóm…" aria-label="Tìm người" value="${esc(S.q)}" oninput="window.__pqQ(this)"></label><div class="pq-chips">${filt}</div></div>
+      <div class="pq-leg"><span><i class="h"></i>Ẩn</span><span><i class="v"></i>Xem</span><span><i class="e"></i>Sửa</span><span><i class="p"></i>Sửa một số mục</span><span class="pq-leg-t">Chữ nghiêng = theo nhóm · chữ đậm = đặt riêng</span></div>`;
+    if(mob)return top+`<div class="pq-list">${all.map(p=>`<div class="pq-card"><div class="pq-n"><b>${esc(p.name)}</b><small>${p.sub}</small></div><div class="pq-grid">${PQ_COLS.map(([k,l])=>`<div class="pq-g"><span>${l}</span>${btn(p.key,k,false,p.st,p.name)}</div>`).join('')}</div></div>`).join('')||'<p class="pq-empty">Không có ai khớp.</p>'}</div>`;
+    return top+`<div class="pq-tw"><table class="pq-t"><thead><tr><th>Người</th>${PQ_COLS.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${all.map(p=>`<tr><td><b>${esc(p.name)}</b><small>${p.sub}</small></td>${PQ_COLS.map(([k])=>`<td>${btn(p.key,k,false,p.st,p.name)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="7" class="pq-empty">Không có ai khớp.</td></tr>`}</tbody></table></div>`}
+  function groups(){const P=PERM,roles=P.rows.filter(r=>r.email.startsWith('@'));
+    const cnt=r=>(P.staff||[]).filter(s=>{const g=gOf(s.email,s.group,s.role);return g&&g.email===r.email}).length;
+    return `<div class="pq-gs">${roles.map(r=>`<div class="pq-gc"><div class="pq-gh"><b>${esc((r.name||r.email).replace(/^Nhóm\s+/i,''))}</b><small>${cnt(r)} người · <a href="#" onclick="event.preventDefault();delPerm('${esc(r.email)}')">xóa</a></small></div>${PQ_COLS.map(([k,l])=>`<div class="pq-gl"><span>${l}</span>${btn(r.email,k,true,null,r.name||r.email)}</div>`).join('')}</div>`).join('')}
+      <button type="button" class="pq-add" onclick="addPermRole()">＋ Thêm nhóm</button></div>
+      <p class="pq-note">Nhóm khớp theo nhóm / chức vụ trong Danh bạ. Người nào không đặt riêng thì lấy quyền của nhóm mình.</p>`}
+  function admins(){const P=PERM;if(P.noPq)return '<div class="info-bar warn">Cần thêm file PhanQuyenMoi vào Apps Script để dùng phần này.</div>';
+    const q=S.q.toLowerCase(),on=s=>pqOf(s.email).deleg;
+    const L=(P.staff||[]).filter(s=>s.email&&s.email!==P.admin&&(on(s)||(q&&`${s.name} ${s.email} ${s.group} ${s.role}`.toLowerCase().includes(q))));
+    const tg=(s)=>{const o=on(s);return `<button type="button" class="pq-tg ${o?'on':''}" ${P.main?'':'disabled'} onclick="window.__pqDeleg('${esc(s.email)}','${esc(String(s.name||'').replace(/'/g,''))}',${o?0:1})" aria-label="${o?'Tắt':'Bật'} phân quyền cho ${esc(s.name)}"><i></i></button>`};
+    return `<div class="pq-ad"><div class="pq-ar"><div><b>Quản trị chính</b><small>Luôn được phân quyền</small></div><span class="pq-tg on dis"><i></i></span></div>
+      ${L.map(s=>`<div class="pq-ar"><div><b>${esc(s.name)}</b><small>${esc(s.role||s.group||'')}</small></div>${tg(s)}</div>`).join('')}
+      ${P.main?`<label class="pq-search pq-as">${ic('search')}<input placeholder="Tìm người để bật phân quyền…" aria-label="Tìm người" value="${esc(S.q)}" oninput="window.__pqQ(this)"></label>`:''}</div>
+      <p class="pq-note">Người được bật thấy nút Phân quyền và sửa quyền người khác như quản trị. ${P.main?'Chỉ quản trị chính bật / tắt được mục này.':'Chỉ quản trị chính bật / tắt được mục này, bạn chỉ xem.'}</p>`}
+  renderPerm=function(){const P=PERM;if(!P)return;const b=$('permBody');if(!b)return;
+    const tabs=[['people','Từng người'],['groups','Theo nhóm'],['admins','Người được phân quyền']].map(([k,l])=>`<button type="button" class="${S.tab===k?'on':''}" onclick="window.__pqT('${k}')">${l}</button>`).join('');
+    const y=b.scrollTop;
+    b.innerHTML=`<div class="pq"><div class="pq-head"><p>Ai có email trong Danh bạ đều được <b>Xem</b>. Chỉ chỉnh người cần khác mặc định. Bấm một ô là đổi, lưu ngay.</p><div class="pq-tabs">${tabs}</div></div>
+      ${S.tab==='people'?people():S.tab==='groups'?groups():admins()}
+      ${S.tab==='people'?`<button type="button" class="pq-add" onclick="addPermEmail()">＋ Thêm email ngoài danh bạ</button>`:''}
+      ${P.noPq?'<p class="pq-note">Phân công theo mục và Người được phân quyền sẽ dùng được sau khi thêm file PhanQuyenMoi vào Apps Script.</p>':''}</div>`;
+    b.scrollTop=y;if(S.pop)openPop(S.pop.key,S.pop.k,true)};
+  window.__pqT=t=>{S.tab=t;S.q='';closePop();renderPerm()};
+  window.__pqF=f=>{S.f=f;renderPerm()};
+  window.__pqQ=el=>{S.q=el.value;const pos=el.selectionStart;renderPerm();const i=document.querySelector('#permBody .pq-search input');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}};
+  openPermAdmin=async function(){openEl('drawerPerm');try{const ms=$('drawerPerm').querySelector('.msub');if(ms)ms.textContent='Ai được xem, sửa mục nào'}catch(e){}$('permBody').innerHTML='<div class="sk"></div><div class="sk"></div>';S.pop=null;
+    try{try{PERM=await call('waGetPerms2',getToken());if(!PERM||!PERM.pq)throw 0;PERM.noPq=false}catch(e){PERM=await call('waGetPerms',getToken());PERM.pq={};PERM.noPq=true;PERM.main=!!(APP.user&&APP.user.isAdmin)}
+      renderPerm()}catch(e){$('permBody').innerHTML=`<div class="info-bar warn">${esc(errMsg(e))}</div>`}};
+  /* ô chọn nổi */
+  let pop=null;
+  function closePop(){S.pop=null;if(pop)pop.hidden=true}
+  function openPop(key,k,keep){const el=document.querySelector(`#permBody .pqc[data-key="${CSS.escape(key)}"][data-k="${k}"]`);if(!el){closePop();return}
+    const isRole=!!el.dataset.role,name=el.dataset.name,st=stOf(key),c=cell(key,k,isRole,st);S.pop={key,k};
+    if(!pop){pop=document.createElement('div');pop.id='pqPop';pop.setAttribute('role','dialog');document.body.appendChild(pop);
+      document.addEventListener('mousedown',e=>{if(pop&&!pop.hidden&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest('.pqc')))closePop()},true);
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop&&!pop.hidden){e.stopPropagation();closePop()}},true)}
+    const isPc=k==='pc',opts=isPc?[['Ẩn','Ẩn'],['Xem','Xem'],['parts','Sửa mục'],['all','Sửa hết']]:[['Ẩn','Ẩn'],['Xem','Xem'],['Sửa','Sửa']];
+    const noPq=PERM.noPq;
+    pop.innerHTML=`<div class="pq-ph"><b>${esc(name||key)}</b><span>${esc((PQ_COLS.find(x=>x[0]===k)||[,k])[1])}</span></div>
+      <div class="pq-seg">${opts.map(([v,l])=>`<button type="button" class="${c.v===v?'on':''}" ${noPq&&v==='parts'?'disabled title="Cần file PhanQuyenMoi"':''} onclick="window.__pqSet('${v}')">${l}</button>`).join('')}</div>
+      ${isPc&&c.v==='parts'?`<div class="pq-pl">Được sửa các mục:</div><div class="pq-parts">${PQ_PARTS.map(([pk,pl])=>`<button type="button" class="pq-chip ${c.parts.includes(pk)?'on':''}" onclick="window.__pqPart('${pk}')">${c.parts.includes(pk)?'✓ ':''}${pl}</button>`).join('')}</div>`:''}
+      <div class="pq-pf">${isRole?`<button type="button" class="pq-lnk" onclick="window.__pqSet('')">Về mặc định (Xem)</button>`:c.own?`<button type="button" class="pq-lnk" onclick="window.__pqSet('')">Về theo nhóm (${esc(c.group||'Xem')})</button>`:'<span class="pq-lnk0">Đang theo nhóm</span>'}<button type="button" class="pq-ok" onclick="window.__pqClose()">Xong</button></div>`;
+    pop.hidden=false;const mob=innerWidth<761;
+    if(mob){pop.className='mob';pop.style.left=pop.style.top='';}else{pop.className='';const r=el.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';pop.style.top=(r.bottom+6+H<innerHeight?r.bottom+6:Math.max(8,r.top-H-6))+'px'}}
+  window.__pqClose=closePop;
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#permBody .pqc');if(!b)return;e.preventDefault();const same=S.pop&&S.pop.key===b.dataset.key&&S.pop.k===b.dataset.k;if(same)closePop();else openPop(b.dataset.key,b.dataset.k)},true);
+  async function save(key,k,v,parts){const P=PERM,st=stOf(key);let r=permRowOf(key);const name=(r&&r.name)||(st&&st.name)||'';
+    if(!r){r={email:key,name,perms:{},note:''};P.rows.push(r)}
+    const old=r.perms[k],oldP=(P.pq[key]||{}).parts;
+    const pv=v==='parts'||v==='all'?'Sửa':v;r.perms[k]=pv;
+    if(k==='pc'&&!P.noPq){P.pq[key]=Object.assign({},P.pq[key]||{deleg:false},{parts:v==='parts'?(parts||[]):v==='all'?['all']:[]})}
+    renderPerm();
+    try{if(old!==pv)await call('waSavePerm',key,name,{[k]:pv},undefined,getToken());
+      if(k==='pc'&&!P.noPq&&JSON.stringify(oldP||[])!==JSON.stringify(P.pq[key].parts))await call('waSavePq',key,name,{parts:P.pq[key].parts},getToken());
+      showToast('Đã lưu')}
+    catch(e){r.perms[k]=old;if(k==='pc'&&P.pq[key])P.pq[key].parts=oldP||[];renderPerm();showToast(errMsg(e))}}
+  window.__pqSet=v=>{if(!S.pop)return;const {key,k}=S.pop,c=cell(key,k,key.startsWith('@'),stOf(key));
+    if(v==='parts'){save(key,k,'parts',c.v==='parts'?c.parts:[]);return}
+    save(key,k,v)};
+  window.__pqPart=pk=>{if(!S.pop)return;const {key,k}=S.pop,c=cell(key,k,key.startsWith('@'),stOf(key));const p=c.parts.includes(pk)?c.parts.filter(x=>x!==pk):c.parts.concat(pk);save(key,k,'parts',p)};
+  window.__pqDeleg=async(email,name,on)=>{const P=PERM;if(!P.main)return;P.pq[email]=Object.assign({parts:[]},P.pq[email]||{},{deleg:!!on});renderPerm();
+    try{await call('waSavePq',email,name,{deleg:!!on},getToken());showToast(on?'Đã bật phân quyền cho '+name:'Đã tắt phân quyền của '+name)}catch(e){P.pq[email].deleg=!on;renderPerm();showToast(errMsg(e))}};
+  addEventListener('resize',()=>{if(S.pop&&$('drawerPerm')&&$('drawerPerm').classList.contains('open'))openPop(S.pop.key,S.pop.k,true)});
+
+  /* ----- quyền của chính mình: người được phân quyền thấy nút Phân quyền; Phân công chỉ sửa được mục được giao ----- */
+  window.PQ_ME=null;let pqAt=0;
+  const pqLoad=async()=>{try{if(!APP.user||!getToken()){window.PQ_ME=null;return}if(Date.now()-pqAt<60000&&window.PQ_ME)return;pqAt=Date.now();const r=await call('waPqInfo',getToken());window.PQ_ME=r&&r.ok?r:null}catch(e){window.PQ_ME=null}};
+  {const _ap=applyPerms;applyPerms=function(){const r=_ap.apply(this,arguments);setTimeout(pqLoad,1500);return r}}
+  {const _oa=openAcct;openAcct=function(){const r=_oa.apply(this,arguments);const f=()=>{try{const me=window.PQ_ME;if(!me||!me.deleg||(APP.user&&APP.user.isAdmin))return;const b=$('btnPermAdmin'),sec=document.querySelector('#modalAcct .acct-sec[data-s="adm"]'),aa=$('acctAdm');
+      if(b){b.classList.remove('hidden');if(b.dataset.adm!=='2'){b.dataset.adm='2';b.classList.add('adm-t','c1');b.innerHTML='<i aria-hidden="true">🔐</i><span><b>Phân quyền</b></span>'}}
+      if(aa){aa.classList.add('adm-g');[...aa.children].forEach(x=>{if(x!==b)x.classList.add('hidden')})}if(sec)sec.classList.remove('hidden')}catch(e){}};
+    setTimeout(f,60);setTimeout(f,500);setTimeout(f,1100);return r}}
+  const PART_OF={bsgm:'bs',truc:'bs',phuMe:'pm',dungCu:'dc',chayNgoai:'cn',hoLy:'hl',hanhChinh:'ht'},CARD=['bs','pm','dc','cn','hl','ht'];
+  const mine=()=>{const me=window.PQ_ME;return me&&me.pcParts&&me.pcParts.length?me.pcParts:null};
+  const okPart=p=>{const m=mine();return !m||!p||m.includes(p)};
+  const deny=()=>showToast('Bạn chỉ được sửa: '+mine().map(x=>(PQ_PARTS.find(p=>p[0]===x)||[,x])[1]).join(', '));
+  window.pqPartOk=okPart;
+  if(typeof startPcEdit==='function'){const _f=startPcEdit;startPcEdit=function(zi,field){if(field&&!okPart(PART_OF[field])){deny();return}return _f.apply(this,arguments)}}
+  if(typeof startCardEdit==='function'){const _f=startCardEdit;startCardEdit=function(ci){if(ci!=null&&!okPart(CARD[ci])){deny();return}return _f.apply(this,arguments)}}
+  setTimeout(()=>{if(typeof window.p2Open==='function'&&!window.p2Open.__pq){const _f=window.p2Open;window.p2Open=function(i,k){if(k&&PART_OF[k]&&!okPart(PART_OF[k])){deny();return}return _f.apply(this,arguments)};window.p2Open.__pq=1}
+    if(typeof pcCanEditLt==='function'){const _l=pcCanEditLt;pcCanEditLt=function(){return _l.apply(this,arguments)&&okPart('lt')}}},0);
 }
 
 
