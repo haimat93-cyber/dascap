@@ -501,4 +501,77 @@ window.dascapOpen=function(id){id=String(id||'').split('&')[0];if(!id)return fal
 function hs(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(x){}h=h.split('&')[0];if(h)window.dascapOpen(h)}
 if(document.readyState==='complete')setTimeout(hs,30);else addEventListener('load',function(){setTimeout(hs,60)});addEventListener('hashchange',hs);
 })();</script>
+<script>window.DXSI='#q';window.DXKEEP=1;
+window.DXS=function(){try{var G={};GROUPS.forEach(function(g){G[g[0]]=g[1]});var L=DRUGS.map(function(d){return{t:d.n,s:G[d.g]||'',id:'dr:'+d.n}});if(typeof PED!=='undefined'&&Array.isArray(PED))PED.forEach(function(d){if(d&&d.n&&!L.some(function(x){return x.t===d.n}))L.push({t:d.n,s:'Trẻ em',id:'dr:'+d.n})});return L}catch(e){return[]}};
+window.DXPICK=function(it){if(String(it.id).indexOf('dr:')!==0)return false;var q=document.getElementById('q');if(q){q.value=it.t;q.dispatchEvent(new Event('input',{bubbles:true}))}return true};
+(function(){function f(){var c=document.querySelector('.calc');if(!c)return;var L=[].slice.call(c.querySelectorAll('.f>label,.f>.adv'));if(!L.length)return;var v=L.some(function(l){return getComputedStyle(l).display!=='none'});c.classList.toggle('nof',!v)}
+ document.addEventListener('DOMContentLoaded',function(){f();setTimeout(f,300);setTimeout(f,1500)});addEventListener('resize',f);document.addEventListener('click',function(){setTimeout(f,30)});})();</script>
+<style>.calc.nof .f{display:none!important}.calc.nof{padding-top:6px!important;padding-bottom:6px!important}.calc.nof .res:empty{display:none}</style>
+<style id="dxux-css">/* DASCAP 02/01: gợi ý khi gõ tìm, nút Tiếp/Trước cuối mỗi mục */
+.dxsg{position:fixed;z-index:9999;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:4px;max-height:min(360px,60vh);overflow:auto;font-family:inherit}
+.dxsg button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:7px 10px;cursor:pointer;font-family:inherit;color:#0f172a;font-size:14px}
+.dxsg button b{font-size:14.5px;font-weight:600;line-height:1.3}.dxsg button small{font-size:12px;color:#64748b;line-height:1.25}
+.dxsg button.on,.dxsg button:hover{background:#f0fdfa}.dxsg button.on b{color:#0f766e}
+.dxsg mark{background:none;color:#0f766e;font-weight:800}
+.dxpn{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin:18px 0 8px;clear:both}
+.dxpn button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:49%;min-width:0;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:12px;padding:8px 14px;cursor:pointer;font-family:inherit;text-align:left}
+.dxpn button small{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#64748b;text-transform:uppercase}
+.dxpn button span{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dxpn button.nx{margin-left:auto;align-items:flex-end;text-align:right;background:#0f766e;border-color:#0f766e;color:#fff}.dxpn button.nx small{color:#ccfbf1}
+.dxpn button:hover{border-color:#0f766e}
+@media print{.dxpn,.dxsg{display:none!important}}
+</style>
+<script>/* DASCAP 02/01: gợi ý tìm kiếm (dascapSuggest) và nút Tiếp/Trước */
+(function(){
+var N=function(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')};
+var H=function(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+window.dxNorm=N;
+/* Danh sách mục để gợi ý: trang tự khai báo window.DXS(), nếu không thì lấy từ ô chọn mục #pks hoặc các section có data-t */
+function all(){try{if(window.DXS)return window.DXS()||[]}catch(e){}
+  var L=[],p=document.getElementById('pks');
+  if(p&&p.options&&p.options.length){[].forEach.call(p.options,function(o){if(!o.value)return;var g=o.parentNode&&o.parentNode.tagName==='OPTGROUP'?o.parentNode.label:'';L.push({t:o.textContent.replace(/^\d+\.\s*/,'').trim(),s:g,id:o.value})});return L}
+  [].forEach.call(document.querySelectorAll('section[id][data-t]'),function(s){L.push({t:s.getAttribute('data-t'),s:s.getAttribute('data-g')||'',id:s.id})});return L}
+window.dascapSuggest=function(q,max){q=N(q).trim();if(!q)return[];var ws=q.split(/\s+/),R=[];
+  all().forEach(function(it,i){var a=N(it.t),b=N(it.s),k=N(it.k||'');if(!ws.every(function(w){return a.indexOf(w)>=0||b.indexOf(w)>=0||k.indexOf(w)>=0}))return;
+    var sc=a.indexOf(q)===0?0:a.indexOf(q)>=0?1:ws.every(function(w){return a.indexOf(w)>=0})?2:3;R.push([sc,i,it])});
+  R.sort(function(x,y){return x[0]-y[0]||x[1]-y[1]});return R.slice(0,max||8).map(function(r){return r[2]})};
+var sup=0;function pick(it){sup=Date.now();try{if(it.go)return it.go();if(window.DXPICK&&window.DXPICK(it))return;if(window.dascapOpen)window.dascapOpen(it.id)}catch(e){}}
+window.dxPick=pick;
+/* Ô gợi ý dưới ô tìm */
+var box=null,cur=null,L=[],ix=-1;
+function close(){if(box){box.remove();box=null}cur=null;L=[];ix=-1}
+function mark(t,q){var nt=N(t),ws=N(q).trim().split(/\s+/).filter(Boolean),out='',i=0;if(!ws.length)return H(t);
+  var m=new Array(t.length).fill(0);ws.forEach(function(w){var p=nt.indexOf(w);if(p>=0)for(var j=p;j<p+w.length&&j<t.length;j++)m[j]=1});
+  for(i=0;i<t.length;i++){if(m[i]&&(i===0||!m[i-1]))out+='<mark>';out+=H(t[i]);if(m[i]&&(i===t.length-1||!m[i+1]))out+='</mark>'}return out}
+function show(inp){if(Date.now()-sup<600){close();return}L=window.dascapSuggest(inp.value,8);if(!L.length){close();return}cur=inp;ix=-1;
+  if(!box){box=document.createElement('div');box.className='dxsg';box.setAttribute('role','listbox');document.body.appendChild(box);
+    box.addEventListener('mousedown',function(e){e.preventDefault()});
+    box.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var it=L[+b.dataset.i],c=cur;close();if(c&&window.DXKEEP)c.value=it.t;pick(it)})}
+  var q=inp.value;box.innerHTML=L.map(function(it,i){return'<button type="button" data-i="'+i+'" role="option"><b>'+mark(it.t,q)+'</b>'+(it.s?'<small>'+H(it.s)+'</small>':'')+'</button>'}).join('');
+  var r=inp.getBoundingClientRect(),pe=inp.closest('label')||inp.parentElement,pr=pe&&pe.getBoundingClientRect();if(pr&&pr.width>=r.width&&pr.width<r.width+140)r=pr;var w=Math.max(r.width,260);box.style.width=Math.min(w,innerWidth-16)+'px';
+  box.style.left=Math.max(8,Math.min(r.left,innerWidth-Math.min(w,innerWidth-16)-8))+'px';box.style.top=(r.bottom+4)+'px'}
+function hi(){if(!box)return;[].forEach.call(box.children,function(b,i){b.classList.toggle('on',i===ix)});var o=box.children[ix];if(o&&o.scrollIntoView)o.scrollIntoView({block:'nearest'})}
+function bind(inp){if(inp.__dxsg)return;inp.__dxsg=1;inp.setAttribute('autocomplete','off');
+  inp.addEventListener('input',function(){show(inp)});inp.addEventListener('focus',function(){if(inp.value)show(inp)});
+  inp.addEventListener('blur',function(){setTimeout(function(){if(cur===inp)close()},150)});
+  inp.addEventListener('keydown',function(e){if(!box||cur!==inp)return;if(e.key==='ArrowDown'){ix=Math.min(L.length-1,ix+1);hi();e.preventDefault()}else if(e.key==='ArrowUp'){ix=Math.max(-1,ix-1);hi();e.preventDefault()}
+    else if(e.key==='Enter'&&ix>=0){var it=L[ix];close();if(window.DXKEEP)inp.value=it.t;pick(it);e.preventDefault()}else if(e.key==='Escape')close()})}
+function scan(){var s=window.DXSI;if(!s)return;[].forEach.call(document.querySelectorAll(s),function(x){var nw=!x.__dxsg;bind(x);if(nw&&x===document.activeElement&&x.value)setTimeout(function(){if(x===document.activeElement)show(x)},0)})}
+addEventListener('scroll',function(){if(box&&cur)show(cur)},true);addEventListener('resize',function(){if(box&&cur)show(cur)});
+/* Nút Tiếp/Trước cho trang chọn mục bằng #pks (Chống đông, CRRT, ECMO) */
+window.dxPn=function(id){var p=document.getElementById('pks');if(!p)return'';var O=[].filter.call(p.options,function(o){return o.value});var i=O.findIndex(function(o){return o.value===id});if(i<0)return'';
+  var t=function(o){return o.textContent.replace(/^\d+\.\s*/,'').trim()},a=O[i-1],b=O[i+1];if(!a&&!b)return'';
+  return'<div class="dxpn">'+(a?'<button type="button" class="pv" data-pk="'+H(a.value)+'"><small>‹ Trước</small><span>'+H(t(a))+'</span></button>':'<span></span>')+(b?'<button type="button" class="nx" data-pk="'+H(b.value)+'"><small>Tiếp ›</small><span>'+H(t(b))+'</span></button>':'')+'</div>'};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dxpn [data-pk]');if(!b)return;var p=document.getElementById('pks');if(!p)return;p.value=b.getAttribute('data-pk');p.dispatchEvent(new Event('change',{bubbles:true}));scrollTo(0,0)});
+/* Trang tự vẽ nội dung (Siêu âm): DXPG={box,items}. Thêm nút Tiếp/Trước cuối khung nội dung theo thứ tự mục đang chọn */
+function pg(){var p=document.getElementById('pks'),sc=document.querySelector('#m>section.on');if(p&&sc&&!sc.querySelector('.dxpn')){var h=window.dxPn(p.value);if(h){var t=document.createElement('div');t.innerHTML=h;var src=sc.querySelector(':scope>.src');sc.insertBefore(t.firstChild,src||null)}}
+  var C=window.DXPG;if(!C)return;var bx=document.querySelector(C.box);if(!bx||bx.querySelector(':scope>.dxpn'))return;
+  var I=[].filter.call(document.querySelectorAll(C.items),function(x){return x.offsetParent!==null});var i=I.findIndex(function(x){return x.classList.contains('on')});if(i<0)return;
+  var a=I[i-1],b=I[i+1];if(!a&&!b)return;var d=document.createElement('div');d.className='dxpn';
+  d.innerHTML=(a?'<button type="button" class="pv"><small>‹ Trước</small><span>'+H(a.textContent.trim())+'</span></button>':'<span></span>')+(b?'<button type="button" class="nx"><small>Tiếp ›</small><span>'+H(b.textContent.trim())+'</span></button>':'');
+  var pb=d.querySelector('.pv'),nb=d.querySelector('.nx');if(pb)pb.onclick=function(){a.click();scrollTo(0,0)};if(nb)nb.onclick=function(){b.click();scrollTo(0,0)};bx.appendChild(d)}
+var q=0;function tick(){if(q)return;q=1;requestAnimationFrame(function(){q=0;scan();pg()})}
+function start(){scan();pg();new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();</script>
 </body></html>

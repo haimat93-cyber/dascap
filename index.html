@@ -5712,6 +5712,7 @@ body.pg-open #gtvModal>#pgHd .pg-x{margin-left:auto;box-shadow:none!important;wi
   <button class="tab mt-spt" data-tab="spt" onclick="switchTab('spt')"><span data-ic="list" data-s="20"></span>Sổ PT</button>
   <button class="tab mt-gmn" data-tab="gmn" onclick="switchTab('gmn')"><span data-ic="stetho" data-s="20"></span>Ngoài PM</button>
   <button class="tab mt-gd" data-tab="gd" onclick="switchTab('gd')"><span data-ic="pulse" data-s="20"></span>Giảm đau</button>
+  <button class="tab mt-thuoc" data-tab="thuoc" onclick="switchTab('thuoc')"><span data-ic="pill" data-s="20"></span>Phác đồ</button>
   <button class="tab mt-more" id="tabMore" onclick="openEl('modalMore')"><span data-ic="grid" data-s="20"></span>Thêm</button>
 </nav>
 
@@ -15569,11 +15570,20 @@ function render(){const box=$('pgCt'),B=BAR[TP_CUR],d=fd();if(!box||!B||!wide()|
  const H=$('pgHd');if(H)H.classList.toggle('pg-not',!!B.not);
  box.querySelectorAll('[data-bi]').forEach(c=>{const x=B.f[+c.dataset.bi];if(x.find||x.g)return;const e=c.dataset.u2?q1(d,x.u2):fEl(d,x);if(e&&document.activeElement!==c&&c.value!==e.value)c.value=e.value});
  return true}
+function sugg(c){let u=document.getElementById('pgSug');const w=(()=>{try{return $('gtvFrame').contentWindow}catch(e){return null}})();let L=[];try{if(c.value.trim().length>=1&&w&&w.dascapSuggest)L=(w.dascapSuggest(c.value)||[]).slice(0,8)}catch(e){}
+  if(!L.length){if(u)u.remove();return}if(!u){u=document.createElement('div');u.id='pgSug';u.className='pg-sug';document.body.appendChild(u)}
+  const r=c.closest('.pg-fs').getBoundingClientRect();u.style.left=r.left+'px';u.style.top=(r.bottom+4)+'px';u.style.width=Math.max(r.width,280)+'px';u._L=L;u._i=-1;
+  u.innerHTML=L.map((x,i)=>`<button type="button" data-si="${i}"><b>${esc(x.t||'')}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</button>`).join('')}
+function suggPick(i){const u=document.getElementById('pgSug');if(!u||!u._L[i])return;const it=u._L[i];u.remove();try{const w=$('gtvFrame').contentWindow;if(w.dxPick)w.dxPick(it);else if(w.dascapOpen)w.dascapOpen(it.id)}catch(e){}}
+document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('#pgSug [data-si]');if(b){e.preventDefault();suggPick(+b.dataset.si);return}if(!(e.target.closest&&e.target.closest('#pgSug,.pg-fs'))){const u=document.getElementById('pgSug');if(u)u.remove()}},true);
+document.addEventListener('keydown',e=>{const u=document.getElementById('pgSug');if(!u||!e.target.closest||!e.target.closest('.pg-fs'))return;const n=u._L.length;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();u._i=(u._i+(e.key==='ArrowDown'?1:-1)+n)%n;u.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===u._i))}
+  else if(e.key==='Enter'&&u._i>=0){e.preventDefault();suggPick(u._i)}else if(e.key==='Escape')u.remove()},true);
 function toFrame(c,ev){const B=BAR[TP_CUR],d=fd();if(!B||!d)return;const x=B.f[+c.dataset.bi];if(!x)return;
  if(x.find&&x.find.startsWith('fn:')){try{const w=$('gtvFrame').contentWindow;w[x.find.slice(3)]&&w[x.find.slice(3)](c.value)}catch(e){}return}
  const e=c.dataset.u2?q1(d,x.u2):fEl(d,x);if(!e)return;e.value=c.value;e.dispatchEvent(new Event('input',{bubbles:true}));if(ev==='change'||e.tagName==='SELECT')e.dispatchEvent(new Event('change',{bubbles:true}))}
 const box0=()=>$('pgCt');
-document.addEventListener('input',e=>{const c=e.target;if(c.closest&&c.closest('#pgCt')&&c.dataset.bi!=null&&BAR[TP_CUR])toFrame(c,'input')});
+document.addEventListener('input',e=>{const c=e.target;if(c.closest&&c.closest('#pgCt')&&c.dataset.bi!=null&&BAR[TP_CUR]){toFrame(c,'input');if(c.type==='search'&&TP_CUR!=='cc')sugg(c)}});
 document.addEventListener('change',e=>{const c=e.target;if(c.closest&&c.closest('#pgCt')&&c.dataset.bi!=null&&BAR[TP_CUR])toFrame(c,'change')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pgCt [data-bj]');if(!b||!BAR[TP_CUR])return;const x=BAR[TP_CUR].f[+b.parentNode.dataset.bi],d=fd();try{d.querySelectorAll(x.g)[+b.dataset.bj].click()}catch(er){}setTimeout(()=>pgCtl(),30)},true);
 const _pc=pgCtl;pgCtl=function(){const H0=$('pgHd');if(H0&&!(BAR[TP_CUR]&&wide()))H0.classList.remove('pg-not');if(BAR[TP_CUR]&&wide()){if(render())return;}const b=box0();if(b&&b.dataset.h&&b.dataset.h.indexOf('data-bi')>=0){b.dataset.h='';b.innerHTML=''}return _pc()};
@@ -15613,5 +15623,12 @@ body.pc-on #view-pc #pcBar .pcseg .seg.active{background:#0f766e!important;color
   if(PG_BACK&&PG_BACK!==k&&PAGES[PG_BACK]){const b=document.createElement('button');b.type='button';b.className='pg-bk';b.title='Quay lại '+PAGES[PG_BACK].t;b.textContent='‹ '+PAGES[PG_BACK].t;b.onclick=()=>pgGo(PG_BACK,1);H.insertBefore(b,H.firstChild)}}}catch(e){}return r}})();</script>
 <style>.pg-bk{flex:0 1 auto;max-width:170px;height:34px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:10px;padding:0 10px;font-weight:700;font-size:13px;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 body.pg-open #gtvModal>#pgHd>.pg-bk{display:inline-block!important}@media(max-width:899px){#gtvModal:not(.pg-t)>#pgHd>.pg-bk{position:fixed;left:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;height:38px;box-shadow:0 4px 14px rgba(15,23,42,.2);background:#fff}}@media(max-width:480px){.pg-bk{max-width:110px;font-size:12px;padding:0 8px}}</style>
+<style>.pg-sug{position:fixed;z-index:200;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:4px;max-height:60vh;overflow:auto}
+.pg-sug button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:7px 10px;font-family:inherit;cursor:pointer}.pg-sug button:hover,.pg-sug button.on{background:#f0fdfa}
+.pg-sug b{display:block;font-size:14px;font-weight:600;color:#0f172a}.pg-sug small{display:block;font-size:12px;color:#64748b}
+/* 02/01 anh Hoàng: điện thoại một nút theo người dùng: hồi tỉnh → Giảm đau, ngoài PM → Ngoài PM, còn lại → Phác đồ */
+@media(min-width:861px){.tabs-mobile .mt-thuoc{display:none!important}}
+@media(max-width:860px){body.ht-duty .tabs-mobile .mt-thuoc:not(.active),body.gmn-duty .tabs-mobile .mt-thuoc:not(.active){display:none!important}body.gmn-duty:not(.ht-duty) .tabs-mobile .mt-gd:not(.active){display:none!important}.tabs-mobile .mt-thuoc{--mc:#0f766e;--mbg:#e6f6f3}}
+</style>
 </body>
 </html>
