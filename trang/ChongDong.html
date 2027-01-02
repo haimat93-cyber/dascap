@@ -51,7 +51,7 @@ document.addEventListener('click',function(e){var t=e.target,lb=document.getElem
 if(i){if(!lb){lb=document.createElement('div');lb.id='sv-lb';lb.className='sv-lb';lb.innerHTML='<img alt=""><p></p>';document.body.appendChild(lb)}lb.querySelector('img').src=i.src;lb.querySelector('p').textContent=i.alt;lb.classList.add('on');return}
 if(lb&&t.closest&&t.closest('#sv-lb'))lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){var lb=document.getElementById('sv-lb');if(e.key==='Escape'&&lb)lb.classList.remove('on')})})();</script>
-</head><body>
+<style id="teal-ui">/* 02/01 anh Hoàng: nút chọn chính thống nhất tone xanh DASCAP */.seg .on{color:#0f766e!important}.qk .on{background:#0f766e!important;border-color:#0f766e!important;color:#fff!important}.bar3{border-color:#99f6e4!important}.lk{border-color:#99f6e4!important;color:#0f766e!important}</style></head><body>
 <header class="eh"><div class="t"><h1>Chống đông</h1></div><nav class="tabs" id="tabs"></nav></header>
 <div class="lay"><aside id="side"></aside><main id="m"></main></div>
 <script>
@@ -163,7 +163,7 @@ function sv(k){return'<svg viewBox="0 0 24 24" width="18" height="18" fill="none
 function grOf(k){for(var i=0;i<GR2.length;i++)if(GR2[i][1].indexOf(k)>=0)return GR2[i][0];return''}
 function nav(){var i=ORD.indexOf(CUR);$('tabs').innerHTML='<button type="button" class="pv" data-go2="-1" aria-label="Mục trước"'+(i<1?' disabled':'')+'>‹</button><label class="pk"><i>'+sv(CUR)+'</i><span><small>'+(grOf(CUR)||'Chống đông')+' · '+(i+1)+'/'+ORD.length+'</small><b>'+TN[CUR]+'</b></span><em>▾</em><select id="pks" aria-label="Chọn mục">'+GR2.map(function(g){var o=g[1].map(function(k){return'<option value="'+k+'"'+(k===CUR?' selected':'')+'>'+TN[k]+'</option>'}).join('');return g[0]?'<optgroup label="'+g[0]+'">'+o+'</optgroup>':o}).join('')+'</select></label><button type="button" class="pv" data-go2="1" aria-label="Mục sau"'+(i>=ORD.length-1?' disabled':'')+'>›</button>';
  $('side').innerHTML=GR2.map(function(g){return(g[0]?'<div class="sg">'+g[0]+'</div>':'')+g[1].map(function(k){return'<button type="button" data-t="'+k+'" class="'+(k===CUR?'on':'')+(k==='kq'?' big':'')+'"><i>'+sv(k)+'</i>'+TN[k]+'</button>'}).join('')}).join('')}
-function draw(){nav();$('m').innerHTML='<section class="on">'+RR[CUR]()+'<div class="src"><details class="rf"><summary>Tài liệu tham khảo</summary><ol lang="en">'+SRC.map(function(x){return'<li>'+dk(x)+'</li>'}).join('')+'</ol></details><p>Dùng để hỗ trợ quyết định. Khi thực hành, theo phác đồ của khoa, y lệnh và tình trạng người bệnh.</p></div></section>'}
+function draw(){nav();$('m').innerHTML='<section class="on">'+RR[CUR]()+(window.dxRel?dxRel(CUR):'')+'<div class="src"><details class="rf"><summary>Tài liệu tham khảo</summary><ol lang="en">'+SRC.map(function(x){return'<li>'+dk(x)+'</li>'}).join('')+'</ol></details><p>Dùng để hỗ trợ quyết định. Khi thực hành, theo phác đồ của khoa, y lệnh và tình trạng người bệnh.</p></div></section>'}
 function m1(x){return(Math.round(x*10)/10).toLocaleString('vi-VN')}
 function m2(x){return(Math.round(x*100)/100).toLocaleString('vi-VN')}
 function nhO(){var k=n('nk'),a=I.na;if(!(k>0))return'<p class="wn">Nhập cân nặng.</p>';
@@ -189,4 +189,24 @@ document.addEventListener('change',function(e){if(e.target.id==='pks'){CUR=e.tar
 draw();
 })();
 
-</script></body></html>
+</script><script>window.DXR={"tu": [["cc", "c_gttm", "Tụ máu ngoài màng cứng"], ["cc", "d_ngmc", "Biến chứng tê ngoài màng cứng sau mổ"]], "dao": [["cc", "mau", "Chảy máu ồ ạt"], ["cc", "c_skcm", "Chảy máu sản khoa nặng"], ["cc", "c_tkxn", "Xuất huyết não tự phát"]], "te": [["gtv", "", "Kỹ thuật gây tê vùng"], ["cc", "c_gttm", "Tụ máu ngoài màng cứng"]], "hs": [["stl", "", "Chỉnh liều theo suy thận"], ["cc", "a_pe", "Thuyên tắc phổi"]], "hit": [["crrt", "cd", "CRRT: chống đông"], ["ecmo", "dich", "ECMO: đích và chống đông"]], "kq": [["cc", "c_gttm", "Tụ máu ngoài màng cứng"]]};</script><script>/* DASCAP: liên kết giữa các phác đồ (02/01) */
+(function(){var F={cc:'CapCuuTrongMo',cdong:'ChongDong',nkq:'DatNKQKho',gtv:'GayTeVung',crrt:'CRRT',ecmo:'ECMO',bp:'GayMeBeoPhi',sahs:'SieuAmHoiSuc',ct:'CongCuTinh',stl:'ChinhLieuSuyThan'};
+var PGN={cc:'Cấp cứu',nkq:'Đặt NKQ khó',cdong:'Chống đông',gtv:'Gây tê vùng',sahs:'Siêu âm hồi sức',crrt:'CRRT',ecmo:'ECMO',bp:'Béo phì',stl:'Chỉnh liều suy thận',ct:'Công cụ tính'};
+window.dxXL=function(pg,id,t){return'<button type="button" class="xl" data-pg="'+pg+'" data-id="'+(id||'')+'">'+PGN[pg]+(t?' · '+t:'')+'</button>'};
+window.dxRel=function(k){var r=(window.DXR||{})[k];return r&&r.length?'<div class="xls"><small>Phác đồ liên quan</small>'+r.map(function(x){return dxXL(x[0],x[1],x[2])}).join('')+'</div>':''};
+function esc(v){return(window.CSS&&CSS.escape)?CSS.escape(v):String(v).replace(/["\\]/g,'\\$&')}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.xl[data-pg]');if(!a)return;e.preventDefault();e.stopPropagation();var pg=a.getAttribute('data-pg'),id=a.getAttribute('data-id')||'';
+ try{if(parent!==window&&typeof parent.dascapGo==='function'){parent.dascapGo(pg,id);return}if(parent!==window&&typeof parent.pgGo==='function'){parent.pgGo(pg);return}}catch(x){}
+ if(F[pg])location.href=F[pg]+'.html'+(id?'#'+id:'')},true);
+var st=document.createElement('style');st.textContent='.xl{display:inline-flex;align-items:center;gap:4px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:999px;padding:3px 10px 3px 8px;margin:3px 6px 3px 0;font:600 12.5px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;text-decoration:none;text-align:left;min-height:0;width:auto;box-shadow:none}.xl:hover{background:#ccfbf1}.xl::before{content:"\\2192";font-weight:700}.xls{margin:12px 0 6px;padding-top:8px;border-top:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;align-items:center}.xls>small{font-size:11.5px;font-weight:700;color:#64748b;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}';(document.head||document.documentElement).appendChild(st);
+function tryOpen(id){
+ if(window.__dxOpen){var r=window.__dxOpen(id);if(r)return true}
+ var S=document.querySelectorAll('select');for(var i=0;i<S.length;i++){var o=S[i].querySelector('option[value="'+esc(id)+'"]');if(o&&S[i].id!=='un'){S[i].value=id;S[i].dispatchEvent(new Event('change',{bubbles:true}));return true}}
+ var b=document.querySelector('[data-id="'+esc(id)+'"],[data-t="'+esc(id)+'"],[data-sub="'+esc(id)+'"],[data-p="'+esc(id)+'"],[data-v="'+esc(id)+'"]');if(b&&b.tagName!=='OPTION'){b.click();return true}
+ var el=document.getElementById(id);if(el){for(var p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'});return true}
+ return false}
+window.dascapOpen=function(id){id=String(id||'').split('&')[0];if(!id)return false;try{return tryOpen(id)}catch(x){return false}};
+function hs(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(x){}h=h.split('&')[0];if(h)window.dascapOpen(h)}
+if(document.readyState==='complete')setTimeout(hs,30);else addEventListener('load',function(){setTimeout(hs,60)});addEventListener('hashchange',hs);
+})();</script>
+</body></html>

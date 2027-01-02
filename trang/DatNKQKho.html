@@ -143,7 +143,7 @@ document.addEventListener('click',function(e){var t=e.target,lb=document.getElem
 if(i){if(!lb){lb=document.createElement('div');lb.id='sv-lb';lb.className='sv-lb';lb.innerHTML='<img alt=""><p></p>';document.body.appendChild(lb)}lb.querySelector('img').src=i.src;lb.querySelector('p').textContent=i.alt;lb.classList.add('on');return}
 if(lb&&t.closest&&t.closest('#sv-lb'))lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){var lb=document.getElementById('sv-lb');if(e.key==='Escape'&&lb)lb.classList.remove('on')})})();</script>
-</head>
+<style id="teal-ui">/* 02/01 anh Hoàng: nút chọn chính thống nhất tone xanh DASCAP */#nkq .ck.on .bx{background:#0f766e!important;border-color:#0f766e!important}</style></head>
 <body>
 <div id="nkq">
 <div class="shell">
@@ -154,14 +154,14 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 </aside>
 <main>
 <div class="nkq-top">
-  <div class="dt"><h1>Đặt nội khí quản khó</h1><div>Người lớn, trẻ em · DAS 2025, ASA 2022, APA/DAS</div></div>
+  <div class="dt"><h1>Đặt nội khí quản khó</h1></div>
   <button type="button" class="pv" data-step="-1" aria-label="Mục trước"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <label class="pick"><span class="ic" id="pk-ic"></span><span class="pk-t"><small id="pk-g"></small><b id="pk-t"></b></span><svg class="i" viewBox="0 0 24 24" style="color:#0f766e"><path d="M6 9l6 6 6-6"/></svg><select id="pk-sel" aria-label="Chọn mục"></select></label>
   <span class="cnt" id="pk-c"></span>
   <button type="button" class="pv" data-step="1" aria-label="Mục sau"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 <div class="wrap">
-<div class="ph-h"><b>Đặt nội khí quản khó</b> · Người lớn, trẻ em · DAS 2025, APA/DAS</div>
+<div class="ph-h"><b>Đặt nội khí quản khó</b></div>
 
 
 <section id="s-sodo" data-t="Sơ đồ xử trí" data-g="Khẩn cấp">
@@ -278,7 +278,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 </table>
 <p class="src">DAS 2025 (yếu tố con người, vai trò khi eFONA). Ahmad I, et al. DAS 2025, Br J Anaesth 2026;136:283–307. Sơ đồ do khoa tự vẽ lại, không phải bản gốc của DAS.</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_dkh">Cấp cứu · Đặt NKQ khó không dự kiến</button><button type="button" class="xl" data-pg="cc" data-id="b_mask">Cấp cứu · Khó bóp bóng mask</button><button type="button" class="xl" data-pg="cc" data-id="b_cico">Cấp cứu · CICO</button></div></section>
 
 <section id="s-dg" data-t="Đánh giá trước mổ" data-g="Trước khởi mê">
 <div class="card">
@@ -607,7 +607,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 <p class="src">DAS 2025 (phần thuốc khởi mê và giãn cơ)</p>
 <div class="btnrow"><button class="go" data-go="s-thuoc">Bảng thuốc và liều ›</button></div>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_rsi">Cấp cứu · Khởi mê nhanh (RSI)</button><button type="button" class="xl" data-pg="cc" data-id="hs">Cấp cứu · Hít sặc</button><button type="button" class="xl" data-pg="sahs" data-id="gastric">Siêu âm hồi sức · Siêu âm dạ dày</button></div></section>
 
 <section id="s-a" data-t="Plan A · Đặt NKQ" data-g="Xử trí" data-p="a">
 <div class="card">
@@ -684,7 +684,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 </ul>
 <p class="src">DAS 2025 (bảng 1, phần khởi mê nhanh)</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_dkh">Cấp cứu · Đặt NKQ khó không dự kiến</button><button type="button" class="xl" data-pg="cc" data-id="b_pq">Cấp cứu · Ống vào phế quản</button></div></section>
 
 <section id="s-b" data-t="Plan B · Mask thanh quản" data-g="Xử trí" data-p="b">
 <div class="card">
@@ -712,7 +712,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 <p class="src">DAS 2025 (phần kế hoạch B)</p>
 <div class="co w">Khi gặp thất bại đặt NKQ, <b>không dùng sugammadex</b> như một cách “cứu” đường thở: không bảo đảm đường thở thông, có thể gây co thắt thanh quản, hít sặc và làm phân tán xử trí. Nếu đã dùng sugammadex mà phải mở khí quản, cần giãn cơ <b>khác rocuronium/vecuronium</b>. <span class="src">DAS 2025</span></div>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_mask">Cấp cứu · Khó bóp bóng mask</button><button type="button" class="xl" data-pg="cc" data-id="e_ilma">Cấp cứu · Đặt NKQ qua ILMA</button></div></section>
 
 <section id="s-c" data-t="Plan C · Bóp mask lần cuối" data-g="Xử trí" data-p="c">
 <div class="card">
@@ -748,7 +748,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 </div>
 <p class="src">DAS 2025</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_mask">Cấp cứu · Khó bóp bóng mask</button><button type="button" class="xl" data-pg="cc" data-id="cttq">Cấp cứu · Co thắt thanh quản</button></div></section>
 
 <section id="s-d" data-t="Plan D · eFONA (CICO)" data-g="Xử trí" data-p="d">
 <div class="card">
@@ -826,7 +826,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 </ul>
 <p class="src">DAS 2025 (phần sau eFONA)</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_cico">Cấp cứu · CICO</button><button type="button" class="xl" data-pg="cc" data-id="e_mng">Cấp cứu · Mở màng nhẫn giáp</button><button type="button" class="xl" data-pg="sahs" data-id="crico">Siêu âm hồi sức · Siêu âm màng nhẫn giáp</button></div></section>
 
 <section id="s-tinh" data-t="Tổng quan · sTOP" data-g="Đặt NKQ tỉnh">
 <div class="card">
@@ -877,7 +877,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 <button type="button" class="go" data-go="s-fob2">Kỹ thuật từng bước, thất bại →</button>
 </div>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="e_foi">Cấp cứu · Đặt NKQ tỉnh bằng ống soi mềm</button><button type="button" class="xl" data-pg="cc" data-id="e_ludwig">Cấp cứu · Viêm tấy sàn miệng (Ludwig)</button></div></section>
 
 
 <section id="s-fob0" data-t="Ôn ống soi và giải phẫu soi" data-g="Đặt NKQ tỉnh">
@@ -1211,7 +1211,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 <p class="src">DAS 2025 (phần béo phì)</p>
 <div class="btnrow"><button class="go" data-go="s-cb">Tư thế ramp ›</button></div>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="c_skdo">Cấp cứu · Đặt NKQ thất bại ở sản phụ</button><button type="button" class="xl" data-pg="bp" data-id="s-km">Béo phì · Béo phì: tư thế, khởi mê</button></div></section>
 
 <section id="s-sau" data-t="Sau xử trí · Rút NKQ" data-g="Sau xử trí">
 <div class="card">
@@ -1262,7 +1262,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 </ul>
 <p class="src">DAS 2025 (phần yếu tố con người và đào tạo)</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_rut">Cấp cứu · Rút NKQ khó</button><button type="button" class="xl" data-pg="cc" data-id="e_tuyengiap">Cấp cứu · Tụ máu sau mổ tuyến giáp</button><button type="button" class="xl" data-pg="bp" data-id="s-dt">Béo phì · Béo phì: rút ống</button></div></section>
 
 <section id="s-nhi" data-t="Trẻ em · cỡ dụng cụ, liều" data-g="Trẻ em">
 <div class="card">
@@ -1271,7 +1271,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 <div id="nh-out"><p class="lead">Nhập tuổi (6 tháng = 0,5) và cân nặng.</p></div>
 <p class="src">Ống NKQ: UpToDate 2026 (Khine, Motoyama); Weiss 2009 cho ống có bóng dưới 2 tuổi. Mask thanh quản theo nhà sản xuất. Liều thuốc theo UpToDate nhi.</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_ngtnhi">Cấp cứu · Ngừng tim trẻ em</button></div></section>
 
 <section id="s-nhik" data-t="Trẻ em · xử trí đường thở khó" data-g="Trẻ em">
 <div class="card">
@@ -1306,7 +1306,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 <div class="co r">Thổi oxy qua kim dễ gây tràn khí, chấn thương áp lực. Chỉ dùng khi đe dọa tính mạng và chuyển sang đường thở chắc chắn càng sớm càng tốt. Mở màng nhẫn giáp bằng dao thường chỉ từ khoảng 12 tuổi (RCH). Trẻ trên 8 tuổi gần giống người lớn: xem Plan D.</div></div>
 <p class="src">APA/DAS Paediatric difficult airway guidelines (2015); RCH Melbourne CICO (2021).</p>
 </div>
-</section>
+<div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="e_mng">Cấp cứu · Mở màng nhẫn giáp</button><button type="button" class="xl" data-pg="cc" data-id="cttq">Cấp cứu · Co thắt thanh quản</button></div></section>
 
 <section id="s-thuoc" data-t="Thuốc và liều" data-g="Tra cứu">
 <div class="card">
@@ -1475,6 +1475,7 @@ DAS 2025 mô tả một kỹ thuật duy nhất: dao mổ – bougie – ống, 
 #nkq .ab.pri span{overflow:hidden;text-overflow:ellipsis}
 #nkq .ab svg.i{width:19px;height:19px}
 @media(max-width:370px){#nkq .ab.help .lb{display:none}}
+@media(max-width:420px){#nkq .actbar{gap:6px;padding-left:8px;padding-right:8px}#nkq .ab{padding:0 9px;font-size:13px}#nkq .ab.tm{min-width:70px}#nkq .ab.tm small{font-size:8.5px;letter-spacing:0}#nkq .ab.help svg.i{width:17px;height:17px}#nkq .ab.pri svg.i{display:none}#nkq .ab.pri{padding:0 8px}}
 @media(min-width:900px){#nkq .actbar{margin:0 -28px;padding:10px 28px}#nkq .ab.pri{flex:0 1 300px;margin-left:auto}}
 /* ===== Bảng gọi trợ giúp, thông báo ===== */
 #nkq .sheet{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center}
@@ -1739,5 +1740,25 @@ function go(){var a=n(A.value),k=n(K.value),h='';
 A.addEventListener('input',go);K.addEventListener('input',go);
 })();
 </script>
+<script>/* DASCAP: liên kết giữa các phác đồ (02/01) */
+(function(){var F={cc:'CapCuuTrongMo',cdong:'ChongDong',nkq:'DatNKQKho',gtv:'GayTeVung',crrt:'CRRT',ecmo:'ECMO',bp:'GayMeBeoPhi',sahs:'SieuAmHoiSuc',ct:'CongCuTinh',stl:'ChinhLieuSuyThan'};
+var PGN={cc:'Cấp cứu',nkq:'Đặt NKQ khó',cdong:'Chống đông',gtv:'Gây tê vùng',sahs:'Siêu âm hồi sức',crrt:'CRRT',ecmo:'ECMO',bp:'Béo phì',stl:'Chỉnh liều suy thận',ct:'Công cụ tính'};
+window.dxXL=function(pg,id,t){return'<button type="button" class="xl" data-pg="'+pg+'" data-id="'+(id||'')+'">'+PGN[pg]+(t?' · '+t:'')+'</button>'};
+window.dxRel=function(k){var r=(window.DXR||{})[k];return r&&r.length?'<div class="xls"><small>Phác đồ liên quan</small>'+r.map(function(x){return dxXL(x[0],x[1],x[2])}).join('')+'</div>':''};
+function esc(v){return(window.CSS&&CSS.escape)?CSS.escape(v):String(v).replace(/["\\]/g,'\\$&')}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.xl[data-pg]');if(!a)return;e.preventDefault();e.stopPropagation();var pg=a.getAttribute('data-pg'),id=a.getAttribute('data-id')||'';
+ try{if(parent!==window&&typeof parent.dascapGo==='function'){parent.dascapGo(pg,id);return}if(parent!==window&&typeof parent.pgGo==='function'){parent.pgGo(pg);return}}catch(x){}
+ if(F[pg])location.href=F[pg]+'.html'+(id?'#'+id:'')},true);
+var st=document.createElement('style');st.textContent='.xl{display:inline-flex;align-items:center;gap:4px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:999px;padding:3px 10px 3px 8px;margin:3px 6px 3px 0;font:600 12.5px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;text-decoration:none;text-align:left;min-height:0;width:auto;box-shadow:none}.xl:hover{background:#ccfbf1}.xl::before{content:"\\2192";font-weight:700}.xls{margin:12px 0 6px;padding-top:8px;border-top:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;align-items:center}.xls>small{font-size:11.5px;font-weight:700;color:#64748b;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}';(document.head||document.documentElement).appendChild(st);
+function tryOpen(id){
+ if(window.__dxOpen){var r=window.__dxOpen(id);if(r)return true}
+ var S=document.querySelectorAll('select');for(var i=0;i<S.length;i++){var o=S[i].querySelector('option[value="'+esc(id)+'"]');if(o&&S[i].id!=='un'){S[i].value=id;S[i].dispatchEvent(new Event('change',{bubbles:true}));return true}}
+ var b=document.querySelector('[data-id="'+esc(id)+'"],[data-t="'+esc(id)+'"],[data-sub="'+esc(id)+'"],[data-p="'+esc(id)+'"],[data-v="'+esc(id)+'"]');if(b&&b.tagName!=='OPTION'){b.click();return true}
+ var el=document.getElementById(id);if(el){for(var p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'});return true}
+ return false}
+window.dascapOpen=function(id){id=String(id||'').split('&')[0];if(!id)return false;try{return tryOpen(id)}catch(x){return false}};
+function hs(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(x){}h=h.split('&')[0];if(h)window.dascapOpen(h)}
+if(document.readyState==='complete')setTimeout(hs,30);else addEventListener('load',function(){setTimeout(hs,60)});addEventListener('hashchange',hs);
+})();</script>
 </body>
 </html>

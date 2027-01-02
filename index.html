@@ -308,7 +308,7 @@ html,body{overscroll-behavior-y:contain}
 /* AI modal */
 .ai-modal{position:fixed;inset:24px;z-index:70;background:#fff;border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
 .ai-modal.open{display:flex}
-.gtv-modal{inset:0;border-radius:0;box-shadow:none}.pg-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #e2e8f0}.pg-hd i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pg-hd svg{width:23px;height:23px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pg-hd svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pg-hd b{flex:1;min-width:0;font-size:18px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg-hd .pg-x{flex:0 0 auto;width:44px;height:40px;border:0;border-radius:10px;background:#dc2626;color:#fff;font:400 27px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.pg-ct{flex:0 0 auto;display:flex}.pg-ct:empty{display:none}.pg-sg{display:flex;background:#e9eef3;border-radius:10px;padding:3px}.pg-sg button{border:0;background:none;border-radius:8px;min-height:36px;padding:0 13px;font:600 14px/1 inherit;font-family:inherit;color:#475569;cursor:pointer;white-space:nowrap}.pg-sg .on{background:#fff;color:#0f766e;box-shadow:0 1px 3px rgba(15,23,42,.18)}.pg-ct select{height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 8px;font:600 16px system-ui,sans-serif;color:#0f766e;background:#fff}.rg-age{margin:0 0 8px;font-size:14px;font-weight:600;color:#475569}@media(max-width:480px){.pg-hd{gap:8px}.pg-hd i{width:30px;height:30px}.pg-hd svg{width:20px;height:20px}.pg-hd b{font-size:16px;white-space:normal;line-height:1.15;overflow:visible}.pg-sg button{padding:0 9px;font-size:13px}.pg-hd .pg-x{width:40px}}
+.gtv-modal{inset:0;border-radius:0;box-shadow:none}.pg-hd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #e2e8f0}.pg-hd i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff)}.pg-hd svg{width:23px;height:23px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.pg-hd svg text{fill:var(--c);stroke:none;font:700 7px system-ui,sans-serif}.pg-hd b{flex:1;min-width:0;font-size:18px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pg-hd .pg-x{flex:0 0 auto;width:44px;height:40px;border:0;border-radius:10px;background:#dc2626;color:#fff;font:400 27px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}.pg-ct{flex:0 0 auto;display:flex}.pg-ct:empty{display:none}.pg-sg{display:flex;background:#e9eef3;border-radius:10px;padding:3px}.pg-sg button{border:0;background:none;border-radius:8px;min-height:36px;padding:0 13px;font-weight:600;font-size:14px;line-height:1;font-family:inherit;font-family:inherit;color:#475569;cursor:pointer;white-space:nowrap}.pg-sg .on{background:#fff;color:#0f766e;box-shadow:0 1px 3px rgba(15,23,42,.18)}.pg-ct select{height:40px;border:1px solid #cbd5e1;border-radius:10px;padding:0 8px;font:600 16px system-ui,sans-serif;color:#0f766e;background:#fff}.rg-age{margin:0 0 8px;font-size:14px;font-weight:600;color:#475569}@media(max-width:480px){.pg-hd{gap:8px}.pg-hd i{width:30px;height:30px}.pg-hd svg{width:20px;height:20px}.pg-hd b{font-size:16px;white-space:normal;line-height:1.15;overflow:visible}.pg-sg button{padding:0 9px;font-size:13px}.pg-hd .pg-x{width:40px}}
 .pg-hd .pg-x:hover{background:#b91c1c}
 body.pg-full .topbar,body.pg-full .tabs-mobile,body.pg-full .th-top{display:none!important}body.pg-full .pg-hd{position:fixed;inset:0 0 auto;z-index:60}body.pg-full #thuocBody{padding-top:calc(62px + env(safe-area-inset-top))}
 .gtv-modal .ai-body{background:#F4F3EE}
@@ -4287,13 +4287,13 @@ body.np-on .gd-fab,body.np-on .pc-fab{visibility:hidden}
 body.tv #aigPop{display:none!important}
 /* Điện thoại (khung trong thẻ ca) không có nút ✕; chỉ khung nổi trên máy tính có */
 .aig .ax{display:none}#aigPop .aig .ax{display:block}
-.ss-bar .aig-on{height:36px;padding:0 12px;border-radius:9px;border:1px solid #bfe1d8;background:#f2faf8;color:#0f5f58;font:600 13px inherit;font-family:inherit;cursor:pointer;flex:none;white-space:nowrap}
+.ss-bar .aig-on{height:36px;padding:0 12px;border-radius:9px;border:1px solid #bfe1d8;background:#f2faf8;color:#0f5f58;font-weight:600;font-size:13px;font-family:inherit;font-family:inherit;cursor:pointer;flex:none;white-space:nowrap}
 .ss-bar .aig-on:hover{background:#e2f4ef}
 /* Lịch PT: bỏ chữ SURGICAL SCHEDULE (chế độ chiếu giữ nguyên); điện thoại bỏ ô chọn khoa, ô tìm hiện sẵn */
 body:not(.tv) #view-lich .ss-bar>#ssTitle{display:none!important}
 .aig.ac{cursor:pointer}.aig.ac .ach,.aig.ac .ach button{cursor:pointer}
 .aig.ac.mn{display:none}
-.aig .aig-mb{border:1px solid #bfe1d8;background:#f2faf8;color:#0f5f58;border-radius:999px;padding:4px 11px;font:600 12.5px inherit;font-family:inherit;cursor:pointer}
+.aig .aig-mb{border:1px solid #bfe1d8;background:#f2faf8;color:#0f5f58;border-radius:999px;padding:4px 11px;font-weight:600;font-size:12.5px;font-family:inherit;font-family:inherit;cursor:pointer}
 /* Điện thoại: ô tìm giữ như cũ, bấm vào thì mở rộng sang chỗ EN-VI */
 @media(max-width:860px){body:not(.tv) #view-lich #ssDept{display:none!important}
   body:not(.tv) #view-lich .ss-bar .ss-sbtn{display:none!important}
@@ -4405,7 +4405,7 @@ body:has(#sptList .sd-w) main.container{max-width:1900px}
 #sptList .sd-t td.sd-ed{background:#fff!important;box-shadow:inset 0 0 0 2px #0f766e!important;padding:0;z-index:5;overflow:visible}
 #sptList .sd-t td.sd-ed::after{display:none}
 #sptList .sd-t input.sd-x{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0;outline:0;padding:0 6px;font:inherit;font-weight:600;color:#0f172a;background:transparent}
-#sptList .sd-now{border:0;background:none;padding:0;font:700 11.5px inherit;font-family:inherit;color:#0f766e;cursor:pointer;white-space:nowrap}
+#sptList .sd-now{border:0;background:none;padding:0;font-weight:700;font-size:11.5px;font-family:inherit;font-family:inherit;color:#0f766e;cursor:pointer;white-space:nowrap}
 #sptList .sd-now:hover{text-decoration:underline}
 #sptList .sd-t .mt-hb{position:absolute;right:2px;top:50%;transform:translateY(-50%)}
 #sptList .sd-e{text-align:center;color:#64748b;padding:24px}
@@ -4421,7 +4421,7 @@ body:has(#sptList .sd-w) main.container{max-width:1900px}
 .sd-pop{position:fixed;z-index:9999;min-width:220px;max-width:340px;max-height:340px;overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.18);padding:6px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:#0f172a}
 .sd-pop .sd-ph{font-size:11px;font-weight:700;color:#64748b;padding:4px 10px 2px;text-transform:uppercase;letter-spacing:.03em}
 .sd-pop .sd-or{display:flex;align-items:center;gap:4px}
-.sd-pop .sd-o{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;padding:0 10px;border:0;border-radius:6px;background:#fff;font:600 13.5px inherit;font-family:inherit;color:#0f172a;text-align:left;cursor:pointer;white-space:nowrap}
+.sd-pop .sd-o{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;padding:0 10px;border:0;border-radius:6px;background:#fff;font-weight:600;font-size:13.5px;font-family:inherit;font-family:inherit;color:#0f172a;text-align:left;cursor:pointer;white-space:nowrap}
 .sd-pop .sd-o:hover{background:#f1f5f9}.sd-pop .sd-o.on{background:#f0fdfa;color:#0f766e}
 .sd-pop .sd-o small{font-size:11.5px;font-weight:500;color:#64748b;overflow:hidden;text-overflow:ellipsis}
 .sd-pop .sd-add{font-size:11.5px;font-weight:700;color:#0f766e;padding:6px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}.sd-pop .sd-add:hover{background:#f0fdfa}
@@ -4446,9 +4446,9 @@ body.gmd #gmnFab,body.gmd #gmnFab2{display:none!important}
 .gmd-w .gd-s:focus-within{border-color:#0f766e;box-shadow:0 0 0 3px #ccfbf1}
 .gmd-w .gd-s input{border:0;outline:0;font:14px inherit;font-family:inherit;flex:1;min-width:0;background:none;color:#0f172a}
 .gmd-w .gd-seg{display:flex;gap:2px;padding:3px;background:#eef2f6;border-radius:9px}
-.gmd-w .gd-seg button{height:32px;padding:0 12px;border:0;border-radius:7px;background:none;font:600 13px inherit;font-family:inherit;color:#334155;cursor:pointer}
+.gmd-w .gd-seg button{height:32px;padding:0 12px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13px;font-family:inherit;font-family:inherit;color:#334155;cursor:pointer}
 .gmd-w .gd-seg button.on{background:#fff;color:#0f5f58;box-shadow:0 1px 2px rgba(15,23,42,.08)}
-.gmd-w .gd-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:9px;font:600 14px inherit;font-family:inherit;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#0f5f58;white-space:nowrap}
+.gmd-w .gd-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:9px;font-weight:600;font-size:14px;font-family:inherit;font-family:inherit;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#0f5f58;white-space:nowrap}
 .gmd-w .gd-btn:hover{background:#f0fdfa;border-color:#99d6cc}
 .gmd-w .gd-btn.pri{background:#0f766e;color:#fff;border-color:#0f766e}.gmd-w .gd-btn.pri:hover{background:#115e59}
 .gmd-w .gd-btn svg{width:16px;height:16px}
@@ -4491,7 +4491,7 @@ body.gmd #gmnFab,body.gmd #gmnFab2{display:none!important}
 .gmd-w .gd-kp{font-size:13px;color:#334155}.gmd-w .gd-gc{font-size:13px;color:#475569}
 .gmd-w .gd-mu{font-style:normal;color:#94a3b8}.gmd-w .gd-mu2{color:#64748b}
 .gmd-w .gd-mis{font-size:12.5px;color:#c2410c}
-.gmd-w .gd-chip{display:inline-block;max-width:100%;padding:3px 9px;border:0;border-radius:999px;font:700 12px inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:#f1f5f9;color:#475569}
+.gmd-w .gd-chip{display:inline-block;max-width:100%;padding:3px 9px;border:0;border-radius:999px;font-weight:700;font-size:12px;font-family:inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top;background:#f1f5f9;color:#475569}
 .gmd-w button.gd-chip{cursor:pointer}.gmd-w button.gd-chip:hover{filter:brightness(.95);box-shadow:0 0 0 1px currentColor}
 .gmd-w .gd-chip.dv{background:#ecfdf5;color:#047857}.gmd-w .gd-chip.bh{background:#eff6ff;color:#1d4ed8}
 .gmd-w .gd-x{text-align:right;white-space:nowrap;padding-left:2px;padding-right:6px}
@@ -4504,7 +4504,7 @@ body.gmd #gmnFab,body.gmd #gmnFab2{display:none!important}
 .gmd-w tr.gd-new input[data-n="hoTen"]{border-color:#0f766e}
 .gmd-w tr.gd-new input:focus{outline:0;border-color:#0f766e;box-shadow:0 0 0 3px #ccfbf1}
 .gmd-w .gd-in{display:flex;flex-direction:column;gap:3px}
-.gmd-w .gd-in input{width:100%;box-sizing:border-box;min-width:0;height:32px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px;font:600 13.5px inherit;font-family:inherit;color:#0f172a;background:#fff}
+.gmd-w .gd-in input{width:100%;box-sizing:border-box;min-width:0;height:32px;border:1px solid #cbd5e1;border-radius:6px;padding:0 6px;font-weight:600;font-size:13.5px;font-family:inherit;font-family:inherit;color:#0f172a;background:#fff}
 .gmd-w .gd-in input.s{height:28px;font-size:12.5px;font-weight:500}
 .gmd-w .gd-in input:focus{outline:0;border-color:#0f766e;box-shadow:0 0 0 2px #ccfbf1}
 .gmd-w .gd-in.g{display:grid;grid-template-columns:1fr 1fr;gap:3px}.gmd-w .gd-in.g input:first-child,.gmd-w .gd-in.g input:last-child{grid-column:1/-1}
@@ -5754,6 +5754,7 @@ body.pg-open #gtvModal>#pgHd .pg-x{margin-left:auto;box-shadow:none!important;wi
     <button class="qtile" onclick="closeAll();switchTab('thuoc')"><i class="mi" style="--mc:#0277bd;--mb:#e0f2fe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></svg></i>Tra liều/P. đồ</button>
     <button class="qtile hidden" id="moreKt" onclick="closeAll();switchTab('kt')"><i class="mi" style="--mc:#0f766e;--mb:#ccfbf1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1"/><path d="m9 13 2 2 4-4"/></svg></i>Kiểm thuốc</button>
     <button class="qtile hidden" id="moreSpt" onclick="closeAll();switchTab('spt')"><i class="mi" style="--mc:#15803d;--mb:#dcfce7"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="8.5" r="2.2"/><path d="M9.5 12V9.5a2 2 0 0 1 2-2H18a3.5 3.5 0 0 1 3.5 3.5v1z"/><path d="M2 12h20v3.5H2zM12 15.5v5M7 20.5h10"/></svg></i><span>Sổ PT</span></button>
+    <button class="qtile" id="moreGd" onclick="closeAll();switchTab('gd')"><i class="mi" style="--mc:#c2410c;--mb:#ffedd5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i><span>Giảm đau</span></button>
     <button class="qtile hidden" id="moreGmn" onclick="closeAll();switchTab('gmn')"><i class="mi" style="--mc:#0f766e;--mb:#ccfbf1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></i><span>Gây mê ngoài PM</span></button>
     <button class="qtile" onclick="closeAll();switchTab('db')"><i class="mi" style="--mc:#be185d;--mb:#fce7f3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Danh bạ</button>
     <button class="qtile" onclick="closeAll();PC_MODE='lt';switchTab('pc');switchPcMode('lt')"><i class="mi" style="--mc:#15803d;--mb:#dcfce7"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></svg></i>Lịch trực</button>
@@ -9442,7 +9443,7 @@ function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
   ct:{t:'Công cụ tính',file:'CongCuTinh.html',css:`.eh .t{display:none!important}`},
   stl:{t:'Chỉnh liều theo suy thận',file:'ChinhLieuSuyThan.html',css:`.eh .t{display:none!important}`},
-  cc:{t:'Cấp cứu trong mổ',file:'CapCuuTrongMo.html',ctl:'#ag button',css:`.eh .t{display:none!important}@media(min-width:900px){#ag{display:none!important}}`},
+  cc:{t:'Cấp cứu trong mổ',file:'CapCuuTrongMo.html',css:`.eh .t{display:none!important}`},
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',css:`.kx-title,.kx-crumb{display:none!important}.kx-top .kx-search{flex:1;max-width:none}`},
   sahs:{t:'Siêu âm trong hồi sức',file:'SieuAmHoiSuc.html',css:`#sahs{padding-top:0}`},
   bp:{t:'Gây mê BN béo phì',file:'GayMeBeoPhi.html',css:`.side .brand{display:none!important}`},
@@ -12261,11 +12262,13 @@ async function gmnTeamSave(how){const d=GMN.d,bs=($('gmT_bs').value||'').trim(),
 /* ----- Thứ tự thẻ theo vai trò; Kiểm thuốc luôn trong Khác ----- */
 function navOrderList(){const me=APP.user&&APP.user.name,hs=dirGroup(me)==='hoiTinh',gm=document.body.classList.contains('gmn-duty');
   if(gm)return ['home','pc','lich','gmn','spt','gd','thuoc','db','kt'];if(hs)return ['home','pc','lich','gd','spt','gmn','thuoc','db','kt'];return ['home','pc','lich','spt','gd','gmn','thuoc','db','kt']}
-function navApplyOrder(){try{const O=navOrderList();['.tabs-desk','.tabs-mobile'].forEach(sel=>{document.querySelectorAll(sel+' .tab[data-tab]').forEach(b=>{const i=O.indexOf(b.dataset.tab);b.style.order=i<0?50:i})});
+function navApplyOrder(){try{const O=navOrderList();try{document.body.classList.toggle('ht-duty',dirGroup(APP.user&&APP.user.name)==='hoiTinh')}catch(e){}['.tabs-desk','.tabs-mobile'].forEach(sel=>{document.querySelectorAll(sel+' .tab[data-tab]').forEach(b=>{const i=O.indexOf(b.dataset.tab);b.style.order=i<0?50:i})});
   const mm=document.querySelector('.tabs-mobile .mt-more');if(mm)mm.style.order=99;const nm=document.querySelector('.tabs-desk .nv-more');if(nm)nm.style.order=99;
-  NAV_OV_ORDER.length=0;['db','thuoc'].concat(O.filter(k=>!['home','db','thuoc','kt'].includes(k)).reverse()).forEach(k=>NAV_OV_ORDER.push(k))}catch(e){}}
+  NAV_OV_ORDER.length=0;['db'].concat(O.filter(k=>!['home','db','thuoc','kt'].includes(k)).reverse(),['thuoc']).forEach(k=>NAV_OV_ORDER.push(k))}catch(e){}}
 {const _nf=navFit;navFit=function(){try{navApplyOrder();const nav=document.querySelector('.tabs-desk');if(nav){const more=navMoreBtn();nav.querySelectorAll('.tab.nv-ov').forEach(t=>t.classList.remove('nv-ov'));
-    const kt=nav.querySelector('.tab[data-tab="kt"]');_nf.apply(this,arguments);if(kt&&!kt.classList.contains('hidden')&&TAB!=='kt'){kt.classList.add('nv-ov');more.classList.add('on');_nf2(nav,more)}return}}catch(e){}return _nf.apply(this,arguments)}}
+    const kt=nav.querySelector('.tab[data-tab="kt"]');_nf.apply(this,arguments);if(kt&&!kt.classList.contains('hidden')&&TAB!=='kt'){kt.classList.add('nv-ov');more.classList.add('on');_nf2(nav,more)}
+      /* 02/01 anh Hoàng: ưu tiên Phác đồ; Giảm đau chỉ hiện cho người hồi tỉnh, Ngoài PM chỉ cho người có nhiệm vụ ngoài phòng mổ */
+      const hs=document.body.classList.contains('ht-duty'),gm=document.body.classList.contains('gmn-duty');[['gd',hs],['gmn',gm]].forEach(([k,show])=>{const t=nav.querySelector('.tab[data-tab="'+k+'"]');if(t&&!show&&TAB!==k&&!t.classList.contains('hidden')){t.classList.add('nv-ov');more.classList.add('on')}});return}}catch(e){}return _nf.apply(this,arguments)}}
 function _nf2(nav,more){const fits=()=>nav.scrollWidth<=nav.clientWidth+1&&navN(nav)<=navMax();for(const k of NAV_OV_ORDER){if(fits())break;const t=nav.querySelector('.tab[data-tab="'+k+'"]');if(!t||t.classList.contains('hidden')||k===TAB)continue;t.classList.add('nv-ov')}}
 {const _ds=gmnDutySet;gmnDutySet=function(){const r=_ds.apply(this,arguments);try{navFit()}catch(e){}return r}}
 setTimeout(()=>{try{navFit()}catch(e){}},50);
@@ -13143,6 +13146,23 @@ function aigPg(k,q){aigHide(1);pgCase(k,q||'')}
 const AIG_PG=[['ecmo',/\becmo\b/],['crrt',/\bcrrt\b|loc mau lien tuc|cvvh/],['cdong',/chong dong|khang dong|warfarin|sintrom|acenocoumarol|heparin|enoxaparin|lovenox|rivaroxaban|xarelto|apixaban|eliquis|dabigatran|pradaxa|clopidogrel|plavix|ticagrelor|brilinta/]];
 function aigGoRg(){aigHide(1);goThuoc('rg');try{pgFull()}catch(e){}}
 function aigGoPg(k){aigHide(1);tpOpen(k)}
+function aigGoCc(id){aigHide(1);dascapGo('cc',id,1)}
+/* 02/01 anh Hoàng: AI gợi ý ca mổ nối sang tình huống cấp cứu liên quan (chữ không dấu) */
+const AIG_CC=[[/ tien san giat | san giat | hellp /,'c_sktg','Tiền sản giật nặng'],[/ rau tien dao | rau cai | rau bam /,'c_sktd','Rau tiền đạo, rau cài'],[/ chua ngoai tu cung /,'c_skcn','Chửa ngoài tử cung vỡ'],
+ [/ cuong giap | basedow | bao giap | nhiem doc giap /,'d_giap','Cơn bão giáp'],[/ u tuy thuong than | pheochromocytoma | pheo /,'d_uttt','U tủy thượng thận'],[/ nhiem toan ceton | dka /,'d_dka','Nhiễm toan ceton'],[/ porphyria /,'d_por','Cơn porphyria'],[/ hong cau hinh liem /,'d_hc','Hồng cầu hình liềm'],
+ [/ turp | cat tuyen tien liet noi soi | noi soi cat u tuyen tien liet | noi soi bang quang /,'d_turp','Hội chứng TURP'],[/ cat tuyen giap | tuyen giap /,'e_tuyengiap','Tụ máu sau mổ tuyến giáp'],[/ amidan | a mi dan /,'e_amidan','Chảy máu sau cắt amidan'],[/ boc noi mac dong mach canh | boc noi mac canh | hep dong mach canh /,'e_canh','Chảy máu sau bóc nội mạc cảnh'],
+ [/ phinh dong mach chu bung | phinh dmc bung | aaa /,'e_aaa','Vỡ phình động mạch chủ bụng'],[/ boc tach dong mach chu | tach thanh dong mach chu /,'a_btdmc','Tách thành động mạch chủ'],[/ u trung that | khoi trung that /,'c_lnu','Khối trung thất'],[/ cat phoi | cat thuy phoi | noi soi long nguc | phau thuat long nguc /,'e_olv','Thông khí một phổi'],
+ [/ thay khop hang | thay khop goi | co xuong dui | gian xuong dui | xi mang /,'e_bcis','Hội chứng xi măng xương'],[/ bong /,'e_bong','Bỏng nặng'],[/ ludwig | viem tay san mieng /,'e_ludwig','Viêm tấy sàn miệng'],[/ di vat duong tho /,'c_lndv','Dị vật đường thở'],
+ [/ chan thuong so nao | chan thuong so | mau tu ngoai mang cung | mau tu duoi mang cung /,'c_tkcs','Chấn thương sọ não nặng'],[/ vo phinh mach nao | xuat huyet duoi nhen | phinh mach nao /,'c_tkxh','Xuất huyết dưới nhện'],[/ chan thuong cot song | chan thuong tuy | liet tuy /,'c_tkst','Sốc tủy'],[/ nhuoc co /,'d_gcs','Giãn cơ tồn dư'],
+ [/ da chan thuong /,'d_cth','Đa chấn thương'],[/ soc nhiem khuan | nhiem khuan huyet | viem phuc mac /,'d_nk','Sốc nhiễm khuẩn'],[/ xuat huyet tieu hoa | gian tinh mach thuc quan /,'d_xhth','Xuất huyết tiêu hóa'],[/ tac ruot | thung tang rong | mo bung cap cuu /,'e_mobung','Mổ bụng cấp cứu'],
+ [/ may tao nhip | pacemaker | icd /,'e_mtn','Máy tạo nhịp, ICD'],[/ suy than | loc mau | chay than /,'kali','Tăng kali máu'],[/ beo phi | bmi ?(3[5-9]|[4-9][0-9]) /,'b_dkh','Đặt NKQ khó'],[/ da day day | bung cap | hep mon vi /,'b_rsi','Khởi mê nhanh (RSI)']];
+/* Mở trang phác đồ k và đi tới mục id (trang tự xử lí qua dascapOpen). Nút ‹ trên thanh giúp quay lại trang trước */
+let PG_GO=null;
+window.dascapGo=function(k,id,fromCase){if(!PAGES[k])return;const cur=(typeof pgCur==='function')?pgCur():null;PG_GO={k,id:id||''};
+  if(cur===k&&TP_CUR===k){pgGoApply();return}
+  if(fromCase){PG_BACK=null;PG_NAV=false;tpOpen(k)}else pgGo(k)};
+function pgGoApply(){if(!PG_GO||PG_GO.k!==TP_CUR)return;const id=PG_GO.id;let n=0;
+  const t=()=>{try{const w=$('gtvFrame').contentWindow;const mk=w&&w.document.querySelector('meta[name=dascap-k]');if(w&&w.dascapOpen&&w.document.readyState!=='loading'&&mk&&mk.content===PG_GO.k){PG_GO=null;if(id)w.dascapOpen(id);return}}catch(e){}if(++n<40)setTimeout(t,150)};t()}
 function aigGoMt(i){aigHide(1);mtOpen(i)}
 function aigGoPr(kind,j){aigHide(1);prOpen(kind,j)}
 function aigChips(i,c,v){const o=[],seen=new Set(),d=(v&&v.d)||{},B=(t,fn,tt)=>o.push(`<button${tt?` title="${esc(tt)}"`:''} onclick="event.stopPropagation();${fn}">${t}</button>`);
@@ -13161,6 +13181,7 @@ function aigChips(i,c,v){const o=[],seen=new Set(),d=(v&&v.d)||{},B=(t,fn,tt)=>o
   try{pgHintList(c).forEach(([k,q])=>{const key=k+'|'+(q||'');if(seen.has(key)||!PG_REL[k])return;seen.add(key);
     o.push(`<button data-q="${esc(q)}" onclick="event.stopPropagation();aigPg('${k}',this.dataset.q)">${PG_REL[k].ic} ${esc(q||PG_REL[k].t)}</button>`)})}catch(e){}
   try{const all=prNorm(caseTxt+' '+(d.lu||'')+' '+(d.vc||'')).replace(/\s+/g,' ').replace(/(khong|chua|ngung|da ngung) (dung |co |su dung )?(thuoc )?(chong dong|khang dong)/g,' ');AIG_PG.forEach(([k,re])=>{if(!PAGES[k]||!re.test(all))return;const m=PG_ALL().find(e=>e[0]===k);B(`${k==='cdong'?'🩸':k==='ecmo'?'🫁':'🧫'} ${esc(m?m[1]:PAGES[k].t)}`,`aigGoPg('${k}')`)})}catch(e){}
+  try{if(PAGES.cc){const all=' '+prNorm(caseTxt+' '+(d.lu||'')).replace(/[^a-z0-9]+/g,' ')+' ';let n=0;AIG_CC.forEach(([re,id,t])=>{if(n>=2||seen.has('cc|'+id)||!re.test(all))return;seen.add('cc|'+id);n++;B(`🚨 ${esc(t)}`,`aigGoCc('${id}')`,'Cấp cứu liên quan')})}}catch(e){}
   const a=aigAge(c);if(a&&a.y<16)B('👶 Tính liều trẻ em',`aigPed(${i})`);
   if(v&&v.d)B('🤖 Xem đủ bài AI',`aigOpen(${i})`);
   return o.length?`<div class="ach">${o.join('')}</div>`:''}
@@ -15525,5 +15546,72 @@ async function pcBackEdit(){if(PC_SAVING||PC_BACK_ASK)return;
 <!-- ████ HẾT KHỐI PC-2 ████ -->
 <script>/* 02/01: chiều cao thanh trên cùng cho các thanh đi theo khi cuộn */
 (function(){function f(){var t=document.querySelector('.topbar');if(t&&t.offsetHeight)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')}addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800);(function(){var m=document.getElementById('gtvModal');if(!m)return;function u(){var o=m.classList.contains('open')&&innerWidth>=900;document.body.classList.toggle('pg-open',o);if(o){var h=document.querySelector('.topbar .brand');if(h)document.documentElement.style.setProperty('--pgl',(h.getBoundingClientRect().right+16)+'px')}}new MutationObserver(u).observe(m,{attributes:true,attributeFilter:['class','style']});addEventListener('resize',u);u()})();document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.topbar');if(!t)return;var b=e.target.closest('button,a,[onclick],.brand');if(!b||(innerWidth<900&&!b.classList.contains('brand')))return;var m=document.getElementById('gtvModal');if(m&&getComputedStyle(m).display!=='none'&&typeof closeAll==='function')closeAll();if(b.classList.contains('brand')&&typeof switchTab==='function')switchTab('home')},true)})();</script>
+<script>/* 02/01 anh Hoàng (bản web): ô nhập, tìm kiếm, nút chọn của trang phác đồ nằm giữa thanh DASCAP */
+(function(){
+const BAR={
+ cc:{hide:'.eh,.tocs',css:'#side{top:10px!important;max-height:calc(100vh - 20px)!important}',f:[{find:'fn:ccFind',ph:'Tìm tình huống…',w:230},{s:'#kg',l:'Cân nặng',u:'kg',w:54},{g:'#ag button'}]},
+ stl:{hide:'.calc>.f>label,.calc>.f>.adv',not:1,f:[{g:'#pop button'},{s:'#age',l:'Tuổi',w:40,on:'#dial button[data-v=""].on'},{g:'#sex button',on:'#dial button[data-v=""].on'},{s:'#wt',l:'Cân nặng',u:'kg',w:40},{s:'#ht',l:'Chiều cao',u:'cm',w:50,on:'#dial button[data-v=""].on'},{s:'#scr',l:'Creatinin',w:48,u2:'#un',on:'#dial button[data-v=""].on'},{g:'#dial button',lab:{'Liên tục (CRRT)':'CRRT'},l:'Lọc máu'},{s:'#efd',l:'Dịch thải mL/h',w:52,on:'#dial button[data-v=crrt].on'},{s:'#efh',l:'Giờ/ngày',w:32,on:'#dial button[data-v=crrt].on'}]},
+ ct:{hide:'#hd .sb',f:[{find:'#q',ph:'Tìm thang điểm, công thức',w:300}]},
+ gtv:{hide:'.kx-top .kx-search',f:[{find:'input.js-search',ph:'Tìm kỹ thuật, thần kinh, vị trí…',w:320}]}};
+const wide=()=>innerWidth>=900;
+const fd=()=>{try{return $('gtvFrame').contentDocument}catch(e){return null}};
+const q1=(d,sel)=>d&&d.querySelector(sel);
+function fEl(d,x){return x.find?(x.find.startsWith('fn:')?null:q1(d,x.find)):q1(d,x.s)}
+function render(){const box=$('pgCt'),B=BAR[TP_CUR],d=fd();if(!box||!B||!wide()||!d||!d.body)return false;
+ let h='';B.f.forEach((x,i)=>{
+  if(x.on&&!q1(d,x.on))return;
+  if(x.g){const L=[...d.querySelectorAll(x.g)];if(!L.length)return;h+=`<div class="pg-sg" data-bi="${i}">${L.map((b,j)=>{const t=b.textContent.trim();return`<button type="button" data-bj="${j}" class="${/(^| )on( |$)/.test(b.className)?'on':''}">${esc((x.lab&&x.lab[t])||t)}</button>`}).join('')}</div>`;return}
+  if(x.find){h+=`<label class="pg-fs" style="--w:${x.w||240}px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" data-bi="${i}" placeholder="${esc(x.ph||'Tìm…')}" autocomplete="off"></label>`;return}
+  const e=fEl(d,x);if(!e)return;const lab=e.closest('label');if(lab&&!lab.offsetParent&&e.tagName!=='SELECT'&&getComputedStyle(lab).display==='none'&&!lab.matches(B.hide))return;
+  if(e.tagName==='SELECT'){h+=`<label class="pg-f"><small>${esc(x.l||'')}</small><select data-bi="${i}">${[...e.options].map(o=>`<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join('')}</select></label>`;return}
+  h+=`<label class="pg-f" style="--w:${x.w||56}px"><small>${esc(x.l||'')}</small><span><input data-bi="${i}" type="${e.type==='number'?'number':'text'}" inputmode="decimal" placeholder="${esc(e.placeholder||'')}">${x.u?`<em>${esc(x.u)}</em>`:''}${x.u2&&q1(d,x.u2)?`<select class="pg-u2" data-bi="${i}" data-u2="1">${[...q1(d,x.u2).options].map(o=>`<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join('')}</select>`:''}</span></label>`});
+ if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}
+ const H=$('pgHd');if(H)H.classList.toggle('pg-not',!!B.not);
+ box.querySelectorAll('[data-bi]').forEach(c=>{const x=B.f[+c.dataset.bi];if(x.find||x.g)return;const e=c.dataset.u2?q1(d,x.u2):fEl(d,x);if(e&&document.activeElement!==c&&c.value!==e.value)c.value=e.value});
+ return true}
+function toFrame(c,ev){const B=BAR[TP_CUR],d=fd();if(!B||!d)return;const x=B.f[+c.dataset.bi];if(!x)return;
+ if(x.find&&x.find.startsWith('fn:')){try{const w=$('gtvFrame').contentWindow;w[x.find.slice(3)]&&w[x.find.slice(3)](c.value)}catch(e){}return}
+ const e=c.dataset.u2?q1(d,x.u2):fEl(d,x);if(!e)return;e.value=c.value;e.dispatchEvent(new Event('input',{bubbles:true}));if(ev==='change'||e.tagName==='SELECT')e.dispatchEvent(new Event('change',{bubbles:true}))}
+const box0=()=>$('pgCt');
+document.addEventListener('input',e=>{const c=e.target;if(c.closest&&c.closest('#pgCt')&&c.dataset.bi!=null&&BAR[TP_CUR])toFrame(c,'input')});
+document.addEventListener('change',e=>{const c=e.target;if(c.closest&&c.closest('#pgCt')&&c.dataset.bi!=null&&BAR[TP_CUR])toFrame(c,'change')});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pgCt [data-bj]');if(!b||!BAR[TP_CUR])return;const x=BAR[TP_CUR].f[+b.parentNode.dataset.bi],d=fd();try{d.querySelectorAll(x.g)[+b.dataset.bj].click()}catch(er){}setTimeout(()=>pgCtl(),30)},true);
+const _pc=pgCtl;pgCtl=function(){const H0=$('pgHd');if(H0&&!(BAR[TP_CUR]&&wide()))H0.classList.remove('pg-not');if(BAR[TP_CUR]&&wide()){if(render())return;}const b=box0();if(b&&b.dataset.h&&b.dataset.h.indexOf('data-bi')>=0){b.dataset.h='';b.innerHTML=''}return _pc()};
+const _pw=pgWatch;pgWatch=function(){_pw();try{pgGoApply()}catch(e){}try{const d=fd();if(BAR[TP_CUR]&&d&&!d.__bar){d.__bar=1;d.addEventListener('input',()=>pgCtl(),true);d.addEventListener('change',()=>pgCtl(),true);d.addEventListener('click',()=>setTimeout(()=>pgCtl(),30),true)}
+  if(BAR[TP_CUR]&&d&&!PAGES[TP_CUR].ctl&&d.body){let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;pgCtl()})}}).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']})}}catch(e){}};
+const _td=tpDoc;tpDoc=function(k,h){let x=_td(k,h);x=/<head[^>]*>/i.test(x)?x.replace(/<head[^>]*>/i,m=>m+`<meta name="dascap-k" content="${k}">`):`<meta name="dascap-k" content="${k}">`+x;const B=BAR[k];if(!B)return x;const add=`<style id="dascap-bar">@media(min-width:900px){${B.hide}{display:none!important}${B.css||''}}</style>`;return /<\/head>/i.test(x)?x.replace(/<\/head>/i,add+'</head>'):add+x};
+addEventListener('resize',()=>{if(TP_CUR)pgCtl()});
+})();</script>
+<style>
+body.pg-open #gtvModal>#pgHd>b{flex:0 1 auto!important;max-width:210px}
+body.pg-open #gtvModal>#pgHd>.pg-ct{flex:1 1 auto!important;justify-content:center;align-items:center;gap:10px;min-width:0;flex-wrap:nowrap}
+.pg-f{display:flex;flex-direction:column;gap:1px;flex:none}.pg-f small{font-size:10.5px;font-weight:600;color:#64748b;line-height:1.1;white-space:nowrap;padding-left:2px}
+.pg-f span{display:flex;align-items:center;height:36px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:0 7px;gap:3px}.pg-f span:focus-within{border-color:#0f766e;box-shadow:0 0 0 2px #ccfbf1}
+.pg-f input{width:var(--w,56px);border:0;outline:0;background:none;font:700 15px system-ui,sans-serif;color:#0f172a;padding:0;-moz-appearance:textfield}.pg-f input::-webkit-inner-spin-button{display:none}.pg-f em{font-style:normal;font-size:12.5px;color:#64748b}
+body .pg-ct .pg-f select{height:36px;font-size:14px;color:#0f172a;border-radius:9px}
+.pg-fs{display:flex;align-items:center;gap:6px;height:40px;width:var(--w,260px);max-width:34vw;border:1px solid #cbd5e1;border-radius:20px;background:#f8fafc;padding:0 12px;flex:0 1 auto}.pg-fs:focus-within{border-color:#0f766e;background:#fff;box-shadow:0 0 0 2px #ccfbf1}.pg-fs svg{width:17px;height:17px;flex:none;fill:none;stroke:#64748b;stroke-width:2;stroke-linecap:round}.pg-fs input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 15px system-ui,sans-serif;color:#0f172a}
+body.pg-open .pg-ct .pg-sg button{min-height:34px;padding:0 11px;font-size:13.5px}body.pg-open #gtvModal>#pgHd.pg-not>b{display:none!important}body.pg-open #gtvModal>#pgHd.pg-not>.pg-ct{gap:8px}.pg-f .pg-u2{border:0;background:none;height:30px;font:600 12.5px system-ui,sans-serif;color:#475569;padding:0;margin-left:2px;cursor:pointer}@media(max-width:1300px){body.pg-open .pg-ct .pg-sg button{padding:0 8px;font-size:13px}}
+</style>
+<style>/* 02/01: Giảm đau trên thanh dưới chỉ cho người hồi tỉnh */
+@media(max-width:860px){body:not(.ht-duty) .tabs-mobile .mt-gd:not(.active){display:none!important}body.ht-duty #moreGd{display:none!important}}
+@media(min-width:861px){#moreGd{display:none!important}}
+</style>
+<style>/* 02/01 anh Hoàng: nút chọn chính thống nhất tông xanh DASCAP */
+body.pc-on #view-pc #pcBar .pcseg .seg:not(.active):hover{background:#f0fdfa!important}
+body.pc-on #view-pc #pcBar .pcseg .seg.active{background:#0f766e!important;color:#fff!important;box-shadow:0 3px 10px rgba(15,118,110,.28)!important}
+.seg.pcm.r.active,.seg.pcm.l.active{background:#0f766e!important;color:#fff!important}
+.seg.pcm.r:not(.active) .ic,.seg.pcm.l:not(.active) .ic{color:#0f766e}
+#ltMp .mp-g button.now{box-shadow:inset 0 0 0 2px #0f766e;color:#0f766e;background:#fff}
+#ltMp .mp-g button.on{background:#0f766e;color:#fff;box-shadow:0 3px 10px rgba(15,118,110,.3)}
+#ltMp .mp-g button:not(.on):hover{background:#f0fdfa}
+.pd-tabs button.on{border-color:#0f766e;color:#0f766e;background:#f0fdfa}.pd-tabs button.on span{background:#0f766e;color:#fff}
+.sv2-rm:hover{border-color:#0f766e}.sv2-rm.on{background:#f0fdfa;border-color:#0f766e;color:#0f766e}
+.gds-c.on{background:#f0fdfa!important}
+</style>
+<script>/* 02/01: nút ‹ Quay lại trang phác đồ trước (sau khi bấm link giữa các phác đồ) */
+(function(){const _to=tpOpen;tpOpen=function(k){const r=_to.apply(this,arguments);try{const H=$('pgHd');if(H){const o=H.querySelector('.pg-bk');if(o)o.remove();
+  if(PG_BACK&&PG_BACK!==k&&PAGES[PG_BACK]){const b=document.createElement('button');b.type='button';b.className='pg-bk';b.title='Quay lại '+PAGES[PG_BACK].t;b.textContent='‹ '+PAGES[PG_BACK].t;b.onclick=()=>pgGo(PG_BACK,1);H.insertBefore(b,H.firstChild)}}}catch(e){}return r}})();</script>
+<style>.pg-bk{flex:0 1 auto;max-width:170px;height:34px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:10px;padding:0 10px;font-weight:700;font-size:13px;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+body.pg-open #gtvModal>#pgHd>.pg-bk{display:inline-block!important}@media(max-width:899px){#gtvModal:not(.pg-t)>#pgHd>.pg-bk{position:fixed;left:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;height:38px;box-shadow:0 4px 14px rgba(15,23,42,.2);background:#fff}}@media(max-width:480px){.pg-bk{max-width:110px;font-size:12px;padding:0 8px}}</style>
 </body>
 </html>

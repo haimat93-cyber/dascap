@@ -527,7 +527,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     </div>
     <p class="note">Đã kiểm định cho phẫu thuật nối tắt dạ dày; có thể áp dụng cho phẫu thuật khác. Điểm &gt; 3: bàn với bác sĩ chính; 4–5: do bác sĩ gây mê có kinh nghiệm thực hiện và theo dõi sát sau mổ <span class="src">[1]</span>.</p>
   </div>
-  </div>
+  <div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="d_gcs">Cấp cứu · Giãn cơ tồn dư</button></div></div>
   <div class="pane" id="s-cb" data-s="s-cb">
   <h2 class="blk">Chuẩn bị trước mổ</h2>
   <p class="blkp">Đánh dấu chỉ để nhắc việc trên máy này; không lưu lại. Theo AAGBI 2015 <span class="src">[1]</span>.</p>
@@ -597,14 +597,14 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       </ul>
     </div>
   </div>
-  </div>
+  <div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_rsi">Cấp cứu · Khởi mê nhanh (RSI)</button><button type="button" class="xl" data-pg="cc" data-id="hs">Cấp cứu · Hít sặc</button><button type="button" class="xl" data-pg="cc" data-id="b_dkh">Cấp cứu · Đặt NKQ khó không dự kiến</button><button type="button" class="xl" data-pg="nkq" data-id="s-db">Đặt NKQ khó · Dự kiến khó: béo phì</button></div></div>
   <div class="pane" id="s-thuoc" data-s="s-thuoc">
   <h2 class="blk">Liều thuốc theo đúng loại cân nặng</h2>
   <p class="blkp">AAGBI 2015: phần lớn thuốc mê nên tính liều khởi đầu theo <b>LBW</b> hoặc <b>ABW</b> rồi chuẩn độ, không tính theo cân nặng thực <span class="src">[1]</span>. Liều tham khảo trên mỗi nhãn lấy từ tờ HDSD và nguồn đã dẫn.</p>
   <div id="drugNeed" class="callout warn">Nhập giới, tuổi, chiều cao và cân nặng ở phần Trước mổ để tính liều.<br><button class="btn needbtn" data-sub="s-bn">Nhập thông tin bệnh nhân</button></div>
   <div class="filters" id="filters"></div>
   <div class="doses" id="drugTable"></div>
-  </div>
+  <div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="stl" data-id="">Chỉnh liều suy thận · Chỉnh liều theo suy thận</button><button type="button" class="xl" data-pg="ct" data-id="">Công cụ tính · Công cụ tính</button></div></div>
   <div class="pane" id="s-tk" data-s="s-tk">
   <h2 class="blk">Thở máy</h2>
   <p class="blkp">Thể tích khí lưu thông tính theo cân nặng dự đoán (PBW), không theo cân nặng thực.</p>
@@ -648,7 +648,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       </ul>
     </div>
   </div>
-  </div>
+  <div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="b_rut">Cấp cứu · Rút NKQ khó</button><button type="button" class="xl" data-pg="nkq" data-id="s-sau">Đặt NKQ khó · Rút NKQ</button></div></div>
   <div class="next" data-next></div>
 </section>
 
@@ -720,7 +720,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       </tbody>
     </table></div>
   </div>
-  </div>
+  <div class="xls"><small>Phác đồ liên quan</small><button type="button" class="xl" data-pg="cc" data-id="a_pe">Cấp cứu · Thuyên tắc phổi</button><button type="button" class="xl" data-pg="cdong" data-id="hs">Chống đông · Chống đông: liều</button></div></div>
   <div class="next" data-next></div>
 </section>
 
@@ -1141,5 +1141,25 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   buildNums(); segUI(); compute(); phases(); show(ITEMS[0]);
 })();
 </script>
+<script>/* DASCAP: liên kết giữa các phác đồ (02/01) */
+(function(){var F={cc:'CapCuuTrongMo',cdong:'ChongDong',nkq:'DatNKQKho',gtv:'GayTeVung',crrt:'CRRT',ecmo:'ECMO',bp:'GayMeBeoPhi',sahs:'SieuAmHoiSuc',ct:'CongCuTinh',stl:'ChinhLieuSuyThan'};
+var PGN={cc:'Cấp cứu',nkq:'Đặt NKQ khó',cdong:'Chống đông',gtv:'Gây tê vùng',sahs:'Siêu âm hồi sức',crrt:'CRRT',ecmo:'ECMO',bp:'Béo phì',stl:'Chỉnh liều suy thận',ct:'Công cụ tính'};
+window.dxXL=function(pg,id,t){return'<button type="button" class="xl" data-pg="'+pg+'" data-id="'+(id||'')+'">'+PGN[pg]+(t?' · '+t:'')+'</button>'};
+window.dxRel=function(k){var r=(window.DXR||{})[k];return r&&r.length?'<div class="xls"><small>Phác đồ liên quan</small>'+r.map(function(x){return dxXL(x[0],x[1],x[2])}).join('')+'</div>':''};
+function esc(v){return(window.CSS&&CSS.escape)?CSS.escape(v):String(v).replace(/["\\]/g,'\\$&')}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.xl[data-pg]');if(!a)return;e.preventDefault();e.stopPropagation();var pg=a.getAttribute('data-pg'),id=a.getAttribute('data-id')||'';
+ try{if(parent!==window&&typeof parent.dascapGo==='function'){parent.dascapGo(pg,id);return}if(parent!==window&&typeof parent.pgGo==='function'){parent.pgGo(pg);return}}catch(x){}
+ if(F[pg])location.href=F[pg]+'.html'+(id?'#'+id:'')},true);
+var st=document.createElement('style');st.textContent='.xl{display:inline-flex;align-items:center;gap:4px;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:999px;padding:3px 10px 3px 8px;margin:3px 6px 3px 0;font:600 12.5px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;text-decoration:none;text-align:left;min-height:0;width:auto;box-shadow:none}.xl:hover{background:#ccfbf1}.xl::before{content:"\\2192";font-weight:700}.xls{margin:12px 0 6px;padding-top:8px;border-top:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;align-items:center}.xls>small{font-size:11.5px;font-weight:700;color:#64748b;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}';(document.head||document.documentElement).appendChild(st);
+function tryOpen(id){
+ if(window.__dxOpen){var r=window.__dxOpen(id);if(r)return true}
+ var S=document.querySelectorAll('select');for(var i=0;i<S.length;i++){var o=S[i].querySelector('option[value="'+esc(id)+'"]');if(o&&S[i].id!=='un'){S[i].value=id;S[i].dispatchEvent(new Event('change',{bubbles:true}));return true}}
+ var b=document.querySelector('[data-id="'+esc(id)+'"],[data-t="'+esc(id)+'"],[data-sub="'+esc(id)+'"],[data-p="'+esc(id)+'"],[data-v="'+esc(id)+'"]');if(b&&b.tagName!=='OPTION'){b.click();return true}
+ var el=document.getElementById(id);if(el){for(var p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'});return true}
+ return false}
+window.dascapOpen=function(id){id=String(id||'').split('&')[0];if(!id)return false;try{return tryOpen(id)}catch(x){return false}};
+function hs(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(x){}h=h.split('&')[0];if(h)window.dascapOpen(h)}
+if(document.readyState==='complete')setTimeout(hs,30);else addEventListener('load',function(){setTimeout(hs,60)});addEventListener('hashchange',hs);
+})();</script>
 </body>
 </html>
