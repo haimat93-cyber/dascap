@@ -13729,7 +13729,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         const ek=e=>{let x=String(e||'').toLowerCase().trim();const m=x.match(/^([^@\s]+)@(gmail\.com|googlemail\.com)$/);if(m)x=m[1].split('+')[0].replace(/\./g,'')+'@gmail.com';return x};const me=ek(APP.user.email);
         const c=(typeof DB!=='undefined'&&DB&&DB.dascap&&DB.dascap.list||[]).find(c=>(String(c.email||'').match(/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/gi)||[]).some(e=>ek(e)===me));
         return !!c&&/bác\s*sĩ|bac\s*si|nội\s*trú|noi\s*tru|\bbs/i.test(String(c.role||''))}catch(e){return false}};
-    try{if(window.XN_ON&&typeof APP!=='undefined'&&APP.user&&!(typeof GUEST!=='undefined'&&GUEST)&&xnDoc())L.push({k:'xn',t:'Xem nhanh KQXN',on:false,
+    try{if(window.XN_ON&&typeof APP!=='undefined'&&APP.user&&!(typeof GUEST!=='undefined'&&GUEST)&&xnDoc())L.push({k:'xn',t:'Xem XN và bilan',on:false,
       ic:'<svg class="ic2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>',
       go:()=>{const w=window.open('trang/xet-nghiem.html','_blank');if(w)try{w.opener=null}catch(e){}}})}catch(e){}
     return L};
