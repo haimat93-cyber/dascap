@@ -5353,6 +5353,19 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .xn-bi:first-child,.xn-bi.pos,.xn-bi.neg{grid-column:1/-1}.xn-bi.pos b,.xn-bi.neg b{font-size:16px}.xn-bi.pos,.xn-bi.neg{flex-direction:row;align-items:baseline;gap:8px}.xn-bi.hot b{color:#dc2626}.xn-bi.pos b{color:#b45309}.xn-bi.neg b{color:#2563eb}
 .xn-c .mut{color:#94a3b8;font-size:13px}
 @media(max-width:760px){.xn-g{grid-template-columns:1fr;gap:8px}.xn-b{border-left:0;padding-left:0;border-top:1px dashed #e2e8f0;padding-top:8px}.xn-cp{margin-left:0;width:100%}.xn-cp button{flex:1;justify-content:center}.xn-all{margin-left:0}.xn-top{top:-12px}}
+/* 13fn-3: XN dạng nhãn trên / số dưới, nút Chèn ở trên, ? cài nút */
+#drawerXn .dhead{align-items:flex-start}.xn-hb{display:flex;align-items:center;gap:6px;margin-left:auto}
+.xn-help{width:32px;height:32px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;color:#475569;font:inherit;font-weight:800;font-size:15px;cursor:pointer}.xn-help:hover{background:#f1f5f9;color:#0f766e}
+.xn-tr{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.xn-all{margin-left:0}.xn-ins-b{display:inline-flex;align-items:center;gap:6px}.xn-ins-b svg{width:16px;height:16px}
+.xn-ins{margin:0 0 10px}
+.xn-l{gap:2px 0;padding:4px 0;border-bottom:1px dashed #eef2f6}.xn-l:last-child{border-bottom:0}
+.xn-t{display:inline-flex;flex-direction:column;align-items:flex-start;background:none!important;border:0!important;border-radius:0;padding:0 12px 0 0;min-width:54px;line-height:1.15;gap:1px}
+.xn-t i{font-size:11px;font-weight:500;color:#94a3b8}
+.xn-t em{font-style:normal;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap}.xn-t em b{font-size:13px;margin-left:1px}
+.xn-t.xu em{color:#dc2626}.xn-t.xd em{color:#2563eb}
+.sl-xn{display:inline-flex;align-items:center;border:1px solid #cbd5e1;background:#fff;color:#7c3aed;border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-left:auto}
+.sl-xn+.sl-play{margin-left:6px}
+@media(max-width:760px){.xn-tr{margin-left:0;width:100%}.xn-tr .btn{flex:1;justify-content:center}.xn-t{min-width:50px;padding-right:10px}}
 </style>
 </head>
 <body>
@@ -13777,6 +13790,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         const ek=e=>{let x=String(e||'').toLowerCase().trim();const m=x.match(/^([^@\s]+)@(gmail\.com|googlemail\.com)$/);if(m)x=m[1].split('+')[0].replace(/\./g,'')+'@gmail.com';return x};const me=ek(APP.user.email);
         const c=(typeof DB!=='undefined'&&DB&&DB.dascap&&DB.dascap.list||[]).find(c=>(String(c.email||'').match(/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/gi)||[]).some(e=>ek(e)===me));
         return !!c&&/bác\s*sĩ|bac\s*si|nội\s*trú|noi\s*tru|\bbs|hồi\s*tỉnh|hoi\s*tinh/i.test(String(c.role||'')+' '+String(c.group||''))}catch(e){return false}};
+    window.__xnCanView=()=>{try{return !!(typeof APP!=='undefined'&&APP.user&&!(typeof GUEST!=='undefined'&&GUEST)&&xnDoc())}catch(e){return false}};
     try{if(window.XN_ON&&typeof APP!=='undefined'&&APP.user&&!(typeof GUEST!=='undefined'&&GUEST)&&xnDoc())L.push({k:'xn',t:'Xem XN và bilan',on:false,
       ic:'<svg class="ic2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>',
       go:()=>{if(typeof window.openXn==='function')window.openXn();else{const w=window.open('trang/xet-nghiem.html','_blank');if(w)try{w.opener=null}catch(e){}}}})}catch(e){}
@@ -14483,8 +14497,8 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
   const dd=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
   const hl=t=>esc(t).replace(/([↑↓])/g,'<b class="xn-ar">$1</b>');
   /* 1 chỉ số = 1 ô: tên nhạt, số đậm, ↑ đỏ / ↓ xanh */
-  const xnToks=line=>String(line).split(/,\s*/).filter(Boolean).map(t=>{const m=t.match(/^(.*?)([↑↓])\s*$/),a=m?m[2]:'',body=m?m[1]:t,k=body.match(/^([^\d<>≥≤+\-][^\d]*?)\s+(.+)$/);
-    return `<span class="xn-t${a==='↑'?' xu':a==='↓'?' xd':''}">${k?`<i>${esc(k[1])}</i> ${esc(k[2])}`:esc(body)}${a?`<b>${a}</b>`:''}</span>`}).join('');
+  const xnToks=line=>String(line).split(/,\s*/).filter(Boolean).map(t=>{const m=t.match(/^(.*?)([↑↓])\s*$/),a=m?m[2]:'',body=m?m[1]:t,k=body.match(/^(\S.*?)\s+([<>≥≤+\-]?\d.*)$/);
+    return `<span class="xn-t${a==='↑'?' xu':a==='↓'?' xd':''}"><i>${k?esc(k[1]):'&nbsp;'}</i><em>${esc(k?k[2]:body)}${a?`<b>${a}</b>`:''}</em></span>`}).join('');
   /* bilan "T max 38.6 (2 lần ≥38) · Vào 2500 · …" → ô nhãn / số */
   const xnBl=b=>String(b||'').split(/\s*·\s*/).filter(Boolean).map(p=>{const m=p.match(/^([^\d+\-]+?)\s*([+\-]?\d.*)$/),k=m?m[1]:'',v=m?m[2]:p;let cls='';
     if(/^t\s*max/i.test(k)&&parseFloat(v)>=38)cls='hot';if(/bilan/i.test(k))cls=/^-/.test(v)?'neg':'pos';return{k:k||'',v,cls}});
@@ -14505,21 +14519,24 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
         <div class="xn-g"><div class="xn-x">${(r.xn||[]).filter(Boolean).map(x=>`<div class="xn-l">${xnToks(x)}</div>`).join('')||'<span class="mut">Chưa có XN</span>'}</div>
         <div class="xn-b">${bl.length?bl.map(o=>`<div class="xn-bi${o.cls?' '+o.cls:''}"><span>${esc(o.k)}</span><b>${esc(o.v)}</b></div>`).join(''):'<span class="mut">Chưa có bilan</span>'}</div></div></div>`}).join('')||'<p class="xn-empty">Không có ai khớp.</p>'}</div>`}
     const has=d&&d.rows&&d.rows.length;
-    return `<div class="xn-top"><div class="xn-tabs">${tabs}</div>${has?`<label class="pq-search xn-s">${ic('search')}<input placeholder="Tìm tên…" aria-label="Tìm người bệnh" value="${esc(S.q)}" oninput="window.__xnQ(this)"></label><button type="button" class="btn ghost xn-all" onclick="window.__xnCp(this,-1,'a')">${ic('copy')}Chép tất cả</button>`:''}</div>${main}
-      ${S.ins&&S.ins.ngay===S.ngay?(()=>{const r=S.ins,L=(t,a)=>a&&a.length?`<div class="xn-ir"><b>${t}</b> ${a.map(esc).join(', ')}</div>`:'';return `<div class="xn-ins"><div class="xn-ir ok">Đã chèn XN và tiểu, bilan cho ${r.n} người bệnh vào slide ${esc(r.slide||'')}${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Mở slide</a>`:''}${r.thuChu?' · đã thu nhỏ chữ cho vừa trang':''}</div>${L('Không thấy tên trong slide:',r.khong)}${L('Lệch tuổi, chưa chèn:',r.lech)}${L('Trùng tên, chưa chèn:',r.trung)}</div>`})():''}
-      <div class="xn-act">${has?`<button type="button" class="btn primary" id="xnSlide" onclick="window.__xnSlide()">${S.ins&&S.ins.ngay===S.ngay?'Chèn lại':'Chèn vào slide giao ban'}</button>`:''}<button type="button" class="btn ghost" onclick="window.open('trang/xet-nghiem.html','_blank')">Cài nút trên máy bệnh viện</button></div>
+    return `<div class="xn-top"><div class="xn-tabs">${tabs}</div>${has?`<label class="pq-search xn-s">${ic('search')}<input placeholder="Tìm tên…" aria-label="Tìm người bệnh" value="${esc(S.q)}" oninput="window.__xnQ(this)"></label><span class="xn-tr"><button type="button" class="btn ghost xn-all" onclick="window.__xnCp(this,-1,'a')">${ic('copy')}Chép tất cả</button><button type="button" class="btn primary xn-ins-b" id="xnSlide" onclick="window.__xnSlide()">${ic('film')}${S.ins&&S.ins.ngay===S.ngay?'Chèn lại vào slide':'Chèn XN vào slide'}</button></span>`:''}</div>${main}
+
       ${APP.user&&APP.user.isAdmin?`<details class="xn-keys" ${S.keysOpen?'open':''} ontoggle="window.__xnKeys(this.open)"><summary>Máy đã ghép${S.keys?' ('+S.keys.length+')':''}</summary>${!S.keys?'<div class="sk"></div>':S.keys.length?S.keys.map(k=>`<div class="xn-k"><div><b>${esc(k.may||'Máy')}</b> <small>mã ${esc(k.id)}</small><small>${esc(typeof dispName==='function'?dispName(k.nguoi):k.nguoi)} ghép ${esc(k.ngay)}${k.cuoi?' · gửi lần cuối '+esc(k.cuoi):''}</small></div><button type="button" class="btn ghost" onclick="window.__xnKeyDel('${esc(k.id)}')">Xoá khoá</button></div>`).join(''):'<p class="xn-kn">Chưa có máy nào được ghép.</p>'}<p class="xn-kn">Mỗi máy có khoá riêng chỉ để gửi bảng XN. Xoá khoá thì máy đó phải ghép lại mới gửi được.</p></details>`:''}`}
   function paint(){const b=$('xnBody');if(b)b.innerHTML=body()}
   async function load(){S.busy=true;S.err='';paint();try{S.d=await call('waXnGet',S.ngay,getToken())}catch(e){S.d=null;S.err=/Lệnh không hợp lệ/.test(String(e&&e.message||e))?'Máy chủ chưa có phần nhận kết quả XN (file XnBilan).':errMsg(e)}S.busy=false;paint()}
-  window.openXn=function(){let d=$('drawerXn');if(!d){d=document.createElement('div');d.className='drawer';d.id='drawerXn';d.innerHTML='<div class="dhead"><div><h3 style="margin:0">Xem XN và bilan</h3><div class="msub" style="margin:0">XN sáng và bilan ngày qua của người bệnh trong khoa</div></div><button class="xbtn" type="button" aria-label="Đóng" onclick="closeAll()">&times;</button></div><div class="dbody" id="xnBody"></div>';document.body.appendChild(d)}
+  window.openXn=function(){let d=$('drawerXn');if(!d){d=document.createElement('div');d.className='drawer';d.id='drawerXn';d.innerHTML='<div class="dhead"><div><h3 style="margin:0">Xem XN và bilan</h3><div class="msub" style="margin:0">XN sáng và bilan ngày qua của người bệnh trong khoa</div></div><span class="xn-hb"><button class="xn-help" type="button" title="Cài nút trên máy bệnh viện" aria-label="Cài nút trên máy bệnh viện" onclick="window.__xnHelp()">?</button><button class="xbtn" type="button" aria-label="Đóng" onclick="closeAll()">&times;</button></span></div><div class="dbody" id="xnBody"></div>';document.body.appendChild(d)}
     S.ngay=iso(new Date());S.q='';closeAll();openEl('drawerXn');load()};
   window.__xnDay=v=>{S.ngay=v;S.q='';load()};
+  window.__xnHelp=()=>{window.open('trang/xet-nghiem.html','_blank')};
+  window.__xnQuick=async()=>{window.openXn();for(let i=0;i<60&&S.busy;i++)await new Promise(r=>setTimeout(r,250));if(S.d&&S.d.rows&&S.d.rows.length)window.__xnSlide();else showToast('Chưa có kết quả XN hôm nay để chèn.')};
+  setTimeout(()=>{if(typeof slideHtml!=='function'||slideHtml.__xn)return;const _sh=slideHtml;slideHtml=function(){let h=_sh.apply(this,arguments);try{if(typeof SLIDES!=='undefined'&&SLIDES&&SLIDES.todayFile&&SLIDES.canCreate&&window.__xnCanView&&window.__xnCanView())
+    h=h.replace('class="sl-play"','class="sl-xn" title="Chèn XN sáng vào đúng bệnh nhân trong slide" onclick="window.__xnQuick()">Chèn XN</button><button type="button" class="sl-play"')}catch(e){}return h};slideHtml.__xn=1;try{renderSlides()}catch(e){}},0);
   window.__xnKeys=async open=>{S.keysOpen=open;if(!open||S.keys)return;try{S.keys=await call('waXnKeys',getToken())}catch(e){S.keys=[];showToast(errMsg(e))}paint()};
   window.__xnKeyDel=async id=>{if(!await ask('Xoá khoá của máy '+id+'? Máy đó phải ghép lại mới gửi được kết quả XN.',{ok:'Xoá khoá',danger:true}))return;try{await call('waXnKeyDel',id,getToken());S.keys=(S.keys||[]).filter(k=>k.id!==id);paint();showToast('Đã xoá khoá máy '+id)}catch(e){showToast(errMsg(e))}};
   window.__xnQ=el=>{S.q=el.value;const p=el.selectionStart;paint();const i=document.querySelector('#xnBody .xn-s input');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(e){}}};
-  window.__xnSlide=async()=>{const b=$('xnSlide');if(!b||b.disabled)return;b.disabled=true;b.textContent='Đang chèn…';
-    try{const r=await call('waXnToSlide',S.ngay,getToken());r.ngay=S.ngay;S.ins=r;showToast('Đã chèn XN cho '+r.n+' người bệnh vào slide giao ban '+String(r.slide||'').slice(0,5));paint();const b2=$('xnSlide');if(b2){b2.textContent='Chèn lại';b2.disabled=false}try{if(typeof loadSlides==='function')loadSlides(true)}catch(e){}}
-    catch(e){showToast(errMsg(e));b.disabled=false;b.textContent='Chèn vào slide giao ban'}};
+  window.__xnSlide=async()=>{const b=$('xnSlide');if(!b||b.disabled)return;b.disabled=true;b.innerHTML='Đang chèn…';
+    try{const r=await call('waXnToSlide',S.ngay,getToken());r.ngay=S.ngay;S.ins=r;showToast('Đã chèn XN cho '+r.n+' người bệnh vào slide giao ban '+String(r.slide||'').slice(0,5));paint();try{if(typeof loadSlides==='function')loadSlides(true)}catch(e){}}
+    catch(e){showToast(errMsg(e));paint()}};
 
   /* ----- nhận bảng từ nút / tiện ích (cửa sổ mở với ?xnnhan=1) ----- */
   if(/[?&]xnnhan=1/.test(location.search)&&window.opener){
