@@ -5403,6 +5403,8 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .pd-tabs button.on{border-color:var(--c);color:var(--c);background:rgba(var(--r),.08)}.pd-tabs button.on span{background:var(--c);color:#fff}
 .pd-sg h5{margin:12px 0 0;font-size:12px;font-weight:600;color:#64748b}
 .pd-e{color:#64748b;font-size:14px;padding:12px 4px}
+.stl-w{margin:0 14px 12px}.stl-b{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;padding:10px 14px;border:1px solid #bae6fd;border-radius:14px;background:#f0f9ff;font:inherit;color:#0f172a;text-align:left;cursor:pointer}.stl-b>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e0f2fe;color:#0369a1}.stl-b span{flex:1;display:flex;flex-direction:column;gap:1px}.stl-b b{font-size:15px;font-weight:650}.stl-b small{font-size:12.5px;color:#64748b}.stl-b em{font-style:normal;font-size:22px;color:#0369a1}
+@media (max-width:780px){.stl-w{margin:0 10px 10px}}
 @media (max-width:780px){
   .thf{gap:8px;margin:2px 10px 12px}
   .thf-c{flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:12px 6px;border-radius:14px;text-align:center}
@@ -9292,6 +9294,7 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 const PG_VER='2026-12-25a';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
+  stl:{t:'Chỉnh liều theo suy thận',file:'ChinhLieuSuyThan.html',css:`.eh .t{display:none!important}`},
   cc:{t:'Cấp cứu trong mổ',file:'CapCuuTrongMo.html',css:`.eh .t{display:none!important}`},
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',css:`.kx-title,.kx-crumb{display:none!important}.kx-top .kx-search{flex:1;max-width:none}`},
   sahs:{t:'Siêu âm trong hồi sức',file:'SieuAmHoiSuc.html',css:`#sahs{padding-top:0}`},
@@ -14690,6 +14693,8 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
  const _st=setThMode;setThMode=function(){big=false;return _st.apply(this,arguments)};
  const _go=goThuoc;goThuoc=function(){const r=_go.apply(this,arguments);if(big){big=false;try{renderThuoc()}catch(e){}}return r};
  const _mb=thModeBar;thModeBar=function(){const h=_mb.apply(this,arguments);return big?h:h.replace('class="th-top thf"','class="th-top thf sm"')};}
+/* 13fp-5: Chỉnh liều thuốc theo suy thận nằm trong Tính liều thuốc, cả khoa dùng (anh Hoàng 02/01) */
+{const _mb5=thModeBar;thModeBar=function(){const h=_mb5.apply(this,arguments);return TH_MODE!=='inf'?h:h+`<div class="stl-w"><button type="button" class="stl-b" onclick="tpOpen('stl')"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-3 0-4.5 3.2-4.5 7 0 4.2 1.6 8.5 4.6 8.5 1.9 0 2.4-1.6 2.4-3.4 0-2-1.5-2.6-1.5-5S10.5 7.3 10.5 6C10.5 4.6 9.5 3.5 8 3.5zM16 3.5c3 0 4.5 3.2 4.5 7 0 4.2-1.6 8.5-4.6 8.5-1.9 0-2.4-1.6-2.4-3.4 0-2 1.5-2.6 1.5-5S13.5 7.3 13.5 6c0-1.4 1-2.5 2.5-2.5z"/></svg></i><span><b>Chỉnh liều theo suy thận</b><small>61 thuốc · có lọc máu, CRRT</small></span><em>›</em></button></div>`}}
 
 
 </script>
