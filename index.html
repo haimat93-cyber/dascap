@@ -5186,6 +5186,37 @@ body.lt-blue #pcContent .lt2-t tr.lt-hd td.lt2-dt .dp small{color:#dc2626!import
   body.lt-blue #pcContent .lt2-wrap{border-color:#e2e8f0!important}
 }
 @media(min-width:761px){body.lt-blue #pcContent .lt2-t th,body.lt-blue #pcContent .lt2-t td{border-left-color:#e8edf3!important;border-right-color:#e8edf3!important}}
+/* 13fi: lịch trực sửa kiểu Excel – ô nhập không viền, khung xanh quanh ô đang sửa */
+.lt2-t td.lt-xl{box-shadow:inset 0 0 0 2px #1d4ed8!important;background:#fff!important;padding-top:0!important;padding-bottom:0!important}
+.lt2-t td.lt-xl input.lt-in,.lt2-t td.lt-note input{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;width:100%!important;height:100%!important;min-height:38px;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important;border-radius:0!important;min-width:0!important}
+.lt2-t td.lt-note:has(input){box-shadow:inset 0 0 0 2px #1d4ed8!important;background:#fff!important;padding-top:0!important;padding-bottom:0!important}
+/* 13fi: thanh kéo ngang nổi */
+#hsBar{position:fixed;bottom:0;height:16px;overflow-x:auto;overflow-y:hidden;z-index:58;background:rgba(241,245,249,.92);border-top:1px solid #e2e8f0;border-radius:6px 6px 0 0}
+#hsBar[hidden]{display:none}
+#hsBar>div{height:1px}
+/* 13fi: thanh DASCAP máy tính – giữ chữ DASCAP khi cửa sổ 1000–1180px; bỏ nút Đăng xuất (đã có trong mục bấm vào tên) */
+@media(min-width:1000px) and (max-width:1180px){.brand .bt{display:block!important;font-size:17px!important;white-space:nowrap}}
+@media(min-width:761px){.topbar #btnLogout,.topbar .logout-btn{display:none!important}}
+/* 13fi: Phân công theo nhân sự – thẻ đang sửa giữ cỡ chữ, cỡ hàng như lúc xem (máy tính) */
+@media(min-width:761px){
+  #view-pc .rcard.editing .erow{min-height:0!important;padding:2px 0!important}
+  #view-pc .rcard.editing .chip{height:26px!important}
+  #view-pc .rcard.editing .chip input{height:24px!important;font-size:13px!important;font-weight:600}
+  #view-pc .rcard.editing .cadd{width:22px;height:22px;min-width:22px;padding:0;font-size:14px}
+  #pcBar .seg[disabled]{opacity:.45;cursor:not-allowed}
+}
+@media(min-width:761px){
+  #view-pc .rcard.editing .chip input{field-sizing:content;min-width:3ch;max-width:118px;width:auto}
+  #view-pc .rcard.editing .chip input::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
+  #view-pc .rcard.editing .chips{gap:3px!important;flex-wrap:wrap!important;overflow:visible!important}
+  #view-pc .rcard.editing .chip button{padding:0 4px;font-size:12px;color:#94a3b8}
+}
+/* 13fi: nút Quản trị gọn (anh Hoàng 02/01: "ngắn gọn thôi") */
+#modalAcct #acctAdm.adm-g{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:6px!important}
+#modalAcct #acctAdm.adm-g>*{padding:6px 9px!important;gap:7px!important;border-radius:10px!important;min-height:0!important}
+#modalAcct #acctAdm .adm-t i{width:24px!important;height:24px!important;font-size:13px!important;border-radius:7px!important}
+#modalAcct #acctAdm .adm-t b{font-size:13px!important;white-space:nowrap}
+#modalAcct #acctAdm .adm-t small,#acctSpeed{display:none!important}
 </style>
 </head>
 <body>
@@ -7781,7 +7812,7 @@ function renderPc(){
   $('pcBar').innerHTML=`<div class="toolbar pills pcm"><div class="segmented pcseg">
     <button class="seg pcm z ${PC_MODE==='zone'?'active':''}" onclick="switchPcMode('zone')">${ic('grid',15)}Theo khu vực</button>
     <button class="seg pcm r ${PC_MODE==='role'?'active':''}" onclick="switchPcMode('role')">${ic('users',15)}Theo nhân sự</button>
-    ${PC_EDIT?'':`<button class="seg pcm l ${PC_MODE==='lt'?'active':''}" onclick="switchPcMode('lt')">${ic('cal',15)}Lịch trực tháng</button>`}</div>
+    <button class="seg pcm l ${PC_MODE==='lt'?'active':''}" ${PC_EDIT?'disabled title="Đang sửa phân công"':''} onclick="switchPcMode('lt')">${ic('cal',15)}Lịch trực tháng</button></div>
     ${PC_EDIT&&PC_CARD==null?`<span class="edit-note">${ic('edit',15)}Đang sửa ${fmtVN(curDate())}${PC_SCOPE?' · <b>'+esc(pcScopeTxt())+'</b> – bấm ô khác để chuyển':' – bấm + để thêm người'}</span>`:''}</div>
     ${pcLocked()&&canEdit('pc')&&PC_MODE!=='lt'?'<div class="info-bar">🔒 Ngày đã qua – chỉ xem.</div>':''}
     `;
@@ -13793,10 +13824,10 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
       const lo=x.querySelector('.acct-out');if(lo&&!lo.querySelector('svg'))lo.insertAdjacentHTML('afterbegin',AI('out'));
       const wl=[...x.querySelectorAll('#acctDev button')].find(b=>/qrApproveType/.test(b.getAttribute('onclick')||''));if(wl&&!wl.dataset.ic){wl.dataset.ic='1';wl.innerHTML=AI('laptop')+'<span>Đăng nhập web bằng mã</span>'}
       /* tốc độ mở app: chỉ quản trị, nằm cuối phần Quản trị */
-      const spd=$('acctSpeed'),sa=x.querySelector('.acct-sec[data-s="adm"]');if(spd){if(adm&&sa){if(spd.parentNode!==sa)sa.appendChild(spd);spd.classList.add('adm-spd')}spd.hidden=!adm}
+      const spd=$('acctSpeed'),sa=x.querySelector('.acct-sec[data-s="adm"]');if(spd){spd.hidden=true;spd.classList.add('hidden')}/* anh Hoàng 02/01: bỏ thời gian tải */
       /* phần Quản trị: thẻ có biểu tượng + mô tả ngắn */
-      const AD={btnPermAdmin:['🔐','Phân quyền','Ai được xem, sửa mục nào','c1'],btnUsers:['👥','Người dùng app','Ai đang dùng, tài khoản treo','c2'],btnBanners:['🎉','Banner ngày lễ','Lời chúc hiện ở Tổng quan','c3'],btnAdmAi:['🤖','Phân tích AI bù','Chạy AI cho ca còn thiếu','c4'],btnAdmDich:['🔤','Dịch AI bù','Dịch các ca còn thiếu','c4']};
-      const aa=$('acctAdm');if(aa&&adm){aa.classList.add('adm-g');Object.keys(AD).forEach(id=>{const b=$(id);if(!b||b.dataset.adm)return;const [ic,t,d,c]=AD[id];b.dataset.adm='1';b.classList.add('adm-t',c);b.innerHTML=`<i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${d}</small></span>`})}
+      const AD={btnPermAdmin:['🔐','Phân quyền','','c1'],btnUsers:['👥','Người dùng','','c2'],btnBanners:['🎉','Banner lễ','','c3'],btnAdmAi:['🤖','AI bù','','c4'],btnAdmDich:['🔤','Dịch bù','','c4']};
+      const aa=$('acctAdm');if(aa&&adm){aa.classList.add('adm-g');Object.keys(AD).forEach(id=>{const b=$(id);if(!b||b.dataset.adm==='2')return;const [ic,t,d,c]=AD[id];b.dataset.adm='2';b.classList.add('adm-t',c);b.innerHTML=`<i aria-hidden="true">${ic}</i><span><b>${t}</b></span>`;b.title=t})}
       /* quyền: chỉ quản trị */
       const pm=$('acctPerm'),sq=x.querySelector('.acct-sec[data-s="perm"]');const has=!!(pm&&pm.innerHTML.trim());if(pm)pm.classList.add('hidden');if(sq)sq.classList.add('hidden');/* anh Hoàng 01/01: bỏ hẳn Quyền của bạn ở trang này */
     }catch(e){}}
@@ -14061,6 +14092,55 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
         if(o.y>0)[400,1200].forEach(t=>setTimeout(()=>{try{if(!moved)window.scrollTo(0,o.y)}catch(e){}},t));
       }catch(e){}};
     setTimeout(tryGo,300)}
+}
+/* ===== 13fi (02/01, anh Hoàng): "lịch tháng sửa như sửa excel chứ ko lồng ô trong ô", "chỉ cần hiện tên tắt lúc xem, sửa",
+   "bảng nào thiếu thanh lướt sang phải dùng ngay trên màn hình thì bổ sung" ===== */
+{
+  /* --- Lịch trực tháng (máy tính): bấm ô là gõ thẳng trong ô, hiện tên tắt; tên không đổi thì giữ nguyên như trong sheet --- */
+  const dlShort=dl=>{try{if(!dl)return '';const id=dl+'_s';const src=$(dl);if(!src)return '';let d=$(id);const sig=src.children.length+'|'+(src.firstElementChild?src.firstElementChild.value:'');
+      if(!d){d=document.createElement('datalist');d.id=id;document.body.appendChild(d)}
+      if(d.dataset.sig!==sig){d.dataset.sig=sig;const seen={};d.innerHTML=[...src.options].map(o=>dispName(o.value)).filter(v=>v&&!seen[v]&&(seen[v]=1)).map(v=>`<option value="${esc(v)}">`).join('')}
+      return id}catch(e){return ''}};
+  ltEdit=function(td,i,k,idx,dl){
+    if(td.querySelector('input'))return;const d=LT.days[i],old=ltVal(d,k),fulls=splitNames(old);
+    const shown=fulls.length?fulls.map(dispName).join(' - '):old;const sl=dlShort(dl);
+    td.classList.add('lt-xl');td.innerHTML=`<input class="lt-in" value="${esc(shown)}" ${sl?`list="${sl}"`:''} autocomplete="off" spellcheck="false">`;
+    const inp=td.querySelector('input');inp.focus();inp.select();
+    let done=false;const repaint=()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.closest('#pcContent .lt2,#pcContent .lt2-ph'))return;if(PC_MODE==='lt'){LT_HTML='';ltPaint()}},600);
+    const fin=async save=>{if(done)return;done=true;td.classList.remove('lt-xl');const v=inp.value.trim();
+      if(!save||v===shown){td.innerHTML=esc(shortNames(old));repaint();return}
+      const map={};fulls.forEach(f=>{map[String(dispName(f)).toLowerCase()]=f});
+      const out=splitNames(v).map(p=>map[p.toLowerCase()]||p).join(' - ');
+      td.innerHTML=esc(shortNames(out));td.classList.add('saving');
+      if(k==='hths'){d.ht=out;d.hs=''}else d[k]=out;
+      try{await call('waSaveLtCell',LT.thang,LT.nam,d.ngay,idx,out,getToken());td.classList.remove('saving');showToast('Đã lưu ngày '+pad(d.ngay)+'/'+pad(LT.thang));DASH_AT=0;Object.keys(DCACHE).forEach(x=>delete DCACHE[x]);try{cacheLS('LT_'+LT.nam+'-'+pad(LT.thang),LT)}catch(e){}}
+      catch(e){td.classList.remove('saving');if(k==='hths'){d.ht=old}else d[k]=old;td.innerHTML=esc(shortNames(old));showToast(errMsg(e))}
+      repaint()};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.stopPropagation();fin(false)}});
+    inp.addEventListener('blur',()=>fin(true))};
+
+  /* --- Thanh kéo ngang nổi ở đáy màn hình cho bảng rộng khi thanh kéo của bảng còn nằm dưới, chưa thấy --- */
+  const SEL='#sptList .sd-w,#gmdW #gmdBody,#pcContent .pm-wrap,#pcContent .lt2-wrap,#view-pc .p2T,#gmnTbl,.tbl-wrap';
+  let bar=null,inner=null,cur=null,lock=false;
+  const mk=()=>{bar=document.createElement('div');bar.id='hsBar';bar.setAttribute('aria-hidden','true');inner=document.createElement('div');bar.appendChild(inner);document.body.appendChild(bar);
+    bar.addEventListener('scroll',()=>{if(lock||!cur)return;lock=true;cur.scrollLeft=bar.scrollLeft;requestAnimationFrame(()=>{lock=false})},{passive:true})};
+  const onEl=()=>{if(lock||!cur||!bar)return;lock=true;bar.scrollLeft=cur.scrollLeft;requestAnimationFrame(()=>{lock=false})};
+  function upd(){try{if(typeof stTouch==='function'&&stTouch()||innerWidth<761){if(bar)bar.hidden=true;return}
+      const H=innerHeight;let best=null;
+      document.querySelectorAll(SEL).forEach(el=>{if(best||!el.offsetParent)return;if(el.scrollWidth<=el.clientWidth+4)return;const r=el.getBoundingClientRect();if(r.top<H-60&&r.bottom>H+2&&r.width>200)best=[el,r]});
+      if(!best){if(bar)bar.hidden=true;if(cur){cur.removeEventListener('scroll',onEl);cur=null}return}
+      if(!bar)mk();const[el,r]=best;if(cur!==el){if(cur)cur.removeEventListener('scroll',onEl);cur=el;el.addEventListener('scroll',onEl,{passive:true})}
+      bar.hidden=false;bar.style.left=Math.round(r.left)+'px';bar.style.width=Math.round(el.clientWidth)+'px';inner.style.width=el.scrollWidth+'px';if(Math.abs(bar.scrollLeft-el.scrollLeft)>1){lock=true;bar.scrollLeft=el.scrollLeft;requestAnimationFrame(()=>{lock=false})}
+    }catch(e){}}
+  let t=0;const q=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;upd()})};
+  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);setInterval(upd,1000);
+  {const _s=switchTab;switchTab=function(){const r=_s.apply(this,arguments);setTimeout(upd,300);return r}}
+}
+/* 13fi: ô tên trong thẻ đang sửa (Phân công theo nhân sự) vừa khít chữ, để hàng sửa gọn như hàng xem */
+{
+  const fit=()=>{if(innerWidth<761)return;document.querySelectorAll('#view-pc .rcard.editing .chip input').forEach(i=>{const n=Math.max(3,Math.min(16,(i.value||i.placeholder||'').length+1));const w=n+'ch';if(i.style.width!==w)i.style.width=w})};
+  document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.closest('#view-pc .rcard.editing'))fit()},true);
+  const st=()=>{const c=$('pcContent');if(!c){setTimeout(st,500);return}new MutationObserver(()=>{if(c.querySelector('.rcard.editing'))fit()}).observe(c,{childList:true,subtree:true})};st();
 }
 
 
