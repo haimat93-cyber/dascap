@@ -5305,6 +5305,30 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 /* 13fl: Ngoài PM 761–860px vẫn có nút tài khoản (trước bị ẩn như điện thoại) */
 @media(min-width:761px) and (max-width:860px){body[data-tab="gmn"] .acct-corner{display:flex!important}}
 @media(max-width:760px){#userBtn.ub-wide{height:38px;max-width:150px;padding:0 11px 0 4px!important;gap:6px}#userBtn.ub-wide .ub-i{width:28px;height:28px;font-size:11px}#userBtn.ub-wide .ub-n{font-size:13px}}
+/* 13fn: Xem XN và bilan trong app */
+#drawerXn{width:min(1100px,100vw)!important;max-width:100vw!important}
+.xn-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.xn-tabs{display:flex;background:#e2e8f0;border-radius:12px;padding:4px;gap:2px}
+.xn-tabs button{border:0;border-radius:9px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:#475569;cursor:pointer;min-height:36px}
+.xn-tabs button small{font-weight:500;color:#64748b}.xn-tabs button.on{background:#fff;color:#0f766e;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.xn-s{max-width:280px}
+.xn-meta{font-size:12.5px;color:#64748b;margin:0 0 8px}
+.xn-list{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}
+.xn-r{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1.9fr) minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid #eef2f6;font-size:13px;line-height:1.5}
+.xn-r:first-child{border-top:0}.xn-r:nth-child(even){background:#fafcfd}
+.xn-n b{display:block;font-weight:700}.xn-n small{color:#64748b;font-size:12px}
+.xn-b{border-left:1px dashed #e2e8f0;padding-left:12px;color:#334155}
+.xn-ar{color:#b91c1c}.xn-r .mut{color:#94a3b8}
+.xn-leg{font-size:12px;color:#64748b;margin-top:6px}
+.xn-empty{display:flex;flex-direction:column;gap:4px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:18px;color:#334155;font-size:13.5px}
+.xn-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){.xn-r{grid-template-columns:1fr;gap:4px}.xn-b{border-left:0;padding-left:0;border-top:1px dashed #e2e8f0;padding-top:4px}.xn-s{max-width:none;flex-basis:100%}}
+#xnRecv{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:3000;background:#fff;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.2);padding:14px 18px;display:flex;flex-direction:column;gap:4px;font-size:14px;max-width:min(520px,92vw)}
+#xnRecv span{font-size:13px;color:#475569}#xnRecv.ok{border-color:#86efac;background:#f0fdf4}#xnRecv.err{border-color:#fca5a5;background:#fef2f2}
+.xn-keys{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:10px;font-size:13px}.xn-keys summary{cursor:pointer;font-weight:700;color:#334155}
+.xn-k{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #e2e8f0}.xn-k small{display:block;color:#64748b;font-size:12px}
+.xn-kn{color:#64748b;font-size:12px;margin:8px 0 0}
+.xn-ins{margin:10px 0 0;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;font-size:13px;background:#f8fafc}.xn-ir{padding:3px 0;color:#475569}.xn-ir.ok{color:#0f766e;font-weight:600}.xn-ir b{color:#b45309;font-weight:600}.xn-ir a{color:#0f766e}
 </style>
 </head>
 <body>
@@ -13731,7 +13755,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
         return !!c&&/bác\s*sĩ|bac\s*si|nội\s*trú|noi\s*tru|\bbs/i.test(String(c.role||''))}catch(e){return false}};
     try{if(window.XN_ON&&typeof APP!=='undefined'&&APP.user&&!(typeof GUEST!=='undefined'&&GUEST)&&xnDoc())L.push({k:'xn',t:'Xem XN và bilan',on:false,
       ic:'<svg class="ic2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg>',
-      go:()=>{const w=window.open('trang/xet-nghiem.html','_blank');if(w)try{w.opener=null}catch(e){}}})}catch(e){}
+      go:()=>{if(typeof window.openXn==='function')window.openXn();else{const w=window.open('trang/xet-nghiem.html','_blank');if(w)try{w.opener=null}catch(e){}}}})}catch(e){}
     return L};
   window.__navSC={lt:()=>{const x=SC().find(y=>y.k==='lt');if(x)x.go()},xn:()=>{const x=SC().find(y=>y.k==='xn');if(x)x.go()}};
   let HT=0;
@@ -14426,6 +14450,61 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
     const gs=(typeof DL_GROUPS!=='undefined'&&DL_GROUPS[dl])||null;const ok=x=>!gs||gs.includes(x.g)||(dl==='dl_bs'&&x.g==='noiTru');
     const h=dir.filter(x=>ok(x)&&String(dispName(x.n)||'').trim().toLowerCase()===lc);return h.length===1?String(h[0].n).trim():t}catch(e){return v}};
   fromDraft=function(d){const r=_fd.apply(this,arguments);try{PC_NAME_KEYS.forEach(k=>{if(!r[k])return;const dl=(typeof K2DL!=='undefined'&&K2DL[k])||'';r[k]=splitNames(r[k]).map(n=>full(n,dl)).join(' - ')})}catch(e){}return r};fromDraft.__full=1}catch(e){}},0);
+
+/* ===== 13fn (02/01, anh Hoàng): Xem XN và bilan ngay trong DASCAP – nút / tiện ích trên máy bệnh viện gửi bảng lên,
+   bác sĩ, BS nội trú, quản trị mở app là xem; nút chèn vào slide giao ban. Cần file máy chủ XnBilan.gs ===== */
+{
+  const S={ngay:'',d:null,q:'',busy:false};
+  const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const dd=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+  const hl=t=>esc(t).replace(/([↑↓])/g,'<b class="xn-ar">$1</b>');
+  function body(){const d=S.d,td=iso(new Date()),yd=iso(new Date(Date.now()-864e5));
+    const tabs=[[td,'Hôm nay'],[yd,'Hôm qua']].map(([v,l])=>`<button type="button" class="${S.ngay===v?'on':''}" onclick="window.__xnDay('${v}')">${l} <small>${dd(v)}</small></button>`).join('');
+    let main;
+    if(S.busy)main='<div class="sk"></div><div class="sk"></div>';
+    else if(S.err)main=`<div class="info-bar warn">${esc(S.err)}</div>`;
+    else if(!d||!d.rows||!d.rows.length)main=`<div class="xn-empty"><b>Chưa có kết quả ${S.ngay===td?'hôm nay':'ngày '+dd(S.ngay)}.</b><span>Người trực bấm nút <b>Xem XN và bilan</b> trên máy trong bệnh viện, bảng sẽ tự gửi lên đây.</span></div>`;
+    else{const q=S.q.trim().toLowerCase();const L=d.rows.filter(r=>!q||String(r.ten||'').toLowerCase().includes(q));
+      main=`<div class="xn-meta">${d.rows.length} người bệnh · gửi lúc ${esc(d.gio||'')}${d.nguoi?' · '+esc(typeof dispName==='function'?dispName(d.nguoi):d.nguoi):''}</div>
+      <div class="xn-list">${L.map(r=>`<div class="xn-r"><div class="xn-n"><b>${esc(r.ten)}</b>${r.tuoi?`<small>${esc(r.tuoi)}${/tuổi/.test(r.tuoi)?'':' tuổi'}</small>`:''}</div><div class="xn-x">${(r.xn||[]).map(x=>`<div>${hl(x)}</div>`).join('')||'<span class="mut">Chưa có XN</span>'}</div><div class="xn-b">${r.bilan?String(r.bilan).split(/\s*·\s*/).map(x=>`<div>${hl(x)}</div>`).join(''):'<span class="mut">—</span>'}</div></div>`).join('')||'<p class="xn-empty">Không có ai khớp.</p>'}</div>
+      <div class="xn-leg">↑↓ so với hôm qua · dữ liệu chỉ giữ 2 ngày</div>`}
+    const has=d&&d.rows&&d.rows.length;
+    return `<div class="xn-top"><div class="xn-tabs">${tabs}</div>${has?`<label class="pq-search xn-s">${ic('search')}<input placeholder="Tìm tên…" aria-label="Tìm người bệnh" value="${esc(S.q)}" oninput="window.__xnQ(this)"></label>`:''}</div>${main}
+      ${S.ins&&S.ins.ngay===S.ngay?(()=>{const r=S.ins,L=(t,a)=>a&&a.length?`<div class="xn-ir"><b>${t}</b> ${a.map(esc).join(', ')}</div>`:'';return `<div class="xn-ins"><div class="xn-ir ok">Đã chèn XN và tiểu, bilan cho ${r.n} người bệnh vào slide ${esc(r.slide||'')}${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Mở slide</a>`:''}${r.thuChu?' · đã thu nhỏ chữ cho vừa trang':''}</div>${L('Không thấy tên trong slide:',r.khong)}${L('Lệch tuổi, chưa chèn:',r.lech)}${L('Trùng tên, chưa chèn:',r.trung)}</div>`})():''}
+      <div class="xn-act">${has?`<button type="button" class="btn primary" id="xnSlide" onclick="window.__xnSlide()">${S.ins&&S.ins.ngay===S.ngay?'Chèn lại':'Chèn vào slide giao ban'}</button>`:''}<button type="button" class="btn ghost" onclick="window.open('trang/xet-nghiem.html','_blank')">Cài nút trên máy bệnh viện</button></div>
+      ${APP.user&&APP.user.isAdmin?`<details class="xn-keys" ${S.keysOpen?'open':''} ontoggle="window.__xnKeys(this.open)"><summary>Máy đã ghép${S.keys?' ('+S.keys.length+')':''}</summary>${!S.keys?'<div class="sk"></div>':S.keys.length?S.keys.map(k=>`<div class="xn-k"><div><b>${esc(k.may||'Máy')}</b> <small>mã ${esc(k.id)}</small><small>${esc(typeof dispName==='function'?dispName(k.nguoi):k.nguoi)} ghép ${esc(k.ngay)}${k.cuoi?' · gửi lần cuối '+esc(k.cuoi):''}</small></div><button type="button" class="btn ghost" onclick="window.__xnKeyDel('${esc(k.id)}')">Xoá khoá</button></div>`).join(''):'<p class="xn-kn">Chưa có máy nào được ghép.</p>'}<p class="xn-kn">Mỗi máy có khoá riêng chỉ để gửi bảng XN. Xoá khoá thì máy đó phải ghép lại mới gửi được.</p></details>`:''}`}
+  function paint(){const b=$('xnBody');if(b)b.innerHTML=body()}
+  async function load(){S.busy=true;S.err='';paint();try{S.d=await call('waXnGet',S.ngay,getToken())}catch(e){S.d=null;S.err=/Lệnh không hợp lệ/.test(String(e&&e.message||e))?'Máy chủ chưa có phần nhận kết quả XN (file XnBilan).':errMsg(e)}S.busy=false;paint()}
+  window.openXn=function(){let d=$('drawerXn');if(!d){d=document.createElement('div');d.className='drawer';d.id='drawerXn';d.innerHTML='<div class="dhead"><div><h3 style="margin:0">Xem XN và bilan</h3><div class="msub" style="margin:0">XN sáng và bilan ngày qua của người bệnh trong khoa</div></div><button class="xbtn" type="button" aria-label="Đóng" onclick="closeAll()">&times;</button></div><div class="dbody" id="xnBody"></div>';document.body.appendChild(d)}
+    S.ngay=iso(new Date());S.q='';closeAll();openEl('drawerXn');load()};
+  window.__xnDay=v=>{S.ngay=v;S.q='';load()};
+  window.__xnKeys=async open=>{S.keysOpen=open;if(!open||S.keys)return;try{S.keys=await call('waXnKeys',getToken())}catch(e){S.keys=[];showToast(errMsg(e))}paint()};
+  window.__xnKeyDel=async id=>{if(!await ask('Xoá khoá của máy '+id+'? Máy đó phải ghép lại mới gửi được kết quả XN.',{ok:'Xoá khoá',danger:true}))return;try{await call('waXnKeyDel',id,getToken());S.keys=(S.keys||[]).filter(k=>k.id!==id);paint();showToast('Đã xoá khoá máy '+id)}catch(e){showToast(errMsg(e))}};
+  window.__xnQ=el=>{S.q=el.value;const p=el.selectionStart;paint();const i=document.querySelector('#xnBody .xn-s input');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(e){}}};
+  window.__xnSlide=async()=>{const b=$('xnSlide');if(!b||b.disabled)return;b.disabled=true;b.textContent='Đang chèn…';
+    try{const r=await call('waXnToSlide',S.ngay,getToken());r.ngay=S.ngay;S.ins=r;showToast('Đã chèn XN cho '+r.n+' người bệnh vào slide giao ban '+String(r.slide||'').slice(0,5));paint();const b2=$('xnSlide');if(b2){b2.textContent='Chèn lại';b2.disabled=false}try{if(typeof loadSlides==='function')loadSlides(true)}catch(e){}}
+    catch(e){showToast(errMsg(e));b.disabled=false;b.textContent='Chèn vào slide giao ban'}};
+
+  /* ----- nhận bảng từ nút / tiện ích (cửa sổ mở với ?xnnhan=1) ----- */
+  if(/[?&]xnnhan=1/.test(location.search)&&window.opener){
+    const OK=/^https?:\/\/10\.16\.4\.(36|51)(:\d+)?$/;let done=false,n=0,box=null;
+    const show=(h,cls)=>{if(!box){box=document.createElement('div');box.id='xnRecv';document.body.appendChild(box)}box.className=cls||'';box.innerHTML=h};
+    show('<b>Đang chờ kết quả XN…</b><span>Giữ cửa sổ này, bảng sẽ tự gửi lên DASCAP.</span>');
+    window.addEventListener('message',async ev=>{if(done||!ev.data||!(ev.data.dcxnUp||ev.data.dcxnPair)||!OK.test(ev.origin))return;done=true;
+      show('<b>Đang gửi lên DASCAP…</b>');let res={n:0},pk=null;
+      try{if(ev.data.dcxnUp)res=await call('waXnPut',ev.data.dcxnUp,getToken());
+        const g=ev.data.dcxnPair||ev.data.ghep;if(g){pk=await call('waXnPair',String((g&&g.may)||'Máy bệnh viện').slice(0,60),getToken())}
+        show(`<b>${ev.data.dcxnUp?'Đã gửi '+res.n+' người bệnh lên DASCAP.':'Đã ghép máy.'}</b><span>${pk?'Máy này đã được ghép, từ lần sau nút tự gửi, không mở cửa sổ này nữa. ':''}Bác sĩ mở mục Xem XN và bilan là thấy. Cửa sổ tự đóng.</span>`,'ok');
+        try{ev.source.postMessage({dascapXnDone:Object.assign({ok:true,n:res.n},pk?{key:pk.key,id:pk.id,exec:(typeof EXEC!=='undefined'?EXEC:'')}:{})},ev.origin)}catch(e){}setTimeout(()=>{try{window.close()}catch(e){}},3000)}
+      catch(e){done=false;const m=errMsg(e);show(`<b>Chưa gửi được.</b><span>${esc(m)}</span>`,'err');try{ev.source.postMessage({dascapXnDone:{ok:false,err:m}},ev.origin)}catch(x){}}});
+    const ping=()=>{if(done)return;if(++n>90){show('<b>Không nhận được kết quả XN.</b><span>Bấm lại nút Xem XN và bilan trên iOLIS.</span>','err');return}
+      const ready=typeof APP!=='undefined'&&APP.user&&typeof getToken==='function'&&getToken()&&!(typeof GUEST!=='undefined'&&GUEST);
+      if(ready){try{window.opener.postMessage({dascapXnReady:1},'*')}catch(e){}}else if(n>3)show('<b>Đăng nhập DASCAP để gửi kết quả XN.</b><span>Đăng nhập xong bảng sẽ tự gửi.</span>');
+      setTimeout(ping,2000)};
+    setTimeout(ping,1500);
+    try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  }
+}
 
 
 </script>
