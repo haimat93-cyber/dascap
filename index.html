@@ -14418,7 +14418,7 @@ setTimeout(()=>{try{if(typeof navFit!=='function'||navFit.__ub)return;const _nf=
   }catch(e){}return r};navFit.__ub=1;setTimeout(navFit,300)}catch(e){}},0);
 
 /* 13fm (anh Hoàng 02/01): Phân công – khi gõ tên, danh sách gợi ý chỉ hiện tên tắt (chọn xong vẫn lưu đúng người) */
-document.addEventListener('focusin',e=>{try{const i=e.target;if(!i||i.tagName!=='INPUT'||!i.closest('#view-pc,#drawerSpt,#sptList'))return;const l=i.getAttribute('list');if(!l||/_s$/.test(l)||!/^dl_/.test(l))return;
+document.addEventListener('focusin',e=>{try{const i=e.target;if(!i||i.tagName!=='INPUT'||!i.closest('#view-pc,#drawerSpt,#sptList'))return;const l=i.getAttribute('list');if(!l||/_s$/.test(l)||!/^dl_/.test(l))return;if(!(typeof DL_GROUPS!=='undefined'&&(DL_GROUPS[l]||l==='dl_bs2')))return;
   const s=window.__dlShort&&window.__dlShort(l);if(s){i.setAttribute('list',s);i.dataset.dlFull=l}}catch(x){}},true);
 /* 13fm: khi lưu Phân công, tên tắt gõ/chọn trong ô được đổi về đúng họ tên trong danh bạ (chỉ khi khớp đúng 1 người cùng nhóm) */
 setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;const _fd=fromDraft;
