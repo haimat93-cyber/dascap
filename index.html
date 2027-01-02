@@ -2354,11 +2354,11 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
   .gq .q-st{justify-self:start}}
 @media(max-width:860px){.q-no{display:none}}
 /* Gây mê trẻ em (pk) */
-.pk-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px}
+.pk-tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-bottom:10px}
 .pk-tile{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--border);background:var(--surface);border-radius:14px;padding:9px 4px;cursor:pointer;color:#334155}
 .pk-tile i{font-style:normal;font-size:22px;line-height:1}.pk-tile span{font-size:12px;font-weight:700;white-space:nowrap}
 .pk-tile.on{border-color:#0f766e;background:#f0faf8;color:#0f766e;box-shadow:0 2px 8px #0f766e22}.pk-tile.red.on{border-color:#b91c1c;background:#fef2f2;color:#b91c1c}
-@media(max-width:860px){.pk-tiles{grid-template-columns:repeat(4,1fr)}.pk-tile{padding:8px 2px}.pk-tile span{font-size:11.5px}}
+@media(max-width:860px){.pk-tiles{grid-template-columns:repeat(5,1fr)}.pk-tile{padding:8px 2px}.pk-tile span{font-size:11.5px}}
 .pk-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px}.pk-hero>div{background:#f0faf8;border:1px solid #d5ece7;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
 .pk-hero span{font-size:11.5px;font-weight:700;color:#0f766e}.pk-hero b{font-size:24px;color:#0f172a;line-height:1.2}.pk-hero i{font-style:normal;font-size:11px;color:var(--muted)}
 @media(max-width:860px){.pk-hero{grid-template-columns:1fr 1fr}}
@@ -2375,6 +2375,7 @@ body[data-tab=thuoc] .db-fab.pr-fab{display:flex}
 .pk-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:var(--bg)}.pk-chips::-webkit-scrollbar{display:none}
 .pk-chips button{flex:none;border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#334155;cursor:pointer}.pk-chips button:hover{border-color:#0f766e;color:#0f766e}
 .pk-s{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:10px;scroll-margin-top:52px}
+.pk-sub{padding:8px 14px 4px;font-size:13px;font-weight:700;color:#475569;background:#f8fafc;border-top:1px solid #f1f5f9}
 .pk-s h4{margin:0;padding:9px 14px;font-size:12.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#0f766e;background:#f0faf8;border-bottom:1px solid #e2f1ee}
 .pk-s.red h4{color:#b91c1c;background:#fef2f2;border-bottom-color:#fee2e2}
 .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
@@ -8954,7 +8955,7 @@ function renderThuoc(){
   thView({L,dr,groups,w,amt,vol,dose,c,isIns,ed,over,marks});
 }
 /* ===== Gây mê trẻ em – tính theo tuổi & cân nặng (đã đối chiếu APLS/PALS, ANZCA, RCH, BNFc) ===== */
-const PK_TILES=[['air','🫁','Đường thở'],['vs','❤️','Sinh hiệu'],['fl','💧','Dịch · Máu'],['an','😴','Thuốc mê'],['er','🚨','Cấp cứu','red'],['vp','💉','Vận mạch'],['ot','💊','Thuốc khác'],['la','🎯','Thuốc tê']];
+const PK_TILES=[['air','🫁','Đường thở'],['vs','❤️','Sinh hiệu'],['fl','💧','Dịch · Máu'],['an','😴','Thuốc mê'],['pa','🩹','Truyền, PCA'],['ab','🦠','Kháng sinh'],['er','🚨','Cấp cứu','red'],['vp','💉','Vận mạch'],['ot','💊','Thuốc khác'],['la','🎯','Thuốc tê']];
 function pkTab(k){LS.setItem('DASCAP_PKT',k);if($('pedQ'))$('pedQ').value='';renderPed()}
 const PK_CHIPS=[['air','Đường thở'],['vs','Sinh hiệu · Máy thở'],['fl','Dịch · Máu'],['an','Thuốc mê'],['er','Cấp cứu'],['vp','Vận mạch'],['ot','Thuốc khác'],['la','Thuốc tê']];
 // [tên, liều/kg thấp, cao, đơn vị (mg|mcg|mL|J|đv), tối đa (cùng đơn vị) , nồng độ {v, đv/mL, nhãn}, ghi chú, đường dùng]
@@ -8979,8 +8980,7 @@ an:[
  ['Ketorolac',0.5,0.5,'mg',30,{v:30,l:'30 mg/mL'},'Trẻ > 6 tháng','TM'],
  ['Ondansetron',0.1,0.1,'mg',4,{v:2,l:'2 mg/mL'},'','TM'],
  ['Dexamethason',0.15,0.15,'mg',8,{v:4,l:'4 mg/mL'},'','TM'],
- ['Acid tranexamic',15,15,'mg',1000,{v:100,l:'100 mg/mL'},'Truyền trong 10 phút','TM'],
- ['Cefazolin (dự phòng)',30,30,'mg',2000,null,'Trong vòng 60 phút trước rạch da','TM']
+ ['Acid tranexamic',15,15,'mg',1000,{v:100,l:'100 mg/mL'},'Truyền trong 10 phút','TM']
 ],
 er:[
  ['Adrenalin – ngừng tim',10,10,'mcg',1000,{v:100,l:'1:10.000 (1 mg + 9 mL NaCl)'},'Mỗi 3–5 phút','TM'],
@@ -8996,8 +8996,8 @@ er:[
  ['Natri bicarbonat 8,4%',1,1,'mL',50,null,'Tiêm chậm; sơ sinh pha loãng 1:1','TM'],
  ['Magie sulfat',25,50,'mg',2000,null,'Truyền > 20 phút','TM'],
  ['Insulin – tăng kali',0.1,0.1,'đv',10,{v:1,l:'pha 1 đv/mL'},'Kèm Glucose 10% 5 mL/kg; theo dõi đường huyết','TM'],
- ['Lipid 20% – ngộ độc thuốc tê',1.5,1.5,'mL',null,null,'Bolus 1 phút, sau đó truyền 0,25 mL/kg/phút; tổng tối đa 12 mL/kg','TM'],
- ['Dantrolen – tăng thân nhiệt ác tính',2.5,2.5,'mg',null,null,'Nhắc lại 1 mg/kg tới tối đa 10 mg/kg','TM'],
+ ['Lipid 20% – ngộ độc thuốc tê',1.5,1.5,'mL',100,null,'Tiêm trong 2–3 phút, sau đó truyền 0,25 mL/kg/phút; tổng tối đa 12 mL/kg','TM'],
+ ['Dantrolen – tăng thân nhiệt ác tính',2.5,2.5,'mg',null,null,'Nhắc lại 2,5 mg/kg đến khi EtCO₂, nhịp tim giảm; thường tổng ≤ 10 mg/kg','TM'],
  ['Naloxon – ức chế hô hấp',1,4,'mcg',null,{v:400,l:'0,4 mg/mL'},'Chuẩn độ; quá liều opioid 100 mcg/kg (tối đa 2 mg)','TM'],
  ['Flumazenil',10,10,'mcg',200,{v:100,l:'0,1 mg/mL'},'Tối đa 0,2 mg/lần; tổng ≤ 1 mg hoặc 50 mcg/kg','TM'],
  ['Hydrocortison',2,4,'mg',100,null,'','TM'],
@@ -9074,6 +9074,47 @@ function pkDrugRows(L,w,q){const h=L.filter(d=>!q||d[0].toLowerCase().includes(q
   const rule=(lo===hi?pkN(lo):pkN(lo)+'–'+pkN(hi))+' '+ul+'/kg'+(mx!=null?` · tối đa ${pkN(mx)} ${ul}`:'');
   return `<div class="pk-r"><div class="pk-n"><b>${esc(n)}</b><span>${rule}${route&&route!=='TM'?` · ${route}`:''}${c?` · ${esc(c.l)}`:''}</span>${note?`<em>${esc(note)}</em>`:''}</div>
    <div class="pk-v"><div><b>${r.v}</b> ${ul}${r.cap?'<u>tối đa</u>':''}</div>${r.ml&&u!=='mL'?`<small>${r.ml} mL</small>`:''}</div></div>`}).join('');return h?`<div class="pk-dl">${h}</div>`:''}
+/* 02/01: Kháng sinh trẻ em (dự phòng theo ASHP 2013; điều trị theo RCH Melbourne + UpToDate, trẻ > 1 tháng) và truyền giảm đau, an thần (RCH, CHI, UpToDate) */
+function pkAbL(w,a){const m=a==null?null:a*12;
+ const P=[['Cefazolin',30,30,'mg',2000,null,'Tiêm trong 60 phút trước rạch da · nhắc lại mỗi 4 giờ · ≥ 120 kg: 3 g','TM'],
+  ['Cefuroxim',50,50,'mg',1500,null,'Nhắc lại mỗi 4 giờ','TM'],['Cefoxitin',40,40,'mg',2000,null,'Nhắc lại mỗi 2 giờ','TM'],
+  ['Ceftriaxon',50,75,'mg',2000,null,'Không cần nhắc lại','TM'],['Ampicillin',50,50,'mg',2000,null,'Nhắc lại mỗi 2 giờ','TM'],
+  ['Ampicillin-sulbactam',50,50,'mg',2000,null,'Tính theo ampicillin · nhắc lại mỗi 2 giờ','TM'],
+  ['Piperacillin-tazobactam',m!=null&&m<9?80:100,m!=null&&m<9?80:100,'mg',3000,null,'Tính theo piperacillin'+(m!=null&&m<9?' · 2–9 tháng: 80 mg/kg (đã áp dụng)':' · 2–9 tháng: 80 mg/kg')+' · nhắc lại mỗi 2 giờ','TM'],
+  ['Clindamycin',10,10,'mg',900,null,'Nhắc lại mỗi 6 giờ','TM'],['Vancomycin',15,15,'mg',null,null,'Truyền ≥ 60 phút, bắt đầu trong 120 phút trước rạch da','TM'],
+  ['Gentamicin',2.5,2.5,'mg',null,null,'Một liều','TM'],['Metronidazol',15,15,'mg',500,null,'Một liều · sơ sinh < 1,2 kg: 7,5 mg/kg','TM'],
+  ['Ciprofloxacin',10,10,'mg',400,null,'Truyền 60 phút, bắt đầu trong 120 phút trước rạch da','TM']];
+ const ge=a!=null&&a>=10?[6,560]:[7.5,320],am=a!=null&&a>=10?18:22.5;
+ const D=[['Ampicillin',50,50,'mg',2000,null,'Mỗi 6 giờ · viêm màng não 75–100 mg/kg mỗi 6 giờ','TM'],
+  ['Amoxicillin-clavulanat',25,25,'mg',1000,null,'Tính theo amoxicillin · mỗi 8 giờ (< 3 tháng hoặc < 4 kg: mỗi 12 giờ)','TM'],
+  ['Cefazolin',25,50,'mg',2000,null,'Mỗi 8 giờ','TM'],['Cefotaxim',50,50,'mg',2000,null,'Mỗi 6–8 giờ · viêm màng não 75 mg/kg mỗi 6 giờ','TM'],
+  ['Ceftriaxon',50,50,'mg',2000,null,'Mỗi 24 giờ · tránh ở sơ sinh vàng da hoặc đang truyền canxi','TM'],
+  ['Ceftriaxon – nặng, viêm màng não',100,100,'mg',4000,null,'Mỗi 24 giờ, hoặc 50 mg/kg mỗi 12 giờ','TM'],
+  ['Cefepim',50,50,'mg',2000,null,'Mỗi 8 giờ (nhiễm khuẩn nhẹ mỗi 12 giờ)','TM'],
+  ['Piperacillin-tazobactam',80,100,'mg',4000,null,'Tính theo piperacillin · 80 mg/kg mỗi 6 giờ hoặc 100 mg/kg mỗi 8 giờ; nặng 100 mg/kg mỗi 6 giờ','TM'],
+  ['Meropenem',20,20,'mg',1000,null,'Mỗi 8 giờ','TM'],['Meropenem – viêm màng não, nặng',40,40,'mg',2000,null,'Mỗi 8 giờ','TM'],
+  ['Vancomycin',15,15,'mg',null,null,'Mỗi 6 giờ · chỉnh theo nồng độ thuốc · RCH khởi đầu tối đa 750 mg/liều','TM'],
+  ['Gentamicin',ge[0],ge[0],'mg',ge[1],null,'Mỗi 24 giờ · '+(a!=null&&a>=10?'≥ 10 tuổi: 6 mg/kg (đã áp dụng)':'< 10 tuổi: 7,5 mg/kg; ≥ 10 tuổi: 6 mg/kg')+' · đo nồng độ đáy','TM'],
+  ['Amikacin',am,am,'mg',1500,null,'Mỗi 24 giờ · '+(a!=null&&a>=10?'≥ 10 tuổi: 18 mg/kg (đã áp dụng)':'< 10 tuổi: 22,5 mg/kg; ≥ 10 tuổi: 18 mg/kg')+' · đo nồng độ','TM'],
+  ['Clindamycin',10,13,'mg',900,null,'Mỗi 8 giờ · RCH: 15 mg/kg, tối đa 600 mg','TM'],
+  ['Metronidazol',7.5,10,'mg',500,null,'Mỗi 8 giờ','TM'],['Azithromycin',10,10,'mg',500,null,'Mỗi 24 giờ','TM'],
+  ['Ciprofloxacin',10,10,'mg',400,null,'Mỗi 8–12 giờ','TM'],['Fluconazol',6,12,'mg',800,null,'Mỗi 24 giờ · liều nạp 12 mg/kg','TM']];
+ return{P,D}}
+function pkAb(w,a,q){const L=pkAbL(w,a),p=pkDrugRows(L.P,w,q),d=pkDrugRows(L.D,w,q);
+ return(p?`<div class="pk-sub">Dự phòng trước mổ</div>${p}`:'')+(d?`<div class="pk-sub">Điều trị, trẻ trên 1 tháng, chức năng thận bình thường</div>${d}`:'')}
+function pkPa(w,a,q){const yr=a==null?null:a,mo=a==null?null:a*12,N=pkN,hr=(D,c)=>N(D*w/c);
+ const mor=Math.min(w,50),morC=mor*1000/50,fen=Math.min(25*w,1000),fenC=fen/50,ket=Math.min(5*w,200),ketC=ket*1000/50,mid=Math.min(3*w,50),midC=mid*1000/50;
+ const L=[
+  {n:'Morphin truyền liên tục',s:`${N(mor)} mg + NaCl 0,9% đủ 50 mL (${N(morC)} mcg/mL)`,p:(mo!=null&&mo<=6?`8–20 mcg/kg/giờ = <b>${hr(8,morC)}–${hr(20,morC)} mL/h</b>`:`10–40 mcg/kg/giờ = <b>${hr(10,morC)}–${hr(40,morC)} mL/h</b>`),r:`Liều nạp 50 mcg/kg = ${N(50*w/1000)} mg nếu chưa dùng opioid${mo!=null&&mo<=6?' · ≤ 6 tháng: thận trọng, theo dõi SpO₂ liên tục':''}`},
+  {n:'Morphin PCA (trẻ tự bấm được, thường ≥ 7 tuổi)',s:w<50?`${N(w)} mg (1 mg/kg) + đủ 50 mL = 20 mcg/kg/mL`:'50 mg + đủ 50 mL = 1 mg/mL',p:w<50?`Liều bấm <b>0,5–1 mL</b> (10–20 mcg/kg) · khóa 5–10 phút · nền 0–0,2 mL/h (0–4 mcg/kg/giờ)`:`Liều bấm <b>1–2 mL</b> (1–2 mg) · khóa 5–10 phút · nền 0–0,5 mL/h`,r:`Tối đa 20 mL trong 4 giờ${w<50?' (400 mcg/kg)':' (20 mg)'} · thường không cần truyền nền`},
+  {n:'Morphin NCA (điều dưỡng bấm, trẻ nhỏ)',s:w<5?`${N(0.5*w)} mg (0,5 mg/kg) + đủ 50 mL = 10 mcg/kg/mL`:w<50?`${N(w)} mg (1 mg/kg) + đủ 50 mL = 20 mcg/kg/mL`:'50 mg + đủ 50 mL = 1 mg/mL',p:w<5?`Liều bấm <b>0,5–1 mL</b> (5–10 mcg/kg) · khóa 15–20 phút · nền 0–1 mL/h (0–10 mcg/kg/giờ)`:w<50?`Liều bấm <b>0,5–1 mL</b> (10–20 mcg/kg) · khóa 15–20 phút · nền 0–1 mL/h (0–20 mcg/kg/giờ)`:`Liều bấm <b>1–2 mL</b> (1–2 mg) · khóa 15–20 phút · nền 0–1 mL/h`,r:`Tối đa 20 mL trong 4 giờ · theo dõi an thần, nhịp thở mỗi giờ, SpO₂ liên tục ở trẻ < 6 tháng`},
+  {n:'Fentanyl truyền liên tục',s:`${N(fen)} mcg + đủ 50 mL (${N(fenC)} mcg/mL)`,p:`Khoa phòng 0,3–1,2 mcg/kg/giờ = <b>${hr(0.3,fenC)}–${hr(1.2,fenC)} mL/h</b>`,r:`Hồi sức 0,5–2,5 mcg/kg/giờ = ${hr(0.5,fenC)}–${hr(2.5,fenC)} mL/h · liều nạp 0,6 mcg/kg = ${N(0.6*w)} mcg`},
+  {n:'Ketamin giảm đau liều thấp',s:`${N(ket)} mg + đủ 50 mL (${N(ketC)} mcg/mL)`,p:`100–200 mcg/kg/giờ = <b>${hr(100,ketC)}–${hr(200,ketC)} mL/h</b>`,r:`Tối đa 400 mcg/kg/giờ · liều thêm 100–200 mcg/kg (tối đa 16 mg) mỗi 30–60 phút khi đau nhiều`},
+  {n:'Midazolam an thần (thở máy)',s:`${N(mid)} mg + đủ 50 mL (${N(midC)} mcg/mL)`,p:`1–2 mcg/kg/phút = <b>${hr(60,midC)}–${hr(120,midC)} mL/h</b>`,r:`Khởi đầu 0,8–2 mcg/kg/phút, chỉnh theo đích an thần · liều nạp 0,05–0,2 mg/kg tiêm chậm · dùng kéo dài thì giảm dần khi ngừng`},
+  {n:'Dexmedetomidin',s:'200 mcg + đủ 50 mL (4 mcg/mL)',p:mo!=null&&mo<1?`Sơ sinh khởi đầu 0,1–0,3 mcg/kg/giờ = <b>${hr(0.1,4)}–${hr(0.3,4)} mL/h</b>`:`Khởi đầu 0,2–0,5 mcg/kg/giờ = <b>${hr(0.2,4)}–${hr(0.5,4)} mL/h</b>`,r:`Khoảng thường dùng 0,2–2,5 mcg/kg/giờ (tối đa ${hr(2.5,4)} mL/h) · liều nạp tùy chọn 0,5–1 mcg/kg trong 10 phút`},
+  {n:'Gây tê ngoài màng cứng liên tục (ropivacain)',s:'Ropivacain 0,2% (2 mg/mL) hoặc 0,1% (1 mg/mL)',p:mo!=null&&mo<6?`< 6 tháng: tối đa 0,2 mg/kg/giờ = <b>0,2%: ${hr(0.2,2)} mL/h</b> · 0,1%: ${hr(0.2,1)} mL/h`:`0,2–0,4 mg/kg/giờ = <b>0,2%: ${hr(0.2,2)}–${hr(0.4,2)} mL/h</b> · 0,1%: ${hr(0.2,1)}–${hr(0.4,1)} mL/h`,r:`Tối đa 0,4 mg/kg/giờ (< 6 tháng: 0,2) · liều mồi 0,5–1 mL/kg loại 0,2% · bupivacain cùng giới hạn`}];
+ const h=L.filter(v=>!q||v.n.toLowerCase().includes(q)).map(v=>`<div class="pk-r pk-vp"><div class="pk-n"><b>${v.n}</b><span>${v.s}</span></div><div class="pk-vb"><div>${v.p}</div><small>${v.r}</small></div></div>`).join('');
+ return h}
 function renderPed(){
   const ageS=LS.getItem('DASCAP_PAGE')||'',au=LS.getItem('DASCAP_PAU')||'y',a=pkAge(),wS=LS.getItem('DASCAP_PW')||'',est=pkEstW(a),w=num(wS)||est||0;
   const q=(($('pedQ')&&$('pedQ').value)||'').toLowerCase().trim();
@@ -9094,6 +9135,8 @@ function renderPed(){
     if(T==='fl')html+=sec('fl','💧 Dịch, máu & sốc điện',pkRows(pkFl(w,a)));
   }
   if(show('an'))html+=sec('an','😴 Thuốc gây mê – giảm đau',pkDrugRows(PK_DRUGS.an,w,q));
+  if(show('pa'))html+=sec('pa','🩹 Truyền giảm đau, an thần – bơm tiêm 50 mL',pkPa(w,a,q));
+  if(show('ab'))html+=sec('ab','🦠 Kháng sinh',pkAb(w,a,q));
   if(show('er'))html+=sec('er','🚨 Cấp cứu',pkDrugRows(PK_DRUGS.er,w,q),'red');
   const vp=pkVp(w).filter(v=>!q||v.n.toLowerCase().includes(q));
   if(show('vp'))html+=sec('vp','💉 Vận mạch – pha bơm tiêm 50 mL',vp.length?vp.map(v=>`<div class="pk-r pk-vp"><div class="pk-n"><b>${v.n}</b><span>${v.s}</span></div><div class="pk-vb"><div>${v.p}</div><small>${v.r}</small>${v.alt?`<small class="alt">${v.alt}</small>`:''}</div></div>`).join(''):'');
@@ -9101,7 +9144,7 @@ function renderPed(){
   const la=PK_LA.filter(l=>!q||l[0].toLowerCase().includes(q));
   if(show('la'))html+=sec('la','🎯 Liều tối đa thuốc tê',la.length?'<div class="pk-dl">'+la.map(l=>{const mg=l[1]*w;return `<div class="pk-r"><div class="pk-n"><b>${esc(l[0])}</b><span>tối đa ${pkN(l[1])} mg/kg</span>${l[3]?`<em>${esc(l[3])}</em>`:''}</div><div class="pk-v"><div><b>${pkN(mg)}</b> mg</div><small>${l[2].map(c=>`${c[0]}: ${pkN(mg/c[1])} mL`).join(' · ')}</small></div></div>`}).join('')+'</div>':'');
   if(q&&!/pk-r/.test(html))html+='<div class="card empty">Không tìm thấy thuốc.</div>';
-  html+=`<div class="th-foot">Liều tham khảo theo APLS/PALS, ANZCA, RCH Melbourne, BNFc – luôn đối chiếu lâm sàng và phác đồ khoa. Trẻ béo phì: thuốc tan trong nước tính theo cân nặng lý tưởng.</div>`;
+  html+=`<div class="th-foot">Liều tham khảo theo APLS/PALS, ANZCA, RCH Melbourne, BNFc; kháng sinh dự phòng theo ASHP 2013, điều trị theo RCH và UpToDate; truyền giảm đau theo RCH, CHI và UpToDate – luôn đối chiếu lâm sàng và phác đồ khoa. Trẻ béo phì: thuốc tan trong nước tính theo cân nặng lý tưởng.</div>`;
   $('thuocBody').innerHTML=html;
 }
 function renderPedKeep(){const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart;renderPed();if(id&&$(id)){$(id).focus();try{$(id).setSelectionRange(pos,pos)}catch(e){}}}
@@ -14706,7 +14749,7 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
  const CR=k=>IMG[k]?`<div id="dascap-cr" style="max-width:1180px;margin:18px auto 14px;padding:0 14px;font:12px/1.5 system-ui,sans-serif;color:#64748b"><button type="button" onclick="var p=this.nextElementSibling;p.hidden=!p.hidden" aria-label="Nguồn hình" style="width:22px;height:22px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;color:#64748b;font:italic 700 12px/1 Georgia,serif;cursor:pointer;padding:0">i</button><p hidden style="margin:6px 0 0">Hình minh họa chỉnh sửa từ <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (tách nền, thu nhỏ).${IMG[k]>1?' Một số hình tạo bằng <a href="https://BioRender.com" target="_blank" rel="noopener">BioRender</a>.':''}</p></div>`:'';
  const _doc=tpDoc;tpDoc=function(k,h){if(!PG_TOP[k]){const x=_doc(k,h),c=CR(k);return !c?x:/<\/body>/i.test(x)?x.replace(/<\/body>(?![\s\S]*<\/body>)/i,c+'</body>'):x+c}const sel=PG_TOP[k],add=`<style id="dascap-x">${sel}{padding-right:48px!important;box-sizing:border-box}</style>`;const x=_doc(k,h);return /<\/head>/i.test(x)?x.replace(/<\/head>/i,add+'</head>'):add+x}}
 /* 13fp-5: Chỉnh liều thuốc theo suy thận nằm trong Tính liều thuốc, cả khoa dùng (anh Hoàng 02/01) */
-{const _mb5=thModeBar;thModeBar=function(){const h=_mb5.apply(this,arguments);return TH_MODE!=='inf'?h:h+`<div class="stl-w"><button type="button" class="stl-b" onclick="tpOpen('stl')"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-3 0-4.5 3.2-4.5 7 0 4.2 1.6 8.5 4.6 8.5 1.9 0 2.4-1.6 2.4-3.4 0-2-1.5-2.6-1.5-5S10.5 7.3 10.5 6C10.5 4.6 9.5 3.5 8 3.5zM16 3.5c3 0 4.5 3.2 4.5 7 0 4.2-1.6 8.5-4.6 8.5-1.9 0-2.4-1.6-2.4-3.4 0-2 1.5-2.6 1.5-5S13.5 7.3 13.5 6c0-1.4 1-2.5 2.5-2.5z"/></svg></i><span><b>Chỉnh liều theo suy thận</b><small>61 thuốc · có lọc máu, CRRT</small></span><em>›</em></button></div>`}}
+{const _mb5=thModeBar;thModeBar=function(){const h=_mb5.apply(this,arguments);return TH_MODE!=='inf'?h:h+`<div class="stl-w"><button type="button" class="stl-b" onclick="tpOpen('stl')"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-3 0-4.5 3.2-4.5 7 0 4.2 1.6 8.5 4.6 8.5 1.9 0 2.4-1.6 2.4-3.4 0-2-1.5-2.6-1.5-5S10.5 7.3 10.5 6C10.5 4.6 9.5 3.5 8 3.5zM16 3.5c3 0 4.5 3.2 4.5 7 0 4.2-1.6 8.5-4.6 8.5-1.9 0-2.4-1.6-2.4-3.4 0-2 1.5-2.6 1.5-5S13.5 7.3 13.5 6c0-1.4 1-2.5 2.5-2.5z"/></svg></i><span><b>Chỉnh liều theo suy thận</b></span><em>›</em></button></div>`}}
 
 
 </script>
