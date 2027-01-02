@@ -46,6 +46,11 @@ details.full{margin-top:6px}details.full>summary{cursor:pointer;font-size:12.5px
 .rows>.sh{grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;padding:10px 0 4px;border:0;background:none}
 .efn{font-size:11.5px;font-weight:500;color:var(--sub);line-height:1.35}
 .rf{color:#0f766e;font-weight:600}
+.ld{margin:6px 0 8px;padding:7px 10px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:13.5px;line-height:1.4}.ld b{color:#9a3412}.ld i{font-style:normal;color:#9a3412;font-weight:600}
+.ans .al{font-size:11px;font-weight:600;color:#64748b;flex-basis:100%;order:0}.ans>b{flex-basis:100%}
+.ans .a2{flex-basis:100%;display:flex;flex-direction:column;gap:2px;margin-top:6px;padding-top:6px;border-top:1px dashed #a7f3d0}.ans .a2 b{font-size:15px;color:#064e3b}
+small.sr{font-size:10.5px;font-weight:600;color:#64748b;background:#f1f5f9;border-radius:6px;padding:0 5px;margin:0 2px;white-space:nowrap}
+.sh{text-transform:none!important;letter-spacing:0!important}
 </style></head>
 <body>
 <div class="eh"><div class="t"><h1>Chỉnh liều thuốc theo suy thận</h1></div></div>
@@ -328,7 +333,27 @@ function calc(){
   render()}
 /* "như CrCl < 10" → ghi luôn liều của mức đó trong ngoặc (anh Hoàng 02/01) */
 function refs(t,rows){if(!t||!rows)return t;return String(t).replace(/((?:[Nn]hư|[Tt]heo)\s+(?:CrCl|eGFR)\s*(<|≤|>|≥)?\s*(\d+)(?:\s*[–-]\s*(\d+))?)(?!\s*\()/g,(m,all,op,a,b)=>{a=+a;const v=b?(a+(+b))/2:(op==='<'||op==='≤')?a-0.5:(op==='>'||op==='≥')?a+0.5:a;const r=rows.find(r=>typeof r[2]==='number'&&v>=r[2]&&v<r[3]);return r&&r[1]&&!/[Nn]hư\s+(CrCl|eGFR)/.test(r[1])?all+' ('+r[1]+')':all})}
-function refx(t,rows){const s=refs(t,rows);return esc(s)}
+const SM=s=>s.replace(/\((VUMC|Nebraska|Northwestern|UpToDate|Sanford|KDIGO|Lexidrug|Merrem|VUMC, [^)]*|Nebraska, [^)]*)\)/g,'<small class="sr">$1</small>');
+function refx(t,rows){const s=refs(t,rows);return SM(esc(s))}
+/* Liều nạp / liều đầu: không giảm theo chức năng thận (anh Hoàng 02/01: "kháng sinh cần liều nạp thì nhớ nói") */
+const LD={'Cefazolin':'Liều đầu đủ 2 g, sau đó mới chỉnh theo thận',
+ 'Ceftazidim':'Liều đầu 1–2 g (tờ hướng dẫn 1 g; nặng, CRRT 2 g), sau đó chỉnh theo thận',
+ 'Cefepim':'Liều đầu đủ như người thận bình thường (thường 2 g), sau đó chỉnh theo thận',
+ 'Piperacillin/tazobactam':'Liều đầu đủ 4,5 g truyền 30 phút; bắt buộc khi truyền kéo dài hoặc liên tục',
+ 'Meropenem':'Liều đầu đủ 1 g (viêm màng não, nặng 2 g), sau đó chỉnh theo thận',
+ 'Imipenem/cilastatin':'Liều đầu 1 g, sau đó chỉnh theo thận',
+ 'Ampicillin/sulbactam':'Liều đầu đủ 3 g, sau đó chỉnh theo thận',
+ 'Penicillin G tiêm':'Liều đầu đủ 100%, sau đó chỉnh theo thận',
+ 'Vancomycin':'20–35 mg/kg cân nặng thực (tối đa 3 g) ở người bệnh nặng',
+ 'Gentamicin / Amikacin':'Liều đầu đủ: gentamicin 5–7 mg/kg (sốc 7–8 mg/kg), amikacin 15–20 mg/kg (sốc 20–30 mg/kg); thận kém thì giãn khoảng cách, đo nồng độ',
+ 'Levofloxacin':'750 mg liều đầu',
+ 'Ciprofloxacin tiêm':'Nếu duy trì 200 mg mỗi 24 giờ thì liều đầu 400 mg',
+ 'Fluconazol':'800 mg (12 mg/kg)',
+ 'Polymyxin B':'2–2,5 mg/kg (20.000–25.000 UI/kg) truyền 1 giờ',
+ 'Colistin (colistimethat)':'300 mg CBA (~9 triệu UI); liều duy trì đầu tiên sau 12–24 giờ',
+ 'Tigecyclin':'100 mg (vi khuẩn kháng: 200 mg)',
+ 'Voriconazol tiêm':'6 mg/kg mỗi 12 giờ × 2 liều',
+ 'Doxycyclin':'Ngày đầu 200 mg'};
 function inRow(d,r,v){if(r[2]==null||r[2]==='hd'||r[2]==='crrt')return false;if(d.scr)v=SCRU;return v!=null&&v>=r[2]&&v<r[3]}
 function norm(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function render(){
@@ -336,43 +361,44 @@ function render(){
   const L=DRUGS.filter(d=>(!G||d.g===G)&&(!q||norm(d.n).includes(q)));
   $('crl').innerHTML=DIAL==='crrt'?`<div class="crl"><span>${EFF?'Dịch thải thực nhận <b>'+EFF.toFixed(1).replace('.',',')+' L/h</b>.':'Nhập <b>liều dịch thải</b> và giờ máy chạy để ra liều.'} Liều giả định BN không còn chức năng thận; 24 giờ đầu ở BN nặng cân nhắc liều thường.</span><button type="button" onclick="goPage('crrt','thuoc')">Trang CRRT ›</button></div>`:'';
   $('list').innerHTML=GROUPS.filter(([k])=>L.some(d=>d.g===k)).map(([k,t])=>`<h2 class="gh">${t}</h2>`+L.filter(d=>d.g===k).map(d=>{
-    let R=d.r.slice(),extra='',rows='',ans=null,alt='';const lab=r=>r[2]==='hd'?'Lọc máu ngắt quãng':r[2]==='crrt'?'Lọc máu liên tục (VUMC, liều cố định)':r[0];
+    let R=d.r.slice(),extra='',rows='',ans=null,ans2=null,alt='';const sn=[...new Set((d.s||[]).map(k=>SRC[k]&&SRC[k][0].replace(/\s*\d{4}.*$/,'').replace(/\s+Medicine$/,'')).filter(Boolean))].join(', ')||'Nguồn khác',df=(x,y)=>String(x).replace(/\s+/g,' ').trim()!==String(y).replace(/\s+/g,' ').trim();const lab=r=>r[2]==='hd'?'Lọc máu ngắt quãng':r[2]==='crrt'?'Lọc máu liên tục (VUMC, liều cố định)':r[0];
     const cell=(l,v,c,rr)=>`<div class="l${c}">${esc(l)}</div><div class="v${c}">${refx(v,rr||R)}</div>`;const all=R.find(r=>r[0]==='Mọi mức');
     const u=typeof UT!=='undefined'?UT[d.n]:null;let urows='';const uh=u?u.r.map(r=>!DIAL&&inRow(d,r,V)):[],uh2=u&&OB&&!d.scr&&!d.cg&&!DIAL?u.r.map(r=>inRow(d,r,V2)):uh;
-    if(u){urows=`<div class="sh">UpToDate (Lexidrug), đọc 01/2027</div>`+u.r.map((r,i)=>cell(r[0],r[1],(uh[i]||uh2[i])?' hit':(DIAL?' dim':''),u.r)).join('')+(u.hd?cell('Lọc máu ngắt quãng',u.hd,DIAL==='hd'?' hit':'',u.r):'')+(u.crrt?cell('Lọc máu liên tục',u.crrt,DIAL==='crrt'?' hit':'',u.r):'')+(u.n?`<div class="crh">${esc(u.n)}</div>`:'')+`<div class="sh">Nguồn khác</div>`}
+    if(u){urows=`<div class="sh">UpToDate</div>`+u.r.map((r,i)=>cell(r[0],r[1],(uh[i]||uh2[i])?' hit':(DIAL?' dim':''),u.r)).join('')+(u.hd?cell('Lọc máu ngắt quãng',u.hd,DIAL==='hd'?' hit':'',u.r):'')+(u.crrt?cell('Lọc máu liên tục',u.crrt,DIAL==='crrt'?' hit':'',u.r):'')+(u.n?`<div class="crh">${esc(u.n)}</div>`:'')+`<div class="sh">Nguồn khác</div>`}
     if(DIAL==='crrt'&&d.cr){const c=d.cr,ci=EFF?Math.min(3,Math.max(0,Math.round(EFF)-1)):-1,cj=EFF?Math.min(2,Math.max(0,Math.round(EFF)-1)):-1;
       const colN=['1 L/h','2 L/h','3 L/h','≥ 4 L/h'],colB=['1 L/h','2 L/h','3–4 L/h'];
-      if(c.nw)rows+=ci>=0?cell('Northwestern 2025 · '+colN[ci],c.nw[ci],' hit'):cell('Northwestern 2025',c.nw.map((x,i)=>colN[i]+': '+x).join(' · '),'');
-      if(c.nb)rows+=cj>=0?cell('Nebraska 2023 (CVVHD) · '+colB[cj],c.nb[cj],' hit'):cell('Nebraska 2023 (CVVHD)',c.nb.map((x,i)=>colB[i]+': '+x).join(' · '),'');
+      if(c.nw)rows+=ci>=0?cell('Northwestern · '+colN[ci],c.nw[ci],' hit'):cell('Northwestern',c.nw.map((x,i)=>colN[i]+': '+x).join(' · '),'');
+      if(c.nb)rows+=cj>=0?cell('Nebraska (CVVHD) · '+colB[cj],c.nb[cj],' hit'):cell('Nebraska (CVVHD)',c.nb.map((x,i)=>colB[i]+': '+x).join(' · '),'');
       if(c.fix)rows+=cell('Lọc máu liên tục',c.fix,' hit');
       if(c.t)rows+=`<div class="crh">${esc(c.t)}</div>`;
-      rows+=R.filter(r=>r[2]==='crrt').map(r=>cell('VUMC 2025 (liều cố định)',r[1],'')).join('');
+      rows+=R.filter(r=>r[2]==='crrt').map(r=>cell('VUMC (liều cố định)',r[1],'')).join('');
       rows+=R.filter(r=>r[2]!=='hd'&&r[2]!=='crrt').map(r=>cell(lab(r),r[1],' dim')).join('');
       if(c.fix&&!c.nw&&!c.nb){ans=['Lọc liên tục',c.fix];if(c.alt)alt=c.alt}
       else if(!EFF)ans=['Lọc liên tục','Nhập liều dịch thải ở trên để ra liều'];
-      else if(c.nw){ans=['Dịch thải '+colN[ci]+' (Northwestern)',c.nw[ci]]}
-      else ans=['Dịch thải '+colB[cj]+' (Nebraska, CVVHD)',c.nb[cj]];
-      if(u&&u.crrt&&!c.fix&&!c.nw&&ans&&!/^Nhập/.test(ans[1])&&u.crrt!==ans[1])alt=(alt?alt+' · ':'')+'UpToDate: '+u.crrt;
-      if(ans&&WKG)ans[1]=mgx(ans[1]);if(alt&&WKG)alt=mgx(alt)}
+      else if(c.nw){ans=['Northwestern · dịch thải '+colN[ci],c.nw[ci]]}
+      else ans=['Nebraska (CVVHD) · dịch thải '+colB[cj],c.nb[cj]];
+      if(u&&u.crrt&&ans&&!/^Nhập/.test(ans[1])&&df(u.crrt,ans[1]))ans2=['UpToDate',refs(u.crrt,u.r)];
+      if(ans&&WKG)ans[1]=mgx(ans[1]);if(ans2&&WKG)ans2[1]=mgx(ans2[1]);if(alt&&WKG)alt=mgx(alt)}
     else if(DIAL){const dr=R.filter(r=>r[2]===DIAL);R=dr.concat(R.filter(r=>r[2]!=='hd'&&r[2]!=='crrt'));
       if(!dr.length&&!all)extra=`<div class="nod">Các nguồn đã đọc không có khuyến cáo riêng khi ${DIAL==='hd'?'lọc máu ngắt quãng':'lọc máu liên tục'}; hỏi dược lâm sàng.</div>`;
       rows=R.map(r=>{const isD=r[2]===DIAL;return cell(lab(r),r[1],isD?' hit':(r[0]==='Mọi mức'?'':' dim'))}).join('');
       const ud=u?u[DIAL]:null;
       if(DIAL==='hd'&&/vancomycin|gentamicin|amikacin|tobramycin/i.test(d.n))alt='Chỉnh liều theo nồng độ thuốc trong máu đo trước lọc';
-      ans=ud?[(DIAL==='hd'?'Lọc ngắt quãng':'Lọc liên tục')+' (UpToDate)',refs(ud,u.r)]:dr.length?[DIAL==='hd'?'Lọc ngắt quãng':'Lọc liên tục',dr.map(r=>refs(r[1],R)).join(' · ')]:all?['Mọi mức',all[1]]:['', 'Chưa có khuyến cáo riêng khi lọc; hỏi dược lâm sàng'];
+      ans=ud?['UpToDate · '+(DIAL==='hd'?'lọc ngắt quãng':'lọc liên tục'),refs(ud,u.r)]:dr.length?[DIAL==='hd'?'Lọc ngắt quãng':'Lọc liên tục',dr.map(r=>refs(r[1],R)).join(' · ')]:all?['Mọi mức',all[1]]:['', 'Chưa có khuyến cáo riêng khi lọc; hỏi dược lâm sàng'];
+      if(ud&&dr.length){const o=dr.map(r=>refs(r[1],R)).join(' · ');if(df(o,ans[1]))ans2=[sn,o]}
       if(ud&&dr.length&&extra)extra=''}
     else{const h1=R.map(r=>inRow(d,r,V)),h2=OB&&!d.scr&&!d.cg?R.map(r=>inRow(d,r,V2)):h1;
       rows=R.map((r,i)=>cell(lab(r),r[1],(h1[i]||h2[i])?' hit':'')).join('');
       const i1=h1.indexOf(true),i2=h2.indexOf(true);
       const j1=uh.indexOf(true),j2=uh2.indexOf(true);
-      if(u&&(j1>=0||j2>=0)){if(j1>=0&&j2>=0&&j1!==j2){ans=['Béo phì: hai cách tính khác mức (UpToDate)',u.r[j1][0]+': '+u.r[j1][1]+' · '+u.r[j2][0]+': '+u.r[j2][1]];alt='Ưu tiên chỉnh theo nồng độ thuốc nếu định lượng được, hoặc hỏi dược lâm sàng'}else{const j=j1>=0?j1:j2;ans=['UpToDate · '+u.r[j][0],u.r[j][1]]}}
+      if(u&&(j1>=0||j2>=0)){if(j1>=0&&j2>=0&&j1!==j2){ans=['Béo phì: hai cách tính khác mức (UpToDate)',u.r[j1][0]+': '+u.r[j1][1]+' · '+u.r[j2][0]+': '+u.r[j2][1]];alt='Ưu tiên chỉnh theo nồng độ thuốc nếu định lượng được, hoặc hỏi dược lâm sàng'}else{const j=j1>=0?j1:j2;ans=['UpToDate · '+u.r[j][0],u.r[j][1]];if(i1>=0&&df(R[i1][1],u.r[j][1]))ans2=[sn+' · '+R[i1][0],R[i1][1]]}}
       else if(all)ans=['Mọi mức',all[1]];
       else if(i1>=0&&i2>=0&&i1!==i2){ans=['Béo phì: hai cách tính khác mức',R[i1][0]+': '+R[i1][1]+' · '+R[i2][0]+': '+R[i2][1]];alt='Ưu tiên chỉnh theo nồng độ thuốc nếu định lượng được, hoặc hỏi dược lâm sàng'}
       else if(i1>=0)ans=[R[i1][0],R[i1][1]];
       else if((d.scr?SCRU:V)!=null&&!R.some(r=>typeof r[2]==='number'))ans=null}
     const has=ans!=null;
     const body=`<div class="rows">${extra}${urows}${rows}</div>${d.k?`<p class="nt">${esc(d.k)}</p>`:''}${d.d?`<p class="nt df"><b>Lưu ý:</b> ${esc(d.d)}</p>`:''}`;
-    return `<div class="d"><div class="dh"><h3>${esc(d.n)}</h3><span class="u">Liều thường: ${esc(d.u)}</span></div>${has?`<div class="ans${/^Nhập|^Chưa/.test(ans[1])?' wait':''}">${ans[0]?`<span class="al">${esc(ans[0])}</span>`:''}<b>${esc(ans[1])}</b>${alt?`<span class="alt">${esc(alt)}</span>`:''}</div>`:''}${d.wt?`<p class="wt"><b>Cân nặng để tính liều:</b> ${esc(d.wt)}</p>`:''}${OB&&u&&u.ob?`<p class="wt"><b>Béo phì (UpToDate):</b> ${esc(u.ob)}</p>`:''}${has?`<details class="full"><summary>Bảng đầy đủ và ghi chú</summary>${body}</details>`:body}</div>`}).join('')).join('')||'<p class="none">Không tìm thấy thuốc.</p>'}
+    return `<div class="d"><div class="dh"><h3>${esc(d.n)}</h3><span class="u">Liều thường: ${esc(d.u)}</span></div>${LD[d.n]?`<p class="ld"><b>Liều nạp:</b> ${esc(WKG?mgx(LD[d.n]):LD[d.n])} <i>· không giảm theo chức năng thận</i></p>`:''}${has?`<div class="ans${/^Nhập|^Chưa/.test(ans[1])?' wait':''}">${ans[0]?`<span class="al">${esc(ans[0])}</span>`:''}<b>${SM(esc(ans[1]))}</b>${ans2?`<span class="a2"><span class="al">${esc(ans2[0])}</span><b>${SM(esc(ans2[1]))}</b></span>`:''}${alt?`<span class="alt">${esc(alt)}</span>`:''}</div>`:''}${d.wt?`<p class="wt"><b>Cân nặng để tính liều:</b> ${esc(d.wt)}</p>`:''}${OB&&u&&u.ob?`<p class="wt"><b>Béo phì (UpToDate):</b> ${esc(u.ob)}</p>`:''}${has?`<details class="full"><summary>Bảng đầy đủ và ghi chú</summary>${body}</details>`:body}</div>`}).join('')).join('')||'<p class="none">Không tìm thấy thuốc.</p>'}
 function rnd(x){const s=x<100?5:x<1000?25:50;return Math.round(x/s)*s}
 function mgx(t){return t.replace(/(\d+(?:,\d+)?)(?:\s*[–-]\s*(\d+(?:,\d+)?))?\s*mg\/kg(?!\/)/g,(m,a,b)=>{const f=x=>parseFloat(x.replace(',','.'));const x=rnd(WKG*f(a)),y=b?rnd(WKG*f(b)):x;return m+' (≈ '+(x===y?x:x+'–'+y).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' mg)'})}
 function goPage(k,tab){try{if(window.parent&&window.parent!==window&&typeof window.parent.pgGo==='function'){window.parent.pgGo(k,tab||'');return}}catch(e){}window.open('https://haimat93-cyber.github.io/dascap/trang/'+({crrt:'CRRT.html',bp:'GayMeBeoPhi.html'}[k])+'','_blank','noopener')}

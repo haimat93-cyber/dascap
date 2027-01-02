@@ -9093,12 +9093,12 @@ function pkAbL(w,a){const m=a==null?null:a*12;
   ['Cefepim',50,50,'mg',2000,null,'Mỗi 8 giờ (nhiễm khuẩn nhẹ mỗi 12 giờ)','TM'],
   ['Piperacillin-tazobactam',80,100,'mg',4000,null,'Tính theo piperacillin · 80 mg/kg mỗi 6 giờ hoặc 100 mg/kg mỗi 8 giờ; nặng 100 mg/kg mỗi 6 giờ','TM'],
   ['Meropenem',20,20,'mg',1000,null,'Mỗi 8 giờ','TM'],['Meropenem – viêm màng não, nặng',40,40,'mg',2000,null,'Mỗi 8 giờ','TM'],
-  ['Vancomycin',15,15,'mg',null,null,'Mỗi 6 giờ · chỉnh theo nồng độ thuốc · RCH khởi đầu tối đa 750 mg/liều','TM'],
+  ['Vancomycin',15,15,'mg',null,null,'Liều nạp 20 mg/kg cân nặng thực khi nhiễm khuẩn nặng, béo phì · sau đó mỗi 6 giờ, chỉnh theo nồng độ · RCH khởi đầu tối đa 750 mg/liều','TM'],
   ['Gentamicin',ge[0],ge[0],'mg',ge[1],null,'Mỗi 24 giờ · '+(a!=null&&a>=10?'≥ 10 tuổi: 6 mg/kg (đã áp dụng)':'< 10 tuổi: 7,5 mg/kg; ≥ 10 tuổi: 6 mg/kg')+' · đo nồng độ đáy','TM'],
   ['Amikacin',am,am,'mg',1500,null,'Mỗi 24 giờ · '+(a!=null&&a>=10?'≥ 10 tuổi: 18 mg/kg (đã áp dụng)':'< 10 tuổi: 22,5 mg/kg; ≥ 10 tuổi: 18 mg/kg')+' · đo nồng độ','TM'],
   ['Clindamycin',10,13,'mg',900,null,'Mỗi 8 giờ · RCH: 15 mg/kg, tối đa 600 mg','TM'],
   ['Metronidazol',7.5,10,'mg',500,null,'Mỗi 8 giờ','TM'],['Azithromycin',10,10,'mg',500,null,'Mỗi 24 giờ','TM'],
-  ['Ciprofloxacin',10,10,'mg',400,null,'Mỗi 8–12 giờ','TM'],['Fluconazol',6,12,'mg',800,null,'Mỗi 24 giờ · liều nạp 12 mg/kg','TM']];
+  ['Ciprofloxacin',10,10,'mg',400,null,'Mỗi 8–12 giờ','TM'],['Fluconazol',6,12,'mg',800,null,'Liều nạp 12 mg/kg (tối đa 800 mg) · sau đó mỗi 24 giờ','TM']];
  return{P,D}}
 function pkAb(w,a,q){const L=pkAbL(w,a),p=pkDrugRows(L.P,w,q),d=pkDrugRows(L.D,w,q);
  return(p?`<div class="pk-sub">Dự phòng trước mổ</div>${p}`:'')+(d?`<div class="pk-sub">Điều trị, trẻ trên 1 tháng, chức năng thận bình thường</div>${d}`:'')}
