@@ -5417,6 +5417,13 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .tm-ed{justify-content:flex-end;gap:16px;margin-top:4px}
 .tm-ed button{flex:none!important;border:0!important;background:none!important;color:#94a3b8!important;min-height:0!important;padding:4px 2px!important;font-size:12px!important;font-weight:500!important;border-radius:0!important}
 .tm-ed button:hover{color:#0f766e!important;text-decoration:underline}
+/* 13fp-4: hàng thẻ thu dẹt sau khi chọn chức năng */
+.thf.sm{gap:8px;margin:2px auto 12px}
+.thf.sm .thf-c{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:0;padding:7px 12px;border-radius:12px;text-align:left;box-shadow:none;transform:none}
+.thf.sm .thf-c>i{width:32px;height:32px}.thf.sm .thf-c>i svg{width:18px;height:18px}
+.thf.sm .thf-t b{font-size:14.5px;white-space:nowrap}.thf.sm .thf-t small,.thf.sm .thf-c>em{display:none}
+.thf.sm .thf-c.on{border-width:2px}
+@media (max-width:780px){.thf.sm{margin:2px 10px 10px;gap:6px}.thf.sm .thf-c{justify-content:center;gap:0;padding:9px 4px}.thf.sm .thf-c>i{display:none}.thf.sm .thf-t{align-items:center}.thf.sm .thf-t b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -14676,6 +14683,12 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
 /* 13fp-3: chọn thuốc 1 lần là nhận (anh Hoàng 02/01: "phải bấm mấy lần"). Trước: bấm vào danh sách làm ô tìm mất focus → sau 150 ms danh sách tự đóng,
    bấm giữ chuột hơi lâu là lần bấm rơi vào khoảng trống. Giờ nhấn chuột trong danh sách không làm ô tìm mất focus. */
 {const _dpo=dpOpen;dpOpen=function(){const r=_dpo.apply(this,arguments);const b=$('th_dl');if(b&&!b.__nd){b.__nd=1;b.addEventListener('mousedown',e=>e.preventDefault())}return r}}
+/* 13fp-4: 3 thẻ Tính liều thuốc / Trẻ em / Phác đồ to khi mới mở Tra liều; chọn 1 chức năng thì cả hàng thu dẹt (anh Hoàng 02/01) */
+{let big=true;
+ const _sw=switchTab;switchTab=function(t){if(t==='thuoc'&&TAB!=='thuoc')big=true;return _sw.apply(this,arguments)};
+ const _st=setThMode;setThMode=function(){big=false;return _st.apply(this,arguments)};
+ const _go=goThuoc;goThuoc=function(){const r=_go.apply(this,arguments);if(big){big=false;try{renderThuoc()}catch(e){}}return r};
+ const _mb=thModeBar;thModeBar=function(){const h=_mb.apply(this,arguments);return big?h:h.replace('class="th-top thf"','class="th-top thf sm"')};}
 
 
 </script>
