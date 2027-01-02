@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Công cụ tính</title>
+<style>
+:root{color-scheme:light;--ink:#0f172a;--sub:#5b6678;--line:#e5e9f0;--a:#0f766e;--al:#f0fdfa}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;color:var(--ink);background:#f4f6f9;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+.eh{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(15,23,42,.05)}
+.eh .t{display:flex;align-items:center;padding:10px 14px 0;max-width:980px;margin:0 auto}.eh h1{font-size:18px;margin:0}
+.sb{max-width:980px;margin:0 auto;padding:8px 12px 6px}.sb label{display:flex;align-items:center;gap:8px;background:#f1f4f8;border:1.5px solid #e2e7ee;border-radius:12px;padding:0 12px;height:44px}.sb label:focus-within{border-color:var(--a);background:#fff}
+.sb input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px}.sb svg{flex:none;color:var(--sub)}.sb .cl{border:0;background:none;color:var(--sub);font-size:20px;cursor:pointer;padding:0 2px}
+.gc{display:flex;gap:6px;overflow-x:auto;padding:2px 12px 10px;max-width:980px;margin:0 auto;scrollbar-width:none}.gc::-webkit-scrollbar{display:none}
+.gc button{flex:0 0 auto;border:0;background:#eef1f5;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;color:#334155;cursor:pointer;white-space:nowrap}.gc .on{background:var(--a);color:#fff}
+main{max-width:980px;margin:0 auto;padding:6px 12px 150px}
+.gh{font-size:13px;font-weight:800;color:var(--sub);margin:14px 4px 6px;text-transform:uppercase;letter-spacing:.03em}
+.li{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ro{display:flex;align-items:center;border-bottom:1px solid #eef1f5}.ro:last-child{border-bottom:0}
+.ro>button.o{flex:1;min-width:0;border:0;background:none;text-align:left;padding:11px 6px 11px 14px;cursor:pointer}
+.ro b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}.ro small{display:block;font-size:13.5px;color:var(--sub);margin-top:1px;line-height:1.35}
+.st{flex:none;width:48px;height:48px;border:0;background:none;cursor:pointer;color:#c3cad5;display:grid;place-items:center}.st.on{color:#f59e0b}
+.em{padding:26px 10px;text-align:center;color:var(--sub);font-size:14.5px}
+.dh{display:flex;align-items:center;gap:4px;max-width:980px;margin:0 auto;padding:6px 6px 8px}
+.dh .bk{border:0;background:none;font-size:15px;font-weight:700;color:var(--a);padding:8px 8px;cursor:pointer;display:flex;align-items:center;gap:2px}
+.dh h2{flex:1;min-width:0;margin:0;font-size:17px;line-height:1.25}.dh h2 small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin-bottom:8px}
+.g h3{margin:0 0 7px;font-size:14px;font-weight:800;color:var(--sub)}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}.ch.w{grid-template-columns:1fr}
+.ch button{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:6px 9px;font-size:15px;font-weight:650;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;line-height:1.25}
+.ch button em,.tg button em{flex:0 0 auto;font-style:normal;font-size:12px;font-weight:800;color:var(--sub);background:#eef1f5;border-radius:6px;padding:1px 6px}
+.ch button.on,.tg button.on{border-color:var(--a);background:var(--al);color:var(--a)}.ch button.on em,.tg button.on em{background:var(--a);color:#fff}
+.ch button span small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:1px}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:50px;padding:7px 10px;font-size:15px;font-weight:650;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;line-height:1.25}
+@media(min-width:620px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:620px){.ip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ip label{display:block;background:#f6f8fb;border:1.5px solid var(--line);border-radius:12px;padding:5px 10px 4px}.ip label:focus-within{border-color:var(--a);background:#fff}
+.ip span{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}.ip div{display:flex;align-items:baseline;gap:4px}
+.ip input{width:100%;min-width:0;border:0;background:none;outline:none;font-size:22px;font-weight:800;padding:0}.ip i{font-style:normal;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.ip label.pt{border-color:var(--a)}.ip label b{font-size:11.5px;font-weight:800;color:#fff;background:var(--a);border-radius:5px;padding:0 5px;margin-left:auto}
+.rb{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(15,23,42,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.rb>div{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}.rb p{grid-column:1/-1;margin:0;font-size:14.5px;font-weight:600;line-height:1.3;color:#334155}
+.rb b{font-size:30px;font-weight:850;line-height:1;white-space:nowrap;color:var(--rc,#94a3b8)}.rb b u{text-decoration:none;font-size:15px;font-weight:700;margin-left:3px}
+.rb .x{border:0;background:#eef1f5;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
+.rb.g{--rc:#15803d}.rb.y{--rc:#b45309}.rb.r{--rc:#dc2626}.rb.n{--rc:var(--a)}.rb.g p,.rb.y p,.rb.r p{color:var(--rc)}
+.rb.hid{display:none}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:8px}details>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}details>summary::-webkit-details-marker{display:none}details>summary::after{content:"›";transform:rotate(90deg);font-size:20px;color:var(--sub);transition:transform .15s}details[open]>summary::after{transform:rotate(-90deg)}
+details>div{padding:0 14px 12px;font-size:14.5px}details ul{margin:0;padding-left:18px}details li{margin-bottom:5px}.src{font-size:13px;color:var(--sub)}
+.nt{font-size:14px;color:var(--sub);margin:0 4px 8px}
+.sh{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:760px;margin:0 auto}
+.q{padding:14px 16px;border-bottom:1px solid #eef1f5}.q:last-child{border-bottom:0}
+.ql{display:block;font-size:15.5px;font-weight:650;color:#1e293b;margin-bottom:9px;line-height:1.35}
+.qh{padding:14px 16px 8px;font-size:13.5px;font-weight:700;color:var(--sub);background:#f8fafc;border-bottom:1px solid #eef1f5}
+.sg{display:grid;gap:1.5px;background:#d6dde6;border:1.5px solid #d6dde6;border-radius:12px;overflow:hidden}
+.sg.n1{grid-template-columns:1fr}.sg.n2{grid-template-columns:1fr 1fr}.sg.n3{grid-template-columns:repeat(3,1fr)}.sg.n4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.sg.n4{grid-template-columns:repeat(4,1fr)}}
+.sg button{border:0;background:#fff;min-height:48px;padding:7px 6px;font-size:15.5px;font-weight:600;color:#334155;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;line-height:1.2;text-align:center}
+.sg .pt{font-style:normal;font-size:12px;color:#94a3b8;font-weight:600}
+.sg button.on{background:#e3f4f0;color:#0f766e;font-weight:750;box-shadow:inset 0 0 0 2px var(--a)}.sg button.on .pt{color:#0f766e}.sg button.on.no{background:#f1f5f9;color:#334155;box-shadow:none;font-weight:600}
+.ol{display:flex;flex-direction:column;gap:6px}
+.ol button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1.5px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 14px;font-size:15.5px;font-weight:550;color:#1e293b;cursor:pointer;min-height:48px;line-height:1.3}
+.ol button small{display:block;font-size:13.5px;color:var(--sub);font-weight:400;margin-top:2px}
+.ol .pt{font-style:normal;font-size:13px;color:#94a3b8;font-weight:600;flex:none}
+.ol button.on{border-color:var(--a);background:var(--al)}.ol button.on>span{color:#0f766e;font-weight:700}.ol button.on .pt{color:var(--a)}
+.qy,.qi{display:flex;align-items:center;justify-content:space-between;gap:14px}.qy .ql,.qi .ql{margin:0;flex:1;font-weight:600}
+.qy .sg{flex:none;width:148px}.qy .sg button{min-height:44px}
+.qi{cursor:text}.qi .in{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid #d6dde6;border-radius:12px;padding:0 12px;height:48px;width:158px;background:#fff}
+.qi .in:focus-within{border-color:var(--a);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.qi input{flex:1;min-width:0;width:100%;border:0;outline:0;font-size:19px;font-weight:700;text-align:right;background:none;padding:0}.qi input::placeholder{color:#cbd5e1;font-weight:500}
+.qi .in i{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}
+main details{max-width:760px;margin-left:auto;margin-right:auto}
+.dh{max-width:790px}.rb>div{max-width:760px}
+</style></head>
+<body>
+<header class="eh"><div class="t"><h1>Công cụ tính</h1></div><div id="hd"></div></header>
+<main id="m"></main>
+<div class="rb hid" id="rb"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},V={},CUR=null,GRP='all',Q='';
+var FK='DASCAP_CCT_FAV',FAV=[];try{FAV=JSON.parse(localStorage.getItem(FK)||'[]')}catch(e){}
+function saveFav(){try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}}
+function num(k){var v=parseFloat(String(V[k]==null?'':V[k]).replace(',','.'));return isFinite(v)?v:NaN}
+function f(x,d){var p=Math.pow(10,d||0);return(Math.round(x*p)/p).toLocaleString('vi-VN')}
+function ul(a){return'<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
+function pt(id,o){return V[id]==null?null:o[V[id]][0]}
+function band(v,T){for(var i=0;i<T.length;i++)if(v>=T[i][0])return T[i][1];return T[T.length-1][1]}
+function plab(p){return p==null?'':(p>0?'+'+p:String(p))}
+/* chọn 1: o = [[điểm, nhãn, mô tả nhỏ?]] ; np = không hiện điểm ; w = luôn xếp dọc */
+function one(id,lab,o,np,w){var seg=!w&&o.length<=4&&o.every(function(x){return!x[2]&&String(x[1]).length<=13});
+ return'<div class="q'+(seg?'':' qv')+'">'+(lab?'<div class="ql">'+lab+'</div>':'')+'<div class="'+(seg?'sg n'+o.length:'ol')+'">'+o.map(function(x,i){return'<button data-k="'+id+'" data-v="'+i+'" class="'+(V[id]===i?'on':'')+'"><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span>'+(np?'':'<i class="pt">'+plab(x[0])+'</i>')+'</button>'}).join('')+'</div></div>'}
+/* có/không từng dòng */
+function tgs(lab,a){return(lab?'<div class="qh">'+lab+'</div>':'')+a.map(function(x){var on=!!V[x[0]];return'<div class="q qy"><div class="ql">'+x[1]+'</div><div class="sg n2"><button data-c0="'+x[0]+'" class="'+(on?'':'on no')+'"><span>Không</span></button><button data-c1="'+x[0]+'" class="'+(on?'on':'')+'"><span>Có</span>'+(x[2]!=null?'<i class="pt">'+plab(x[2])+'</i>':'')+'</button></div></div>'}).join('')}
+function ips(a,lab){return(lab?'<div class="qh">'+lab+'</div>':'')+a.map(function(x){return'<label class="q qi"><span class="ql">'+x[1]+'</span><span class="in"><input data-i="'+x[0]+'" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="—" value="'+(V[x[0]]==null?'':V[x[0]])+'"><i>'+(x[2]||'')+'</i></span></label>'}).join('')}
+function det(t,h){return'<details><summary>'+t+'</summary><div>'+h+'</div></details>'}
+function sum(a){return a.reduce(function(s,x){return s+(V[x[0]]?x[2]:0)},0)}
+function R(big,u,txt,tone){return{b:big,u:u,t:txt,c:tone||'n'}}
+function NONE(t){return R('—','',t,'')}
+var SEX=[[0,'Nam'],[1,'Nữ']];
+function sexI(){return one('sex','Giới',SEX,1)}
+function male(){return V.sex===0}function fem(){return V.sex===1}
+function ibw(cm,s){return(s===1?45.5:50)+0.91*(cm-152.4)}
+var G=[['tm','Trước mổ'],['dt','Đường thở'],['gm','Trong mổ, truyền máu'],['ht','Hồi tỉnh, đau, an thần'],['hh','Hô hấp'],['hs','Nhiễm khuẩn, hồi sức'],['th','Thận, điện giải'],['tk','Thần kinh'],['tim','Tim mạch, huyết động'],['te','Trẻ em'],['co','Cơ thể, gan']];
+var T=[];
+/* ================= TRƯỚC MỔ ================= */
+T.push({id:'asa',g:'tm',n:'Phân loại ASA',e:'ASA physical status',d:'Tình trạng sức khỏe trước mổ, từ I đến VI.',k:['asa','asa_e'],
+ b:function(){return one('asa','',[[1,'ASA I','Khỏe mạnh, không hút thuốc, uống rượu ít hoặc không'],[2,'ASA II','Bệnh toàn thân nhẹ, không giới hạn chức năng: hút thuốc, có thai, béo phì BMI 30–40, ĐTĐ hoặc THA kiểm soát tốt'],[3,'ASA III','Bệnh toàn thân nặng, giới hạn chức năng: ĐTĐ hoặc THA kiểm soát kém, COPD, BMI ≥ 40, lọc máu định kỳ, nhồi máu cơ tim, đột quỵ, stent > 3 tháng'],[4,'ASA IV','Bệnh toàn thân nặng đe dọa tính mạng thường xuyên: nhồi máu, đột quỵ, stent < 3 tháng, thiếu máu cơ tim tiến triển, rối loạn van nặng, EF giảm nặng, sốc nhiễm khuẩn'],[5,'ASA V','Hấp hối, không mổ thì khó sống: vỡ phình động mạch chủ, đa chấn thương nặng, xuất huyết nội sọ có hiệu ứng khối'],[6,'ASA VI','Chết não, lấy tạng hiến']],1,1)+tgs('',[['asa_e','Mổ cấp cứu (thêm E)',null]])},
+ r:function(){if(V.asa==null)return NONE('Chọn một mức');return R('ASA '+['I','II','III','IV','V','VI'][V.asa]+(V.asa_e?'E':''),'',['Khỏe mạnh','Bệnh toàn thân nhẹ','Bệnh toàn thân nặng','Bệnh nặng đe dọa tính mạng','Hấp hối','Chết não, hiến tạng'][V.asa],V.asa>=3?(V.asa>=4?'r':'y'):'g')},
+ x:ul(['Ví dụ theo bảng cập nhật của Hội Gây mê Hoa Kỳ (ASA) 2020','E: cấp cứu khi chậm trễ điều trị làm tăng rõ nguy cơ tính mạng hoặc chi thể','ASA mô tả tình trạng người bệnh, không tự nó là thang nguy cơ của cuộc mổ']),s:'ASA Physical Status Classification System, cập nhật 12/2020.'});
+
+var RC=[['rc1','Mổ nguy cơ cao',1],['rc2','Bệnh tim thiếu máu',1],['rc3','Suy tim',1],['rc4','Tai biến mạch não',1],['rc5','ĐTĐ dùng insulin',1],['rc6','Creatinin > 177 µmol/L',1]];
+T.push({id:'rc',g:'tm',n:'RCRI (chỉ số Lee)',e:'Revised Cardiac Risk Index Lee',d:'Nguy cơ biến cố tim lớn sau mổ ngoài tim.',k:RC.map(function(x){return x[0]}),
+ b:function(){return tgs('',RC)},
+ r:function(){var s=sum(RC),c=Math.min(s,3);return R(s,'điểm','Biến cố tim '+['0,4%','1,0%','2,4%','5,4%'][c]+' · theo CCS: '+['3,9%','6,0%','10,1%','15%'][c],c>=3?'r':c>=2?'y':'g')},
+ x:ul(['Mổ nguy cơ cao: mạch máu, mở bụng, mở ngực','Bệnh tim thiếu máu: nhồi máu cũ, gắng sức dương tính, đau ngực do thiếu máu, dùng nitrat, sóng Q bệnh lý','Tỉ lệ đầu: tử vong do tim, nhồi máu, ngừng tim (Lee 1999). Tỉ lệ sau: tử vong, nhồi máu, ngừng tim 30 ngày (Canadian Cardiovascular Society 2017)']),s:'Lee TH, Circulation 1999. Duceppe E, Can J Cardiol 2017.'});
+
+var DA=[['da1','Tự chăm sóc: ăn, mặc, tắm, đi vệ sinh',2.75],['da2','Đi lại trong nhà',1.75],['da3','Đi bộ 1–2 dãy nhà trên đường bằng',2.75],['da4','Leo 1 tầng cầu thang hoặc lên dốc',5.5],['da5','Chạy một quãng ngắn',8],['da6','Việc nhà nhẹ: rửa bát, lau bụi',2.7],['da7','Việc nhà vừa: hút bụi, quét nhà, xách đồ',3.5],['da8','Việc nhà nặng: cọ sàn, khuân đồ nặng',8],['da9','Làm vườn: cào lá, cắt cỏ',4.5],['da10','Quan hệ tình dục',5.25],['da11','Thể thao vừa: khiêu vũ, cầu lông đôi, bowling',6],['da12','Thể thao nặng: bơi, tennis đơn, bóng đá',7.5]];
+T.push({id:'dasi',g:'tm',n:'DASI (khả năng gắng sức)',e:'Duke Activity Status Index METs',d:'Ước tính MET từ 12 câu hỏi hoạt động hằng ngày.',k:DA.map(function(x){return x[0]}),
+ b:function(){return tgs('Người bệnh làm được',DA)},
+ r:function(){var s=sum(DA),vo=0.43*s+9.6,met=vo/3.5;return R(f(s,1),'điểm','≈ '+f(met,1)+' MET · VO₂ '+f(vo,1)+' mL/kg/ph'+(s<=34?' · ≤ 34: tăng nguy cơ tim':''),s<=34?'y':'g')},
+ x:ul(['VO₂ đỉnh = 0,43 × DASI + 9,6; MET = VO₂ / 3,5','Nghiên cứu METS (2018): DASI ≤ 34 liên quan tăng tử vong, nhồi máu sau mổ; tự đánh giá chủ quan kém chính xác hơn DASI']),s:'Hlatky MA, Am J Cardiol 1989. Wijeysundera DN, Lancet 2018 (METS).'});
+
+var SB=[['sb1','Ngáy to',1],['sb2','Mệt, buồn ngủ ban ngày',1],['sb3','Có người thấy ngừng thở khi ngủ',1],['sb4','Tăng huyết áp',1],['sb5','BMI > 35',1],['sb6','Tuổi > 50',1],['sb7','Vòng cổ > 40 cm',1],['sb8','Nam',1]];
+T.push({id:'sbang',g:'tm',n:'STOP-BANG',e:'STOP-BANG obstructive sleep apnea OSA',d:'Sàng lọc ngưng thở khi ngủ do tắc nghẽn.',k:SB.map(function(x){return x[0]}),
+ b:function(){return tgs('',SB)},
+ r:function(){var s=sum(SB),stop=sum(SB.slice(0,4)),hi=s>=5||(stop>=2&&(V.sb5||V.sb7||V.sb8));return R(s,'/ 8',hi?'Nguy cơ cao ngưng thở khi ngủ mức vừa, nặng':s>=3?'Nguy cơ trung bình':'Nguy cơ thấp',hi?'r':s>=3?'y':'g')},
+ x:ul(['0–2 thấp, 3–4 trung bình, 5–8 cao','Cũng xếp nguy cơ cao khi ≥ 2 trong 4 câu STOP kèm nam, BMI > 35 hoặc vòng cổ > 40 cm']),s:'Chung F, Anesthesiology 2008; Chest 2016.'});
+
+T.push({id:'sas',g:'tm',n:'Surgical Apgar',e:'Surgical Apgar Score SAS',d:'Tiên lượng biến chứng sau mổ từ 3 số đo trong mổ.',k:['sa_b','sa_m','sa_h'],
+ b:function(){return one('sa_b','Máu mất ước tính',[[3,'≤ 100 mL'],[2,'101–600 mL'],[1,'601–1000 mL'],[0,'> 1000 mL']])+one('sa_m','HA trung bình thấp nhất',[[3,'≥ 70'],[2,'55–69'],[1,'40–54'],[0,'< 40']])+one('sa_h','Nhịp tim thấp nhất',[[4,'≤ 55'],[3,'56–65'],[2,'66–75'],[1,'76–85'],[0,'> 85']])},
+ r:function(){var a=pt('sa_b',[[3],[2],[1],[0]]),b=pt('sa_m',[[3],[2],[1],[0]]),c=pt('sa_h',[[4],[3],[2],[1],[0]]);if(a==null||b==null||c==null)return NONE('Chọn đủ 3 mục');var s=a+b+c;return R(s,'/ 10',s<=4?'Nguy cơ cao biến chứng lớn, tử vong':s>=9?'Nguy cơ thấp':'Nguy cơ trung bình',s<=4?'r':s>=9?'g':'y')},
+ x:ul(['Điểm càng thấp càng nguy cơ','Gawande 2007: ≤ 4 điểm biến chứng lớn khoảng 56%, 9–10 điểm khoảng 5%']),s:'Gawande AA, J Am Coll Surg 2007.'});
+
+T.push({id:'care',g:'tm',n:'CARE (mổ tim)',e:'Cardiac Anesthesia Risk Evaluation',d:'Phân nhóm nguy cơ gây mê mổ tim.',k:['care','care_e'],
+ b:function(){return one('care','',[[1,'CARE 1','Bệnh tim ổn định, không bệnh khác, mổ không phức tạp'],[2,'CARE 2','Bệnh tim ổn định, có bệnh khác đã kiểm soát, mổ không phức tạp'],[3,'CARE 3','Có bệnh chưa kiểm soát, hoặc mổ phức tạp'],[4,'CARE 4','Có bệnh chưa kiểm soát và mổ phức tạp'],[5,'CARE 5','Bệnh tim mạn hoặc giai đoạn cuối, mổ là cứu cánh cuối cùng']],1,1)+tgs('',[['care_e','Mổ cấp cứu (thêm E)',null]])},
+ r:function(){if(V.care==null)return NONE('Chọn một mức');return R('CARE '+(V.care+1)+(V.care_e?'E':''),'','Nguy cơ tăng dần từ 1 đến 5',V.care>=3?'r':V.care>=2?'y':'g')},
+ x:ul(['Mổ phức tạp: mổ lại, mổ phối hợp van và bắc cầu, nhiều van, phình thất trái, sửa thông liên thất sau nhồi máu, bắc cầu mạch vôi hóa nhiều','Bệnh chưa kiểm soát: ví dụ đau ngực không ổn định dùng heparin, tăng huyết áp, suy thận, bệnh toàn thân gây suy yếu']),s:'Dupuis JY, Anesthesiology 2001.'});
+var AR=[['ar_a','Tuổi',[[0,'≤ 50'],[3,'51–80'],[16,'> 80']]],['ar_s','SpO₂ trước mổ',[[0,'≥ 96%'],[8,'91–95%'],[24,'≤ 90%']]],['ar_i','Đường mổ',[[0,'Khác'],[15,'Bụng trên'],[24,'Ngực']]],['ar_d','Thời gian mổ',[[0,'< 2 giờ'],[16,'2–3 giờ'],[23,'> 3 giờ']]]];
+var ARX=[['ar_r','Nhiễm khuẩn hô hấp tháng qua',17],['ar_h','Thiếu máu, Hb ≤ 100 g/L',11],['ar_e','Mổ cấp cứu',8]];
+T.push({id:'ar',g:'tm',n:'ARISCAT',e:'ARISCAT postoperative pulmonary complications',d:'Nguy cơ biến chứng phổi sau mổ.',k:['ar_a','ar_s','ar_i','ar_d','ar_r','ar_h','ar_e'],
+ b:function(){return AR.map(function(x){return one(x[0],x[1],x[2])}).join('')+tgs('Thêm',ARX)},
+ r:function(){var s=0,n=0;AR.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});s+=sum(ARX);if(n<4)return NONE('Chọn đủ 4 mục đầu');return R(s,'điểm',s<=25?'Thấp · biến chứng phổi 1,6%':s<=44?'Trung bình · 13,3%':'Cao · 42,1%',s<=25?'g':s<=44?'y':'r')},
+ x:ul(['Biến chứng phổi: suy hô hấp, nhiễm khuẩn hô hấp, tràn dịch màng phổi, xẹp phổi, tràn khí màng phổi, co thắt phế quản, viêm phổi hít']),s:'Canet J, Anesthesiology 2010.'});
+var AP=[['ap1','Nữ',1],['ap2','Không hút thuốc',1],['ap3','Từng nôn sau mổ, say tàu xe',1],['ap4','Opioid sau mổ',1]];
+T.push({id:'ap',g:'tm',n:'Apfel',e:'Apfel PONV nausea vomiting',d:'Nguy cơ nôn, buồn nôn sau mổ ở người lớn.',k:['ap1','ap2','ap3','ap4'],
+ b:function(){return tgs('',AP)},
+ r:function(){var a=sum(AP);return R(a,'/ 4','Nôn, buồn nôn '+['10%','21%','39%','61%','79%'][a]+(a>=3?' · dự phòng 3–4 thuốc':a>=1?' · dự phòng 2 thuốc':''),a>=3?'r':a>=2?'y':'g')},
+ x:ul(['Người lớn gây mê toàn thân','Số thuốc dự phòng theo đồng thuận nôn sau mổ 2020 (Gan)']),s:'Apfel CC, Anesthesiology 1999. Gan TJ, Anesth Analg 2020.'});
+var CP1=[['c1a','Mổ nhỏ'],['c1b','Mổ lớn tháng qua'],['c1c','Giãn tĩnh mạch chân'],['c1d','Viêm ruột'],['c1e','Phù chân'],['c1f','BMI > 25'],['c1g','Nhồi máu cơ tim'],['c1h','Suy tim'],['c1i','Nhiễm khuẩn nặng'],['c1j','Bệnh phổi'],['c1k','Nằm giường < 72 giờ'],['c1l','BMI > 40'],['c1m','Hút thuốc'],['c1n','ĐTĐ dùng insulin'],['c1o','Hóa trị'],['c1p','Truyền máu'],['c1q','Mổ > 2 giờ'],['c1r','Tránh thai, hormon'],['c1s','Có thai, mới sinh'],['c1t','Tiền sử sản khoa']].map(function(x){return[x[0],x[1],1]});
+var CP2=[['c2a','Ung thư',2],['c2b','Mổ lớn > 45 phút',2],['c2c','Bó bột chân',2],['c2d','Catheter TM trung tâm',2],['c2e','Nằm giường ≥ 72 giờ',2],['c3a','Tiền sử huyết khối',3],['c3b','Gia đình có huyết khối',3],['c3c','Xét nghiệm tăng đông',3],['c5a','Thay khớp háng, gối',5],['c5b','Gãy háng, chậu, chân',5],['c5c','Đa chấn thương',5],['c5d','Liệt do tổn thương tủy',5],['c5e','Đột quỵ',5]];
+T.push({id:'cp',g:'tm',n:'Caprini',e:'Caprini VTE venous thromboembolism',d:'Nguy cơ huyết khối tĩnh mạch ở người bệnh ngoại khoa.',k:['cg_a'].concat(CP1.map(function(x){return x[0]}),CP2.map(function(x){return x[0]})),
+ b:function(){return one('cg_a','Tuổi',[[0,'≤ 40'],[1,'41–60'],[2,'61–74'],[3,'≥ 75']])+tgs('1 điểm',CP1)+tgs('2, 3, 5 điểm',CP2)},
+ r:function(){var s=(V.cg_a==null?0:V.cg_a)+sum(CP1)+sum(CP2),c=s===0?['Rất thấp','< 0,5%','g']:s<=2?['Thấp','1,5%','g']:s<=4?['Trung bình','3%','y']:['Cao','≥ 6%','r'];return R(s,'điểm','Nguy cơ '+c[0].toLowerCase()+' · huyết khối '+c[1],c[2])},
+ x:ul(['Bản 2013; yếu tố hiện có hoặc trong tháng qua','Ung thư, bệnh phổi, tiền sử huyết khối, xét nghiệm tăng đông, thay khớp: có nhiều thì cộng thêm bằng tay','Mổ > 2 giờ, mổ lớn > 45 phút: không tính khi thay khớp háng, gối','Tiền sử sản khoa: thai chết lưu không rõ lý do, sảy thai liên tiếp ≥ 3, sinh non kèm tiền sản giật hoặc thai chậm phát triển']),s:'Caprini JA 2005, bản 2013. Gould MK, Chest 2012 (ACCP).'});
+T.push({id:'pad',g:'tm',n:'Padua (nội khoa)',e:'Padua prediction score VTE medical',d:'Nguy cơ huyết khối tĩnh mạch ở người bệnh nội khoa.',k:['pd1','pd2','pd3','pd4','pd5','pd6','pd7','pd8','pd9','pd10','pd11'],
+ b:function(){return tgs('',PD)},
+ r:function(){var s=sum(PD);return R(s,'điểm',s>=4?'Nguy cơ cao: cân nhắc dự phòng':'Nguy cơ thấp',s>=4?'r':'g')},
+ x:ul(['≥ 4 điểm: nguy cơ cao (Barbar 2010), ACCP 2012 dùng để chỉ định dự phòng ở người bệnh nội khoa']),s:'Barbar S, J Thromb Haemost 2010.'});
+var PD=[['pd1','Ung thư đang tiến triển',3],['pd2','Tiền sử huyết khối',3],['pd3','Giảm vận động ≥ 3 ngày',3],['pd4','Bệnh tăng đông đã biết',3],['pd5','Chấn thương, phẫu thuật < 1 tháng',2],['pd6','Tuổi ≥ 70',1],['pd7','Suy tim, suy hô hấp',1],['pd8','Nhồi máu cơ tim, đột quỵ cấp',1],['pd9','Nhiễm khuẩn, bệnh khớp cấp',1],['pd10','BMI ≥ 30',1],['pd11','Đang dùng hormon',1]];
+
+/* ================= ĐƯỜNG THỞ ================= */
+T.push({id:'mal',g:'dt',n:'Mallampati cải tiến',e:'Modified Mallampati Samsoon Young',d:'Nhìn hầu khi há miệng, thè lưỡi, ngồi thẳng.',k:['mal'],
+ b:function(){return one('mal','',[[1,'Độ I','Thấy khẩu cái mềm, eo họng, lưỡi gà, trụ amidan'],[2,'Độ II','Thấy khẩu cái mềm, eo họng, lưỡi gà'],[3,'Độ III','Thấy khẩu cái mềm, chân lưỡi gà'],[4,'Độ IV','Chỉ thấy khẩu cái cứng']],1,1)},
+ r:function(){if(V.mal==null)return NONE('Chọn một độ');return R('Độ '+['I','II','III','IV'][V.mal],'',V.mal>=2?'Gợi ý đặt ống khó hơn, đánh giá thêm':'Ít gợi ý khó',V.mal>=2?'y':'g')},
+ x:ul(['Không nói, không kêu "a" khi khám','Độ đơn lẻ kém nhạy, nên kết hợp các dấu hiệu khác (EGRI, LEMON)']),s:'Samsoon GLT, Young JRB, Anaesthesia 1987.'});
+var EG=[['eg_m','Há miệng',[[0,'≥ 4 cm'],[1,'< 4 cm']]],['eg_t','Khoảng cằm giáp',[[0,'> 6,5 cm'],[1,'6–6,5 cm'],[2,'< 6 cm']]],['eg_p','Mallampati',[[0,'I'],[1,'II'],[2,'III, IV']]],['eg_n','Cử động cổ',[[0,'> 90°'],[1,'80–90°'],[2,'< 80°']]],['eg_j','Đưa hàm dưới ra trước',[[0,'Được'],[1,'Không']]],['eg_w','Cân nặng',[[0,'< 90 kg'],[1,'90–110 kg'],[2,'> 110 kg']]],['eg_h','Tiền sử đặt ống khó',[[0,'Không'],[1,'Nghi ngờ'],[2,'Chắc chắn']]]];
+T.push({id:'egri',g:'dt',n:'El-Ganzouri (EGRI)',e:'El-Ganzouri risk index difficult airway',d:'Dự đoán soi thanh quản khó từ 7 dấu hiệu.',k:EG.map(function(x){return x[0]}),
+ b:function(){return EG.map(function(x){return one(x[0],x[1],x[2])}).join('')},
+ r:function(){var s=0,n=0;EG.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(n<7)return n?R(s,'/ 12','Đã chọn '+n+'/7 mục',''):NONE('Chọn 7 mục');return R(s,'/ 12',s>=4?'Nguy cơ soi thanh quản khó':'Nguy cơ thấp',s>=4?'r':'g')},
+ x:ul(['≥ 4 điểm: dự đoán soi thanh quản khó (El-Ganzouri 1996); một số nghiên cứu dùng ngưỡng ≥ 7 để đặc hiệu hơn']),s:'El-Ganzouri AR, Anesth Analg 1996.'});
+var MC=[['mc1','Mallampati III hoặc IV',5],['mc2','Ngưng thở khi ngủ',2],['mc3','Cử động cột sống cổ hạn chế',1],['mc4','Há miệng < 3 cm',1],['mc5','Hôn mê',1],['mc6','SpO₂ < 80% trước đặt',1],['mc7','Người đặt không phải bác sĩ gây mê',1]];
+T.push({id:'maco',g:'dt',n:'MACOCHA',e:'MACOCHA ICU intubation',d:'Đặt ống khó ở người bệnh hồi sức.',k:MC.map(function(x){return x[0]}),
+ b:function(){return tgs('',MC)},
+ r:function(){var s=sum(MC);return R(s,'/ 12',s>=3?'Nguy cơ đặt ống khó':'Nguy cơ thấp',s>=3?'r':'g')},
+ x:ul(['Dùng tại hồi sức, ngưỡng ≥ 3 điểm (De Jong 2013)','Có thể bỏ mục người đặt khi tính bản 11 điểm']),s:'De Jong A, Am J Respir Crit Care Med 2013.'});
+var HV=[['hv1','SpO₂ ≤ 93% lúc bắt đầu soi'],['hv2','Cỡ người quá khổ: ≤ 8 tuổi hoặc béo phì'],['hv3','Giải phẫu khó: chấn thương, khối, phù, dị vật'],['hv4','Nôn, máu, dịch trong hầu'],['hv5','Mất máu, thiếu máu (dễ tụt SpO₂)'],['hv6','Cổ cử động hạn chế']].map(function(x){return[x[0],x[1],1]});
+T.push({id:'heaven',g:'dt',n:'HEAVEN',e:'HEAVEN criteria difficult airway emergency',d:'Yếu tố đường thở khó khi đặt ống cấp cứu.',k:HV.map(function(x){return x[0]}),
+ b:function(){return tgs('',HV)},
+ r:function(){var s=sum(HV);return R(s,'/ 6',s?'Càng nhiều yếu tố, tỉ lệ đặt thành công lần đầu càng thấp':'Chưa có yếu tố nào',s>=2?'r':s?'y':'g')},
+ x:ul(['Không có ngưỡng cắt; dùng để chuẩn bị phương án và người hỗ trợ']),s:'Davis DP, J Emerg Med 2015. Nausheen F, Am J Emerg Med 2019.'});
+/* ================= TRONG MỔ, TRUYỀN MÁU ================= */
+var EB=[[95,'Sơ sinh non'],[85,'Sơ sinh'],[80,'< 1 tuổi'],[75,'1–12 tuổi'],[70,'Nam'],[65,'Nữ']];
+T.push({id:'abl',g:'gm',n:'Thể tích máu, máu mất cho phép',e:'maximum allowable blood loss ABL blood volume',d:'Lượng máu mất trước khi Hct về ngưỡng chấp nhận.',k:['kg','m_t','m_h0','m_h1'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['m_h0','Hct đầu','%'],['m_h1','Hct chấp nhận','%']])+one('m_t','Thể tích máu · mL/kg',EB)},
+ r:function(){var kg=num('kg'),ev=pt('m_t',EB),h0=num('m_h0'),h1=num('m_h1');if(!(kg>0&&ev))return NONE('Nhập cân nặng, chọn đối tượng');var e=kg*ev;
+  if(h0>0&&h1>0&&h0>h1)return R(f(e*(h0-h1)/h0),'mL','Máu mất cho phép · thể tích máu '+f(e)+' mL');return R(f(e),'mL','Thể tích máu · nhập Hct để tính máu mất cho phép')},
+ x:ul(['Thể tích máu × (Hct đầu − Hct chấp nhận) / Hct đầu','Số mL/kg khác nhau giữa các sách (nam 70–75, nữ 65–70)','Quyết định truyền theo Hb, huyết động, tốc độ mất máu']),s:'Gross JB, Anesthesiology 1983. Miller’s Anesthesia.'});
+T.push({id:'dtm',g:'gm',n:'Dịch trong mổ (người lớn)',e:'intraoperative fluid maintenance deficit 4-2-1 Holliday',d:'Dịch duy trì, bù nhịn ăn và mất theo mức sang chấn.',k:['kg','npo','tr'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['npo','Nhịn ăn','giờ']])+one('tr','Mức sang chấn phẫu thuật',[[3,'Ít','2–4 mL/kg/h'],[5,'Vừa','4–6 mL/kg/h'],[7,'Nhiều','6–8 mL/kg/h']],1)},
+ r:function(){var k=num('kg'),h=num('npo'),t=pt('tr',[[3],[5],[7]]);if(!(k>0))return NONE('Nhập cân nặng');var m=k<=10?4*k:k<=20?40+2*(k-10):60+(k-20),d=h>0?m*h:0,tt=t!=null?t*k:0;
+  return R(f(m+d/2+tt),'mL giờ 1','Giờ 2, 3: '+f(m+d/4+tt)+' mL/giờ · sau đó '+f(m+tt)+' mL/giờ · duy trì '+f(m)+' mL/h')},
+ x:ul(['Duy trì 4-2-1: 4 mL/kg/h cho 10 kg đầu, 2 cho 10 kg kế, 1 cho mỗi kg còn lại','Thiếu do nhịn ăn = duy trì × số giờ; bù ½ giờ đầu, ¼ giờ 2, ¼ giờ 3','Cách tính kinh điển; thực hành hiện nay ưu tiên truyền theo mục tiêu huyết động, tránh thừa dịch. Nhịn uống nước trong chỉ 2 giờ nên thiếu thực tế thường ít hơn','Chưa tính máu mất: bù riêng']),s:'Holliday MA, Segar WE, Pediatrics 1957. Miller’s Anesthesia, chương dịch và điện giải.'});
+var ABC=[['ab1','Vết thương xuyên thấu',1],['ab2','HA tâm thu ≤ 90 mmHg',1],['ab3','Nhịp tim ≥ 120',1],['ab4','FAST dương tính',1]];
+T.push({id:'abc',g:'gm',n:'ABC truyền máu khối lượng lớn',e:'ABC score massive transfusion trauma',d:'Dự đoán chấn thương cần truyền máu khối lượng lớn.',k:ABC.map(function(x){return x[0]}),
+ b:function(){return tgs('Khi vào viện',ABC)},
+ r:function(){var s=sum(ABC);return R(s,'/ 4',s>=2?'Dự đoán cần truyền máu khối lượng lớn: kích hoạt quy trình':'Chưa đủ ngưỡng',s>=2?'r':'g')},
+ x:ul(['≥ 2 điểm: nhạy khoảng 75%, đặc hiệu khoảng 86% (Nunez 2009)']),s:'Nunez TC, J Trauma 2009.'});
+T.push({id:'bo',g:'gm',n:'Dịch bỏng 24 giờ',e:'Parkland Brooke burn fluid',d:'Dịch 24 giờ đầu theo Brooke cải tiến và Parkland.',k:['kg','b_tb'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['b_tb','Diện tích bỏng','%']])},
+ r:function(){var k=num('kg'),t=num('b_tb');if(!(k>0&&t>0))return NONE('Nhập cân nặng, % bỏng');var a=2*k*t,b=4*k*t;return R(f(a)+'–'+f(b),'mL','8 giờ đầu '+f(a/16)+'–'+f(b/16)+' mL/h · 16 giờ sau '+f(a/32)+'–'+f(b/32)+' mL/h')},
+ x:ul(['Số nhỏ: Brooke cải tiến 2 mL/kg/%. Số lớn: Parkland 4 mL/kg/%','Hội Bỏng Hoa Kỳ 2024 gợi ý bắt đầu theo Brooke cải tiến vì Parkland dễ thừa dịch','Chỉ tính bỏng sâu hơn thượng bì; bỏng > 20%','8 giờ tính từ lúc bị bỏng','Chỉnh theo nước tiểu (người lớn khoảng 0,5 mL/kg/h), huyết áp, mạch']),s:'Baxter CR 1968. Pham TN, ABA Clinical Practice Guideline 2024.'});
+
+/* ================= HỒI TỈNH, ĐAU, AN THẦN ================= */
+var AL=[['al_a','Vận động',[[2,'4 chi'],[1,'2 chi'],[0,'Không']]],['al_r','Hô hấp',[[2,'Thở sâu, ho được'],[1,'Thở nông, khó thở'],[0,'Ngừng thở']]],['al_c','Huyết áp so trước mổ',[[2,'Lệch ≤ 20%'],[1,'20–49%'],[0,'≥ 50%']]],['al_o','Ý thức',[[2,'Tỉnh hẳn'],[1,'Gọi thì tỉnh'],[0,'Không đáp ứng']]],['al_s','SpO₂',[[2,'> 92% khí trời'],[1,'Cần oxy để > 90%'],[0,'< 90% dù thở oxy']]]];
+T.push({id:'al',g:'ht',n:'Aldrete cải tiến',e:'Aldrete PACU discharge',d:'Đủ điều kiện chuyển khỏi phòng hồi tỉnh.',k:AL.map(function(x){return x[0]}),
+ b:function(){return AL.map(function(x){return one(x[0],x[1],x[2])}).join('')},
+ r:function(){var s=0,n=0;AL.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(n<5)return n?R(s,'/ 10','Đã chọn '+n+'/5 mục',''):NONE('Chọn 5 mục');return R(s,'/ 10',s>=9?'Đủ điều kiện chuyển':'Chưa đủ (cần ≥ 9)',s>=9?'g':'y')},
+ x:ul(['Chuyển khi ≥ 9, kèm đau, nôn, chảy máu đã kiểm soát']),s:'Aldrete JA, J Clin Anesth 1995.'});
+var BP=[['bp_f','Nét mặt',[[1,'Thư giãn'],[2,'Hơi căng'],[3,'Căng hẳn, nhắm mắt'],[4,'Nhăn nhó']]],['bp_u','Chi trên',[[1,'Không cử động'],[2,'Gấp một phần'],[3,'Gấp hẳn, co ngón'],[4,'Co rút liên tục']]],['bp_v','Thở máy',[[1,'Chịu máy'],[2,'Ho nhưng vẫn chịu máy'],[3,'Chống máy'],[4,'Không thể thở máy']]]];
+T.push({id:'bps',g:'ht',n:'BPS (đau, thở máy)',e:'Behavioral Pain Scale intubated',d:'Đánh giá đau ở người bệnh đặt ống, không nói được.',k:BP.map(function(x){return x[0]}),
+ b:function(){return BP.map(function(x){return one(x[0],x[1],x[2])}).join('')},
+ r:function(){var s=0,n=0;BP.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(n<3)return NONE('Chọn đủ 3 mục');return R(s,'/ 12',s>5?'Đau đáng kể: xử trí giảm đau':'Chấp nhận được',s>5?'r':'g')},
+ x:ul(['3 điểm: không đau; > 5: đau đáng kể (PADIS 2018)']),s:'Payen JF, Crit Care Med 2001. Devlin JW, Crit Care Med 2018 (PADIS).'});
+T.push({id:'cpot',g:'ht',n:'CPOT (đau hồi sức)',e:'Critical-Care Pain Observation Tool',d:'Đánh giá đau ở người bệnh hồi sức không tự báo được.',k:['cp_f','cp_b','cp_m','cp_t','cp_v'],
+ b:function(){return one('cp_f','Nét mặt',[[0,'Thư giãn'],[1,'Căng'],[2,'Nhăn nhó']])+one('cp_b','Cử động',[[0,'Không'],[1,'Bảo vệ chỗ đau'],[2,'Bồn chồn, kích động']])+one('cp_m','Trương lực cơ',[[0,'Thư giãn'],[1,'Căng, cứng'],[2,'Rất căng']])+one('cp_t','Tình trạng',[[0,'Đặt ống'],[0,'Không đặt ống']],1)+(V.cp_t===1?one('cp_v','Lời nói',[[0,'Bình thường, im lặng'],[1,'Thở dài, rên'],[2,'Kêu la, khóc']]):one('cp_v','Thở máy',[[0,'Chịu máy'],[1,'Ho, vẫn chịu'],[2,'Chống máy']]))},
+ r:function(){var o=[[0],[1],[2]],a=[pt('cp_f',o),pt('cp_b',o),pt('cp_m',o),pt('cp_v',o)];if(a.some(function(x){return x==null}))return NONE('Chọn đủ 4 mục');var s=a.reduce(function(p,c){return p+c},0);return R(s,'/ 8',s>2?'Có đau: xử trí giảm đau':'Không đau hoặc đau ít',s>2?'r':'g')},
+ x:ul(['> 2 điểm: có đau (PADIS 2018)','Mục cuối: thở máy nếu đặt ống, lời nói nếu đã rút ống']),s:'Gélinas C, Am J Crit Care 2006. PADIS 2018.'});
+var NV=[['nv_f','Nét mặt',[[0,'Không biểu hiện, cười'],[1,'Đôi khi nhăn, chảy nước mắt'],[2,'Nhăn nhó thường xuyên']]],['nv_a','Hoạt động',[[0,'Nằm yên'],[1,'Tìm kiếm, cử động thận trọng'],[2,'Bồn chồn, rút chi']]],['nv_g','Bảo vệ',[[0,'Nằm yên, tay không đặt lên người'],[1,'Đặt tay lên vùng đau, gồng'],[2,'Cứng đơ']]],['nv_p','Sinh hiệu',[[0,'Ổn định'],[1,'HA tâm thu tăng > 20 mmHg hoặc mạch tăng > 20'],[2,'HA tâm thu tăng > 30 mmHg hoặc mạch tăng > 25']]],['nv_r','Thở',[[0,'Ổn định, như nền'],[1,'Nhịp thở tăng > 10 hoặc SpO₂ giảm 5%'],[2,'Nhịp thở tăng > 20 hoặc SpO₂ giảm 10%']]]];
+T.push({id:'nvps',g:'ht',n:'NVPS (đau không lời)',e:'Nonverbal Pain Scale',d:'Đánh giá đau ở người bệnh không giao tiếp được.',k:NV.map(function(x){return x[0]}),
+ b:function(){return NV.map(function(x){return one(x[0],x[1],x[2],0,1)}).join('')},
+ r:function(){var s=0,n=0;NV.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(n<5)return n?R(s,'/ 10','Đã chọn '+n+'/5 mục',''):NONE('Chọn 5 mục');return R(s,'/ 10',s>=7?'Đau nặng':s>=3?'Đau vừa':'Không đau hoặc đau ít',s>=7?'r':s>=3?'y':'g')},
+ x:ul(['Bản sửa đổi: mục Thở thay cho mục sinh lý II','0–2 không đau, 3–6 vừa, 7–10 nặng']),s:'Odhner M, Crit Care Nurs Q 2003. Kabes AM, Crit Care Nurse 2009.'});
+T.push({id:'rass',g:'ht',n:'RASS (an thần, kích động)',e:'Richmond Agitation Sedation Scale',d:'Mức kích động hoặc an thần, từ +4 đến −5.',k:['rass'],
+ b:function(){return one('rass','',[[4,'+4 Hung hăng','Bạo lực, nguy hiểm cho nhân viên'],[3,'+3 Rất kích động','Giật ống, catheter; hung hăng'],[2,'+2 Kích động','Cử động không mục đích, chống máy'],[1,'+1 Bồn chồn','Lo âu, cử động không mạnh'],[0,'0 Tỉnh, bình tĩnh',''],[-1,'−1 Ngủ gà','Gọi mở mắt, nhìn > 10 giây'],[-2,'−2 An thần nhẹ','Gọi mở mắt, nhìn < 10 giây'],[-3,'−3 An thần vừa','Gọi có cử động, mở mắt nhưng không nhìn'],[-4,'−4 An thần sâu','Gọi không đáp; lay, đau thì cử động'],[-5,'−5 Không đánh thức được','Không đáp ứng với lời và kích thích đau']],1,1)},
+ r:function(){if(V.rass==null)return NONE('Chọn một mức');var v=[4,3,2,1,0,-1,-2,-3,-4,-5][V.rass];return R((v>0?'+':v<0?'−':'')+Math.abs(v),'',v>0?'Kích động':v===0?'Tỉnh, bình tĩnh':v>=-2?'An thần nhẹ':v===-3?'An thần vừa':'An thần sâu',v>=2||v<=-4?'r':v===0||v===-1?'g':'y')},
+ x:ul(['Mục tiêu thường gặp ở hồi sức: −2 đến 0 (an thần nhẹ)','Đánh giá CAM-ICU khi RASS ≥ −3']),s:'Sessler CN, Am J Respir Crit Care Med 2002.'});
+T.push({id:'cam',g:'ht',n:'CAM-ICU (mê sảng)',e:'Confusion Assessment Method ICU delirium',d:'Chẩn đoán mê sảng ở hồi sức.',k:['ca1','ca2','ca3','ca4'],
+ b:function(){return tgs('Có dấu hiệu',[['ca1','1. Ý thức thay đổi cấp hoặc dao động',null],['ca2','2. Giảm chú ý: sai > 2 lần khi đọc 10 chữ',null],['ca3','3. RASS khác 0',null],['ca4','4. Tư duy hỗn loạn: sai > 1 câu hỏi, lệnh',null]])},
+ r:function(){var y=V.ca1&&V.ca2&&(V.ca3||V.ca4);return R(y?'Có':'Không','',y?'Mê sảng: dấu hiệu 1 + 2 + (3 hoặc 4)':'Chưa đủ tiêu chuẩn mê sảng',y?'r':'g')},
+ x:ul(['Chỉ đánh giá khi RASS ≥ −3','Kiểm tra chú ý: đọc 10 chữ, bấm tay khi nghe chữ đã định','Tư duy: 4 câu hỏi có/không và làm theo lệnh giơ ngón tay']),s:'Ely EW, JAMA 2001.'});
+var AB=[['ab_v','Tiếng kêu: rên, khóc, la'],['ab_f','Nét mặt: căng, nhăn, sợ hãi'],['ab_b','Tư thế: bồn chồn, co người, bảo vệ'],['ab_h','Hành vi: lú lẫn tăng, từ chối ăn'],['ab_p','Sinh lý: nhiệt, mạch, HA thay đổi, vã mồ hôi'],['ab_s','Thể chất: rách da, tì đè, viêm khớp']];
+T.push({id:'abbey',g:'ht',n:'Abbey (đau ở người sa sút trí tuệ)',e:'Abbey pain scale dementia',d:'Đánh giá đau ở người sa sút trí tuệ không nói được.',k:AB.map(function(x){return x[0]}),
+ b:function(){return AB.map(function(x){return one(x[0],x[1],[[0,'Không'],[1,'Nhẹ'],[2,'Vừa'],[3,'Nặng']])}).join('')},
+ r:function(){var s=0,n=0;AB.forEach(function(x){if(V[x[0]]!=null){s+=V[x[0]];n++}});if(n<6)return n?R(s,'/ 18','Đã chọn '+n+'/6 mục',''):NONE('Chọn 6 mục');return R(s,'/ 18',s>=14?'Đau nặng':s>=8?'Đau vừa':s>=3?'Đau nhẹ':'Không đau',s>=8?'r':s>=3?'y':'g')},
+ x:ul(['0–2 không đau, 3–7 nhẹ, 8–13 vừa, ≥ 14 nặng']),s:'Abbey J, Int J Palliat Nurs 2004.'});
+/* ================= HÔ HẤP ================= */
+function fio(){var x=num('fio2');return x>1?x/100:x}
+T.push({id:'pf',g:'hh',n:'P/F và phân độ ARDS',e:'PaO2 FiO2 Horowitz Berlin ARDS',d:'Tỉ số PaO₂/FiO₂ và mức ARDS theo Berlin.',k:['pao2','fio2','peep'],
+ b:function(){return ips([['pao2','PaO₂','mmHg'],['fio2','FiO₂','% hoặc 0,x'],['peep','PEEP','cmH₂O']])},
+ r:function(){var p=num('pao2'),fi=fio();if(!(p>0&&fi>0))return NONE('Nhập PaO₂, FiO₂');var r=p/fi,pe=num('peep');var s=r<=100?'nặng':r<=200?'vừa':r<=300?'nhẹ':'';
+  return R(f(r),'',s?(pe>=5||isNaN(pe)?'Nếu đủ tiêu chuẩn ARDS: mức '+s:'Cần PEEP ≥ 5 để phân độ Berlin'):'Không trong khoảng ARDS (> 300)',s==='nặng'?'r':s?'y':'g')},
+ x:ul(['Berlin 2012: khởi phát trong 1 tuần, mờ hai phổi, không giải thích hoàn toàn bằng suy tim hoặc quá tải dịch, PEEP hoặc CPAP ≥ 5','Nhẹ 201–300, vừa 101–200, nặng ≤ 100','Định nghĩa toàn cầu 2023 cho phép dùng SpO₂/FiO₂ ≤ 315 (khi SpO₂ ≤ 97%) và người bệnh thở oxy dòng cao ≥ 30 L/ph']),s:'ARDS Definition Task Force, JAMA 2012. Matthay MA, Am J Respir Crit Care Med 2024.'});
+T.push({id:'sf',g:'hh',n:'S/F (SpO₂/FiO₂)',e:'SpO2 FiO2 ratio',d:'Thay P/F khi chưa có khí máu.',k:['spo2','fio2'],
+ b:function(){return ips([['spo2','SpO₂','%'],['fio2','FiO₂','% hoặc 0,x']])},
+ r:function(){var s=num('spo2'),fi=fio();if(!(s>0&&fi>0))return NONE('Nhập SpO₂, FiO₂');var r=s/fi;return R(f(r),'',s>97?'SpO₂ > 97%: tỉ số kém tin cậy, giảm FiO₂ rồi đo lại':r<=315?'≤ 315: tương đương P/F ≤ 300':'> 315',s>97?'y':r<=315?'y':'g')},
+ x:ul(['S/F 315 tương ứng P/F 300, S/F 235 tương ứng P/F 200 (Rice 2007)','Chỉ dùng khi SpO₂ ≤ 97%']),s:'Rice TW, Chest 2007. Matthay MA 2024.'});
+T.push({id:'aa',g:'hh',n:'Chênh áp oxy phế nang–động mạch',e:'A-a gradient alveolar arterial',d:'Phát hiện shunt, rối loạn thông khí tưới máu.',k:['age','fio2','pao2','paco2'],
+ b:function(){return ips([['fio2','FiO₂','% hoặc 0,x'],['pao2','PaO₂','mmHg'],['paco2','PaCO₂','mmHg'],['age','Tuổi','năm']])},
+ r:function(){var fi=fio(),p=num('pao2'),c=num('paco2'),a=num('age');if(!(fi>0&&p>0&&c>0))return NONE('Nhập FiO₂, PaO₂, PaCO₂');var A=fi*(760-47)-c/0.8,g=A-p,ex=a>0?a/4+4:null;
+  return R(f(g),'mmHg','PAO₂ '+f(A)+(ex?' · bình thường ≤ '+f(ex)+' theo tuổi':''),ex&&g>ex?'y':'n')},
+ x:ul(['PAO₂ = FiO₂ × (760 − 47) − PaCO₂ / 0,8 (ngang mực nước biển)','Bình thường ước tính = tuổi/4 + 4; tăng khi thở FiO₂ cao']),s:'West JB, Respiratory Physiology.'});
+T.push({id:'rox',g:'hh',n:'ROX (oxy dòng cao)',e:'ROX index HFNC high flow',d:'Nguy cơ phải đặt ống khi thở oxy dòng cao.',k:['spo2','fio2','rr','rox_t'],
+ b:function(){return ips([['spo2','SpO₂','%'],['fio2','FiO₂','% hoặc 0,x'],['rr','Nhịp thở','lần/ph']])+one('rox_t','Thời điểm từ khi bắt đầu',[[0,'2 giờ'],[0,'6 giờ'],[0,'12 giờ']],1)},
+ r:function(){var s=num('spo2'),fi=fio(),rr=num('rr');if(!(s>0&&fi>0&&rr>0))return NONE('Nhập SpO₂, FiO₂, nhịp thở');var x=s/fi/rr,lo=V.rox_t==null?null:[2.85,3.47,3.85][V.rox_t];
+  return R(f(x,2),'',x>=4.88?'≥ 4,88: ít nguy cơ phải đặt ống':lo!=null&&x<lo?'< '+f(lo,2)+': nguy cơ cao thất bại, cân nhắc đặt ống':'Vùng xám: đánh giá lại sau 1–2 giờ',x>=4.88?'g':lo!=null&&x<lo?'r':'y')},
+ x:ul(['ROX = (SpO₂/FiO₂) / nhịp thở','Người bệnh viêm phổi thở oxy dòng cao (Roca 2019)']),s:'Roca O, Am J Respir Crit Care Med 2019.'});
+var MU=[['mu_x','X-quang: số góc phần tư có đông đặc',[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[4,'4']]],['mu_p','PaO₂/FiO₂',[[0,'≥ 300'],[1,'225–299'],[2,'175–224'],[3,'100–174'],[4,'< 100']]],['mu_e','PEEP (cmH₂O)',[[0,'≤ 5'],[1,'6–8'],[2,'9–11'],[3,'12–14'],[4,'≥ 15']]],['mu_c','Độ giãn nở (mL/cmH₂O)',[[0,'≥ 80'],[1,'60–79'],[2,'40–59'],[3,'20–39'],[4,'≤ 19']]]];
+T.push({id:'murray',g:'hh',n:'Murray (tổn thương phổi)',e:'Murray lung injury score LIS ECMO',d:'Mức tổn thương phổi, dùng khi cân nhắc ECMO.',k:MU.map(function(x){return x[0]}),
+ b:function(){return MU.map(function(x){return one(x[0],x[1],x[2])}).join('')},
+ r:function(){var s=0,n=0;MU.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(!n)return NONE('Chọn các mục đã có');var m=s/n;return R(f(m,2),'',m>2.5?'Tổn thương phổi nặng'+(m>=3?' · ≥ 3: tiêu chuẩn chuyển ECMO (CESAR)':''):m>0?'Tổn thương nhẹ, vừa':'Không tổn thương',m>2.5?'r':m>0?'y':'g')},
+ x:ul(['Điểm = tổng / số mục đã chọn','0 không, 0,1–2,5 nhẹ vừa, > 2,5 nặng']),s:'Murray JF, Am Rev Respir Dis 1988. Peek GJ, Lancet 2009 (CESAR).'});
+T.push({id:'pbw',g:'hh',n:'Cân nặng lý tưởng, thể tích khí lưu thông',e:'predicted body weight tidal volume ETT depth',d:'Vt 6–8 mL/kg theo cân nặng lý tưởng, độ sâu ống.',k:['cm','sex'],
+ b:function(){return ips([['cm','Chiều cao','cm']])+sexI()},
+ r:function(){var h=num('cm');if(!(h>100&&V.sex!=null))return NONE('Nhập chiều cao, chọn giới');var w=ibw(h,V.sex);return R(f(6*w)+'–'+f(8*w),'mL','Cân nặng lý tưởng '+f(w,1)+' kg · 4 mL/kg '+f(4*w)+' · ống NKQ sâu ≈ '+f(0.1*h+4,1)+' cm ở cung răng')},
+ x:ul(['Cân nặng lý tưởng (ARDSNet): nam 50 + 0,91 × (cao − 152,4); nữ 45,5 + 0,91 × (cao − 152,4)','ARDS: bắt đầu 6 mL/kg, giữ áp lực bình nguyên ≤ 30','Độ sâu ống theo công thức Chula: 0,1 × chiều cao + 4 (cm); luôn kiểm tra bằng nghe phổi, EtCO₂, X-quang']),s:'ARDS Network, NEJM 2000. Techanivate A, J Med Assoc Thai 2005 (Chula).'});
+T.push({id:'oi',g:'hh',n:'OI, OSI (trẻ em)',e:'oxygenation index OSI PALICC pediatric ARDS',d:'Chỉ số oxy hóa, phân độ ARDS trẻ em.',k:['fio2','map_aw','pao2','spo2'],
+ b:function(){return ips([['fio2','FiO₂','% hoặc 0,x'],['map_aw','Áp lực đường thở TB','cmH₂O'],['pao2','PaO₂','mmHg'],['spo2','SpO₂','%']])},
+ r:function(){var fi=fio()*100,m=num('map_aw'),p=num('pao2'),s=num('spo2');if(!(fi>0&&m>0))return NONE('Nhập FiO₂, áp lực đường thở trung bình');
+  if(p>0){var oi=fi*m/p;return R(f(oi,1),'OI',oi>=16?'ARDS trẻ em nặng (≥ 16)':oi>=4?'ARDS trẻ em nhẹ, vừa (4–15,9)':'< 4',oi>=16?'r':oi>=4?'y':'g')}
+  if(s>0&&s<=97){var os=fi*m/s;return R(f(os,1),'OSI',os>=12?'ARDS trẻ em nặng (≥ 12)':os>=5?'ARDS trẻ em nhẹ, vừa (5–11,9)':'< 5',os>=12?'r':os>=5?'y':'g')}
+  return NONE('Nhập PaO₂, hoặc SpO₂ ≤ 97%')},
+ x:ul(['OI = FiO₂ (%) × áp lực đường thở trung bình / PaO₂; OSI dùng SpO₂ thay PaO₂','PALICC-2 (2023), trẻ thở máy xâm nhập: nhẹ vừa OI 4–15,9 hoặc OSI 5–11,9; nặng OI ≥ 16 hoặc OSI ≥ 12']),s:'Emeriaud G, Pediatr Crit Care Med 2023 (PALICC-2).'});
+/* ================= NHIỄM KHUẨN, HỒI SỨC ================= */
+var QS=[['qs_r','Thở ≥ 22 lần/ph',1],['qs_m','Ý thức thay đổi',1],['qs_b','HA tâm thu ≤ 100',1]];
+T.push({id:'qs',g:'hs',n:'qSOFA',e:'quick SOFA sepsis',d:'Sàng lọc nguy cơ kết cục xấu khi nghi nhiễm khuẩn.',k:QS.map(function(x){return x[0]}),
+ b:function(){return tgs('',QS)},r:function(){var q=sum(QS);return R(q,'/ 3',q>=2?'Nguy cơ cao: đánh giá SOFA':'Chưa đủ 2 tiêu chí',q>=2?'r':'g')},
+ x:ul(['Sàng lọc ngoài hồi sức; không dùng đơn độc để chẩn đoán nhiễm khuẩn huyết (Surviving Sepsis 2021 khuyên không dùng qSOFA đơn độc để sàng lọc)']),s:'Seymour CW, JAMA 2016. Evans L, Crit Care Med 2021.'});
+var SO=[['so_r','Hô hấp · PaO₂/FiO₂',[[0,'> 400'],[1,'301–400'],[2,'≤ 300'],[3,'≤ 200 + hỗ trợ thở'],[4,'≤ 100 + hỗ trợ thở']]],['so_c','Tiểu cầu · G/L',[[0,'> 150'],[1,'101–150'],[2,'51–100'],[3,'21–50'],[4,'≤ 20']]],['so_l','Bilirubin · µmol/L',[[0,'< 20'],[1,'20–32'],[2,'33–101'],[3,'102–204'],[4,'> 204']]],['so_h','Tim mạch · µg/kg/ph',[[0,'Không tụt HA'],[1,'HATB < 70'],[2,'Dopa ≤ 5 / dobu'],[3,'Dopa > 5 / NA, A ≤ 0,1'],[4,'Dopa > 15 / NA, A > 0,1']]],['so_n','Glasgow',[[0,'15'],[1,'13–14'],[2,'10–12'],[3,'6–9'],[4,'< 6']]],['so_k','Thận · creatinin µmol/L',[[0,'< 110'],[1,'110–170'],[2,'171–299'],[3,'300–440 / NT < 500 mL'],[4,'> 440 / NT < 200 mL']]]];
+function so4(){var h=['so_r','so_h','so_l','so_k'].filter(function(k){return V[k]!=null});if(!h.length)return null;return Math.min(2,['so_r','so_h','so_l','so_k'].reduce(function(a,k){var x=SO.filter(function(y){return y[0]===k})[0];return a+(pt(k,x[2])||0)},0))}
+T.push({id:'so',g:'hs',n:'SOFA',e:'Sequential Organ Failure Assessment',d:'Mức suy đa cơ quan; tiêu chuẩn nhiễm khuẩn huyết Sepsis-3.',k:SO.map(function(x){return x[0]}),
+ b:function(){return SO.map(function(x){return one(x[0],x[1],x[2])}).join('')},
+ r:function(){var s=0,n=0;SO.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(!n)return NONE('Chọn mức từng cơ quan');return n<6?R(s,'điểm','Đã chọn '+n+'/6 cơ quan',''):R(s,'điểm',s>=2?'Tăng ≥ 2 so với nền + nhiễm khuẩn: nhiễm khuẩn huyết':'Theo dõi điểm qua từng ngày',s>=11?'r':s>=2?'y':'g')},
+ x:ul(['Sepsis-3: SOFA tăng ≥ 2 so với nền do nhiễm khuẩn','Vận mạch tính µg/kg/ph, đã dùng ≥ 1 giờ','Không có bệnh nền: coi SOFA nền = 0']),s:'Vincent JL, Intensive Care Med 1996. Singer M, JAMA 2016.'});
+var SP=[[0,'≥ 150'],[1,'100–149'],[2,'< 100']],SI=[[0,'≤ 1,2'],[1,'1,21–1,4'],[2,'> 1,4']],SS=[[0,'0'],[1,'1'],[2,'≥ 2']];
+T.push({id:'sic',g:'hs',n:'SIC (rối loạn đông máu do nhiễm khuẩn)',e:'sepsis-induced coagulopathy ISTH',d:'Nhận diện sớm rối loạn đông máu trong nhiễm khuẩn huyết.',k:['si_p','si_i','si_s'],
+ b:function(){var a=so4();return one('si_p','Tiểu cầu · G/L',SP)+one('si_i','PT-INR',SI)+one('si_s','SOFA 4 cơ quan'+(a!=null&&V.si_s==null?' · lấy từ SOFA: '+a:''),SS)},
+ r:function(){var sp=pt('si_p',SP),si=pt('si_i',SI),ss=V.si_s!=null?pt('si_s',SS):so4();if(sp==null||si==null||ss==null)return NONE('Chọn tiểu cầu, INR, SOFA');var t=sp+si+ss,y=t>=4&&sp+si>2;return R(t,'/ 6',y?'Có SIC: cân nhắc chống đông theo phác đồ':'Chưa đủ tiêu chuẩn SIC',y?'r':'g')},
+ x:ul(['Có SIC: tổng ≥ 4 và tiểu cầu + INR > 2','SOFA 4 cơ quan: hô hấp, tim mạch, gan, thận; tối đa 2 điểm; chưa chọn thì lấy từ SOFA']),s:'Iba T, J Thromb Haemost 2019 (ISTH).'});
+T.push({id:'dic',g:'hs',n:'DIC rõ (ISTH)',e:'ISTH overt disseminated intravascular coagulation',d:'Chẩn đoán đông máu rải rác trong lòng mạch rõ.',k:['dc_p','dc_d','dc_t','dc_f'],
+ b:function(){return one('dc_p','Tiểu cầu · G/L',[[0,'> 100'],[1,'50–100'],[2,'< 50']])+one('dc_d','D-dimer hoặc sản phẩm thoái giáng fibrin',[[0,'Không tăng'],[2,'Tăng vừa'],[3,'Tăng nhiều']])+one('dc_t','PT kéo dài so với chứng',[[0,'< 3 giây'],[1,'3–6 giây'],[2,'> 6 giây']])+one('dc_f','Fibrinogen',[[0,'> 1 g/L'],[1,'≤ 1 g/L']])},
+ r:function(){var a=[pt('dc_p',[[0],[1],[2]]),pt('dc_d',[[0],[2],[3]]),pt('dc_t',[[0],[1],[2]]),pt('dc_f',[[0],[1]])];if(a.some(function(x){return x==null}))return NONE('Chọn đủ 4 mục');var s=a.reduce(function(p,c){return p+c},0);return R(s,'/ 8',s>=5?'Phù hợp DIC rõ: làm lại hằng ngày':'Gợi ý chưa có DIC rõ: làm lại sau 1–2 ngày',s>=5?'r':'g')},
+ x:ul(['Chỉ dùng khi có bệnh nền có thể gây DIC','Mức tăng D-dimer tùy xét nghiệm từng nơi: phòng xét nghiệm nên quy định ngưỡng vừa, nhiều']),s:'Taylor FB, Thromb Haemost 2001 (ISTH).'});
+T.push({id:'4t',g:'hs',n:'4T (giảm tiểu cầu do heparin)',e:'4Ts HIT heparin-induced thrombocytopenia',d:'Xác suất giảm tiểu cầu do heparin.',k:['t1','t2','t3','t4'],
+ b:function(){return one('t1','Mức giảm tiểu cầu',[[2,'Giảm > 50% và đáy ≥ 20'],[1,'Giảm 30–50% hoặc đáy 10–19'],[0,'Giảm < 30% hoặc đáy < 10']],0,1)+one('t2','Thời điểm giảm',[[2,'Ngày 5–10, hoặc ≤ 1 ngày nếu dùng heparin trong 30 ngày qua'],[1,'Có thể ngày 5–10 nhưng thiếu số liệu, sau ngày 10, hoặc ≤ 1 ngày nếu dùng heparin 30–100 ngày trước'],[0,'≤ 4 ngày, không dùng heparin gần đây']],0,1)+one('t3','Huyết khối',[[2,'Huyết khối mới, hoại tử da, phản ứng toàn thân sau tiêm heparin'],[1,'Huyết khối tiến triển, tái phát, nghi ngờ; tổn thương da không hoại tử'],[0,'Không']],0,1)+one('t4','Nguyên nhân khác',[[2,'Không có'],[1,'Có thể có'],[0,'Chắc chắn có']],0,1)},
+ r:function(){var o=[[2],[1],[0]],a=['t1','t2','t3','t4'].map(function(k){return pt(k,o)});if(a.some(function(x){return x==null}))return NONE('Chọn đủ 4 mục');var s=a.reduce(function(p,c){return p+c},0);return R(s,'/ 8',s>=6?'Xác suất cao: ngừng heparin, làm xét nghiệm':s>=4?'Xác suất trung bình: làm xét nghiệm kháng thể':'Xác suất thấp',s>=6?'r':s>=4?'y':'g')},
+ x:ul(['0–3 thấp, 4–5 trung bình, 6–8 cao','Điểm thấp có giá trị loại trừ tốt']),s:'Lo GK, J Thromb Haemost 2006. Cuker A, Blood Adv 2018 (ASH).'});
+var AP2=[['a_t','Nhiệt độ','°C',[[41,4],[39,3],[38.5,1],[36,0],[34,1],[32,2],[30,3],[-1e9,4]]],['a_m','HA trung bình','mmHg',[[160,4],[130,3],[110,2],[70,0],[50,2],[-1e9,4]]],['a_h','Nhịp tim','lần/ph',[[180,4],[140,3],[110,2],[70,0],[55,2],[40,3],[-1e9,4]]],['a_r','Nhịp thở','lần/ph',[[50,4],[35,3],[25,1],[12,0],[10,1],[6,2],[-1e9,4]]],['a_ph','pH','',[[7.7,4],[7.6,3],[7.5,1],[7.33,0],[7.25,2],[7.15,3],[-1e9,4]]],['a_na','Na⁺','mmol/L',[[180,4],[160,3],[155,2],[150,1],[130,0],[120,2],[111,3],[-1e9,4]]],['a_k','K⁺','mmol/L',[[7,4],[6,3],[5.5,1],[3.5,0],[3,1],[2.5,2],[-1e9,4]]],['a_cr','Creatinin','µmol/L',[[309.4,4],[176.8,3],[132.6,2],[53,0],[-1e9,2]]],['a_hc','Hct','%',[[60,4],[50,2],[46,1],[30,0],[20,2],[-1e9,4]]],['a_wb','Bạch cầu','G/L',[[40,4],[20,2],[15,1],[3,0],[1,2],[-1e9,4]]],['a_g','Glasgow','',null]];
+function apOx(){var fi=fio(),p=num('pao2'),c=num('paco2');if(!(fi>0&&p>0))return null;if(fi>=0.5){if(!(c>0))return null;var g=fi*713-c/0.8-p;return band(g,[[500,4],[350,3],[200,2],[-1e9,0]])}return p>70?0:p>=61?1:p>=55?3:4}
+T.push({id:'ap2',g:'hs',n:'APACHE II',e:'APACHE II ICU mortality',d:'Mức nặng bệnh trong 24 giờ đầu ở hồi sức.',k:AP2.map(function(x){return x[0]}).concat(['age','fio2','pao2','paco2','a_ch','a_arf']),
+ b:function(){return ips([['age','Tuổi','năm']].concat(AP2.map(function(x){return[x[0],x[1],x[2]]})))+ips([['fio2','FiO₂','% hoặc 0,x'],['pao2','PaO₂','mmHg'],['paco2','PaCO₂','mmHg']],'Oxy hóa')+one('a_ch','Bệnh mạn nặng (xơ gan, suy tim NYHA IV, COPD nặng, lọc máu, suy giảm miễn dịch)',[[0,'Không'],[2,'Có · mổ theo kế hoạch'],[5,'Có · không mổ hoặc mổ cấp cứu']])+tgs('',[['a_arf','Suy thận cấp (nhân đôi điểm creatinin)',null]])},
+ r:function(){var s=0,miss=[];var a=num('age');if(a>0)s+=a>=75?6:a>=65?5:a>=55?3:a>=45?2:0;else miss.push('tuổi');
+  AP2.forEach(function(x){var v=num(x[0]);if(isNaN(v)){miss.push(x[1].toLowerCase());return}if(x[0]==='a_g'){s+=15-v;return}var p=band(v,x[3]);if(x[0]==='a_cr'&&V.a_arf)p*=2;s+=p});
+  var o=apOx();if(o==null)miss.push('oxy hóa');else s+=o;s+=V.a_ch==null?0:[0,2,5][V.a_ch];
+  if(miss.length>3)return NONE('Nhập các chỉ số xấu nhất trong 24 giờ đầu');var m=s<=4?'≈ 4%':s<=9?'≈ 8%':s<=14?'≈ 15%':s<=19?'≈ 25%':s<=24?'≈ 40%':s<=29?'≈ 55%':s<=34?'≈ 75%':'≈ 85%';
+  return R(s,'điểm',(miss.length?'Thiếu: '+miss.join(', ')+' · ':'')+'Tử vong tham khảo '+m,s>=25?'r':s>=15?'y':'g')},
+ x:ul(['Dùng giá trị xấu nhất trong 24 giờ đầu','FiO₂ ≥ 0,5: tính theo chênh áp A-a; < 0,5: theo PaO₂','Tỉ lệ tử vong là ước tính thô cho người bệnh không mổ; bản gốc cần hệ số theo nhóm bệnh','Nhiệt độ gốc là nhiệt độ trung tâm']),s:'Knaus WA, Crit Care Med 1985.'});
+var NW={rr:[[25,3],[21,2],[12,0],[9,1],[-1e9,3]],sb:[[220,3],[111,0],[101,1],[91,2],[-1e9,3]],hr:[[131,3],[111,2],[91,1],[51,0],[41,1],[-1e9,3]],t:[[39.1,2],[38.1,1],[36.1,0],[35.1,1],[-1e9,3]]};
+T.push({id:'news',g:'hs',n:'NEWS2 (cảnh báo sớm)',e:'National Early Warning Score 2',d:'Phát hiện sớm người bệnh xấu đi ở khoa phòng, hồi tỉnh.',k:['rr','n_sp','n_o2','n_sb','n_hr','n_c','n_t','n_s2'],
+ b:function(){return ips([['rr','Nhịp thở','lần/ph'],['n_sp','SpO₂','%'],['n_sb','HA tâm thu','mmHg'],['n_hr','Nhịp tim','lần/ph'],['n_t','Nhiệt độ','°C']])+one('n_o2','Đang thở',[[0,'Khí trời'],[2,'Oxy']])+one('n_c','Ý thức',[[0,'Tỉnh (A)'],[3,'Mới lú lẫn, gọi, đau, không đáp']])+tgs('',[['n_s2','Dùng thang SpO₂ 2 (suy hô hấp tăng CO₂, mục tiêu 88–92%)',null]])},
+ r:function(){var rr=num('rr'),sp=num('n_sp'),sb=num('n_sb'),hr=num('n_hr'),t=num('n_t');if([rr,sp,sb,hr,t].some(isNaN)||V.n_o2==null||V.n_c==null)return NONE('Nhập đủ 7 thông số');
+  var o2=V.n_o2===1,ps;if(V.n_s2){ps=o2&&sp>=97?3:o2&&sp>=95?2:o2&&sp>=93?1:sp>=88?0:sp>=86?1:sp>=84?2:3}else ps=sp>=96?0:sp>=94?1:sp>=92?2:3;
+  var a=[band(rr,NW.rr),ps,o2?2:0,band(sb,NW.sb),band(hr,NW.hr),V.n_c===1?3:0,band(t,NW.t)],s=a.reduce(function(p,c){return p+c},0),one3=a.some(function(x){return x===3});
+  return R(s,'điểm',s>=7?'Cao: đánh giá cấp cứu ngay, cân nhắc hồi sức':s>=5?'Trung bình: bác sĩ đánh giá khẩn':one3?'Có 1 thông số 3 điểm: bác sĩ đánh giá khẩn':'Thấp: theo dõi thường quy',s>=7?'r':s>=5||one3?'y':'g')},
+ x:ul(['0–4 thấp, 5–6 trung bình, ≥ 7 cao; một thông số đạt 3 điểm cần đánh giá khẩn','Thang SpO₂ 2 chỉ dùng khi bác sĩ xác định người bệnh suy hô hấp tăng CO₂']),s:'Royal College of Physicians 2017 (NEWS2).'});
+T.push({id:'nutric',g:'hs',n:'mNUTRIC (dinh dưỡng hồi sức)',e:'modified NUTRIC nutrition risk critically ill',d:'Người bệnh hồi sức được lợi từ nuôi dưỡng tích cực.',k:['nu_a','nu_ap','nu_s','nu_c','nu_d'],
+ b:function(){return one('nu_a','Tuổi',[[0,'< 50'],[1,'50–74'],[2,'≥ 75']])+one('nu_ap','APACHE II',[[0,'< 15'],[1,'15–19'],[2,'20–27'],[3,'≥ 28']])+one('nu_s','SOFA',[[0,'< 6'],[1,'6–9'],[2,'≥ 10']])+one('nu_c','Số bệnh kèm',[[0,'0–1'],[1,'≥ 2']])+one('nu_d','Số ngày nằm viện trước khi vào hồi sức',[[0,'0'],[1,'≥ 1']])},
+ r:function(){var o={nu_a:[[0],[1],[2]],nu_ap:[[0],[1],[2],[3]],nu_s:[[0],[1],[2]],nu_c:[[0],[1]],nu_d:[[0],[1]]},s=0;for(var k in o){var p=pt(k,o[k]);if(p==null)return NONE('Chọn đủ 5 mục');s+=p}return R(s,'/ 9',s>=5?'Nguy cơ dinh dưỡng cao: ưu tiên nuôi dưỡng đủ':'Nguy cơ thấp',s>=5?'r':'g')},
+ x:ul(['Bản không dùng IL-6; ≥ 5 điểm là nguy cơ cao']),s:'Rahman A, Clin Nutr 2016.'});
+var CU=[['cu1','Lú lẫn mới',1],['cu2','Urê > 7 mmol/L',1],['cu3','Nhịp thở ≥ 30',1],['cu4','HA tâm thu < 90 hoặc tâm trương ≤ 60',1],['cu5','Tuổi ≥ 65',1]];
+T.push({id:'curb',g:'hs',n:'CURB-65 (viêm phổi)',e:'CURB-65 pneumonia severity',d:'Mức nặng viêm phổi cộng đồng.',k:CU.map(function(x){return x[0]}),
+ b:function(){return tgs('',CU)},r:function(){var s=sum(CU);return R(s,'/ 5',s>=3?'Nặng: nằm viện, cân nhắc hồi sức':s===2?'Trung bình: cân nhắc nằm viện':'Thấp',s>=3?'r':s===2?'y':'g')},
+ x:ul(['Tử vong 30 ngày: 0–1 khoảng 1,5%; 2 khoảng 9%; 3–5 khoảng 22%']),s:'Lim WS, Thorax 2003.'});
+/* ================= THẬN, ĐIỆN GIẢI ================= */
+T.push({id:'cg',g:'th',n:'Độ thanh thải creatinin (Cockcroft-Gault)',e:'creatinine clearance Cockcroft Gault CrCl',d:'Ước tính CrCl để chỉnh liều thuốc.',k:['age','kg','cm','sex','scr','cg_w'],
+ b:function(){return ips([['age','Tuổi','năm'],['kg','Cân nặng','kg'],['cm','Chiều cao','cm'],['scr','Creatinin','µmol/L']])+sexI()+one('cg_w','Dùng cân nặng',[[0,'Thực tế'],[0,'Lý tưởng'],[0,'Hiệu chỉnh']],1)},
+ r:function(){var a=num('age'),w=num('kg'),h=num('cm'),c=num('scr');if(!(a>0&&w>0&&c>0&&V.sex!=null))return NONE('Nhập tuổi, cân nặng, creatinin, giới');var ib=h>100?ibw(h,V.sex):null,ww=w,lb='thực tế';
+  if(V.cg_w===1){if(!ib)return NONE('Nhập chiều cao để dùng cân nặng lý tưởng');ww=Math.min(ib,w);lb='lý tưởng'}if(V.cg_w===2){if(!ib)return NONE('Nhập chiều cao để dùng cân nặng hiệu chỉnh');ww=w>ib?ib+0.4*(w-ib):w;lb='hiệu chỉnh'}
+  var cl=(140-a)*ww*(V.sex===1?0.85:1)/(72/88.4*c);return R(f(cl),'mL/ph','Theo cân nặng '+lb+' '+f(ww,1)+' kg'+(ib&&w>1.2*ib&&V.cg_w!==2?' · béo phì: nên dùng cân nặng hiệu chỉnh':''),cl<30?'r':cl<60?'y':'g')},
+ x:ul(['CrCl = (140 − tuổi) × cân nặng × (0,85 nếu nữ) / (72 × creatinin mg/dL); creatinin µmol/L chia 88,4','Béo phì (> 120% cân nặng lý tưởng): dùng cân nặng hiệu chỉnh = lý tưởng + 0,4 × (thực − lý tưởng)','Người bệnh nặng, creatinin chưa ổn định: công thức kém chính xác']),s:'Cockcroft DW, Gault MH, Nephron 1976.'});
+T.push({id:'ckd',g:'th',n:'eGFR CKD-EPI 2021',e:'CKD-EPI 2021 race-free GFR',d:'Mức lọc cầu thận ước tính, không dùng hệ số chủng tộc.',k:['age','sex','scr'],
+ b:function(){return ips([['age','Tuổi','năm'],['scr','Creatinin','µmol/L']])+sexI()},
+ r:function(){var a=num('age'),c=num('scr')/88.4;if(!(a>=18&&c>0&&V.sex!=null))return NONE('Nhập tuổi ≥ 18, creatinin, giới');var fe=V.sex===1,k=fe?0.7:0.9,al=fe?-0.241:-0.302,g=142*Math.pow(Math.min(c/k,1),al)*Math.pow(Math.max(c/k,1),-1.2)*Math.pow(0.9938,a)*(fe?1.012:1);
+  return R(f(g),'mL/ph/1,73 m²',g>=90?'G1':g>=60?'G2':g>=45?'G3a':g>=30?'G3b':g>=15?'G4':'G5',g<30?'r':g<60?'y':'g')},
+ x:ul(['Chỉ dùng khi creatinin ổn định, không dùng trong suy thận cấp','Kết quả chuẩn hóa theo 1,73 m² da; chỉnh liều thuốc người rất to hoặc rất nhỏ nên quy đổi về mL/ph']),s:'Inker LA, NEJM 2021.'});
+T.push({id:'kdigo',g:'th',n:'Suy thận cấp KDIGO',e:'KDIGO AKI staging',d:'Phân giai đoạn suy thận cấp theo creatinin và nước tiểu.',k:['kd_c','kd_u'],
+ b:function(){return one('kd_c','Creatinin',[[0,'Không đạt tiêu chuẩn'],[1,'Tăng ≥ 26,5 µmol/L trong 48 giờ, hoặc 1,5–1,9 lần nền'],[2,'2,0–2,9 lần nền'],[3,'≥ 3 lần nền, hoặc ≥ 353,6 µmol/L, hoặc bắt đầu lọc máu']],0,1)+one('kd_u','Nước tiểu',[[0,'Không đạt tiêu chuẩn'],[1,'< 0,5 mL/kg/h trong 6–12 giờ'],[2,'< 0,5 mL/kg/h ≥ 12 giờ'],[3,'< 0,3 mL/kg/h ≥ 24 giờ, hoặc vô niệu ≥ 12 giờ']],0,1)},
+ r:function(){if(V.kd_c==null&&V.kd_u==null)return NONE('Chọn theo creatinin hoặc nước tiểu');var s=Math.max(V.kd_c||0,V.kd_u||0);return R(s?'Giai đoạn '+s:'Không','',s?'Lấy giai đoạn cao hơn giữa hai tiêu chí':'Chưa đạt tiêu chuẩn suy thận cấp',s>=3?'r':s?'y':'g')},
+ x:ul(['Tăng 1,5 lần nền xảy ra trong 7 ngày (đã biết hoặc giả định)','Dưới 18 tuổi: eGFR < 35 cũng là giai đoạn 3']),s:'KDIGO AKI Guideline 2012.'});
+T.push({id:'fe',g:'th',n:'Phân suất thải Na, urê',e:'FENa FEUrea fractional excretion',d:'Phân biệt suy thận trước thận và tại thận.',k:['p_na','u_na','p_cr','u_cr','p_ur','u_ur'],
+ b:function(){return ips([['p_na','Na máu','mmol/L'],['u_na','Na niệu','mmol/L'],['p_cr','Creatinin máu','µmol/L'],['u_cr','Creatinin niệu','µmol/L'],['p_ur','Urê máu','mmol/L'],['u_ur','Urê niệu','mmol/L']])},
+ r:function(){var pn=num('p_na'),un=num('u_na'),pc=num('p_cr'),uc=num('u_cr'),pu=num('p_ur'),uu=num('u_ur');if(!(pc>0&&uc>0))return NONE('Nhập creatinin máu và niệu');var t=[];var tone='n';
+  var fn=pn>0&&un>=0?un*pc/(pn*uc)*100:null,fu=pu>0&&uu>=0?uu*pc/(pu*uc)*100:null;if(fn==null&&fu==null)return NONE('Nhập Na hoặc urê máu và niệu');
+  if(fn!=null)t.push('FENa '+f(fn,2)+'% ('+(fn<1?'gợi ý trước thận':fn>2?'gợi ý tại thận':'không phân biệt')+')');if(fu!=null)t.push('FEUrea '+f(fu,1)+'% ('+(fu<35?'gợi ý trước thận':fu>50?'gợi ý tại thận':'không phân biệt')+')');
+  return R(fn!=null?f(fn,2):f(fu,1),'%',t.join(' · '),'n')},
+ x:ul(['FENa < 1%: trước thận; > 2%: tổn thương ống thận','Đang dùng lợi tiểu: dùng FEUrea (< 35% trước thận, > 50% tại thận)','FENa thấp cũng gặp trong viêm cầu thận, thuốc cản quang, tiêu cơ vân giai đoạn sớm']),s:'Espinel CH, JAMA 1976. Carvounis CP, Kidney Int 2002.'});
+T.push({id:'ag',g:'th',n:'Khoảng trống anion, bù trừ',e:'anion gap delta ratio Winter',d:'Khoảng trống anion hiệu chỉnh albumin, Winter, delta.',k:['e_na','e_cl','e_hc','e_al','paco2'],
+ b:function(){return ips([['e_na','Na⁺','mmol/L'],['e_cl','Cl⁻','mmol/L'],['e_hc','HCO₃⁻','mmol/L'],['e_al','Albumin','g/L'],['paco2','PaCO₂','mmHg']])},
+ r:function(){var na=num('e_na'),cl=num('e_cl'),hc=num('e_hc'),al=num('e_al'),pc=num('paco2');if(!(na>0&&cl>0&&hc>0))return NONE('Nhập Na, Cl, HCO₃');var g=na-cl-hc,gc=al>0?g+0.25*(40-al):g,t=[];
+  if(al>0)t.push('chưa hiệu chỉnh '+f(g,1));if(hc<22){var w=1.5*hc+8;t.push('PaCO₂ dự kiến '+f(w-2,0)+'–'+f(w+2,0)+(pc>0?(pc>w+2?' · có toan hô hấp kèm':pc<w-2?' · có kiềm hô hấp kèm':' · bù trừ phù hợp'):''));if(gc>12){var dr=(gc-12)/(24-hc);t.push('delta '+f(dr,1)+(dr<1?' · kèm toan không tăng AG':dr>2?' · kèm kiềm chuyển hóa':''))}}
+  return R(f(gc,1),'',(al>0?'Hiệu chỉnh albumin':'Bình thường ≈ 8–12')+(t.length?' · '+t.join(' · '):''),gc>12?'y':'n')},
+ x:ul(['AG = Na − (Cl + HCO₃); hiệu chỉnh: cộng 2,5 cho mỗi 10 g/L albumin dưới 40','Winter: PaCO₂ dự kiến = 1,5 × HCO₃ + 8 ± 2','Delta = (AG − 12) / (24 − HCO₃): < 1 kèm toan không tăng AG; > 2 kèm kiềm chuyển hóa','Bình thường tùy máy xét nghiệm']),s:'Figge J, Crit Care Med 1998. Albert MS, Ann Intern Med 1967 (Winter).'});
+T.push({id:'nac',g:'th',n:'Na⁺ hiệu chỉnh theo đường máu',e:'sodium correction hyperglycemia',d:'Na dự kiến khi đường máu về bình thường.',k:['g_na','g_gl'],
+ b:function(){return ips([['g_na','Na⁺ đo','mmol/L'],['g_gl','Glucose','mmol/L']])},
+ r:function(){var n=num('g_na'),g=num('g_gl');if(!(n>0&&g>0))return NONE('Nhập Na, glucose');return R(f(n+Math.max(0,2*(g*18-100)/100),1),'mmol/L','Theo hệ số 2 (Hillier: '+f(n+Math.max(0,2.4*(g*18-100)/100),1)+')')},
+ x:ul(['Cộng 2 mmol/L cho mỗi 5,6 mmol/L glucose trên 5,6 (UpToDate); Katz 1,6; Hillier 2,4']),s:'Hillier TA, Am J Med 1999. Katz MA, NEJM 1973.'});
+T.push({id:'cac',g:'th',n:'Ca hiệu chỉnh theo albumin',e:'calcium correction albumin',d:'Canxi toàn phần khi albumin thấp.',k:['c_ca','c_al'],
+ b:function(){return ips([['c_ca','Ca toàn phần','mmol/L'],['c_al','Albumin','g/L']])},
+ r:function(){var c=num('c_ca'),a=num('c_al');if(!(c>0&&a>0))return NONE('Nhập canxi, albumin');return R(f(c+0.02*(40-a),2),'mmol/L','Canxi toàn phần hiệu chỉnh')},
+ x:ul(['Ca + 0,02 × (40 − albumin)','Kém chính xác ở người bệnh nặng, suy thận: nên đo Ca²⁺ ion hóa']),s:'Payne RB, BMJ 1973.'});
+T.push({id:'os',g:'th',n:'Áp lực thẩm thấu máu',e:'serum osmolality osmolar gap',d:'Áp lực thẩm thấu tính và khoảng trống thẩm thấu.',k:['o_na','o_gl','o_ur','o_me'],
+ b:function(){return ips([['o_na','Na⁺','mmol/L'],['o_gl','Glucose','mmol/L'],['o_ur','Urê','mmol/L'],['o_me','Đo được','mOsm/kg']])},
+ r:function(){var n=num('o_na'),g=num('o_gl'),u=num('o_ur'),m=num('o_me');if(!(n>0&&g>=0&&u>=0))return NONE('Nhập Na, glucose, urê');var o=2*n+g+u;return m>0?R(f(m-o),'','Khoảng trống thẩm thấu · tính được '+f(o)+' mOsm/kg',m-o>10?'y':'g'):R(f(o),'mOsm/kg','Nhập giá trị đo để tính khoảng trống')},
+ x:ul(['2 × Na + glucose + urê (mmol/L)','Khoảng trống > 10: rượu, methanol, ethylen glycol, mannitol']),s:'Dorwart WV, Clin Chem 1975.'});
+var TBW=[[0.6,'Nam trẻ'],[0.5,'Nữ trẻ'],[0.5,'Nam cao tuổi'],[0.45,'Nữ cao tuổi'],[0.6,'Trẻ em']];
+T.push({id:'fw',g:'th',n:'Nước tự do thiếu',e:'free water deficit hypernatremia',d:'Lượng nước cần bù khi tăng Na.',k:['kg','w_na','w_t'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['w_na','Na⁺','mmol/L']])+one('w_t','Đối tượng',TBW,1)},
+ r:function(){var k=num('kg'),n=num('w_na'),r=pt('w_t',TBW);if(!(k>0&&n>140&&r))return NONE('Nhập cân nặng, Na > 140, chọn đối tượng');return R(f(r*k*(n/140-1),1),'L','Hạ Na ≤ 10–12 mmol/L mỗi 24 giờ')},
+ x:ul(['Nước toàn cơ thể × (Na/140 − 1)','Tăng Na mạn: bù từ từ; cộng thêm lượng đang mất']),s:'Adrogué HJ, Madias NE, NEJM 2000.'});
+var INF=[[513,'NaCl 3%'],[154,'NaCl 0,9%'],[130,'Ringer lactat'],[77,'NaCl 0,45%'],[0,'Glucose 5%']];
+T.push({id:'adro',g:'th',n:'Na thay đổi sau 1 lít dịch',e:'Adrogue Madias sodium change infusate',d:'Ước tính Na máu thay đổi khi truyền 1 lít dịch.',k:['kg','w_na','w_t','in_f','in_k'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['w_na','Na⁺ máu','mmol/L'],['in_k','K⁺ trong dịch','mmol/L']])+one('w_t','Đối tượng',TBW,1)+one('in_f','Dịch truyền (Na mmol/L)',INF)},
+ r:function(){var k=num('kg'),n=num('w_na'),r=pt('w_t',TBW),i=pt('in_f',INF),ik=num('in_k')||0;if(!(k>0&&n>0&&r&&i!=null))return NONE('Nhập cân nặng, Na, chọn đối tượng và dịch');var d=(i+ik-n)/(r*k+1);return R((d>0?'+':'')+f(d,1),'mmol/L','Na máu sau 1 lít ≈ '+f(n+d,1)+' · hạ hoặc tăng ≤ 8–10 mmol/L trong 24 giờ',Math.abs(d)>8?'r':'n')},
+ x:ul(['Δ Na = (Na dịch + K dịch − Na máu) / (nước toàn cơ thể + 1)','Không tính nước tiểu, dịch mất đang tiếp diễn: đo Na máu lại mỗi 2–4 giờ khi bù','Hạ Na mạn: không tăng quá 8–10 mmol/L trong 24 giờ (nguy cơ hủy myelin)']),s:'Adrogué HJ, Madias NE, NEJM 2000.'});
+T.push({id:'hco',g:'th',n:'Bicarbonat thiếu',e:'bicarbonate deficit',d:'Ước tính lượng bicarbonat thiếu.',k:['kg','e_hc'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['e_hc','HCO₃⁻','mmol/L']])},
+ r:function(){var k=num('kg'),h=num('e_hc');if(!(k>0&&h>0&&h<24))return NONE('Nhập cân nặng, HCO₃ < 24');var d=0.5*k*(24-h);return R(f(d),'mmol','= '+f(d)+' mL NaHCO₃ 8,4% · thường bù ½ rồi làm lại khí máu')},
+ x:ul(['Thiếu = 0,5 × cân nặng × (24 − HCO₃); hệ số phân bố tăng khi toan nặng','Chỉ định bicarbonat hạn chế: toan nặng pH < 7,2 kèm suy thận cấp (BICAR-ICU), tăng kali, ngộ độc']),s:'Jaber S, Lancet 2018 (BICAR-ICU). Adrogué HJ, NEJM 1998.'});
+T.push({id:'dd',g:'th',n:'Dịch duy trì 4-2-1',e:'maintenance fluids Holliday Segar',d:'Dịch duy trì theo cân nặng, người lớn và trẻ em.',k:['kg'],
+ b:function(){return ips([['kg','Cân nặng','kg']])},
+ r:function(){var k=num('kg');if(!(k>0))return NONE('Nhập cân nặng');var h=k<=10?4*k:k<=20?40+2*(k-10):60+(k-20),d=k<=10?100*k:k<=20?1000+50*(k-10):1500+20*(k-20);return R(f(h),'mL/h','≈ '+f(d)+' mL/ngày')},
+ x:ul(['4 mL/kg/h cho 10 kg đầu, 2 cho 10 kg kế, 1 cho mỗi kg còn lại','Trẻ nằm viện: dùng dịch đẳng trương (AAP 2018); giảm khi có nguy cơ tiết ADH']),s:'Holliday MA, Segar WE 1957. Feld LG, Pediatrics 2018.'});
+/* ================= THẦN KINH ================= */
+var GC=[['gc_e','Mắt',[[4,'Tự mở'],[3,'Khi gọi'],[2,'Khi đau'],[1,'Không']]],['gc_v','Lời nói',[[5,'Định hướng'],[4,'Lẫn lộn'],[3,'Từ không phù hợp'],[2,'Âm vô nghĩa'],[1,'Không'],[0,'Đặt ống']]],['gc_m','Vận động',[[6,'Làm theo lệnh'],[5,'Đúng chỗ đau'],[4,'Rút chi'],[3,'Co cứng'],[2,'Duỗi cứng'],[1,'Không']]]];
+T.push({id:'gcs',g:'tk',n:'Glasgow (GCS, GCS-P)',e:'Glasgow coma scale GCS pupils',d:'Mức ý thức; thêm phản xạ đồng tử thành GCS-P.',k:['gc_e','gc_v','gc_m','gc_p'],
+ b:function(){return GC.map(function(x){return one(x[0],x[1],x[2])}).join('').replace('<i class="pt">0</i>','<i class="pt">T</i>')+one('gc_p','Đồng tử không phản xạ ánh sáng',[[0,'Không bên nào'],[1,'Một bên'],[2,'Cả hai']])},
+ r:function(){var e=pt('gc_e',GC[0][2]),v=pt('gc_v',GC[1][2]),m=pt('gc_m',GC[2][2]),p=V.gc_p==null?null:V.gc_p;if(e==null||v==null||m==null)return NONE('Chọn mắt, lời nói, vận động');
+  if(V.gc_v===5)return R('E'+e+' VT M'+m,'','Đặt ống: không cộng điểm lời nói');var g=e+v+m;return R(p!=null?g-p:g,p!=null?'GCS-P':'/ 15','E'+e+' V'+v+' M'+m+(p!=null?' · GCS '+g:'')+(g<=8?' · hôn mê, cân nhắc bảo vệ đường thở':''),g<=8?'r':g<=12?'y':'g')},
+ x:ul(['Ghi từng phần, ví dụ E3 V4 M6','GCS-P = GCS − số bên đồng tử không phản xạ (1–15)']),s:'Teasdale G, Lancet 1974; J Neurosurg 2018 (GCS-P).'});
+T.push({id:'four',g:'tk',n:'FOUR',e:'Full Outline of UnResponsiveness',d:'Mức hôn mê, dùng được khi đặt ống.',k:['fo_e','fo_m','fo_b','fo_r'],
+ b:function(){return one('fo_e','Mắt',[[4,'Mở, nhìn theo hoặc chớp theo lệnh'],[3,'Mở nhưng không nhìn theo'],[2,'Nhắm, mở khi gọi to'],[1,'Nhắm, mở khi đau'],[0,'Nhắm dù kích thích đau']],0,1)+one('fo_m','Vận động',[[4,'Giơ ngón cái, nắm tay, giơ 2 ngón theo lệnh'],[3,'Đáp ứng đúng chỗ đau'],[2,'Gấp khi đau'],[1,'Duỗi khi đau'],[0,'Không đáp ứng, hoặc co giật cơ toàn thể']],0,1)+one('fo_b','Thân não',[[4,'Còn phản xạ đồng tử và giác mạc'],[3,'Một đồng tử giãn, cố định'],[2,'Mất phản xạ đồng tử hoặc giác mạc'],[1,'Mất cả phản xạ đồng tử và giác mạc'],[0,'Mất phản xạ đồng tử, giác mạc, ho']],0,1)+one('fo_r','Hô hấp',[[4,'Không đặt ống, thở đều'],[3,'Không đặt ống, thở Cheyne-Stokes'],[2,'Không đặt ống, thở không đều'],[1,'Thở trên nhịp máy'],[0,'Thở theo nhịp máy hoặc ngừng thở']],0,1)},
+ r:function(){var o=[[4],[3],[2],[1],[0]],a=['fo_e','fo_m','fo_b','fo_r'].map(function(k){return pt(k,o)});if(a.some(function(x){return x==null}))return NONE('Chọn đủ 4 mục');var s=a.reduce(function(p,c){return p+c},0);return R(s,'/ 16','E'+a[0]+' M'+a[1]+' B'+a[2]+' R'+a[3],s<=7?'r':s<=12?'y':'g')},
+ x:ul(['Điểm thấp, nhất là mất phản xạ thân não, tiên lượng xấu']),s:'Wijdicks EFM, Ann Neurol 2005.'});
+T.push({id:'ich',g:'tk',n:'ICH score (xuất huyết não)',e:'intracerebral hemorrhage score ABC/2',d:'Tiên lượng tử vong 30 ngày xuất huyết trong não.',k:['ih_g','ih_a','ih_b','ih_c','ih_v','ih_i','ih_t','ih_o'],
+ b:function(){return one('ih_g','Glasgow',[[2,'3–4'],[1,'5–12'],[0,'13–15']])+ips([['ih_a','Đường kính A','cm'],['ih_b','Đường kính B','cm'],['ih_c','Chiều cao C','cm']],'Thể tích khối máu ABC/2 (hoặc chọn dưới)')+one('ih_v','Thể tích',[[0,'< 30 mL'],[1,'≥ 30 mL']])+tgs('',[['ih_i','Tràn máu não thất',1],['ih_t','Dưới lều',1],['ih_o','Tuổi ≥ 80',1]])},
+ r:function(){var a=num('ih_a'),b=num('ih_b'),c=num('ih_c'),vol=a>0&&b>0&&c>0?a*b*c/2:null,g=pt('ih_g',[[2],[1],[0]]);if(g==null)return NONE('Chọn Glasgow');var vp=vol!=null?(vol>=30?1:0):pt('ih_v',[[0],[1]]);if(vp==null)return NONE('Nhập hoặc chọn thể tích');
+  var s=g+vp+(V.ih_i?1:0)+(V.ih_t?1:0)+(V.ih_o?1:0);return R(s,'/ 6','Tử vong 30 ngày ≈ '+['0%','13%','26%','72%','97%','100%','100%'][s]+(vol!=null?' · thể tích '+f(vol)+' mL':''),s>=3?'r':s>=1?'y':'g')},
+ x:ul(['ABC/2: A đường kính lớn nhất, B vuông góc A trên cùng lát cắt, C = số lát cắt có máu × độ dày lát (cm)','Không dùng điểm để quyết định ngừng điều trị sớm']),s:'Hemphill JC, Stroke 2001. Kothari RU, Stroke 1996.'});
+T.push({id:'hh2',g:'tk',n:'Hunt-Hess (xuất huyết dưới nhện)',e:'Hunt Hess subarachnoid hemorrhage WFNS',d:'Mức nặng lâm sàng xuất huyết dưới nhện.',k:['hhs'],
+ b:function(){return one('hhs','',[[1,'Độ 1','Không triệu chứng, hoặc đau đầu nhẹ, cứng gáy nhẹ'],[2,'Độ 2','Đau đầu vừa, nặng, cứng gáy; không thiếu sót thần kinh ngoài liệt dây sọ'],[3,'Độ 3','Ngủ gà, lú lẫn, thiếu sót khu trú nhẹ'],[4,'Độ 4','Lơ mơ, liệt nửa người vừa, nặng'],[5,'Độ 5','Hôn mê sâu, duỗi cứng mất não, hấp hối']],1,1)},
+ r:function(){if(V.hhs==null)return NONE('Chọn một độ');return R('Độ '+(V.hhs+1),'',V.hhs>=3?'Nặng: tiên lượng xấu':'Nhẹ, vừa',V.hhs>=3?'r':V.hhs>=2?'y':'g')},
+ x:ul(['Cộng 1 độ khi có bệnh toàn thân nặng (tăng huyết áp, ĐTĐ, xơ vữa nặng, COPD) hoặc co thắt mạch nặng trên chụp mạch']),s:'Hunt WE, Hess RM, J Neurosurg 1968.'});
+
+/* ================= TIM MẠCH, HUYẾT ĐỘNG ================= */
+T.push({id:'si',g:'tim',n:'HA trung bình, chỉ số sốc',e:'MAP shock index diastolic shock index',d:'HA trung bình, chỉ số sốc, chỉ số sốc tâm trương.',k:['h_s','h_d','n_hr'],
+ b:function(){return ips([['h_s','HA tâm thu','mmHg'],['h_d','HA tâm trương','mmHg'],['n_hr','Nhịp tim','lần/ph']])},
+ r:function(){var s=num('h_s'),d=num('h_d'),h=num('n_hr');if(!(s>0&&d>0))return NONE('Nhập huyết áp');var m=(s+2*d)/3,t='HA trung bình';if(h>0){var si=h/s,ds=h/d;t='Chỉ số sốc '+f(si,2)+(si>=0.9?' (tăng)':'')+' · tâm trương '+f(ds,2)+(ds>=2?' (≥ 2: nặng)':'')}
+  return R(f(m),'mmHg',t,h>0&&(h/s>=0.9||h/d>=2)?'r':m<65?'y':'n')},
+ x:ul(['HATB = (tâm thu + 2 × tâm trương) / 3','Chỉ số sốc = nhịp tim / HA tâm thu; ≥ 0,9–1 gợi ý sốc','Chỉ số sốc tâm trương = nhịp tim / HA tâm trương; ≥ 2 liên quan tử vong cao trong sốc nhiễm khuẩn, gợi ý dùng vận mạch sớm']),s:'Allgöwer M 1967. Ospina-Tascón GA, Intensive Care Med 2020.'});
+T.push({id:'fick',g:'tim',n:'Cung lượng tim Fick, công suất tim',e:'Fick cardiac output cardiac power output CPO',d:'Cung lượng tim theo Fick và công suất tim (CPO).',k:['kg','cm','hb','sao2','svo2','pao2','fk_m'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['cm','Chiều cao','cm'],['hb','Hb','g/L'],['sao2','SaO₂','%'],['svo2','SvO₂ (ĐM phổi)','%'],['fk_m','HA trung bình','mmHg']])},
+ r:function(){var w=num('kg'),h=num('cm'),hb=num('hb')/10,sa=num('sao2')/100,sv=num('svo2')/100,m=num('fk_m');if(!(w>0&&h>0&&hb>0&&sa>0&&sv>0&&sa>sv))return NONE('Nhập đủ cân nặng, chiều cao, Hb, SaO₂, SvO₂');
+  var bsa=Math.sqrt(w*h/3600),vo=125*bsa,co=vo/(1.34*hb*(sa-sv)*10)*1,ci=co/bsa,t='CI '+f(ci,1)+' L/ph/m²';if(m>0){var cpo=m*co/451;t+=' · CPO '+f(cpo,2)+' W'+(cpo<0.6?' (< 0,6: tiên lượng xấu)':'')}return R(f(co,1),'L/ph',t,ci<2.2?'r':'n')},
+ x:ul(['VO₂ ước tính 125 mL/ph/m²; CO = VO₂ / [(CaO₂ − CvO₂) × 10], bỏ qua oxy hòa tan','VO₂ ước tính kém chính xác ở người bệnh nặng, sốt, an thần sâu','CPO = HATB × CO / 451; < 0,6 W tiên lượng xấu trong sốc tim']),s:'Fincke R, J Am Coll Cardiol 2004 (CPO).'});
+
+/* ================= TRẺ EM ================= */
+var FL=[['fl_f','Mặt',[[0,'Bình thường, mỉm cười'],[1,'Đôi khi nhăn, thờ ơ'],[2,'Cằm run, nghiến răng thường xuyên']]],['fl_l','Chân',[[0,'Thả lỏng'],[1,'Bồn chồn, căng'],[2,'Đạp, co chân']]],['fl_a','Hoạt động',[[0,'Nằm yên, cử động dễ'],[1,'Vặn vẹo, căng'],[2,'Cong người, cứng, giật']]],['fl_c','Khóc',[[0,'Không khóc'],[1,'Rên, thút thít'],[2,'Khóc liên tục, thét']]],['fl_o','Dỗ dành',[[0,'Thoải mái'],[1,'Dỗ, ôm thì yên'],[2,'Khó dỗ']]]];
+T.push({id:'flacc',g:'te',n:'FLACC (đau trẻ nhỏ)',e:'FLACC pediatric pain',d:'Đánh giá đau trẻ 2 tháng–7 tuổi hoặc không nói được.',k:FL.map(function(x){return x[0]}),
+ b:function(){return FL.map(function(x){return one(x[0],x[1],x[2],0,1)}).join('')},
+ r:function(){var s=0,n=0;FL.forEach(function(x){var p=pt(x[0],x[2]);if(p!=null){s+=p;n++}});if(n<5)return n?R(s,'/ 10','Đã chọn '+n+'/5 mục',''):NONE('Chọn 5 mục');return R(s,'/ 10',s>=7?'Đau nặng':s>=4?'Đau vừa':s>=1?'Đau nhẹ':'Thoải mái',s>=7?'r':s>=4?'y':'g')},
+ x:ul(['0 thoải mái, 1–3 nhẹ, 4–6 vừa, 7–10 nặng']),s:'Merkel SI, Pediatr Nurs 1997.'});
+T.push({id:'pgcs',g:'te',n:'Glasgow trẻ em (< 2 tuổi)',e:'pediatric Glasgow coma scale',d:'Mức ý thức trẻ chưa nói được.',k:['pg_e','pg_v','pg_m'],
+ b:function(){return one('pg_e','Mắt',[[4,'Tự mở'],[3,'Khi gọi'],[2,'Khi đau'],[1,'Không']])+one('pg_v','Lời nói',[[5,'Bi bô, cười'],[4,'Quấy, khóc dỗ được'],[3,'Khóc khi đau'],[2,'Rên khi đau'],[1,'Không']])+one('pg_m','Vận động',[[6,'Cử động tự nhiên'],[5,'Rút khi chạm'],[4,'Rút khi đau'],[3,'Co cứng'],[2,'Duỗi cứng'],[1,'Không']])},
+ r:function(){var e=pt('pg_e',[[4],[3],[2],[1]]),v=pt('pg_v',[[5],[4],[3],[2],[1]]),m=pt('pg_m',[[6],[5],[4],[3],[2],[1]]);if(e==null||v==null||m==null)return NONE('Chọn đủ 3 phần');var g=e+v+m;return R(g,'/ 15','E'+e+' V'+v+' M'+m+(g<=8?' · hôn mê':''),g<=8?'r':g<=12?'y':'g')},
+ x:ul(['Trẻ lớn biết nói: dùng thang Glasgow người lớn']),s:'Holmes JF, Acad Emerg Med 2005.'});
+T.push({id:'sipa',g:'te',n:'Chỉ số sốc theo tuổi (SIPA)',e:'shock index pediatric age-adjusted',d:'Chỉ số sốc có ngưỡng theo tuổi ở trẻ chấn thương.',k:['sp_a','n_hr','h_s'],
+ b:function(){return one('sp_a','Tuổi',[[1.22,'4–6 tuổi'],[1.0,'7–12 tuổi'],[0.9,'13–16 tuổi']])+ips([['n_hr','Nhịp tim','lần/ph'],['h_s','HA tâm thu','mmHg']])},
+ r:function(){var c=pt('sp_a',[[1.22],[1.0],[0.9]]),h=num('n_hr'),s=num('h_s');if(c==null||!(h>0&&s>0))return NONE('Chọn tuổi, nhập nhịp tim, HA');var x=h/s;return R(f(x,2),'',x>c?'Tăng (> '+f(c,2)+'): nguy cơ cần truyền máu, can thiệp':'Bình thường theo tuổi',x>c?'r':'g')},
+ x:ul(['Ngưỡng: 4–6 tuổi > 1,22; 7–12 tuổi > 1,0; 13–16 tuổi > 0,9']),s:'Acker SN, J Pediatr Surg 2015.'});
+T.push({id:'apgar',g:'te',n:'APGAR',e:'APGAR newborn',d:'Đánh giá trẻ sơ sinh phút 1 và 5.',k:['ag_a','ag_p','ag_g','ag_c','ag_r'],
+ b:function(){var o=function(id,l,a){return one(id,l,[[0,a[0]],[1,a[1]],[2,a[2]]])};return o('ag_a','Màu da',['Tím, tái toàn thân','Tím đầu chi','Hồng toàn thân'])+o('ag_p','Nhịp tim',['Không','< 100','≥ 100'])+o('ag_g','Phản xạ',['Không','Nhăn mặt','Khóc, ho, hắt hơi'])+o('ag_c','Trương lực',['Mềm nhũn','Gấp chi ít','Cử động tích cực'])+o('ag_r','Thở',['Không','Chậm, không đều','Khóc to'])},
+ r:function(){var s=0;for(var k of['ag_a','ag_p','ag_g','ag_c','ag_r']){if(V[k]==null)return NONE('Chọn đủ 5 mục');s+=V[k]}return R(s,'/ 10',s>=7?'Bình thường':s>=4?'Cần hỗ trợ':'Thấp: hồi sức',s>=7?'g':s>=4?'y':'r')},
+ x:ul(['Hồi sức sơ sinh không chờ điểm APGAR phút 1']),s:'Apgar V, Curr Res Anesth Analg 1953. AAP, Pediatrics 2015.'});
+
+/* ================= CƠ THỂ, GAN ================= */
+T.push({id:'bmi',g:'co',n:'BMI, diện tích da, các loại cân nặng',e:'BMI BSA ideal adjusted lean body weight',d:'BMI, BSA, cân nặng lý tưởng, hiệu chỉnh, nạc.',k:['kg','cm','sex'],
+ b:function(){return ips([['kg','Cân nặng','kg'],['cm','Chiều cao','cm']])+sexI()},
+ r:function(){var w=num('kg'),h=num('cm');if(!(w>0&&h>0))return NONE('Nhập cân nặng, chiều cao');var b=w/Math.pow(h/100,2),bsa=Math.sqrt(w*h/3600),t='Da '+f(bsa,2)+' m²';
+  if(V.sex!=null){var ib=ibw(h,V.sex),aj=w>ib?ib+0.4*(w-ib):w,lb=V.sex===1?9270*w/(8780+244*b):9270*w/(6680+216*b);t+=' · lý tưởng '+f(ib,1)+' · hiệu chỉnh '+f(aj,1)+' · nạc '+f(lb,1)+' kg'}
+  return R(f(b,1),'kg/m²',t,b>=30||b<18.5?'y':'g')},
+ x:ul(['BSA theo Mosteller','Cân nặng lý tưởng Devine; hiệu chỉnh = lý tưởng + 0,4 × (thực − lý tưởng); nạc theo Janmahasatian 2005','Người châu Á: thừa cân từ BMI 23, béo phì từ 25 (WHO 2004)']),s:'Mosteller RD 1987. Janmahasatian S, Clin Pharmacokinet 2005.'});
+T.push({id:'cpugh',g:'co',n:'Child-Pugh',e:'Child Pugh cirrhosis',d:'Mức nặng xơ gan.',k:['cpb','cpa','cpi','cpas','cpe'],
+ b:function(){return one('cpb','Bilirubin',[[1,'< 34 µmol/L'],[2,'34–50'],[3,'> 50']])+one('cpa','Albumin',[[1,'> 35 g/L'],[2,'28–35'],[3,'< 28']])+one('cpi','INR',[[1,'< 1,7'],[2,'1,7–2,3'],[3,'> 2,3']])+one('cpas','Cổ trướng',[[1,'Không'],[2,'Ít'],[3,'Vừa, nhiều']])+one('cpe','Bệnh não gan',[[1,'Không'],[2,'Độ 1–2'],[3,'Độ 3–4']])},
+ r:function(){var s=0;for(var k of['cpb','cpa','cpi','cpas','cpe']){if(V[k]==null)return NONE('Chọn đủ 5 mục');s+=V[k]+1}return R(s,'điểm',s<=6?'Child A':s<=9?'Child B':'Child C',s<=6?'g':s<=9?'y':'r')},
+ x:ul(['A 5–6, B 7–9, C 10–15']),s:'Pugh RNH, Br J Surg 1973.'});
+T.push({id:'meld',g:'co',n:'MELD-Na',e:'MELD Na liver',d:'Tiên lượng xơ gan giai đoạn cuối.',k:['ml_c','ml_b','ml_i','ml_n','ml_d'],
+ b:function(){return ips([['ml_c','Creatinin','µmol/L'],['ml_b','Bilirubin','µmol/L'],['ml_i','INR',''],['ml_n','Na⁺','mmol/L']])+tgs('',[['ml_d','Lọc máu ≥ 2 lần hoặc CRRT trong tuần',null]])},
+ r:function(){var c=num('ml_c')/88.4,b=num('ml_b')/17.1,i=num('ml_i'),n=num('ml_n');if(!(c>0&&b>0&&i>0&&n>0))return NONE('Nhập creatinin, bilirubin, INR, Na');c=V.ml_d?4:Math.min(Math.max(c,1),4);b=Math.max(b,1);i=Math.max(i,1);n=Math.min(Math.max(n,125),137);
+  var m=0.957*Math.log(c)+0.378*Math.log(b)+1.12*Math.log(i)+0.643;m=Math.round(m*10)/10*10;if(m>11)m=m+1.32*(137-n)-0.033*m*(137-n);m=Math.round(m);return R(m,'điểm',m>=30?'Rất nặng':m>=20?'Nặng':'Nhẹ, vừa',m>=20?'r':m>=10?'y':'g')},
+ x:ul(['MELD(i) = 0,957 ln(creatinin) + 0,378 ln(bilirubin) + 1,120 ln(INR) + 0,643 (đơn vị mg/dL); giá trị < 1 lấy bằng 1, creatinin tối đa 4','MELD-Na = MELD + 1,32 × (137 − Na) − 0,033 × MELD × (137 − Na) khi MELD > 11; Na giới hạn 125–137']),s:'Kim WR, NEJM 2008. UNOS/OPTN 2016.'});
+/* ================= THANG BỔ SUNG (02/01, theo bài gốc) ================= */
+var GP=[['Tuyến thượng thận',-0.3951,-0.5668],['Hậu môn trực tràng',-0.847,-1.353],['Động mạch chủ',0.7178,1.0781],['Ruột thừa',-0.3951,-0.5668],['Giảm béo',-0.6282,-1.0112],['Não',0.6841,0.7336],['Vú',-2.3318,-2.6462],['Tim',0.1382,0.2744],['Tá tràng',1.066,0.9694],['Tai mũi họng (trừ giáp, cận giáp)',-0.3665,0.106],['Thực quản',1.066,0.9694],['Chi (không phải mạch máu)',-0.5415,-0.8577],['Túi mật',-0.3951,-0.5668],['Dạ dày',1.066,0.9694],['Gan mật tụy',1.066,0.9694],['Thoát vị bụng, bẹn, đùi',0,0],['Ruột (trừ tá tràng)',0.6169,0.5737],['Sản phụ khoa',-0.4101,-1.2431],['Chấn thương chỉnh hình',-0.5415,-0.8577],['Ổ bụng khác',0.4021,0.2416],['Cận giáp',-0.0872,-0.5271],['Mạch máu ngoại vi',-0.4519,-0.2389],['Da',-0.5075,-0.3206],['Cột sống',-0.5672,-0.522],['Lách',-0.3951,-0.5668],['Lồng ngực (trừ thực quản)',0.8901,0.6715],['Tuyến giáp',-0.0872,-0.5271],['Tĩnh mạch',-1.476,-2.008],['Tiết niệu',0.1076,0.3093]];
+var GU_F=[[0,'Tự lập'],[0,'Phụ thuộc một phần'],[0,'Phụ thuộc hoàn toàn']],GU_A=[[0,'ASA 1'],[0,'ASA 2'],[0,'ASA 3'],[0,'ASA 4'],[0,'ASA 5']],GU_S=[[0,'Không'],[0,'SIRS'],[0,'Nhiễm khuẩn huyết'],[0,'Sốc nhiễm khuẩn']];
+function guB(x){return(x||'')+one('gu_f','Khả năng tự sinh hoạt',GU_F,1)+one('gu_a','ASA',GU_A,1)+one('gu_s','Trước mổ có',GU_S,1)+one('gu_p','Loại phẫu thuật',GP.map(function(p){return[0,p[0]]}),1)}
+function lg(x){return 100*Math.exp(x)/(1+Math.exp(x))}
+T.push({id:'gpn',g:'tm',n:'Gupta viêm phổi sau mổ',e:'Gupta postoperative pneumonia risk',d:'Nguy cơ viêm phổi sau mổ theo 7 yếu tố trước mổ.',k:['age','gu_c','gu_f','gu_a','gu_s','gu_sm','gu_p'],
+ b:function(){return ips([['age','Tuổi','năm']])+one('gu_c','COPD (FEV1 < 75%, giảm chức năng hoặc từng nằm viện)',[[0,'Không'],[0,'Có']],1)+one('gu_sm','Hút thuốc trong năm qua',[[0,'Không'],[0,'Có']],1)+guB()},
+ r:function(){var a=num('age');if(!(a>0)||[V.gu_c,V.gu_f,V.gu_a,V.gu_s,V.gu_sm,V.gu_p].some(function(v){return v==null}))return NONE('Nhập tuổi và chọn đủ các mục');
+  var x=-2.8977+0.0144*a+[-0.4553,0][V.gu_c]+[0,0.7653,0.94][V.gu_f]+[-3.0225,-1.6057,-0.4915,0.0123,0][V.gu_a]+[-0.7641,0,-0.0842,0.1048][V.gu_s]+[-0.4306,0][V.gu_sm]+GP[V.gu_p][1],p=lg(x);return R(f(p,p<1?2:1),'%','Nguy cơ viêm phổi trong 30 ngày sau mổ',p>=5?'r':p>=1?'y':'g')},
+ x:ul(['Mô hình hồi quy từ dữ liệu NSQIP Hoa Kỳ 2007–2008, C = 0,86','Dùng để tư vấn, không có ngưỡng chỉ định cố định']),s:'Gupta H, Mayo Clin Proc 2013;88:1241. Hệ số theo công cụ tính UpToDate 01/2027.'});
+T.push({id:'gprf',g:'tm',n:'Gupta suy hô hấp sau mổ',e:'Gupta postoperative respiratory failure risk',d:'Nguy cơ thở máy > 48 giờ hoặc đặt lại ống sau mổ.',k:['gu_f','gu_a','gu_s','gu_em','gu_p'],
+ b:function(){return one('gu_em','Mổ cấp cứu',[[0,'Không'],[0,'Có']],1)+guB()},
+ r:function(){if([V.gu_f,V.gu_a,V.gu_s,V.gu_em,V.gu_p].some(function(v){return v==null}))return NONE('Chọn đủ các mục');
+  var x=[0,0.7678,1.4046][V.gu_f]+[-3.5265,-2.0008,-0.6201,0.2441,0][V.gu_a]+[-0.784,0,0.2752,0.9035][V.gu_s]+[-0.5739,0][V.gu_em]+GP[V.gu_p][2]-1.7397,p=lg(x);return R(f(p,p<1?2:1),'%','Thở máy > 48 giờ hoặc đặt lại ống trong 30 ngày',p>=5?'r':p>=1?'y':'g')},
+ x:ul(['Mô hình từ NSQIP 2007–2008, C = 0,89','Suy hô hấp sau mổ: thở máy > 48 giờ sau mổ hoặc đặt ống ngoài kế hoạch trong 30 ngày']),s:'Gupta H, Chest 2011;140:1207. Hệ số theo công cụ tính UpToDate 01/2027.'});
+var PX_A=[[30,17,'< 1 tháng'],[38,25,'1–11 tháng'],[43,31,'1–< 2 tuổi'],[44,32,'2–< 5 tuổi'],[48,36,'5–< 12 tuổi'],[51,38,'12–17 tuổi']];
+T.push({id:'phx',g:'te',n:'Phoenix (nhiễm khuẩn huyết trẻ em)',e:'Phoenix sepsis score pediatric septic shock 2024',d:'Tiêu chuẩn nhiễm khuẩn huyết và sốc nhiễm khuẩn trẻ em 2024.',k:['px_r','px_v','px_l','px_a','px_m','px_c1','px_c2','px_c3','px_c4','px_n'],
+ b:function(){return one('px_r','Hô hấp',[[0,'P/F ≥ 400 hoặc S/F ≥ 292, hoặc không hỗ trợ'],[1,'P/F < 400 hoặc S/F < 292 khi có hỗ trợ hô hấp bất kỳ'],[2,'P/F 100–200 hoặc S/F 148–220 và thở máy xâm nhập'],[3,'P/F < 100 hoặc S/F < 148 và thở máy xâm nhập']],0,1)
+  +one('px_v','Thuốc vận mạch',[[0,'Không'],[1,'1 thuốc'],[2,'≥ 2 thuốc']])+one('px_l','Lactat (mmol/L)',[[0,'< 5'],[1,'5–10,9'],[2,'≥ 11']])+one('px_a','Tuổi (để đánh giá HA trung bình)',PX_A.map(function(x){return[0,x[2]]}),1)+ips([['px_m','HA trung bình','mmHg']])
+  +tgs('Đông máu (tối đa 2)',[['px_c1','Tiểu cầu < 100 G/L',1],['px_c2','INR > 1,3',1],['px_c3','D-dimer > 2 mg/L FEU',1],['px_c4','Fibrinogen < 1 g/L',1]])+one('px_n','Thần kinh',[[0,'Glasgow > 10, đồng tử còn phản xạ'],[1,'Glasgow ≤ 10'],[2,'Đồng tử cố định hai bên']],0,1)},
+ r:function(){var r=pt('px_r',[[0],[1],[2],[3]]),v=pt('px_v',[[0],[1],[2]]),l=pt('px_l',[[0],[1],[2]]),n=pt('px_n',[[0],[1],[2]]),m=num('px_m');if(r==null||v==null||l==null||n==null||V.px_a==null||!(m>0))return NONE('Chọn đủ các mục, nhập HA trung bình');
+  var A=PX_A[V.px_a],mp=m>A[0]?0:m>=A[1]?1:2,cv=v+l+mp,co=Math.min(2,sum([['px_c1',0,1],['px_c2',0,1],['px_c3',0,1],['px_c4',0,1]])),s=r+cv+co+n;
+  return R(s,'điểm',s>=2?(cv>=1?'Sốc nhiễm khuẩn (nếu nghi nhiễm khuẩn): tim mạch '+cv+' điểm':'Nhiễm khuẩn huyết (nếu nghi nhiễm khuẩn)'):'Chưa đủ tiêu chuẩn (cần ≥ 2)',s>=2?'r':'g')},
+ x:ul(['Nhiễm khuẩn huyết: nghi nhiễm khuẩn và Phoenix ≥ 2. Sốc nhiễm khuẩn: nhiễm khuẩn huyết và ≥ 1 điểm tim mạch','Tim mạch tối đa 6: vận mạch, lactat, HA trung bình theo tuổi, mỗi mục 0–2','S/F chỉ dùng khi SpO₂ ≤ 97%','Áp dụng trẻ < 18 tuổi; không dùng cho trẻ sơ sinh có tuổi sau kinh < 37 tuần','Không dùng để phát hiện sớm: trẻ nghi nhiễm khuẩn có rối loạn tưới máu vẫn cần xử trí ngay dù chưa đủ điểm']),s:'Schlapbach LJ, JAMA 2024;331:665. Sanchez-Pinto LN, JAMA 2024;331:675.'});
+T.push({id:'sofa2',g:'hs',n:'SOFA-2 (2025)',e:'SOFA-2 sequential organ failure assessment 2025',d:'Bản SOFA cập nhật 2025, có hỗ trợ tạng hiện đại.',k:['s2_b','s2_d','pao2','fio2','s2_av','s2_ec','s2_c','bil','scr','s2_u','s2_rrt','plt'],
+ b:function(){return one('s2_b','Thần kinh (Glasgow trước an thần hoặc đáp ứng)',[[0,'Glasgow 15, làm theo lệnh'],[1,'Glasgow 13–14, đáp ứng đúng chỗ đau'],[2,'Glasgow 9–12, rút chi khi đau'],[3,'Glasgow 6–8, gấp chi khi đau'],[4,'Glasgow 3–5, duỗi, không đáp ứng, giật cơ toàn thân']],0,1)+tgs('',[['s2_d','Đang dùng thuốc điều trị mê sảng',null]])
+  +ips([['pao2','PaO₂','mmHg'],['fio2','FiO₂','% hoặc 0,x']],'Hô hấp')+tgs('',[['s2_av','Hỗ trợ thở nâng cao: oxy dòng cao, CPAP, BiPAP, thở máy',null],['s2_ec','ECMO vì suy hô hấp',null]])
+  +one('s2_c','Tim mạch (NA + adrenalin, µg/kg/ph)',[[0,'HATB ≥ 70, không vận mạch'],[1,'HATB < 70, không vận mạch'],[2,'NA + A ≤ 0,2, hoặc thuốc vận mạch, tăng co khác bất kỳ'],[3,'NA + A > 0,2–0,4, hoặc ≤ 0,2 kèm thuốc khác'],[4,'NA + A > 0,4, hoặc 0,2–0,4 kèm thuốc khác, hoặc hỗ trợ cơ học (ECMO VA, IABP…)']],0,1)
+  +ips([['bil','Bilirubin','µmol/L'],['scr','Creatinin','µmol/L'],['plt','Tiểu cầu','G/L']],'Gan, thận, đông máu')+one('s2_u','Nước tiểu',[[0,'≥ 0,5 mL/kg/h'],[1,'< 0,5 trong 6–12 giờ'],[2,'< 0,5 ≥ 12 giờ'],[3,'< 0,3 ≥ 24 giờ hoặc vô niệu ≥ 12 giờ']],0,1)+tgs('',[['s2_rrt','Đang lọc máu hoặc có chỉ định lọc máu (kể cả lọc máu mạn)',null]])},
+ r:function(){var b=V.s2_b,c=V.s2_c,p=num('pao2'),fi=fio(),bi=num('bil'),cr=num('scr'),pl=num('plt'),miss=[];
+  var B=b==null?null:(V.s2_d?Math.max(1,b):b);if(B==null)miss.push('thần kinh');
+  var Rr=null;if(V.s2_ec)Rr=4;else if(p>0&&fi>0){var pf=p/fi;Rr=pf<=75&&V.s2_av?4:pf<=150&&V.s2_av?3:pf<=225?2:pf<=300?1:0}else miss.push('hô hấp');
+  if(c==null)miss.push('tim mạch');var L=bi>0?(bi<=20.6?0:bi<=51.3?1:bi<=102.6?2:bi<=205?3:4):null;if(L==null)miss.push('gan');
+  var K=null;if(V.s2_rrt)K=4;else if(cr>0){var cp=cr<=110?0:cr<=170?1:cr<=300?2:3;K=cp===0?0:Math.max(cp,V.s2_u||0)}else miss.push('thận');
+  var H=pl>=0&&V.plt!==''&&V.plt!=null?(pl<=50?4:pl<=80?3:pl<=100?2:pl<=150?1:0):null;if(H==null)miss.push('đông máu');
+  if(miss.length)return NONE('Còn thiếu: '+miss.join(', '));var s=B+Rr+c+L+K+H;
+  return R(s,'/ 24','TK '+B+' · HH '+Rr+' · TM '+c+' · Gan '+L+' · Thận '+K+' · ĐM '+H+' · tử vong hồi sức '+(s<=7?'< 20%':s<=11?'20–40%':s<=14?'40–60%':s<=19?'60–80%':'> 80%'),s>=12?'r':s>=8?'y':'g')},
+ x:ul(['Dùng giá trị xấu nhất trong 24 giờ','Thần kinh: lấy Glasgow trước an thần; dùng thuốc điều trị mê sảng thì ít nhất 1 điểm','ECMO vì suy hô hấp: hô hấp 4 điểm, không tính tim mạch; ECMO vì tim: tính 4 điểm cả tim mạch và hô hấp','Noradrenalin tính theo dạng base','Thận: khi creatinin còn bình thường thì không tính điểm nước tiểu (theo cách tính của UpToDate); lọc máu chỉ để lọc độc chất, cytokine không tính','Sepsis-3 vẫn định nghĩa theo SOFA gốc; SOFA-2 là bản cập nhật để mô tả suy tạng']),s:'Ranzani OT, JAMA 2025;334:2090. Moreno R, JAMA Netw Open 2025. Cách tính theo UpToDate 01/2027.'});
+/* ================= GIAO DIỆN ================= */
+var SEA='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+function star(on){return'<svg width="22" height="22" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>'}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function mv(id,after){var i=T.findIndex(function(t){return t.id===id}),x=T.splice(i,1)[0];T.splice(T.findIndex(function(t){return t.id===after})+1,0,x)}
+mv('sofa2','so');mv('gpn','ar');mv('gprf','gpn');
+T.forEach(function(t){t._q=norm(t.n+' '+t.e+' '+t.d)});
+function byId(id){return T.filter(function(t){return t.id===id})[0]}
+function row(t){var on=FAV.indexOf(t.id)>=0;return'<div class="ro"><button class="o" data-open="'+t.id+'"><b>'+t.n+'</b><small>'+t.d+'</small></button><button class="st'+(on?' on':'')+'" data-fav="'+t.id+'" aria-label="Đánh dấu">'+star(on)+'</button></div>'}
+function list(){
+ $('hd').innerHTML='<div class="sb"><label>'+SEA+'<input id="q" placeholder="Tìm thang điểm, công thức" value="'+Q.replace(/"/g,'&quot;')+'" autocomplete="off">'+(Q?'<button class="cl" data-clrq="1" aria-label="Xóa">×</button>':'')+'</label></div><nav class="gc">'+[['fav','★ Đánh dấu'],['all','Tất cả']].concat(G).map(function(g){return'<button data-g="'+g[0]+'" class="'+(GRP===g[0]?'on':'')+'">'+g[1]+'</button>'}).join('')+'</nav>';
+ $('rb').className='rb hid';var q=norm(Q.trim()),h='';
+ var L=T.filter(function(t){return(!q||t._q.indexOf(q)>=0)&&(GRP==='all'||q||(GRP==='fav'?FAV.indexOf(t.id)>=0:t.g===GRP))});
+ if(GRP==='fav'&&!q){L=FAV.map(byId).filter(Boolean);h=L.length?'<div class="li">'+L.map(row).join('')+'</div>':'<div class="em">Bấm ☆ cạnh thang hay dùng để đưa vào đây.</div>'}
+ else if(GRP==='all'||q){G.forEach(function(g){var a=L.filter(function(t){return t.g===g[0]});if(a.length)h+='<div class="gh">'+g[1]+'</div><div class="li">'+a.map(row).join('')+'</div>'});if(!h)h='<div class="em">Không tìm thấy.</div>'}
+ else h='<div class="li" style="margin-top:6px">'+L.map(row).join('')+'</div>';
+ $('m').innerHTML=h}
+function detail(){var t=byId(CUR),on=FAV.indexOf(t.id)>=0;
+ $('hd').innerHTML='<div class="dh"><button class="bk" data-back="1">‹ Danh sách</button><h2>'+t.n+'</h2><button class="st'+(on?' on':'')+'" data-fav="'+t.id+'" aria-label="Đánh dấu">'+star(on)+'</button></div>';
+ $('m').innerHTML='<div class="sh">'+t.b()+'</div>'+det('Cách tính, lưu ý',t.x)+det('Nguồn','<p class="src">'+t.s+' Chỉ hỗ trợ tính nhanh, không thay thế đánh giá lâm sàng.</p>');rs()}
+function rs(){var t=byId(CUR);if(!t)return;var r=t.r();$('rb').className='rb '+r.c;$('rb').innerHTML='<div><b>'+r.b+(r.u?'<u>'+r.u+'</u>':'')+'</b><button class="x" data-clr="1">Xóa</button><p>'+r.t+'</p></div>'}
+function draw(){if(CUR&&byId(CUR))detail();else{CUR=null;list()}}
+function open(id){CUR=id;draw();scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,y=scrollY;
+ if(d.open){open(d.open);return}
+ if(d.back){CUR=null;draw();scrollTo(0,0);return}
+ if(d.fav){var i=FAV.indexOf(d.fav);if(i>=0)FAV.splice(i,1);else FAV.push(d.fav);saveFav();draw();scrollTo(0,y);return}
+ if(d.g){GRP=d.g;Q='';draw();scrollTo(0,0);return}
+ if(d.clrq){Q='';draw();var q=$('q');if(q)q.focus();return}
+ if(d.k){var k=d.k,v=+d.v;V[k]=V[k]===v?null:v}
+ else if(d.c){V[d.c]=!V[d.c]}
+ else if(d.c0){V[d.c0]=false}
+ else if(d.c1){V[d.c1]=true}
+ else if(d.clr){byId(CUR).k.forEach(function(k){delete V[k]})}else return;
+ detail();scrollTo(0,y)});
+document.addEventListener('input',function(e){if(e.target.id==='q'){Q=e.target.value;var p=e.target.selectionStart;list();var q=$('q');q.focus();try{q.setSelectionRange(p,p)}catch(_){}return}var k=e.target.dataset.i;if(!k)return;V[k]=e.target.value;rs()});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'||!e.target.dataset||!e.target.dataset.i)return;e.preventDefault();var a=[].slice.call(document.querySelectorAll('[data-i]')),i=a.indexOf(e.target);if(a[i+1])a[i+1].focus();else e.target.blur()});
+try{var h0=location.hash.replace('#','');if(h0&&byId(h0))CUR=h0}catch(e){}
+if(!CUR&&FAV.length)GRP='fav';
+draw();
+})();
+</script></body></html>

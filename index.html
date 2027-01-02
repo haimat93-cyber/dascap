@@ -9294,6 +9294,7 @@ function mtLoad(){if(window.MT)return Promise.resolve();if(MT_P)return MT_P;
 const PG_VER='2026-12-25a';
 function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
+  ct:{t:'Công cụ tính',file:'CongCuTinh.html',css:`.eh .t{display:none!important}`},
   stl:{t:'Chỉnh liều theo suy thận',file:'ChinhLieuSuyThan.html',css:`.eh .t{display:none!important}`},
   cc:{t:'Cấp cứu trong mổ',file:'CapCuuTrongMo.html',css:`.eh .t{display:none!important}`},
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',css:`.kx-title,.kx-crumb{display:none!important}.kx-top .kx-search{flex:1;max-width:none}`},
@@ -9377,7 +9378,7 @@ async function prSave(kind,i,del){const old=i==null?null:(PROTOS[kind]||[])[i];
   try{const r=await busy(()=>call('waSaveProto',kind,item,getToken()));showToast(r.message);await protoLoad(true);renderPro()}catch(e){reopenErr(back,e)}}
 function prSetTab(t){PR_TAB=t;try{LS.setItem('DASCAP_PRT',t)}catch(e){}renderPro()}
 /* Lưới trang phác đồ: [mã trang, tên, màu, hình] */
-const PG_MENU=[['Cấp cứu',[['cc','Cấp cứu trong mổ','#dc2626','<path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5M12 17.5h.01"/>']]],['Gây mê',[
+const PG_MENU=[['Cấp cứu',[['cc','Cấp cứu trong mổ','#dc2626','<path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v4.5M12 17.5h.01"/>']]],['Công cụ',[['ct','Công cụ tính','#0f766e','<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/>']]],['Gây mê',[
   ['nkq','Đặt NKQ khó','#0f766e','<rect x="13.5" y="2.5" width="5" height="10.5" rx="1.6"/><path d="M14.5 6h3M14.5 9h3M16 13v2.2h-5.5C6.6 15.2 4 17.300 3 21c3-2.400 5-3 8-3h5.500a2.500 2.500 0 0 0 2-4"/>'],
   ['bp','Béo phì','#b45309','<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 10.500a5.500 5.500 0 0 1 10 0l-3 1.500h-4zM12 11.500l1.500-3"/>'],
   ['mt','Mổ tim','#be123c','<path d="M12 20.500C6 16 2.500 12.700 2.500 8.600A4.900 4.900 0 0 1 12 6.700a4.900 4.900 0 0 1 9.500 1.900c0 4.100-3.500 7.400-9.500 11.900z"/><path d="M5.500 12h3l1.500-3 2.500 5.500 1.500-2.500h4"/>']]],
@@ -14657,7 +14658,7 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
   const rgb=h=>{h=h.replace('#','');return[0,2,4].map(k=>parseInt(h.substr(k,2),16)).join(',')};
   const CV=c=>`--c:${c};--r:${rgb(c)}`;
   const GO=SV('<path d="M5 12h14M13 6l6 6-6 6"/>',20),CH=SV('<path d="M9 6l6 6-6 6"/>',18);
-  const PD_SUB={cc:'Tăng thân nhiệt ác tính · phản vệ · ngộ độc thuốc tê',nkq:'Đường thở khó',bp:'Bệnh nhân béo phì',mt:'Phiếu gây mê mổ tim',gtv:'Kỹ thuật dưới siêu âm',rg:'Tính liều thuốc tê',cdong:'Gây tê và thuốc chống đông',crrt:'Lọc máu liên tục',ecmo:'Tim phổi nhân tạo',sahs:'Siêu âm tại giường',nh:'Servier Medical Art'};
+  const PD_SUB={ct:'70 thang điểm, công thức gây mê hồi sức',cc:'Tăng thân nhiệt ác tính · phản vệ · ngộ độc thuốc tê',nkq:'Đường thở khó',bp:'Bệnh nhân béo phì',mt:'Phiếu gây mê mổ tim',gtv:'Kỹ thuật dưới siêu âm',rg:'Tính liều thuốc tê',cdong:'Gây tê và thuốc chống đông',crrt:'Lọc máu liên tục',ecmo:'Tim phổi nhân tạo',sahs:'Siêu âm tại giường',nh:'Servier Medical Art'};
   const PK_C={gm:'#7c3aed',gd:'#ea580c',hs:'#0d9488'};
   const PK_I={gm:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>',gd:'<path d="M10.5 20.5l10-10a4.95 4.95 0 0 0-7-7l-10 10a4.95 4.95 0 0 0 7 7zM8.5 8.5l7 7"/>',hs:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
   thModeBar=function(){const act=TH_MODE==='rg'?'pro':TH_MODE;
