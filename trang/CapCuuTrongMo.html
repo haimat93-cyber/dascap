@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cấp cứu trong mổ</title>
+<style>
+:root{color-scheme:light;--ink:#0f172a;--sub:#5b6678;--line:#e5e9f0;--a:#dc2626;--al:#fef2f2;--navy:#1e3a8a}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;color:var(--ink);background:#f4f6f9;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+.eh{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(15,23,42,.05)}
+.eh .t{display:flex;align-items:center;padding:10px 14px 0;max-width:980px;margin:0 auto}.eh h1{font-size:18px;margin:0}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 12px;max-width:980px;margin:0 auto}
+.kg{display:flex;align-items:center;background:#f1f4f8;border:1px solid #d9e0ea;border-radius:12px;height:46px;padding:0 10px 0 12px;gap:4px;flex:0 0 auto}
+.kg input{width:58px;border:0;background:none;font-size:22px;font-weight:800;text-align:right;outline:none;padding:0}.kg span{font-weight:600;color:var(--sub)}
+.ag{display:flex;background:#f1f4f8;border:1px solid #d9e0ea;border-radius:12px;padding:3px;height:46px;flex:1;max-width:240px}.ag button{flex:1;border:0;background:none;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--sub);cursor:pointer}.ag .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px 10px;max-width:980px;margin:0 auto}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:56px;padding:6px 4px;font-size:13.5px;font-weight:800;color:var(--sub);cursor:pointer;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}@media(min-width:620px){.tabs button{flex-direction:row;gap:7px;font-size:14.5px}}
+.tabs button i{font-style:normal;font-size:18px}.tabs .on{border-color:var(--a);background:var(--al);color:var(--a)}
+main{max-width:980px;margin:0 auto;padding:12px 12px 40px}
+.sg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.sg span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:600;color:#334155}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.st li>b{width:32px;height:32px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:16px}
+.st li.x>b{background:#0f172a}.st li>div{min-width:0;padding-top:4px}.st p{margin:0;font-weight:700;font-size:16.5px}.st small{display:block;color:var(--sub);font-size:14px;margin-top:2px;font-weight:500}
+.ds{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.d{flex:1 1 120px;max-width:220px;background:var(--al);border:1px solid color-mix(in srgb,var(--a) 25%,#fff);border-radius:12px;padding:8px 12px;min-width:128px}
+.d b{display:block;font-size:26px;line-height:1.1;font-weight:850;color:var(--a);letter-spacing:-.3px}.d b u{text-decoration:none;font-size:15px;font-weight:700;margin-left:3px}.d span{display:block;font-size:13px;color:#475569;margin-top:2px}
+.d.k b{font-size:18px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin:18px 0 8px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:8px}details>summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}details>summary::-webkit-details-marker{display:none}details>summary::after{content:"›";transform:rotate(90deg);font-size:20px;color:var(--sub);transition:transform .15s}details[open]>summary::after{transform:rotate(-90deg)}
+details>div{padding:0 14px 12px;font-size:15px}details ul{margin:0;padding-left:18px}details li{margin-bottom:5px}
+.src{font-size:13px;color:var(--sub)}
+.nb{font-size:14px;color:var(--sub);margin:10px 2px 0}
+@media(min-width:760px){.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}.cols h2:first-child{margin-top:0}}
+</style></head>
+<body>
+<header class="eh"><div class="t"><h1>Cấp cứu trong mổ</h1></div>
+<div class="bar"><label class="kg"><input id="kg" inputmode="decimal" placeholder="—" aria-label="Cân nặng"><span>kg</span></label><div class="ag" id="ag"><button data-v="nl" class="on">Người lớn</button><button data-v="te">Trẻ em</button></div></div>
+<nav class="tabs" id="tabs"></nav></header>
+<main id="m"></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},CUR='mh',KG='',AG='nl';
+try{var q=location.hash.replace('#','');if(q)CUR=q}catch(e){}
+var T=[['mh','🔥','Tăng thân nhiệt ác tính','#dc2626','#fef2f2'],['pv','⚡','Phản vệ','#db2777','#fdf2f8'],['last','💉','Ngộ độc thuốc tê','#7c3aed','#f5f3ff']];
+function k(){var v=parseFloat(String(KG).replace(',','.'));return v>0&&v<=250?v:0}
+function te(){return AG==='te'}
+function f(x,d){var p=Math.pow(10,d||0);return(Math.round(x*p)/p).toLocaleString('vi-VN')}
+/* ô liều: số to + đơn vị + 1 dòng nhỏ */
+function D(v,u,s,c){return'<div class="d'+(c?' '+c:'')+'"><b>'+v+(u?'<u>'+u+'</u>':'')+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>'}
+function pk(per,u,max,dec){var w=k();if(!w)return null;var p=String(per).split('–').map(function(x){return parseFloat(x.replace(',','.'))*w});if(max)p=p.map(function(x){return Math.min(x,max)});return p.map(function(x){return f(x,dec||0)}).join('–')}
+function Dk(per,u,max,lab,dec){var v=pk(per,u,max,dec);return v?D(v,u,per+' '+u+'/kg'+(max?' · tối đa '+f(max)+' '+u:'')+(lab?' · '+lab:'')):D(per,u+'/kg',(max?'tối đa '+f(max)+' '+u:'')+(lab?(max?' · ':'')+lab:''))}
+function step(p,s,ds,x){return'<li'+(x?' class="x"':'')+'><b>'+(x||'')+'</b><div><p>'+p+'</p>'+(s?'<small>'+s+'</small>':'')+(ds?'<div class="ds">'+ds+'</div>':'')+'</div></li>'}
+function steps(a){var n=0;return'<ol class="st">'+a.map(function(x){return x[3]?step(x[0],x[1],x[2],x[3]):(n++,step(x[0],x[1],x[2],0).replace('<b></b>','<b>'+n+'</b>'))}).join('')+'</ol>'}
+function det(t,h,o){return'<details'+(o?' open':'')+'><summary>'+t+'</summary><div>'+h+'</div></details>'}
+function ul(a){return'<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
+function sg(a){return'<div class="sg">'+a.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>'}
+var S={
+mh:function(){var w=k(),dm=w?2.5*w:0,K=te();
+ return sg(['EtCO₂ tăng dù tăng thông khí','Nhịp nhanh','Co cứng cơ, cứng hàm','Toan hỗn hợp','K⁺ tăng','Sốt (thường muộn)'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, lấy hộp dantrolen','Báo phẫu thuật viên kết thúc mổ sớm'],
+  ['Tắt khí mê, bỏ succinylcholin','Chuyển sang thuốc mê tĩnh mạch'],
+  ['Oxy 100%, khí ≥ 10 L/ph','Tăng thông khí; có bộ lọc than hoạt thì lắp vào'],
+  ['Dantrolen tiêm nhanh','Nhắc lại đến khi EtCO₂ và nhịp tim giảm',(w?D(f(dm),'mg','2,5 mg/kg')+D(Math.ceil(dm/20),'lọ 20 mg','mỗi lọ pha 60 mL nước cất'):D('2,5','mg/kg','nhập cân nặng để ra số lọ'))+D(w?f(10*w):'10','mg'+(w?'':'/kg'),'tổng có thể cần, hoặc hơn','k')],
+  ['Khí máu, K⁺, CK','Làm lại nhiều lần'],
+  ['Làm mát khi > 39 °C','Dừng khi xuống 38 °C'],
+  ['Sonde tiểu','Giữ nước tiểu 1–2 mL/kg/h']])+'</div><div><h2>Nếu K⁺ > 6 hoặc loạn nhịp</h2>'+steps([
+  ['Canxi','Tiêm chậm, nhắc lại sau 5 phút nếu cần',K?Dk('0,1–0,2','mL',20,'CaCl₂ 10%',1):D('5–10','mL','CaCl₂ 10%'),'Ca'],
+  ['Insulin + glucose','Thử đường máu mỗi giờ',K?Dk('0,1','đv',10,'insulin',1)+Dk('5','mL',null,'glucose 10%'):D('10','đv','insulin')+D('50','mL','glucose 50%'),'G'],
+  ['Natri bicarbonat 8,4%','Không chung đường với canxi',Dk('1–2','mL',100),'Na']])+
+  det('Sau cơn',ul(['Hồi sức ít nhất 24 giờ: theo dõi tái phát, tiêu cơ vân, đông máu rải rác','Dantrolen 1 mg/kg mỗi 4–6 giờ'+(w?' ('+f(w)+' mg)':'')+', hoặc 0,25 mg/kg/h, ít nhất 24 giờ','Loạn nhịp: theo ACLS, tránh chẹn kênh canxi','Hẹn khám xác định nguy cơ cho người bệnh và gia đình']))+
+  det('Các hướng dẫn khác nhau',ul(['Dantrolen: UpToDate, MHAUS 2,5 mg/kg nhắc lại 2,5 mg/kg. AAGBI 2021: 2–3 mg/kg rồi 1 mg/kg mỗi 5 phút đến khi EtCO₂ < 45 mmHg và nhiệt < 38,5 °C','Nước tiểu: AAGBI > 2 mL/kg/h khi tiểu myoglobin']))+'</div></div>'},
+pv:function(){var w=k(),K=te();
+ return sg(['Tụt huyết áp','Co thắt phế quản, áp lực thở tăng','SpO₂ giảm','Nhịp nhanh','Mày đay, phù (có thể không có)'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, ngừng thuốc nghi ngờ','Kháng sinh, giãn cơ, chlorhexidin, thuốc nhuộm, máu, keo, latex'],
+  ['Oxy 100%, giữ đường thở',''],
+  ['Adrenalin tĩnh mạch','Nhắc lại hoặc tăng liều mỗi 1–2 phút',K?Dk('1','mcg',null,'pha 10 mcg/mL',1):D('50','mcg','0,5 mL của 1 mg/10 mL')],
+  ['Dịch nhanh','NaCl 0,9%, nhắc lại theo đáp ứng',K?Dk('20','mL',null,'mỗi lần'):D('1–2','L','chảy nhanh')],
+  ['Không đo được huyết áp','Ép tim, theo ACLS'],
+  ['Vẫn tụt: truyền adrenalin','Chỉnh theo đáp ứng',K?Dk('0,1–1','mcg/ph',10,'',1).replace('mcg/ph/kg','mcg/kg/ph'):D('2–10','mcg/ph','')],
+  ['Lấy máu đo tryptase','Sớm khi ổn định, lại sau 1–4 giờ và sau 24 giờ']])+
+  '<p class="nb">Chưa có đường truyền: adrenalin tiêm bắp '+(w?'<b>'+pk('10','mcg',K&&w<30?300:500)+' mcg</b> (10 mcg/kg)':'10 mcg/kg')+', tối đa '+(K&&w&&w<30?'300':'500')+' mcg.</p></div><div><h2>Khi không đáp ứng</h2>'+steps([
+  ['Thêm vận mạch','Noradrenalin hoặc vasopressin','','+'],
+  ['Đang dùng chẹn beta','Glucagon',K?'':D('1–5','mg','tiêm chậm 5 phút'),'+'],
+  ['Co thắt phế quản','Salbutamol',D('4–8','nhát','qua ống NKQ')+D('2,5','mg','khí dung','k'),'+'],
+  ['Siêu âm tim','Sau 2 L dịch (trẻ em 40 mL/kg) vẫn tụt','','+']])+
+  det('Thêm',ul(['Corticoid, kháng H1, H2: sau khi đã hồi sức, chưa chứng minh có lợi','Loại trừ: tràn khí, chèn ép tim, nhồi máu, hít sặc, tắc mạch phổi','Theo dõi 12–24 giờ; hẹn khám dị ứng']))+
+  det('Các hướng dẫn khác nhau',ul(['Adrenalin TM người lớn: AAGBI, Resuscitation Council UK 50 mcg; UpToDate 10–100 mcg tùy mức nặng','Truyền adrenalin trẻ em: UpToDate 0,1–1 mcg/kg/ph; Resuscitation Council UK 0,08–0,17 mcg/kg/ph rồi chỉnh','Glucagon: AAGBI 1 mg; UpToDate 1–5 mg']))+'</div></div>'},
+last:function(){var w=k(),lb=w?Math.min(1.5*w,100):0;
+ return sg(['Tê quanh miệng, ù tai','Lú lẫn, co giật','Loạn nhịp, tụt huyết áp','Ngừng tim'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Ngừng thuốc tê, gọi hỗ trợ','Lấy nhũ dịch lipid 20%'],
+  ['Oxy 100%, giữ đường thở','Co giật: benzodiazepin'],
+  ['Lipid 20% tiêm trong 2–3 phút','Người > 70 kg: 100 mL',w?D(f(lb),'mL','1,5 mL/kg'):D('1,5','mL/kg','tối đa 100 mL')],
+  ['Rồi truyền liên tục','Chưa ổn: tiêm lại tối đa 2 lần, tăng lên 0,5 mL/kg/ph',w?D(f(0.25*w,1),'mL/ph','0,25 mL/kg/ph')+D(f(12*w),'mL','tổng tối đa','k'):D('0,25','mL/kg/ph','tổng tối đa 12 mL/kg')],
+  ['Ngừng tim','Cấp cứu ngừng tuần hoàn',w?D('≤ '+f(w),'mcg','adrenalin ≤ 1 mcg/kg'):D('≤ 1','mcg/kg','adrenalin liều nhỏ')]])+'</div><div><h2>Lưu ý</h2>'+
+  det('Tránh dùng',ul(['Vasopressin','Chẹn kênh canxi, chẹn beta','Thuốc tê khác (lidocain chống loạn nhịp)','Propofol liều cao khi huyết động không ổn']),1)+
+  det('Thêm',ul(['Người béo phì: tính lipid theo cân nặng nạc','Không đáp ứng: cân nhắc ECMO','Theo dõi ≥ 2 giờ nếu chỉ co giật, ≥ 4–6 giờ nếu có loạn nhịp, tụt huyết áp','Liều tối đa thuốc tê: mục Gây tê vùng']))+'</div></div>'}};
+function src(){return det('Nguồn','<p class="src">UpToDate 01/2027 (Malignant hyperthermia rapid overview; Perioperative anaphylaxis; Epinephrine pediatric). Association of Anaesthetists QRH 2021 (tăng thân nhiệt ác tính). Resuscitation Council UK và Association of Anaesthetists 2024 (phản vệ trong mổ). ASRA 2020 (ngộ độc thuốc tê). Tóm tắt để xử trí nhanh, không thay thế phác đồ khoa.</p>')}
+function draw(){var t=T.filter(function(x){return x[0]===CUR})[0];document.documentElement.style.setProperty('--a',t[3]);document.documentElement.style.setProperty('--al',t[4]);
+ $('tabs').innerHTML=T.map(function(x){return'<button data-t="'+x[0]+'" class="'+(x[0]===CUR?'on':'')+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('');
+ [].forEach.call($('ag').children,function(b){b.classList.toggle('on',b.dataset.v===AG)});
+ var o={};[].forEach.call(document.querySelectorAll('details'),function(d,i){o[i]=d.open});
+ $('m').innerHTML=S[CUR]()+src()}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t){CUR=b.dataset.t;draw();scrollTo(0,0)}else if(b.closest('#ag')){AG=b.dataset.v;draw()}});
+$('kg').addEventListener('input',function(e){KG=e.target.value;draw()});
+draw()})();
+</script></body></html>
