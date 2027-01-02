@@ -44,6 +44,11 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 48px}
 .ans{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:#ecfdf5;border-left:4px solid #10b981;border-radius:8px;padding:10px 14px;margin:6px 0 2px}.ans .al{font-size:12.5px;color:#047857;font-weight:600}.ans b{font-size:16px;color:#064e3b}.ans .alt{flex-basis:100%;font-size:12.5px;color:#92400e}.ans.wait{background:#fffbeb;border-color:#f59e0b}.ans.wait b{color:#92400e;font-size:14px;font-weight:600}
 details.full{margin-top:6px}details.full>summary{cursor:pointer;font-size:12.5px;color:#64748b;list-style:none;padding:4px 0}details.full>summary::before{content:"▸ "}details.full[open]>summary::before{content:"▾ "}
 .rows>.sh{grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;padding:10px 0 4px;border:0;background:none}
+.f .rk{grid-column:span 2;justify-content:flex-end}.f .rk .lr{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.f .rk select.ul{height:22px;width:auto;padding:0 2px;font-size:12px;border:0;background:none;color:#0f766e;font-weight:700}.calc:not(.dialy) .rk,.calc.crrt .rk{display:none!important}.calc.dialy:not(.crrt) .f label.rk{display:flex!important}
+.f .rkh{grid-column:1/-1!important;font-size:13.5px;font-weight:700;color:#0f766e;padding-top:6px;border-top:1px dashed var(--line)}.rkh small{font-weight:500;color:var(--sub)}
+.in2 .u2{flex:0 0 auto;align-self:center;font-size:12.5px;color:var(--sub)}
+.d .rl{background:#fef9c3!important;box-shadow:inset 3px 0 0 #eab308;opacity:1}
+@media(max-width:760px){.calc.dialy:not(.crrt) .f{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.f .rk{grid-column:span 1}.f .rkh{grid-column:1/-1}}
 </style></head>
 <body>
 <div class="eh"><div class="t"><h1>Chỉnh liều thuốc theo suy thận</h1></div></div>
@@ -60,7 +65,17 @@ details.full{margin-top:6px}details.full>summary{cursor:pointer;font-size:12.5px
   <label class="sc">Creatinin máu<div class="in2"><input id="scr" type="number" inputmode="decimal" placeholder="100"><select id="un"><option value="u">µmol/L</option><option value="m">mg/dL</option></select></div></label>
   <label class="sc">Cách tính<select id="mth"><option value="cg">CrCl Cockcroft-Gault (mL/phút)</option><option value="ck">eGFR CKD-EPI 2021 (mL/phút/1,73 m²)</option><option value="cb">eGFR CKD-EPI theo diện tích da (mL/phút)</option></select></label>
   <label class="sc">Cân nặng cho Cockcroft-Gault<select id="wm"><option value="a">Tự động (hiệu chỉnh nếu béo phì)</option><option value="t">Cân nặng thực</option><option value="i">Cân nặng lý tưởng</option><option value="j">Cân nặng hiệu chỉnh</option></select></label>
-  <label class="cr1 crx">Liều dịch thải (mL/kg/h)<input id="efd" type="number" inputmode="decimal" placeholder="25"></label>
+  <div class="rk rkh">Chức năng thận tồn dư <small>· nếu còn nước tiểu, thu giữa 2 lần lọc</small></div>
+  <label class="rk">Nước tiểu (mL)<input id="uv" type="number" inputmode="decimal" placeholder="500"></label>
+  <label class="rk">Thu trong (giờ)<input id="uth" type="number" inputmode="decimal" value="24"></label>
+  <label class="rk">Hoặc đã biết (mL/ph)<input id="rkd" type="number" inputmode="decimal" placeholder="—"></label>
+  <label class="rk">Urê niệu<input id="uu" type="number" inputmode="decimal" placeholder="mmol/L"></label>
+  <label class="rk">Urê sau lọc<input id="pu1" type="number" inputmode="decimal" placeholder="mmol/L"></label>
+  <label class="rk">Urê trước lọc sau<input id="pu2" type="number" inputmode="decimal" placeholder="mmol/L"></label>
+  <label class="rk"><span class="lr">Creatinin niệu<select id="ucu" class="ul" aria-label="Đơn vị"><option value="u">µmol/L</option><option value="m">mmol/L</option></select></span><input id="uc" type="number" inputmode="decimal" placeholder="—"></label>
+  <label class="rk">Creatinin sau lọc<input id="pc1" type="number" inputmode="decimal" placeholder="µmol/L"></label>
+  <label class="rk">Creatinin trước lọc sau<input id="pc2" type="number" inputmode="decimal" placeholder="µmol/L"></label>
+ <label class="cr1 crx">Liều dịch thải (mL/kg/h)<input id="efd" type="number" inputmode="decimal" placeholder="25"></label>
   <label class="cr1 crx">Giờ máy chạy / ngày<input id="efh" type="number" inputmode="decimal" placeholder="24" value="24"></label>
  </div>
  <div class="res" id="res"></div>
@@ -293,11 +308,11 @@ const UT={
 'Pethidin (meperidin)':{r:[['eGFR ≥ 60','Không chỉnh',60,1e9],['eGFR < 60','Tránh dùng (norpethidin tích lũy gây lú lẫn, giật cơ, co giật); một liều đơn để cắt run vẫn có thể cân nhắc, thận trọng',0,60]],hd:'Tránh dùng (liều đơn cắt run: cân nhắc, thận trọng)',crrt:'Tránh dùng (liều đơn cắt run: cân nhắc, thận trọng)'},
 };
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let G='',SEX='m',DIAL='',V=null,SCRU=null,V2=null,OB=false,EFF=null,WKG=0;
+let G='',SEX='m',DIAL='',RK=null,V=null,SCRU=null,V2=null,OB=false,EFF=null,WKG=0;
 const fmt=x=>x==null?'—':Math.round(x).toString();
 function seg(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)})}
 seg('sex',v=>{SEX=v;calc()});seg('dial',v=>{DIAL=v;calc()});
-['age','wt','ht','scr','un','mth','wm','efd','efh'].forEach(i=>{$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+['age','wt','ht','scr','un','mth','wm','efd','efh','uv','uth','rkd','uu','pu1','pu2','uc','ucu','pc1','pc2'].forEach(i=>{$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
 function num(i){const v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)?v:null}
 function calc(){
   document.querySelector('.calc').classList.toggle('dialy',!!DIAL);document.querySelector('.calc').classList.toggle('crrt',DIAL==='crrt');
@@ -305,7 +320,8 @@ function calc(){
   const a=num('age'),w=num('wt'),h=num('ht'),s=num('scr'),mg=$('un').value==='m',m=$('mth').value,wm=$('wm').value;
   V=null;V2=null;OB=false;SCRU=s==null?null:(mg?s*88.4:s);
   const dl=DIAL?`<span class="st r">${DIAL==='hd'?'Lọc máu ngắt quãng: liều theo dòng lọc máu':EFF?'Lọc liên tục: dịch thải thực nhận '+EFF.toFixed(1).replace('.',',')+' L/h':'Lọc liên tục: nhập liều dịch thải để chọn đúng cột liều'}</span>`:'';
-  if(DIAL){$('res').innerHTML=(DIAL==='crrt'?'':dl)+(DIAL==='hd'?'<span class="o">Không cần nhập thêm. Ngày lọc cho thuốc sau khi lọc xong.</span>':'');render();return}
+  RK=null;if(DIAL==='hd'){const r=rkCalc();RK=r.v;$('res').innerHTML=dl+r.h;render();return}
+  if(DIAL){$('res').innerHTML=dl;render();return}
   if(a==null||w==null||s==null||s<=0||a<16){$('res').innerHTML=(dl||'')+`<span class="o">${DIAL?'Người bệnh đang lọc máu thì không cần nhập creatinin.':'Nhập tuổi, cân nặng và creatinin để tính. Bảng bên dưới sẽ tô mức liều phù hợp.'}</span>`;render();return}
   const smg=mg?s:s/88.4,f=SEX==='f';
   const ibw=h?(f?45.5:50)+0.91*(h-152.4):null,adj=ibw?ibw+0.4*(w-ibw):null;
@@ -324,6 +340,18 @@ function calc(){
   const st=V==null?null:V>=60?['','Bình thường hoặc giảm nhẹ']:V>=30?['w','Giảm vừa']:V>=15?['r','Giảm nặng']:['r','Giảm rất nặng'];
   $('res').innerHTML=`<span class="v3${m==='cg'?' on':''}">CrCl Cockcroft-Gault<b>${fmt(cg)} <small>mL/phút</small></b><small>theo ${wl}</small></span><span class="v3${m==='ck'?' on':''}">eGFR CKD-EPI 2021<b>${fmt(ck)} <small>mL/phút/1,73 m²</small></b></span><span class="v3${m==='cb'?' on':''}">eGFR theo diện tích da<b>${cb==null?'—':fmt(cb)} <small>mL/phút</small></b><small>${bsa?'diện tích da '+bsa.toFixed(2).replace('.',',')+' m²':'cần chiều cao'}</small></span>${DIAL?dl:st?`<span class="st ${st[0]}">${st[1]}</span>`:'<span class="st w">Nhập chiều cao để tính theo diện tích da</span>'}${ob}`;
   render()}
+/* Chức năng thận tồn dư khi lọc ngắt quãng: độ thanh thải = nồng độ niệu × thể tích / (nồng độ máu trung bình × thời gian); lấy trung bình urê và creatinin (UpToDate, Incremental hemodialysis) */
+function rkCalc(){const uv=num('uv'),t=(num('uth')||24)*60,d=num('rkd'),uu=num('uu'),uc0=num('uc'),uc=uc0==null?null:($('ucu').value==='m'?uc0*1000:uc0);
+  const av=(a,b)=>a!=null&&b!=null?(a+b)/2:a!=null?a:b;const pu=av(num('pu1'),num('pu2')),pc=av(num('pc1'),num('pc2'));
+  const f=x=>x.toFixed(1).replace('.',',');
+  if(d!=null&&d>=0){const v=d;return{v,h:`<span class="v3 on">Chức năng thận tồn dư<b>${f(v)} <small>mL/phút</small></b><small>đã nhập</small></span>${rkMsg(v)}`}}
+  if(uv==null)return{v:null,h:'<span class="o">Liều trong bảng giả định không còn nước tiểu; ngày lọc cho thuốc sau lọc. <b>Còn nước tiểu</b> thì nhập thể tích và xét nghiệm ở trên để tính chức năng thận tồn dư.</span>'};
+  if(uv<100*t/1440)return{v:0,h:`<span class="st">Gần như vô niệu (${Math.round(uv)} mL trong ${f(t/60).replace(',0','')} giờ)</span><span class="o">Dùng liều lọc máu trong bảng.</span>`};
+  const ku=uu!=null&&pu?uu*uv/(pu*t):null,kc=uc!=null&&pc?uc*uv/(pc*t):null;
+  if(ku==null&&kc==null)return{v:null,h:'<span class="o">Nhập thêm urê hoặc creatinin niệu và máu để tính độ thanh thải.</span>'};
+  const v=ku!=null&&kc!=null?(ku+kc)/2:ku!=null?ku:kc,how=ku!=null&&kc!=null?`urê ${f(ku)} · creatinin ${f(kc)}`:ku!=null?'chỉ urê (thấp hơn GFR thật)':'chỉ creatinin (cao hơn GFR thật)';
+  return{v,h:`<span class="v3 on">Chức năng thận tồn dư<b>${f(v)} <small>mL/phút</small></b><small>${how}</small></span>${rkMsg(v)}`}}
+function rkMsg(v){return v>=5?`<span class="o">Liều khi lọc trong bảng giả định vô niệu. Với ${v.toFixed(1).replace('.',',')} mL/phút, mỗi thuốc có thêm dòng <b>tô vàng</b> theo mức thanh thải này để cân nhắc tăng liều; vancomycin, aminoglycosid chỉnh theo nồng độ.</span>`:'<span class="o">Tồn dư dưới 5 mL/phút: dùng liều lọc máu trong bảng.</span>'}
 function inRow(d,r,v){if(r[2]==null||r[2]==='hd'||r[2]==='crrt')return false;if(d.scr)v=SCRU;return v!=null&&v>=r[2]&&v<r[3]}
 function norm(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
 function render(){
@@ -334,7 +362,7 @@ function render(){
     let R=d.r.slice(),extra='',rows='',ans=null,alt='';const lab=r=>r[2]==='hd'?'Lọc máu ngắt quãng':r[2]==='crrt'?'Lọc máu liên tục (VUMC, liều cố định)':r[0];
     const cell=(l,v,c)=>`<div class="l${c}">${esc(l)}</div><div class="v${c}">${esc(v)}</div>`;const all=R.find(r=>r[0]==='Mọi mức');
     const u=typeof UT!=='undefined'?UT[d.n]:null;let urows='';const uh=u?u.r.map(r=>!DIAL&&inRow(d,r,V)):[],uh2=u&&OB&&!d.scr&&!d.cg&&!DIAL?u.r.map(r=>inRow(d,r,V2)):uh;
-    if(u){urows=`<div class="sh">UpToDate (Lexidrug), đọc 01/2027</div>`+u.r.map((r,i)=>cell(r[0],r[1],(uh[i]||uh2[i])?' hit':(DIAL?' dim':''))).join('')+(u.hd?cell('Lọc máu ngắt quãng',u.hd,DIAL==='hd'?' hit':''):'')+(u.crrt?cell('Lọc máu liên tục',u.crrt,DIAL==='crrt'?' hit':''):'')+(u.n?`<div class="crh">${esc(u.n)}</div>`:'')+`<div class="sh">Nguồn khác</div>`}
+    if(u){urows=`<div class="sh">UpToDate (Lexidrug), đọc 01/2027</div>`+u.r.map((r,i)=>cell(r[0],r[1],(uh[i]||uh2[i])?' hit':(DIAL==='hd'&&!d.scr&&RK!=null&&RK>=5&&typeof r[2]==='number'&&RK>=r[2]&&RK<r[3])?' rl':(DIAL?' dim':''))).join('')+(u.hd?cell('Lọc máu ngắt quãng',u.hd,DIAL==='hd'?' hit':''):'')+(u.crrt?cell('Lọc máu liên tục',u.crrt,DIAL==='crrt'?' hit':''):'')+(u.n?`<div class="crh">${esc(u.n)}</div>`:'')+`<div class="sh">Nguồn khác</div>`}
     if(DIAL==='crrt'&&d.cr){const c=d.cr,ci=EFF?Math.min(3,Math.max(0,Math.round(EFF)-1)):-1,cj=EFF?Math.min(2,Math.max(0,Math.round(EFF)-1)):-1;
       const colN=['1 L/h','2 L/h','3 L/h','≥ 4 L/h'],colB=['1 L/h','2 L/h','3–4 L/h'];
       if(c.nw)rows+=ci>=0?cell('Northwestern 2025 · '+colN[ci],c.nw[ci],' hit'):cell('Northwestern 2025',c.nw.map((x,i)=>colN[i]+': '+x).join(' · '),'');
@@ -351,7 +379,10 @@ function render(){
       if(ans&&WKG)ans[1]=mgx(ans[1]);if(alt&&WKG)alt=mgx(alt)}
     else if(DIAL){const dr=R.filter(r=>r[2]===DIAL);R=dr.concat(R.filter(r=>r[2]!=='hd'&&r[2]!=='crrt'));
       if(!dr.length&&!all)extra=`<div class="nod">Các nguồn đã đọc không có khuyến cáo riêng khi ${DIAL==='hd'?'lọc máu ngắt quãng':'lọc máu liên tục'}; hỏi dược lâm sàng.</div>`;
-      rows=R.map(r=>{const isD=r[2]===DIAL;return cell(lab(r),r[1],isD?' hit':(r[0]==='Mọi mức'?'':' dim'))}).join('');
+      const rk=DIAL==='hd'&&!d.scr&&RK!=null&&RK>=5?RK:null,rh=R.map(r=>rk!=null&&typeof r[2]==='number'&&r[2]!=null&&rk>=r[2]&&rk<r[3]);
+      rows=R.map((r,i)=>{const isD=r[2]===DIAL;return cell(lab(r),r[1],isD?' hit':rh[i]?' rl':(r[0]==='Mọi mức'?'':' dim'))}).join('');
+      const ri=rh.indexOf(true),uj=u&&rk!=null?u.r.findIndex(r=>typeof r[2]==='number'&&rk>=r[2]&&rk<r[3]):-1;
+      if(uj>=0)alt='Tồn dư '+rk.toFixed(0)+' mL/phút (UpToDate · '+u.r[uj][0]+'): '+u.r[uj][1];else if(ri>=0)alt='Tồn dư '+rk.toFixed(0)+' mL/phút ('+R[ri][0]+'): '+R[ri][1];
       const ud=u?u[DIAL]:null;
       ans=ud?[(DIAL==='hd'?'Lọc ngắt quãng':'Lọc liên tục')+' (UpToDate)',ud]:dr.length?[DIAL==='hd'?'Lọc ngắt quãng':'Lọc liên tục',dr.map(r=>r[1]).join(' · ')]:all?['Mọi mức',all[1]]:['', 'Chưa có khuyến cáo riêng khi lọc; hỏi dược lâm sàng'];
       if(ud&&dr.length&&extra)extra=''}

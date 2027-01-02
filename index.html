@@ -9389,9 +9389,7 @@ const PG_MENU=[['Cấp cứu',[['cc','Cấp cứu trong mổ','#dc2626','<path d
  ['Hồi sức',[
   ['crrt','CRRT','#0369a1','<rect x="8" y="4.500" width="8" height="15" rx="2.500"/><path d="M8 8h8M8 16h8M10.700 8v8M13.300 8v8M12 4.500V2H4M12 19.500V22H4M16 10.500h4.500M16 13.500h4.500"/>'],
   ['ecmo','ECMO','#334155','<path d="M4 9.500A8.500 8.500 0 0 1 20 9" stroke="#dc2626"/><path d="M20.500 4.500V9H16" stroke="#dc2626"/><path d="M20 14.500A8.500 8.500 0 0 1 4 15" stroke="#1d4ed8"/><path d="M3.500 19.500V15H8" stroke="#1d4ed8"/><text x="12" y="14.800" text-anchor="middle">O₂</text>'],
-  ['sahs','Siêu âm','#4338ca','<path d="M8.500 2.500h7l-.8 6h-5.400zM12 2.500V1"/><path d="M9.300 8.500L4.500 19.500a14 14 0 0 0 15 0L14.700 8.500"/><path d="M8 13.500a7.500 7.500 0 0 0 8 0M6.300 16.800a11 11 0 0 0 11.400 0"/>']]],
- ['Thông tin',[
-  ['nh','Nguồn hình','#64748b','<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>']]]];
+  ['sahs','Siêu âm','#4338ca','<path d="M8.500 2.500h7l-.8 6h-5.400zM12 2.500V1"/><path d="M9.300 8.500L4.500 19.500a14 14 0 0 0 15 0L14.700 8.500"/><path d="M8 13.500a7.500 7.500 0 0 0 8 0M6.300 16.800a11 11 0 0 0 11.400 0"/>']]]];
 const PG_ALL=()=>PG_MENU.flatMap(g=>g[1]);
 function pgHd(k,t,x,ctl){const m=PG_ALL().find(e=>e[0]===k)||['',t,'#0f766e',''];return `<i style="--c:${m[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[3]}</svg></i><b>${esc(t||m[1])}</b><span class="pg-ct"${k==='rg'?'':' id="pgCt"'}>${ctl||''}</span><button type="button" class="pg-x" onclick="${x}" aria-label="Đóng" title="Đóng">&times;</button>`}
 function pgFull(){document.body.classList.toggle('pg-full',TAB==='thuoc'&&TH_MODE==='rg')}
@@ -14659,7 +14657,7 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
   const rgb=h=>{h=h.replace('#','');return[0,2,4].map(k=>parseInt(h.substr(k,2),16)).join(',')};
   const CV=c=>`--c:${c};--r:${rgb(c)}`;
   const GO=SV('<path d="M5 12h14M13 6l6 6-6 6"/>',20),CH=SV('<path d="M9 6l6 6-6 6"/>',18);
-  const PD_SUB={cc:'Tăng thân nhiệt ác tính · phản vệ · ngộ độc thuốc tê',nkq:'Đường thở khó',bp:'Bệnh nhân béo phì',mt:'Phiếu gây mê mổ tim',gtv:'Kỹ thuật dưới siêu âm',rg:'Tính liều thuốc tê',cdong:'Gây tê và thuốc chống đông',crrt:'Lọc máu liên tục',ecmo:'Tim phổi nhân tạo',sahs:'Siêu âm tại giường',nh:'Servier Medical Art'};
+  const PD_SUB={cc:'Tăng thân nhiệt ác tính · phản vệ · ngộ độc thuốc tê',nkq:'Đường thở khó',bp:'Bệnh nhân béo phì',mt:'Phiếu gây mê mổ tim',gtv:'Kỹ thuật dưới siêu âm',rg:'Tính liều thuốc tê',cdong:'Gây tê và thuốc chống đông',crrt:'Lọc máu liên tục',ecmo:'Tim phổi nhân tạo',sahs:'Siêu âm tại giường'};
   const PK_C={gm:'#7c3aed',gd:'#ea580c',hs:'#0d9488'};
   const PK_I={gm:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>',gd:'<path d="M10.5 20.5l10-10a4.95 4.95 0 0 0-7-7l-10 10a4.95 4.95 0 0 0 7 7zM8.5 8.5l7 7"/>',hs:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
   thModeBar=function(){const act=TH_MODE==='rg'?'pro':TH_MODE;
@@ -14704,7 +14702,9 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
 .thf-t small{display:none!important}
 @media(max-width:480px){.thf:not(.sm) .thf-c{padding:10px 3px;gap:5px}.thf:not(.sm) .thf-t b{font-size:13px;line-height:1.2;white-space:normal}.thf:not(.sm) .thf-c>i{width:46px;height:46px}}
 #gtvModal:not(.pg-t)>#pgHd .pg-x{pointer-events:auto;width:38px;height:38px;border-radius:11px;font-size:25px;box-shadow:0 2px 8px rgba(15,23,42,.2)}`;document.head.appendChild(st);
- const _doc=tpDoc;tpDoc=function(k,h){if(!PG_TOP[k])return _doc(k,h);const sel=PG_TOP[k],add=`<style id="dascap-x">${sel}{padding-right:48px!important;box-sizing:border-box}</style>`;const x=_doc(k,h);return /<\/head>/i.test(x)?x.replace(/<\/head>/i,add+'</head>'):add+x}}
+ const IMG={cdong:2,sahs:2,nkq:1,ecmo:1,bp:1};/* 02/01 anh Hoàng: bỏ mục Nguồn hình, thay bằng chữ i nhỏ cuối trang (sau tài liệu tham khảo), bấm mới hiện ghi nguồn theo giấy phép */
+ const CR=k=>IMG[k]?`<div id="dascap-cr" style="max-width:1180px;margin:18px auto 14px;padding:0 14px;font:12px/1.5 system-ui,sans-serif;color:#64748b"><button type="button" onclick="var p=this.nextElementSibling;p.hidden=!p.hidden" aria-label="Nguồn hình" style="width:22px;height:22px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;color:#64748b;font:italic 700 12px/1 Georgia,serif;cursor:pointer;padding:0">i</button><p hidden style="margin:6px 0 0">Hình minh họa chỉnh sửa từ <a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (tách nền, thu nhỏ).${IMG[k]>1?' Một số hình tạo bằng <a href="https://BioRender.com" target="_blank" rel="noopener">BioRender</a>.':''}</p></div>`:'';
+ const _doc=tpDoc;tpDoc=function(k,h){if(!PG_TOP[k]){const x=_doc(k,h),c=CR(k);return !c?x:/<\/body>/i.test(x)?x.replace(/<\/body>(?![\s\S]*<\/body>)/i,c+'</body>'):x+c}const sel=PG_TOP[k],add=`<style id="dascap-x">${sel}{padding-right:48px!important;box-sizing:border-box}</style>`;const x=_doc(k,h);return /<\/head>/i.test(x)?x.replace(/<\/head>/i,add+'</head>'):add+x}}
 /* 13fp-5: Chỉnh liều thuốc theo suy thận nằm trong Tính liều thuốc, cả khoa dùng (anh Hoàng 02/01) */
 {const _mb5=thModeBar;thModeBar=function(){const h=_mb5.apply(this,arguments);return TH_MODE!=='inf'?h:h+`<div class="stl-w"><button type="button" class="stl-b" onclick="tpOpen('stl')"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-3 0-4.5 3.2-4.5 7 0 4.2 1.6 8.5 4.6 8.5 1.9 0 2.4-1.6 2.4-3.4 0-2-1.5-2.6-1.5-5S10.5 7.3 10.5 6C10.5 4.6 9.5 3.5 8 3.5zM16 3.5c3 0 4.5 3.2 4.5 7 0 4.2-1.6 8.5-4.6 8.5-1.9 0-2.4-1.6-2.4-3.4 0-2 1.5-2.6 1.5-5S13.5 7.3 13.5 6c0-1.4 1-2.5 2.5-2.5z"/></svg></i><span><b>Chỉnh liều theo suy thận</b><small>61 thuốc · có lọc máu, CRRT</small></span><em>›</em></button></div>`}}
 
