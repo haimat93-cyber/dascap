@@ -5427,6 +5427,23 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .tm-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 4px 18px rgba(15,23,42,.05);overflow:hidden}
 .tm-card .tm-ip{background:none;border-radius:0;padding:8px 16px 14px;margin:0;font-size:15px;line-height:1.6;color:#1e293b}
 .tm.ins .tm-card+*{margin-top:0}
+.in-pha{margin:6px 16px 4px;padding:8px 12px;background:#f0fdfa;border-radius:14px}
+.in-hd{font-size:12.5px;font-weight:700;color:#0f766e;margin-bottom:3px}
+.in-r{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;padding:5px 0;border-top:1px dashed #cbe7e2}
+.in-r{border-top:0!important;padding:2px 0!important}.in-r>b{font-size:13.5px}.in-r small{font-size:12px;color:#64748b}.in-r span{text-align:right;font-size:13px;color:#334155}
+.in-or{font-size:11.5px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.04em;margin:1px 0}
+.in-n{margin-top:4px;font-size:12.5px;color:#475569}
+.in-g{display:flex;align-items:center;gap:12px;padding:10px 16px}.in-g>span{font-weight:700;font-size:15px;white-space:nowrap}.in-g .tm-f{flex:1;height:58px;background:#ecfdf5;border:2px solid #0f766e}.in-g .tm-f input{font-size:28px}
+.tm-card .in-o{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-height:74px}
+.in-o .in-c{display:flex;align-items:baseline;gap:6px}.in-o .in-c small{font-size:13px;opacity:.85;align-self:center}.in-o .in-c b{font-size:40px;line-height:1}.in-o .in-c i{font-style:normal;font-weight:700}
+.in-o .in-nx{margin-left:auto;font-size:13px;opacity:.9}.in-o .in-ov{font-size:14px;font-weight:600}
+.in-tb{width:calc(100% - 32px);margin:12px 16px 6px;border-collapse:collapse;font-size:14px}
+.in-tb th{font-size:12px;font-weight:700;color:#475569;text-align:left;padding:6px 8px;border-bottom:1px solid #e2e8f0}.in-tb th small{font-weight:500}
+.in-tb td{padding:7px 8px;border-bottom:1px solid #f1f5f9}.in-tb td small{color:#94a3b8}.in-tb td:nth-child(n+2),.in-tb th:nth-child(n+2){text-align:center;font-weight:700}
+.in-tb td:nth-child(3){color:#0f766e}.in-tb td.st{color:#b91c1c}.in-tb tr.on td{background:#ccfbf1}.in-tb tr.on td:first-child{box-shadow:inset 3px 0 0 #0f766e}
+.in-tb td:first-child{text-align:left!important}
+@media(max-width:780px){.in-pha{margin:4px 12px}.in-r{display:flex;flex-wrap:wrap;gap:0 6px}.in-r span{margin-left:auto}.in-g{padding:8px 12px}.in-tb{width:calc(100% - 24px);margin:10px 12px 6px;font-size:13.5px}.in-o .in-c b{font-size:34px}}
+.in-goal{margin:4px 16px 14px;font-size:13.5px;color:#334155}
 .tm-lb{padding:14px 16px 0;font-size:13.5px;font-weight:600;color:#475569}
 .tm-card .tm-lb+.tm-top{padding-top:6px}
 .tm-card .tm-px{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:12px 16px 6px}
@@ -5467,7 +5484,7 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .thf,.thf.sm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:2px 10px 8px!important}
 .thf .thf-c,.thf.sm .thf-c{justify-content:center!important;gap:5px!important;padding:7px 4px!important;border-radius:12px!important}
 .thf .thf-c>i,.thf.sm .thf-c>i{display:none!important}.thf .thf-c>i svg{width:17px!important;height:17px!important}
-.thf .thf-t{align-items:center!important}.thf .thf-t b{font-size:0!important}.thf .thf-t b::after{content:attr(data-s);font-size:13px;font-weight:700}
+.thf .thf-t,.thf.sm .thf-t{align-items:center!important}.thf .thf-t b,.thf.sm .thf-t b{font-size:0!important;white-space:nowrap!important}.thf .thf-t b::after,.thf.sm .thf-t b::after{content:attr(data-s);font-size:13px;font-weight:700}
 .ti-tabs{padding:3px!important;margin:0 10px 8px!important;border-radius:12px!important}.ti-tabs button{padding:6px 4px!important;font-size:13px!important;border-radius:9px!important}
 .tm-lb{padding:10px 12px 0;font-size:12.5px}
 .tm-card .tm-px{padding:8px 12px 4px;gap:4px 8px}.tm-card .tm-px .tm-h>b{font-size:14px}.tm-card .tm-px .tm-f input{width:3.6ch;font-size:17px}.tm-card .tm-px .th2-conc{font-size:12.5px}
@@ -9604,7 +9621,21 @@ const TI_IC={f:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3
 function thMore(x){const dr=x.dr,row=(t,v,k)=>v?`<div class="tm-i ti-${k}"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TI_IC[k]}</svg></i><div><b>${t}</b><p>${v}</p></div></div>`:'';
   const h=x.isIns?insulinHtml('i'):[row('Cách pha',esc(dr.cachPha),'f'),row('Khuyến cáo',esc(dr.khuyenCao),'k'),row('Chú ý',esc(dr.luuY),'c')].join('');
   return (!x.isIns&&isHep(dr)?hepHtml(dr,x.w,x.amt,x.vol):'')+(h?(x.isIns?h:`<section class="tm-inf"><h4 class="ti-h"><i>i</i>Thông tin tham khảo</h4>${h}</section>`):'')+(x.ed?`<div class="tm-ed"><button type="button" onclick="openDrug('${esc(dr.ten)}')">Sửa thuốc này</button><button type="button" onclick="openDrug()">Thêm thuốc</button></div>`:'')}
-function thInsMob(){return `<div class="tm-ip">Pha 1 UI/mL trong NaCl 0,9%:<br>· Insulin R <b>40 UI/mL</b>: lấy 1 mL (40 UI) pha đủ <b>40 mL</b><br>· Actrapid <b>100 UI/mL</b>: lấy 0,5 mL (50 UI) pha đủ <b>50 mL</b><br>Đích đường huyết dưới <b>8,25 mmol/L</b>.</div>${insulinHtml('t')}`}
+let INS_G='';
+const INS_T=[[7,'< 7','< 126','Không','Ngừng'],[8.3,'7 – 8,2','126 – 148','Không','0,2'],[9.6,'8,3 – 9,5','149 – 171','0,5','0,5'],[11.1,'9,6 – 11','173 – 198','1','1'],[14.1,'11,1 – 14','200 – 252','2','2'],[17.1,'14,1 – 17','254 – 306','3','3'],[20.05,'17,1 – 20','308 – 360','4','4'],[1e9,'> 20','> 360','6','6']];
+function insRow(){const g=num(String(INS_G).replace(',','.'));return g>0?INS_T.findIndex(r=>g<r[0]):-1}
+function insOut(){const g=num(String(INS_G).replace(',','.')),k=insRow();if(!(g>0))return`<span>Nhập đường huyết để xem liều</span>`;
+  if(g<3.3)return`<span>Hạ đường huyết</span><div class="in-ov">Ngừng insulin · Glucose 30% 100 mL TM · thử lại sau 30 phút</div>`;
+  const r=INS_T[k],st=r[4]==='Ngừng';return`<div class="in-c"><small>Bolus</small><b>${r[3]==='Không'?'0':r[3]}</b><i>UI</i></div><div class="in-c"><small>Duy trì</small><b>${st?'Ngừng':r[4]}</b><i>${st?'':'mL/h'}</i></div><div class="in-nx">Thử lại sau ${g>17?'30 phút':'2 giờ'}</div>`}
+function insUpd(){const o=$('in_o');if(o){o.innerHTML=insOut();o.classList.toggle('over',num(String(INS_G).replace(',','.'))>0&&num(String(INS_G).replace(',','.'))<3.3)}const k=insRow();document.querySelectorAll('.in-tb tr[data-k]').forEach(t=>t.classList.toggle('on',+t.dataset.k===k))}
+function thInsMob(){const k=insRow();return `<div class="in-pha"><div class="in-hd">Pha 1 UI/mL trong NaCl 0,9%</div>
+<div class="in-r"><b>Insulin R</b><small>40 UI/mL</small><span>1 mL (40 UI) → đủ <b>40 mL</b></span></div>
+<div class="in-or">Hoặc</div><div class="in-r"><b>Actrapid</b><small>100 UI/mL</small><span>0,5 mL (50 UI) → đủ <b>50 mL</b></span></div>
+<div class="in-n">1 mL/h = 1 UI/h</div></div>
+<div class="in-g"><span>Đường huyết</span><label class="tm-f d"><input id="in_g" inputmode="decimal" autocomplete="off" aria-label="Đường huyết mao mạch, mmol/L" value="${esc(INS_G)}" onfocus="selAll(this)" oninput="INS_G=this.value;insUpd()"><i>mmol/L</i></label></div>
+<div class="tm-out in-o" id="in_o" aria-live="polite">${insOut()}</div>
+<table class="in-tb"><tr><th>Đường huyết mmol/L <small>(mg/dL)</small></th><th>Bolus UI</th><th>Duy trì mL/h</th></tr>${INS_T.map((r,i)=>`<tr data-k="${i}" class="${i===k?'on':''}"><td>${r[1]} <small>(${r[2]})</small></td><td>${r[3]}</td><td class="${r[4]==='Ngừng'?'st':''}">${r[4]}</td></tr>`).join('')}</table>
+<div class="in-goal">Đích đường huyết dưới <b>8,25 mmol/L</b> (150 mg/dL)</div>`}
 function insulinHtml(part){
   const T=[['< 7 (126)','Không','Ngừng'],['7 - 8.2 (126 - 148)','Không','0.2'],['8.3 - 9.5 (149 - 171)','0.5','0.5'],['9.6 - 11 (173 - 198)','1','1'],['11.1 - 14 (200 - 252)','2','2'],['14.1 - 17 (254 - 306)','3','3'],['17.1 - 20 (308 - 360)','4','4'],['> 20 (> 360)','6','6']];
   const C=[`<div class="cbox"><h4>Cách pha (1 UI/mL)</h4>Insulin R <b>40 UI/mL</b>: lấy 1 mL (40 UI) pha NaCl 0,9% đủ <b>40 mL</b>.<br>Actrapid <b>100 UI/mL</b>: lấy 0,5 mL (50 UI) pha NaCl 0,9% đủ <b>50 mL</b>.<br>Cả hai cách đều 1 mL/h = 1 UI/h.</div>`,`<div class="cbox"><h4>Đích điều trị cần đạt</h4>Đường huyết cần đạt xuống dưới <b>8.25 mmol/L (150 mg/dL)</b>.</div>`,`<div class="cbox"><h4>Theo dõi đường huyết mao mạch</h4>Mỗi 2 giờ/lần cho tới khi ĐH ổn định, chuyển sang theo dõi 4–6 giờ/lần.<div class="red-note" style="font-style:normal;font-weight:700">Khi ĐH &lt; 3.3 mmol/L hoặc &gt; 17 mmol/L thử ĐH 30 phút/lần.</div></div>`,`<div class="cbox"><h4>Bảng tra liều Insulin tĩnh mạch (1 UI/mL)</h4><table class="ins" style="width:100%;border-collapse:collapse"><tr><th>ĐH mmol/L (mg/dL)</th><th>Bolus (UI)</th><th>Duy trì (UI/h = mL/h)</th></tr>${T.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</table></div>`,`<div class="cbox"><h4>Xử trí tác dụng phụ</h4><div style="font-size:13.5px;line-height:1.6"><b>Hạ đường huyết:</b> ĐH &lt; 3.3 mmol/L (60 mg/dL) → truyền TM 100 mL Glucose 30%, truyền lại nếu vẫn hạ.<br><b>Hạ Kali máu:</b> Kali &lt; 3 mmol/L → bù Kali theo xét nghiệm.</div></div>`];
