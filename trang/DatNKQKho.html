@@ -132,6 +132,17 @@ body{margin:0;background:#f5f7fa;color:#0f172a}
 #nkq .foot{font-size:12px;color:var(--mu);border-top:1px solid var(--bd);margin-top:8px;padding-top:10px}
 @media print{#nkq .nkq-top,#nkq .side,#nkq .pn{display:none!important}#nkq section{display:block!important}#nkq .shell{display:block}}
 .src a,#s-nguon li a{color:#1d4ed8;text-decoration:none;overflow-wrap:anywhere}</style>
+<style id="sv-css">.sv-fig{margin:12px auto 16px;max-width:var(--svw,380px)}.sv-fig img{display:block;width:100%;height:auto;cursor:zoom-in}.sv-fig figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:#64748b;text-align:center}.sv-lb{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}.sv-lb.on{display:flex}.sv-lb img{max-width:100%;max-height:80vh;object-fit:contain;background:#fff;border-radius:10px}.sv-lb p{margin:0;max-width:640px;color:#e2e8f0;font-size:14px;line-height:1.45;text-align:center}</style>
+<script>/* Hình minh họa Servier Medical Art (CC BY 4.0, có chỉnh sửa: tách nền, thu nhỏ). Nguồn từng hình: trang/nguon-hinh.html. Ảnh chỉ tải khi mục chứa hình được mở. */
+(function(){var B=/^https?:$/.test(location.protocol)&&/\/trang\//.test(location.pathname)?'hinh/':'https://haimat93-cyber.github.io/dascap/trang/hinh/';
+function q(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+window.SVF=function(f,cap,w){return'<figure class="sv-fig"'+(w?' style="--svw:'+w+'px"':'')+'><img class="sv-img" loading="lazy" decoding="async" src="'+B+f+'.webp" alt="'+q(cap)+'"><figcaption>'+q(cap)+'</figcaption></figure>'};
+function fill(){document.querySelectorAll('figure[data-svf]').forEach(function(el){el.outerHTML=SVF(el.getAttribute('data-svf'),el.getAttribute('data-cap'),el.getAttribute('data-w'))})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
+document.addEventListener('click',function(e){var t=e.target,lb=document.getElementById('sv-lb'),i=t.closest&&t.closest('img.sv-img');
+if(i){if(!lb){lb=document.createElement('div');lb.id='sv-lb';lb.className='sv-lb';lb.innerHTML='<img alt=""><p></p>';document.body.appendChild(lb)}lb.querySelector('img').src=i.src;lb.querySelector('p').textContent=i.alt;lb.classList.add('on');return}
+if(lb&&t.closest&&t.closest('#sv-lb'))lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){var lb=document.getElementById('sv-lb');if(e.key==='Escape'&&lb)lb.classList.remove('on')})})();</script>
 </head>
 <body>
 <div id="nkq">
@@ -274,6 +285,8 @@ body{margin:0;background:#f5f7fa;color:#0f172a}
 <h2>Đánh giá đường thở trước mổ</h2>
 <p class="lead">Đánh giá mọi BN trước khởi mê: hỏi tiền sử, khám có nghiệm pháp tại giường, cận lâm sàng khi cần, và nghĩ đến <b>đường thở khó về sinh lý</b> (thiếu oxy, huyết động không ổn định).</p>
 <div class="co"><b>Yếu tố dự báo đáng tin nhất:</b> tiền sử đường thở khó (xem hồ sơ cũ, thẻ cảnh báo). Ngưng thở khi ngủ, ngáy cũng có giá trị. Nghiệm pháp tại giường đơn lẻ kém trong việc loại trừ khó; kết hợp nhiều nghiệm pháp tăng độ nhạy. <span class="src">DAS 2025</span></div>
+
+<figure data-svf="dau-co-cat-doc" data-cap="Đầu cổ cắt dọc giữa: hốc mũi, khoang miệng, lưỡi, hầu họng, nắp thanh môn, thanh quản, khí quản; thực quản nằm sau thanh quản." data-w="460"></figure>
 
 <h3>Khám tại giường</h3>
 <div class="tw"><table>
