@@ -5297,6 +5297,13 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .lt2-sm-t b{color:#1d4ed8}
 .lt2-sm-n{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;background:#eff6ff;border-radius:10px;padding:8px 10px}
 .lt2-sm-n span{font-size:12px;color:#475569}.lt2-sm-n b{font-size:14px;color:#1e3a8a}.lt2-sm-n em{font-style:normal;font-size:12px;font-weight:600;color:#15803d}
+/* 13fl: nút tài khoản có tên */
+#userBtn .ub-n{display:none}
+#userBtn.ub-wide{width:auto!important;border-radius:999px!important;padding:0 14px 0 4px!important;display:inline-flex;align-items:center;gap:8px;max-width:190px}
+#userBtn.ub-wide .ub-i{width:28px;height:28px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;flex:none}
+#userBtn.ub-wide .ub-n{display:inline;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 13fl: Ngoài PM 761–860px vẫn có nút tài khoản (trước bị ẩn như điện thoại) */
+@media(min-width:761px) and (max-width:860px){body[data-tab="gmn"] .acct-corner{display:flex!important}}
 </style>
 </head>
 <body>
@@ -13857,7 +13864,7 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
 {
   const RE=/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/gi;
   const ek=e=>{let x=String(e||'').toLowerCase().trim();const m=x.match(/^([^@\s]+)@(gmail\.com|googlemail\.com)$/);if(m)x=m[1].split('+')[0].replace(/\./g,'')+'@gmail.com';return x};
-  const myC=()=>{try{if(!APP.user||!APP.user.email||!DB||!DB.dascap)return null;const me=ek(APP.user.email);return (DB.dascap.list||[]).find(c=>(String(c.email||'').match(RE)||[]).some(e=>ek(e)===me))||null}catch(e){return null}};
+  const myC=()=>{try{if(!APP.user||!APP.user.email||!DB||!DB.dascap)return null;const me=ek(APP.user.email);return (DB.dascap.list||[]).find(c=>(String(c.email||'').match(RE)||[]).some(e=>ek(e)===me))||null}catch(e){return null}};window.__myC=myC;
   const dmy=iso=>{const p=String(iso||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(iso||'')};
   const p2=n=>String(n).padStart(2,'0');
   const WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
@@ -14378,6 +14385,31 @@ setTimeout(()=>{try{
   if(typeof dispName==='function'&&!dispName.__nfc){const _dn=dispName;dispName=function(n){const raw=String(n==null?'':n);let norm=raw;try{norm=raw.normalize('NFC').replace(/[\s\u00a0]+/g,' ').trim()}catch(e){}
     let r=_dn.call(this,norm);try{if(r===norm&&norm.split(' ').length>=3&&!/^(NT|BSNT)\.?\s/i.test(norm)){const t=(typeof stripTitle==='function'?stripTitle(norm):norm).trim(),w=t.split(' ');if(w.length>=3)r=w.length>=4?w.slice(-2).join(' '):w[w.length-1]}}catch(e){}return r};dispName.__nfc=1}
 }catch(e){}},0);
+
+/* 13fl (anh Hoàng 02/01): nút tài khoản trên thanh DASCAP – thanh rộng ghi tên đệm + tên ("Văn Nam"), thanh hẹp giữ 2 chữ */
+{
+  const nm2=()=>{try{let n='';const c=window.__myC&&window.__myC();if(c&&c.name)n=c.name;if(!n)n=(APP.user&&APP.user.name)||'';
+      n=String(n).replace(/^(BS|ĐD|TS|PGS|ThS|BSNT|KTV)\.?\s+/i,'').normalize('NFC').replace(/\s+/g,' ').trim();if(!n||/@/.test(n))return '';const w=n.split(' ');return w.length>=2?w.slice(-2).join(' '):n}catch(e){return ''}};
+  const paint=()=>{try{const b=$('userBtn');if(!b||b.classList.contains('guest')||b.classList.contains('loading')||!APP.user)return;
+      const ini=initials(APP.user.name||APP.user.email),full=nm2();
+      if(!b.querySelector('.ub-i')||b.dataset.n!==full+'|'+ini){b.dataset.n=full+'|'+ini;b.innerHTML=`<span class="ub-i">${esc(ini)}</span>${full?`<span class="ub-n">${esc(full)}</span>`:''}`}
+      fit()}catch(e){}};
+  /* đủ chỗ thì hiện tên: thử hiện, nếu thanh bị tràn (các nút xô nhau) thì về 2 chữ */
+  const fit=()=>{const b=$('userBtn'),bar=document.querySelector('.topbar');if(!b||!bar)return;if(innerWidth<761||!b.querySelector('.ub-n')){b.classList.remove('ub-wide');return}
+    b.classList.add('ub-wide');if(typeof navFit==='function')navFit();if(b.getBoundingClientRect().right>document.documentElement.clientWidth-2){b.classList.remove('ub-wide');if(typeof navFit==='function')navFit()}};
+  {const _r=renderUserChip;renderUserChip=function(){const r=_r.apply(this,arguments);setTimeout(paint,0);return r}}
+  let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150)});
+  {const _s=switchTab;switchTab=function(){const r=_s.apply(this,arguments);setTimeout(fit,60);return r}}
+  setInterval(()=>{const b=$('userBtn');if(b&&APP.user&&!b.querySelector('.ub-i'))paint()},3000);
+}
+/* 13fl: thanh DASCAP – nút tài khoản luôn nằm trong màn hình: nếu bị đẩy ra ngoài thì dồn thêm mục vào "Thêm", rồi mới về 2 chữ */
+setTimeout(()=>{try{if(typeof navFit!=='function'||navFit.__ub)return;const _nf=navFit;
+  navFit=function(){const r=_nf.apply(this,arguments);try{const b=$('userBtn'),nav=document.querySelector('.tabs-desk');if(!b||!nav||!nav.offsetParent||b.classList.contains('hidden'))return r;
+    const lim=()=>document.documentElement.clientWidth-2,over=()=>b.getBoundingClientRect().right>lim();
+    if(over()&&b.classList.contains('ub-wide'))b.classList.remove('ub-wide');
+    if(!over())return r;const more=nav.querySelector('.nv-more');if(more)more.classList.add('on');
+    for(const k of (typeof NAV_OV_ORDER!=='undefined'?NAV_OV_ORDER:[])){if(!over())break;const t=nav.querySelector('.tab[data-tab="'+k+'"]');if(!t||t.classList.contains('hidden')||t.classList.contains('nv-ov')||k===TAB)continue;t.classList.add('nv-ov')}
+  }catch(e){}return r};navFit.__ub=1;setTimeout(navFit,300)}catch(e){}},0);
 
 
 </script>
