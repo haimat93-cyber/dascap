@@ -51,30 +51,52 @@ details.full{margin-top:6px}details.full>summary{cursor:pointer;font-size:12.5px
 .ans .a2{flex-basis:100%;display:flex;flex-direction:column;gap:2px;margin-top:6px;padding-top:6px;border-top:1px dashed #a7f3d0}.ans .a2 b{font-size:15px;color:#064e3b}
 small.sr{font-size:10.5px;font-weight:600;color:#64748b;background:#f1f5f9;border-radius:6px;padding:0 5px;margin:0 2px;white-space:nowrap}
 .sh{text-transform:none!important;letter-spacing:0!important}
+
+/* 02/01 anh Hoàng: ô chọn người bệnh lên thanh trên cùng */
+body{overflow-x:clip}
+.eh{display:none}
+.calc{position:sticky;top:0;z-index:6;margin:-14px calc(50% - 50vw) 12px;padding-left:max(14px,calc(50vw - 536px))!important;padding-right:max(56px,calc(50vw - 536px))!important;border-radius:0;border:0;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.06);padding:8px 14px 8px}
+.calc .f{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 10px}
+.calc .f label{gap:2px}.calc .lb{font-size:11px;font-weight:600;color:var(--mut)}
+.calc .f input,.calc .f select{height:36px;border-radius:9px;font-size:15px}
+.calc .seg{height:36px}.calc .seg button{font-size:13px;padding:0 10px}
+.calc .f .dl{flex:0 0 auto}.calc .ag{width:64px}.calc .kg{width:82px}.calc .hc{width:82px}.calc .f .cr{width:168px;grid-column:auto}.calc .sx .seg{width:104px}
+.calc .f .crx{width:110px}.calc .f .ef{width:330px;flex-direction:row;flex-wrap:wrap;column-gap:8px}.calc .f .ef .lb{flex-basis:100%}.calc .f .ef input{width:110px;flex:none}.calc .f .ef .efn{flex:1;min-width:0;font-size:11px;align-self:center}
+.calc .res{margin-top:6px;padding-top:6px;gap:6px 16px}.calc .res .v3 b{font-size:16px}.calc .res .v3.on b{font-size:22px}.calc .res .big{font-size:24px}
+.adv{position:relative;align-self:center;font-size:12.5px;margin-left:auto}.adv[open] .f2{position:absolute;right:0;top:100%;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(15,23,42,.15);width:max-content;max-width:90vw}.adv>summary{cursor:pointer;color:#0f766e;font-weight:600}.adv .f2{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.adv .f2 label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mut);font-weight:600}.adv select{height:34px;border:1px solid #cbd5e1;border-radius:9px;padding:0 8px;background:#fff;font-size:14px}
+.calc.dialy .adv{display:none}.calc .hint{display:none}
+.draft.dn{margin:16px 0 0;font-size:12.5px}
+@media (max-width:760px){.calc{position:static}.calc .f{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.calc .f .dl{grid-column:1/-1}.calc .ag{grid-column:span 2;width:auto}.calc .sx{grid-column:span 2}.calc .sx .seg{width:auto}.calc .kg{grid-column:span 2;width:auto}.calc .hc{grid-column:span 2;width:auto}.calc .f .cr{grid-column:span 4;width:auto}.calc .f .crx{grid-column:span 3;width:auto}.calc .f .dl{order:1}.calc .ag{order:2}.calc .sx{order:3}.calc .kg{order:4}.calc .hc{order:5}.calc .f .cr{order:6}.calc .f .eh2{order:7}.calc .f .ef{grid-column:1/-1;width:auto;order:8}.calc .adv{order:9}.calc .adv{grid-column:1/-1;margin-left:0}.calc{padding-right:14px!important}.calc .seg button{padding:0 4px}}
+.calc .f .pp{flex:0 0 auto}.calc .pp .seg{width:178px}
+.calc.dialy .f label.pp{display:flex!important}.calc.ped.dialy .f label.kg{display:flex!important}
+.calc.ped .f .sx,.calc.ped .adv,.calc.ped .f .crx{display:none!important}
+.calc.ped .hc .lb::after{content:" *";color:#b91c1c}
+@media (max-width:760px){.calc .f .pp{grid-column:1/-1;order:-1}.calc .pp .seg{width:auto}}
 </style></head>
 <body>
 <div class="eh"><div class="t"><h1>Chỉnh liều thuốc theo suy thận</h1></div></div>
 <main>
-<div class="draft"><span>⚠️</span><div>Đối chiếu tờ hướng dẫn sử dụng của chế phẩm đang dùng tại bệnh viện và hỏi dược lâm sàng khi không chắc. Nguồn tham khảo ở cuối trang; chỗ các nguồn khác nhau được ghi ở từng thuốc.</div></div>
 <section class="calc">
- <h2>Thông tin người bệnh</h2>
  <div class="f">
-  <label class="dl">Người bệnh có đang lọc máu không?<div class="seg" id="dial"><button type="button" data-v="" class="on">Không</button><button type="button" data-v="hd">Lọc ngắt quãng</button><button type="button" data-v="crrt">Lọc liên tục (CRRT)</button></div></label>
-  <label>Tuổi (năm)<input id="age" type="number" inputmode="numeric" min="16" max="110" placeholder="60"></label>
-  <label>Giới<div class="seg" id="sex"><button type="button" data-v="m" class="on">Nam</button><button type="button" data-v="f">Nữ</button></div></label>
-  <label class="crx2">Cân nặng (kg)<input id="wt" type="number" inputmode="decimal" placeholder="60"></label>
-  <label>Chiều cao (cm)<input id="ht" type="number" inputmode="numeric" placeholder="nên nhập"></label>
-  <label class="sc">Creatinin máu<div class="in2"><input id="scr" type="number" inputmode="decimal" placeholder="100"><select id="un"><option value="u">µmol/L</option><option value="m">mg/dL</option></select></div></label>
-  <label class="sc">Cách tính<select id="mth"><option value="cg">CrCl Cockcroft-Gault (mL/phút)</option><option value="ck">eGFR CKD-EPI 2021 (mL/phút/1,73 m²)</option><option value="cb">eGFR CKD-EPI theo diện tích da (mL/phút)</option></select></label>
-  <label class="sc">Cân nặng cho Cockcroft-Gault<select id="wm"><option value="a">Tự động (hiệu chỉnh nếu béo phì)</option><option value="t">Cân nặng thực</option><option value="i">Cân nặng lý tưởng</option><option value="j">Cân nặng hiệu chỉnh</option></select></label>
-  <label class="cr1 crx">Liều dịch thải (mL/h)<input id="efd" type="number" inputmode="decimal" placeholder="1500"><small class="efn">Số Effluent trên máy = dịch lọc + dịch thay thế + PBP + rút dịch thực</small></label>
-  <label class="cr1 crx">Giờ máy chạy / ngày<input id="efh" type="number" inputmode="decimal" placeholder="24" value="24"></label>
+  <label class="pp"><span class="lb">Người bệnh</span><div class="seg" id="pop"><button type="button" data-v="nl" class="on">Người lớn</button><button type="button" data-v="te">Trẻ em</button></div></label>
+  <label class="dl"><span class="lb">Lọc máu</span><div class="seg" id="dial"><button type="button" data-v="" class="on">Không</button><button type="button" data-v="hd">Ngắt quãng</button><button type="button" data-v="crrt">Liên tục (CRRT)</button></div></label>
+  <label class="ag"><span class="lb">Tuổi</span><input id="age" type="number" inputmode="numeric" min="16" max="110" placeholder="60"></label>
+  <label class="sx"><span class="lb">Giới</span><div class="seg" id="sex"><button type="button" data-v="m" class="on">Nam</button><button type="button" data-v="f">Nữ</button></div></label>
+  <label class="crx2 kg"><span class="lb">Cân nặng kg</span><input id="wt" type="number" inputmode="decimal" placeholder="60"></label>
+  <label class="hc"><span class="lb">Chiều cao cm</span><input id="ht" type="number" inputmode="numeric" placeholder="nên có"></label>
+  <label class="sc cr"><span class="lb">Creatinin</span><div class="in2"><input id="scr" type="number" inputmode="decimal" placeholder="100"><select id="un"><option value="u">µmol/L</option><option value="m">mg/dL</option></select></div></label>
+  <label class="cr1 crx ef"><span class="lb">Liều dịch thải mL/h</span><input id="efd" type="number" inputmode="decimal" placeholder="1500"><small class="efn">Số Effluent trên máy = dịch lọc + dịch thay thế + PBP + rút dịch thực</small></label>
+  <label class="cr1 crx eh2"><span class="lb">Giờ chạy/ngày</span><input id="efh" type="number" inputmode="decimal" placeholder="24" value="24"></label>
+  <details class="adv"><summary>Cách tính</summary><div class="f2">  <label>Cách tính<select id="mth"><option value="cg">CrCl Cockcroft-Gault (mL/phút)</option><option value="ck">eGFR CKD-EPI 2021 (mL/phút/1,73 m²)</option><option value="cb">eGFR CKD-EPI theo diện tích da (mL/phút)</option></select></label>
+  <label>Cân nặng cho Cockcroft-Gault<select id="wm"><option value="a">Tự động (hiệu chỉnh nếu béo phì)</option><option value="t">Cân nặng thực</option><option value="i">Cân nặng lý tưởng</option><option value="j">Cân nặng hiệu chỉnh</option></select></label>
+</div></details>
  </div>
  <div class="res" id="res"></div>
  <details class="hint"><summary>Chọn cách tính nào?</summary><ul><li>Tờ hướng dẫn thuốc và các bảng trong trang này chia mức theo CrCl Cockcroft-Gault, nên đây là cách mặc định.</li><li>Quỹ Thận Hoa Kỳ (NKF) và KDIGO 2024 khuyên dùng eGFR cho quyết định về thuốc; khi tính liều, eGFR nên đổi theo diện tích da của người bệnh (mL/phút), cần nhập chiều cao.</li><li>Béo phì (cân nặng &gt; 120% cân nặng lý tưởng): Cockcroft-Gault dùng cân nặng hiệu chỉnh = lý tưởng + 0,4 × (thực − lý tưởng). Gầy (dưới cân nặng lý tưởng): dùng cân nặng thực.</li><li>Creatinin đang thay đổi nhanh (suy thận cấp), người rất gầy, mất cơ, cắt cụt: mọi công thức đều có thể sai nhiều.</li></ul></details>
 </section>
 <div class="bar"><label class="q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Tìm thuốc…" aria-label="Tìm thuốc"></label><div class="chips" id="chips"></div></div>
 <div id="crl"></div><div class="list" id="list"></div>
+
 <details class="refs"><summary>Nguồn tham khảo (<span id="nref"></span>)</summary><ol id="refs"></ol></details>
 </main>
 <script>
@@ -408,4 +430,55 @@ $('q').addEventListener('input',render);
 const RX=Object.values(SRC).map(s=>`<li>${esc(s[1])}. <a href="${s[2]}" target="_blank" rel="noopener">${esc(s[2])}</a></li>`).concat(['<li>Inker LA và cs. New creatinine- and cystatin C–based equations to estimate GFR without race. N Engl J Med 2021;385:1737–49 (công thức CKD-EPI 2021).</li>','<li>Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron 1976;16:31–41.</li>']);
 $('refs').innerHTML=RX.join('');$('nref').textContent=RX.length;
 calc();
+
+/* Trẻ em: eGFR Schwartz tại giường, liều kháng sinh theo UpToDate nhi (Lexicomp), đối chiếu Stanford Children's 2024 (anh Hoàng 02/01) */
+const PED={
+'Cefazolin':{u:'25–50 mg/kg mỗi 8 giờ, tối đa 2 g/lần',r:[['eGFR ≥ 50','Không chỉnh (25–50 mg/kg mỗi 8 giờ)',50,1e9],['eGFR 30–49','25–30 mg/kg mỗi 12 giờ (nặng đến 50 mg/kg), tối đa 2 g',30,50],['eGFR 11–29','25–30 mg/kg mỗi 24 giờ (nặng đến 50 mg/kg), tối đa 2 g',10.0001,30],['eGFR ≤ 10','25–30 mg/kg mỗi 48 giờ (nặng đến 50 mg/kg), tối đa 2 g',0,10.0001]],hd:'25–50 mg/kg sau mỗi lần lọc (3 lần/tuần), tối đa 2 g',crrt:'25–50 mg/kg mỗi 8–12 giờ, tối đa 2 g',st:'Stanford: eGFR 30–49 giữ liều, mỗi 12 giờ; 10–19 nửa liều mỗi 12 giờ; < 10 nửa liều mỗi 24 giờ (tối đa 1 g)'},
+'Cefuroxim tiêm':{u:'25–50 mg/kg mỗi 8 giờ, tối đa 1,5 g/lần',r:[['eGFR ≥ 30','Không chỉnh',30,1e9],['eGFR 10–29','25–50 mg/kg mỗi 12 giờ',10,30],['eGFR < 10','25–50 mg/kg mỗi 24 giờ',0,10]],hd:'25–50 mg/kg mỗi 24 giờ, ngày lọc cho sau lọc',crrt:'25–50 mg/kg mỗi 8 giờ (có thể mỗi 12–18 giờ tùy liều dịch thải)'},
+'Ceftriaxon':{u:'50–100 mg/kg/ngày, tối đa 2 g/lần',r:[['Mọi mức','Không chỉnh theo thận. Suy cả gan và thận: cân nhắc giảm liều tối đa/ngày',0,1e9]],hd:'Không chỉnh, không cần liều bổ sung sau lọc',crrt:'Không chỉnh'},
+'Ceftazidim':{u:'25–50 mg/kg mỗi 8 giờ, tối đa 2 g/lần',r:[['eGFR > 50','Không chỉnh',50.0001,1e9],['eGFR 30–50','50 mg/kg mỗi 12 giờ',30,50.0001],['eGFR 10–29','50 mg/kg mỗi 24 giờ',10,30],['eGFR < 10','50 mg/kg mỗi 48 giờ',0,10]],hd:'50 mg/kg mỗi 48 giờ, ngày lọc cho sau lọc',crrt:'50 mg/kg mỗi 12 giờ'},
+'Cefepim':{u:'50 mg/kg mỗi 8–12 giờ, tối đa 2 g/lần',r:[['eGFR > 60','Không chỉnh',60.0001,1e9],['eGFR 30–60','Liều thường mỗi 12 giờ: 50 mg/kg mỗi 24 giờ · liều thường mỗi 8 giờ: 50 mg/kg mỗi 12 giờ (tối đa 2 g)',30,60.0001],['eGFR 11–29','25–50 mg/kg mỗi 24 giờ (tối đa 1 g); nặng, liều thường mỗi 8 giờ: 50 mg/kg mỗi 24 giờ (tối đa 2 g)',11,30],['eGFR < 11','25–50 mg/kg mỗi 24 giờ (tối đa 500 mg); nặng: tối đa 1 g',0,11]],hd:'50 mg/kg sau mỗi lần lọc (tối đa 2 g); hoặc ngày đầu 50 mg/kg (tối đa 1 g) rồi 12,5–25 mg/kg mỗi ngày, cho sau lọc',crrt:'50 mg/kg mỗi 8–12 giờ, tối đa 2 g',n:'Theo dõi sát thần kinh (co giật, lú lẫn) khi suy thận'},
+'Piperacillin/tazobactam':{u:'100 mg piperacillin/kg mỗi 8 giờ, tối đa 4 g/lần',r:[['eGFR ≥ 40','Không chỉnh',40,1e9],['eGFR 20–39','70–90 mg/kg mỗi 8 giờ (theo piperacillin), tối đa 4 g',20,40],['eGFR < 20','70–90 mg/kg mỗi 12 giờ (theo piperacillin), tối đa 4 g',0,20]],hd:'50–100 mg/kg mỗi 12 giờ, ngày lọc cho sau lọc',crrt:'100 mg/kg mỗi 8 giờ, hoặc truyền liên tục 200 mg/kg trong 24 giờ',n:'Truyền kéo dài 3–4 giờ: eGFR 20–39 dùng 70 mg/kg mỗi 8 giờ, < 20 dùng 70 mg/kg mỗi 12 giờ',st:'Stanford: eGFR 30–50 dùng 75% liều; < 30 dùng 50% liều mỗi 8 giờ; < 10 mỗi 12 giờ'},
+'Meropenem':{u:'20 mg/kg mỗi 8 giờ (nặng, màng não 40 mg/kg), tối đa 2 g/lần',r:[['eGFR > 50','Không chỉnh',50.0001,1e9],['eGFR 26–50','20 mg/kg mỗi 12 giờ (tối đa 1 g); nặng 40 mg/kg mỗi 12 giờ (tối đa 2 g)',25.0001,50.0001],['eGFR 10–25','10 mg/kg mỗi 12 giờ (tối đa 500 mg); nặng 20 mg/kg mỗi 12 giờ (tối đa 1 g)',10,25.0001],['eGFR < 10','10 mg/kg mỗi 24 giờ (tối đa 500 mg); nặng 20 mg/kg mỗi 24 giờ (tối đa 1 g)',0,10]],hd:'25 mg/kg mỗi 24 giờ, hoặc 40 mg/kg mỗi 48 giờ; ngày lọc cho sau lọc (tối đa 2 g)',crrt:'20 mg/kg truyền 1–4 giờ, mỗi 8 giờ; MIC ≥ 4 mg/L: 40 mg/kg mỗi 8 giờ (tối đa 2 g)'},
+'Imipenem/cilastatin':{u:'15–25 mg/kg mỗi 6 giờ',r:[['eGFR > 50','Không chỉnh',50.0001,1e9],['eGFR 30–50','7–13 mg/kg mỗi 8 giờ',30,50.0001],['eGFR 10–29','7,5–12,5 mg/kg mỗi 12 giờ',10,30],['eGFR < 10','7,5–12,5 mg/kg mỗi 24 giờ',0,10]],hd:'7,5–12,5 mg/kg mỗi 24 giờ, ngày lọc cho sau lọc',crrt:'7–13 mg/kg mỗi 8 giờ',n:'Hãng không khuyên dùng cho trẻ dưới 30 kg có suy thận; nguy cơ co giật'},
+'Ampicillin tiêm':{u:'100–200 mg/kg/ngày chia mỗi 6 giờ',r:[['eGFR > 50','Không chỉnh',50.0001,1e9],['eGFR 30–50','35–50 mg/kg mỗi 6 giờ',30,50.0001],['eGFR 10–29','35–50 mg/kg mỗi 8–12 giờ',10,30],['eGFR < 10','35–50 mg/kg mỗi 12 giờ',0,10]],hd:'35–50 mg/kg mỗi 12 giờ',crrt:'35–50 mg/kg mỗi 6 giờ'},
+'Ampicillin/sulbactam':{u:'50 mg ampicillin/kg mỗi 6 giờ, tối đa 2 g ampicillin/lần',r:[['eGFR ≥ 30','Không chỉnh',30,1e9],['eGFR 15–29','Liều thường, mỗi 12 giờ',15,30],['eGFR 5–14','Liều thường, mỗi 24 giờ',0,15]],hd:'Liều thường mỗi 12–24 giờ, cho sau lọc (Stanford)',crrt:''},
+'Vancomycin':{u:'15 mg/kg mỗi 6–8 giờ',r:[['eGFR > 50','Không chỉnh, chỉnh theo nồng độ',50.0001,1e9],['eGFR 30–50','10 mg/kg mỗi 12 giờ',30,50.0001],['eGFR 10–29','10 mg/kg mỗi 18–24 giờ',10,30],['eGFR < 10','10 mg/kg một liều, liều sau theo nồng độ',0,10]],hd:'10 mg/kg, liều sau theo nồng độ trước lọc',crrt:'10 mg/kg mỗi 12–24 giờ, đo nồng độ',n:'Mọi mức: chỉnh theo nồng độ (AUC hoặc đáy), hỏi dược lâm sàng',ld:'20 mg/kg cân nặng thực khi nhiễm khuẩn nặng'},
+'Gentamicin / Amikacin':{u:'Gentamicin 2,5 mg/kg mỗi 8 giờ · amikacin 5–7,5 mg/kg mỗi 8 giờ',r:[['eGFR > 50','Không chỉnh',50.0001,1e9],['eGFR 30–50','Liều thường, mỗi 12–18 giờ',30,50.0001],['eGFR 10–29','Liều thường, mỗi 18–24 giờ',10,30],['eGFR < 10','Liều thường, mỗi 48–72 giờ',0,10]],hd:'Gentamicin 2 mg/kg · amikacin 5 mg/kg; liều sau theo nồng độ',crrt:'Gentamicin 2–2,5 mg/kg mỗi 12–24 giờ · amikacin 7,5 mg/kg mỗi 12 giờ; đo nồng độ',n:'Sau liều đầu, các liều sau theo nồng độ thuốc trong máu',ld:'Liều đầu đủ, thận kém thì giãn khoảng cách'},
+'Ciprofloxacin tiêm':{u:'10–15 mg/kg mỗi 12 giờ, tối đa 400 mg/lần',r:[['eGFR ≥ 30','Không chỉnh',30,1e9],['eGFR 10–29','10–15 mg/kg mỗi 18 giờ',10,30],['eGFR < 10','10–15 mg/kg mỗi 24 giờ',0,10]],hd:'10–15 mg/kg mỗi 24 giờ, ngày lọc cho sau lọc',crrt:'10–15 mg/kg mỗi 12 giờ',st:'Stanford: eGFR 10–29 dùng mỗi 24 giờ'},
+'Levofloxacin':{u:'≤ 5 tuổi 8–10 mg/kg mỗi 12 giờ · > 5 tuổi 10 mg/kg mỗi 24 giờ, tối đa 750 mg',r:[['eGFR ≥ 30','Không chỉnh',30,1e9],['eGFR 10–29','5–10 mg/kg mỗi 24 giờ',10,30],['eGFR < 10','5–10 mg/kg mỗi 48 giờ',0,10]],hd:'5–10 mg/kg mỗi 48 giờ, không cần liều bổ sung',crrt:'10 mg/kg mỗi 24 giờ'},
+'Metronidazol':{u:'7,5 mg/kg mỗi 6–8 giờ',r:[['eGFR ≥ 10','Không chỉnh',10,1e9],['eGFR < 10','4 mg/kg mỗi 6 giờ (một số tác giả)',0,10]],hd:'4 mg/kg mỗi 6 giờ; ngày lọc cho sau lọc (bị lọc nhiều)',crrt:'Không chỉnh'},
+'Fluconazol':{u:'6–12 mg/kg mỗi 24 giờ, tối đa 800 mg',r:[['eGFR ≥ 50','Không chỉnh',50,1e9],['eGFR < 50','Liều thường mỗi 48 giờ, hoặc liều đầu đủ rồi 50% liều thường mỗi 24 giờ',0,50]],hd:'Liều thường sau mỗi lần lọc',crrt:'Nạp 6–12 mg/kg, rồi 6–12 mg/kg mỗi 24 giờ (tối đa 800 mg); đo nồng độ nếu có',ld:'12 mg/kg (tối đa 800 mg)'},
+'Acyclovir tiêm':{u:'10 mg/kg mỗi 8 giờ (viêm não 15–20 mg/kg)',r:[['eGFR > 50','Không chỉnh',50.0001,1e9],['eGFR 25–50','Liều thường, mỗi 12 giờ',25,50.0001],['eGFR 10–24','Liều thường, mỗi 24 giờ',10,25],['eGFR < 10','50% liều mỗi 24 giờ (liều 10 mg/kg thì 5 mg/kg mỗi 24 giờ)',0,10]],hd:'5 mg/kg mỗi 24 giờ, ngày lọc cho sau lọc',crrt:'10 mg/kg mỗi 12 giờ',n:'Truyền đủ dịch; theo dõi thần kinh và chức năng thận'},
+'Trimethoprim/sulfamethoxazol tiêm':{u:'Theo TMP: 8–12 mg/kg/ngày (nặng, PCP 15–20 mg/kg/ngày)',r:[['eGFR > 30','Không chỉnh',30.0001,1e9],['eGFR 15–30','50% liều/ngày, theo dõi sát',15,30.0001],['eGFR < 15','Không khuyên dùng; nếu dùng 25–50% liều/ngày',0,15]],hd:'3–5 mg TMP/kg mỗi 24 giờ (PCP 5 mg TMP/kg mỗi 12 giờ), ngày lọc cho sau lọc',crrt:'Thường không cần chỉnh'},
+'Clindamycin':{u:'10–13 mg/kg mỗi 8 giờ',r:[['Mọi mức','Không chỉnh',0,1e9]],hd:'Không chỉnh',crrt:'Không chỉnh'},
+'Linezolid':{u:'< 12 tuổi 10 mg/kg mỗi 8 giờ · ≥ 12 tuổi 600 mg mỗi 12 giờ',r:[['Mọi mức','Không chỉnh; theo dõi tiểu cầu (chất chuyển hóa tích lũy)',0,1e9]],hd:'Không chỉnh, cho sau lọc',crrt:'Không chỉnh'}
+};
+let POP='nl',PV=null;
+seg('pop',v=>{POP=v;document.querySelector('.calc').classList.toggle('ped',POP==='te');calc();pcalc()});
+function pcalc(){if(POP!=='te')return;
+  const h=num('ht'),s=num('scr'),mg=$('un').value==='m',w=num('wt');WKG=(w>0&&w<=150)?w:0;PV=null;
+  if(DIAL){$('res').innerHTML=`<span class="st r">${DIAL==='hd'?'Trẻ lọc máu ngắt quãng: liều theo dòng lọc ngắt quãng':'Trẻ lọc máu liên tục: liều theo dòng lọc liên tục'}</span>`;render();return}
+  if(!(h>0)||!(s>0)){$('res').innerHTML='<span class="o">Nhập <b>chiều cao</b> và creatinin để tính eGFR (Schwartz tại giường), cân nặng để ra số mg.</span>';render();return}
+  const smg=mg?s:s/88.4;PV=0.413*h/smg;
+  const st=PV>=60?['','Bình thường hoặc giảm nhẹ']:PV>=30?['w','Giảm vừa']:PV>=15?['r','Giảm nặng']:['r','Giảm rất nặng'];
+  $('res').innerHTML=`<span class="v3 on">eGFR Schwartz tại giường<b>${fmt(PV)} <small>mL/phút/1,73 m²</small></b><small>0,413 × chiều cao ÷ creatinin (mg/dL)</small></span><span class="st ${st[0]}">${st[1]}</span>`;render()}
+['age','wt','ht','scr','un'].forEach(i=>{$(i).addEventListener('input',pcalc);$(i).addEventListener('change',pcalc)});
+$('dial').addEventListener('click',()=>setTimeout(pcalc,0));
+function mgc(t){if(!WKG)return t;return String(t).split(/(;|·)/).map(mgc1).join('')}
+function mgc1(t){if(t===';'||t==='·')return t;const cap=(t.match(/tối đa\s+(\d+(?:[.,]\d+)?)\s*(g|mg)/)||[]);const cm=cap[1]?parseFloat(cap[1].replace(',','.'))*(cap[2]==='g'?1000:1):0;
+  return t.replace(/(\d+(?:,\d+)?)(?:\s*[–-]\s*(\d+(?:,\d+)?))?\s*mg(?: piperacillin| TMP)?\/kg(?!\/)/g,(m,a,b)=>{const f=x=>parseFloat(x.replace(',','.'));let x=rnd(WKG*f(a)),y=b?rnd(WKG*f(b)):x;if(cm){x=Math.min(x,cm);y=Math.min(y,cm)}return m+' (≈ '+(x===y?x:x+'–'+y).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' mg)'})}
+const _render=render;
+render=function(){if(POP!=='te')return _render();
+  const q=norm($('q').value.trim()),gof=n=>{const d=DRUGS.find(x=>x.n===n);return d?d.g:'ks'};
+  const L=Object.keys(PED).filter(n=>(!G||gof(n)===G)&&(!q||norm(n).includes(q)));
+  $('crl').innerHTML='<div class="crl"><span><b>Trẻ em:</b> liều đầu dùng đủ như thận bình thường, chỉnh từ liều thứ hai. Liều theo UpToDate nhi, tính theo eGFR mL/phút/1,73 m².</span></div>';
+  $('list').innerHTML=L.length?'<h2 class="gh">Kháng sinh, kháng nấm, kháng virus · trẻ em</h2>'+L.map(n=>{const p=PED[n];let ans=null,rows='';
+    const cell=(l,v,c)=>`<div class="l${c}">${esc(l)}</div><div class="v${c}">${SM(esc(mgc(v)))}</div>`;
+    rows=p.r.map(r=>{const hit=!DIAL&&PV!=null&&PV>=r[2]&&PV<r[3];if(hit)ans=['UpToDate · '+r[0],r[1]];return cell(r[0],r[1],hit?' hit':(DIAL?' dim':''))}).join('')+(p.hd?cell('Lọc máu ngắt quãng',p.hd,DIAL==='hd'?' hit':''):'')+(p.crrt?cell('Lọc máu liên tục',p.crrt,DIAL==='crrt'?' hit':''):'');
+    if(!ans&&p.r.length===1&&p.r[0][0]==='Mọi mức')ans=['Mọi mức',p.r[0][1]];
+    if(DIAL){const v=p[DIAL];ans=v?['UpToDate · '+(DIAL==='hd'?'lọc ngắt quãng':'lọc liên tục'),v]:['','Chưa có khuyến cáo riêng cho trẻ; hỏi dược lâm sàng']}
+    const body=`<div class="rows">${rows}${p.n?`<div class="crh">${esc(p.n)}</div>`:''}</div>${p.st?`<p class="nt df">${SM(esc(p.st))}</p>`:''}`;
+    return `<div class="d"><div class="dh"><h3>${esc(n)}</h3><span class="u">Liều thường ở trẻ: ${esc(p.u)}</span></div>${p.ld?`<p class="ld"><b>Liều nạp:</b> ${esc(mgc(p.ld))} <i>· không giảm theo chức năng thận</i></p>`:''}${ans?`<div class="ans"><span class="al">${esc(ans[0])}</span><b>${SM(esc(mgc(ans[1])))}</b>${p.st&&!DIAL?`<span class="alt">${esc(p.st)}</span>`:''}</div><details class="full"><summary>Bảng đầy đủ</summary>${body}</details>`:body}</div>`}).join(''):'<p class="none">Chưa có liều trẻ em cho nhóm thuốc này.</p>'};
+$('refs').insertAdjacentHTML('beforeend','<li>UpToDate (Lexicomp). Pediatric drug information: Dosing: Kidney Impairment: Pediatric (cefazolin, cefuroxime, ceftriaxone, ceftazidime, cefepime, piperacillin/tazobactam, meropenem, imipenem, ampicillin, ampicillin/sulbactam, vancomycin, gentamicin, amikacin, ciprofloxacin, levofloxacin, metronidazole, fluconazole, acyclovir, trimethoprim/sulfamethoxazole, clindamycin, linezolid). Truy cập 01/2027.</li><li>Stanford Medicine Children\'s Health. Pediatric IV Antimicrobial Renal Dosing Recommendations (not neonates), rà soát 01/2024. <a href="https://www.stanfordchildrens.org/content-public/pdf/antimicrobial-stewardship-program/pediatric-renal-antibiotic-dosing-recommendations.pdf" target="_blank" rel="noopener">stanfordchildrens.org</a></li><li>Schwartz GJ và cs. New equations to estimate GFR in children with CKD. J Am Soc Nephrol 2009;20:629–37 (Schwartz tại giường).</li>');$('nref').textContent=$('refs').children.length;
 </script></body></html>

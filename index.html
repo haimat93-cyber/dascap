@@ -5489,6 +5489,24 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 .tm-lb{padding:10px 12px 0;font-size:12.5px}
 .tm-card .tm-px{padding:8px 12px 4px;gap:4px 8px}.tm-card .tm-px .tm-h>b{font-size:14px}.tm-card .tm-px .tm-f input{width:3.6ch;font-size:17px}.tm-card .tm-px .th2-conc{font-size:12.5px}
 }
+/* 02/01 anh Hoàng: tuổi, cân nặng Trẻ em nằm ở thanh trên, đi theo khi cuộn */
+.pk-in{position:sticky;top:var(--tbh,60px);z-index:20;box-shadow:0 6px 16px rgba(15,23,42,.08);padding:8px 12px!important;gap:4px 12px!important}
+.pk-in .pk-f label{font-size:11.5px}.pk-in .pk-sum{font-size:12px}
+/* 02/01 anh Hoàng: bản web giữ logo DASCAP và nút Trang chủ khi mở trang phác đồ */
+@media(min-width:900px){#gtvModal.gtv-modal{top:var(--tbh,72px)!important}
+body.pg-full .topbar{display:flex!important}body.pg-full .pg-hd{top:var(--tbh,72px)!important}body.pg-full #thuocBody{padding-top:calc(var(--tbh,72px) + 62px)!important}}
+/* logo DASCAP bấm về Trang chủ */
+.topbar .brand{cursor:pointer}
+/* 02/01 anh Hoàng: bản web, phần đầu trang phác đồ nằm chung thanh DASCAP (giữ logo và Trang chủ) */
+@media(min-width:900px){
+body.pg-open .topbar>*:not(.brand){display:none!important}
+body.pg-open .topbar .brand{cursor:pointer}
+body.pg-open #gtvModal>#pgHd{position:fixed!important;top:0!important;left:var(--pgl,420px)!important;right:0!important;height:var(--tbh,72px);z-index:80;display:flex!important;align-items:center;gap:12px;padding:0 22px 0 0!important;background:none!important;border:0!important;pointer-events:auto!important;border-left:1px solid #e2e8f0!important;padding-left:18px!important}
+body.pg-open #gtvModal>#pgHd>i,body.pg-open #gtvModal>#pgHd>b,body.pg-open #gtvModal>#pgHd>.pg-ct{display:flex!important}
+body.pg-open #gtvModal>#pgHd>b{font-size:15px;font-weight:650}
+body.pg-open #backdrop{top:var(--tbh,72px)!important}
+body.pg-open #gtvModal>#pgHd .pg-x{margin-left:auto;box-shadow:none!important;width:40px!important;height:40px!important}
+}
 .stl-w{margin:0 14px 12px}.stl-b{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;padding:10px 14px;border:1px solid #bae6fd;border-radius:14px;background:#f0f9ff;font:inherit;color:#0f172a;text-align:left;cursor:pointer}.stl-b>i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e0f2fe;color:#0369a1}.stl-b span{flex:1;display:flex;flex-direction:column;gap:1px}.stl-b b{font-size:15px;font-weight:650}.stl-b small{font-size:12.5px;color:#64748b}.stl-b em{font-style:normal;font-size:22px;color:#0369a1}
 @media (max-width:780px){.stl-w{margin:0 10px 10px}}
 @media (max-width:780px){
@@ -9424,7 +9442,7 @@ function pageUrl(f){return 'trang/'+f+'?v='+PG_VER}
 const PAGES={
   ct:{t:'Công cụ tính',file:'CongCuTinh.html',css:`.eh .t{display:none!important}`},
   stl:{t:'Chỉnh liều theo suy thận',file:'ChinhLieuSuyThan.html',css:`.eh .t{display:none!important}`},
-  cc:{t:'Cấp cứu trong mổ',file:'CapCuuTrongMo.html',css:`.eh .t{display:none!important}`},
+  cc:{t:'Cấp cứu trong mổ',file:'CapCuuTrongMo.html',ctl:'#ag button',css:`.eh .t{display:none!important}@media(min-width:900px){#ag{display:none!important}}`},
   gtv:{t:'Kỹ thuật gây tê vùng',file:'GayTeVung.html',css:`.kx-title,.kx-crumb{display:none!important}.kx-top .kx-search{flex:1;max-width:none}`},
   sahs:{t:'Siêu âm trong hồi sức',file:'SieuAmHoiSuc.html',css:`#sahs{padding-top:0}`},
   bp:{t:'Gây mê BN béo phì',file:'GayMeBeoPhi.html',css:`.side .brand{display:none!important}`},
@@ -14837,7 +14855,7 @@ setTimeout(()=>{try{if(typeof fromDraft!=='function'||fromDraft.__full)return;co
  const _go=goThuoc;goThuoc=function(){const r=_go.apply(this,arguments);if(big){big=false;try{renderThuoc()}catch(e){}}return r};
  const _mb=thModeBar;thModeBar=function(){const h=_mb.apply(this,arguments);return big?h:h.replace('class="th-top thf"','class="th-top thf sm"')};}
 /* 13fp-6: trang trong Phác đồ bỏ dòng tiêu đề, chỉ giữ nút × nổi góc phải; hàng đầu của trang (tìm kiếm, tab, chọn mục) dời lên sát trên (anh Hoàng 02/01) */
-{const PG_TOP={ct:'.eh',stl:'main>.draft:first-child',cc:'.eh',gtv:'.ktt-pick',nkq:'.nkq-top,.ph-h',nh:'main>p:first-of-type'};/* 02/01 anh Hoàng: trang mà đầu trang chỉ là tab hoặc Người lớn/Trẻ em (ECMO, CRRT, Chống đông, Siêu âm, Béo phì) vẫn giữ dòng tiêu đề */
+{const PG_TOP={ct:'.eh',stl:'.calc>.f',cdong:'.tabs,.lay',crrt:'.tabs,.lay',cc:'.eh',gtv:'.ktt-pick',nkq:'.nkq-top,.ph-h',nh:'main>p:first-of-type'};/* 02/01 anh Hoàng: trang mà đầu trang chỉ là tab hoặc Người lớn/Trẻ em (ECMO, CRRT, Chống đông, Siêu âm, Béo phì) vẫn giữ dòng tiêu đề */
  const _tpo=tpOpen;tpOpen=function(k){$('gtvModal').classList.toggle('pg-t',!PG_TOP[k]);return _tpo.apply(this,arguments)};
  const st=document.createElement('style');st.textContent=`#gtvModal:not(.pg-t)>#pgHd{position:absolute;top:0;right:0;left:auto;z-index:5;background:none;border:0;padding:calc(6px + env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 0 0;pointer-events:none}
 #gtvModal:not(.pg-t)>#pgHd>i,#gtvModal:not(.pg-t)>#pgHd>b,#gtvModal:not(.pg-t)>#pgHd>.pg-ct{display:none}
@@ -15505,5 +15523,7 @@ async function pcBackEdit(){if(PC_SAVING||PC_BACK_ASK)return;
 
 </script>
 <!-- ████ HẾT KHỐI PC-2 ████ -->
+<script>/* 02/01: chiều cao thanh trên cùng cho các thanh đi theo khi cuộn */
+(function(){function f(){var t=document.querySelector('.topbar');if(t&&t.offsetHeight)document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px')}addEventListener('resize',f);addEventListener('load',f);setTimeout(f,800);(function(){var m=document.getElementById('gtvModal');if(!m)return;function u(){var o=m.classList.contains('open')&&innerWidth>=900;document.body.classList.toggle('pg-open',o);if(o){var h=document.querySelector('.topbar .brand');if(h)document.documentElement.style.setProperty('--pgl',(h.getBoundingClientRect().right+16)+'px')}}new MutationObserver(u).observe(m,{attributes:true,attributeFilter:['class','style']});addEventListener('resize',u);u()})();document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.topbar');if(!t)return;var b=e.target.closest('button,a,[onclick],.brand');if(!b||(innerWidth<900&&!b.classList.contains('brand')))return;var m=document.getElementById('gtvModal');if(m&&getComputedStyle(m).display!=='none'&&typeof closeAll==='function')closeAll();if(b.classList.contains('brand')&&typeof switchTab==='function')switchTab('home')},true)})();</script>
 </body>
 </html>

@@ -29,17 +29,48 @@ details>div{padding:0 14px 12px;font-size:15px}details ul{margin:0;padding-left:
 .src{font-size:13px;color:var(--sub)}
 .nb{font-size:14px;color:var(--sub);margin:10px 2px 0}
 @media(min-width:760px){.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}.cols h2:first-child{margin-top:0}}
+
+/* 02/01: thêm tình huống từ sách, ô chọn tình huống thay hàng thẻ */
+.tabs{display:flex!important;align-items:center;gap:6px;padding:0 12px 10px;max-width:980px;margin:0 auto}
+.tabs .pv{flex:none;width:42px;height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:24px;line-height:1;color:var(--a);cursor:pointer;min-height:0;padding:0}
+.tabs .pv:disabled{opacity:.35}
+.tabs .pk{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;border:1.5px solid var(--a);border-radius:14px;background:var(--al)}
+.tabs .pk>i{font-style:normal;font-size:22px;flex:none}
+.tabs .pk span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.tabs .pk small{font-size:11.5px;color:var(--a);font-weight:700}.tabs .pk b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.tabs .pk em{font-style:normal;color:var(--a)}.tabs .pk select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+aside#side{display:none}
+.fg{margin:0 0 8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.fg svg{width:100%;height:auto;display:block;max-width:360px;margin:0 auto}.fg figcaption{font-size:12.5px;color:var(--sub);text-align:center;margin-top:4px}
+.st li.x>b{font-size:13px}
+@media(min-width:900px){.eh .tabs{display:none!important}.eh .t,.eh .bar{max-width:1180px}
+.lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;max-width:1180px;margin:0 auto;padding:0 12px}.lay main{max-width:none;margin:0;padding:12px 0 40px}
+aside#side{display:block;position:sticky;top:120px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;padding:12px 0 20px}
+#side .sgh{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);margin:12px 8px 4px}#side .sgh:first-child{margin-top:0}
+#side button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;text-align:left;padding:7px 8px;border-radius:10px;font:inherit;font-size:14.5px;font-weight:600;color:#334155;cursor:pointer}
+#side button i{font-style:normal;font-size:17px;width:24px;text-align:center;flex:none}
+#side button:hover{background:#eef2f6}#side button.on{background:var(--cl);color:var(--c);box-shadow:inset 3px 0 0 var(--c)}}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+.vseg{display:inline-flex;background:#eef2f6;border-radius:11px;padding:3px;gap:3px}.vseg button{border:0;background:none;border-radius:9px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;color:#475569;cursor:pointer}.vseg .on{background:#fff;color:var(--a,#0f766e);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.ctl2{display:flex;flex-wrap:wrap;gap:6px}.ctb{border:1px solid #bae6fd;background:#f0f9ff;color:#0369a1;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vw.vq .cols>div:nth-child(n+2),.vw.vq details{display:none!important}.vw.vq .cols{grid-template-columns:1fr!important}
+#ctov{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:flex;align-items:stretch;justify-content:center}#ctov[hidden]{display:none}
+#ctov .ctw{background:#fff;width:min(980px,100%);height:100%;display:flex;flex-direction:column}
+#ctov .cth{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #e2e8f0}#ctov .cth b{flex:1;font-size:16px}
+#ctov .ctx{border:0;background:#0f766e;color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+#ctov iframe{flex:1;border:0;width:100%}
 </style></head>
 <body>
 <header class="eh"><div class="t"><h1>Cấp cứu trong mổ</h1></div>
 <div class="bar"><label class="kg"><input id="kg" inputmode="decimal" placeholder="—" aria-label="Cân nặng"><span>kg</span></label><div class="ag" id="ag"><button data-v="nl" class="on">Người lớn</button><button data-v="te">Trẻ em</button></div></div>
 <nav class="tabs" id="tabs"></nav></header>
-<main id="m"></main>
+<div class="lay"><aside id="side"></aside><main id="m"></main></div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},CUR='mh',KG='',AG='nl';
+var $=function(i){return document.getElementById(i)},CUR='ngt',KG='',AG='nl';
 try{var q=location.hash.replace('#','');if(q)CUR=q}catch(e){}
-var T=[['mh','🔥','Tăng thân nhiệt ác tính','#dc2626','#fef2f2'],['pv','⚡','Phản vệ','#db2777','#fdf2f8'],['last','💉','Ngộ độc thuốc tê','#7c3aed','#f5f3ff']];
+var T=[['ngt','💔','Ngừng tim trong mổ','#b91c1c','#fef2f2','Tim mạch'],['cham','🐢','Nhịp chậm','#0369a1','#f0f9ff','Tim mạch'],['nhanh','⚡','Nhịp nhanh','#ea580c','#fff7ed','Tim mạch'],['ha','📉','Tụt huyết áp','#0d9488','#f0fdfa','Tim mạch'],['mau','🩸','Chảy máu ồ ạt','#991b1b','#fef2f2','Tim mạch'],['tmk','🫧','Tắc mạch khí','#4338ca','#eef2ff','Tim mạch'],
+['oxy','🫁','Thiếu oxy','#2563eb','#eff6ff','Hô hấp, đường thở'],['cttq','🗣️','Co thắt thanh quản','#9333ea','#faf5ff','Hô hấp, đường thở'],['ctpq','🌬️','Co thắt phế quản','#0891b2','#ecfeff','Hô hấp, đường thở'],['tkmp','🎈','Tràn khí màng phổi áp lực','#be123c','#fff1f2','Hô hấp, đường thở'],['hs','💧','Hít sặc','#65a30d','#f7fee7','Hô hấp, đường thở'],['chay','🔥','Cháy đường thở','#c2410c','#fff7ed','Hô hấp, đường thở'],
+['pv','⚡','Phản vệ','#db2777','#fdf2f8','Thuốc, chuyển hóa'],['mh','🌡️','Tăng thân nhiệt ác tính','#dc2626','#fef2f2','Thuốc, chuyển hóa'],['last','💉','Ngộ độc thuốc tê','#7c3aed','#f5f3ff','Thuốc, chuyển hóa'],['kali','⚠️','Tăng kali máu','#b45309','#fffbeb','Thuốc, chuyển hóa'],['tsp','🧊','Tê tủy cao, toàn bộ','#0e7490','#ecfeff','Thuốc, chuyển hóa'],
+['o2','🛢️','Mất nguồn oxy','#1d4ed8','#eff6ff','Thiết bị']];
 function k(){var v=parseFloat(String(KG).replace(',','.'));return v>0&&v<=250?v:0}
 function te(){return AG==='te'}
 function f(x,d){var p=Math.pow(10,d||0);return(Math.round(x*p)/p).toLocaleString('vi-VN')}
@@ -52,6 +83,17 @@ function steps(a){var n=0;return'<ol class="st">'+a.map(function(x){return x[3]?
 function det(t,h,o){return'<details'+(o?' open':'')+'><summary>'+t+'</summary><div>'+h+'</div></details>'}
 function ul(a){return'<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
 function sg(a){return'<div class="sg">'+a.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>'}
+var OXY_SVG='<figure class="fg"><svg viewBox="0 0 340 250" role="img" aria-label="Kiểm tra theo đường khí từ nguồn oxy đến người bệnh"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>'+
+[['Nguồn oxy','tường, bình, FiO₂',10],['Máy gây mê','lưu lượng, van, bình vôi',58],['Dây thở','tuột, gập, rò',106],['Ống, mask thanh quản','lệch, sâu, tắc, gập',154],['Người bệnh','phổi, tuần hoàn',202]].map(function(r,i){return'<g><rect x="20" y="'+r[2]+'" width="300" height="38" rx="10" fill="'+(i===4?'#eff6ff':'#fff')+'" stroke="#2563eb" stroke-width="1.5"/><circle cx="42" cy="'+(r[2]+19)+'" r="11" fill="#2563eb"/><text x="42" y="'+(r[2]+24)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+(i+1)+'</text><text x="62" y="'+(r[2]+17)+'" font-size="14" font-weight="700" fill="#0f172a">'+r[0]+'</text><text x="62" y="'+(r[2]+32)+'" font-size="12" fill="#475569">'+r[1]+'</text>'+(i<4?'<path d="M170 '+(r[2]+38)+'V'+(r[2]+48)+'" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>':'')+'</g>'}).join('')+'</svg></figure>';
+var TKMP_SVG='<figure class="fg"><svg viewBox="0 0 340 250" role="img" aria-label="Vị trí chọc kim giảm áp tràn khí màng phổi"><path d="M110 30 Q170 10 230 30 L262 70 Q272 160 252 228 L88 228 Q68 160 78 70 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>'+
+'<path d="M170 28V228" stroke="#cbd5e1" stroke-dasharray="4 4"/><path d="M120 36 Q170 52 220 36" fill="none" stroke="#94a3b8" stroke-width="2"/>'+
+[70,94,118,142,166,190].map(function(y,i){return'<path d="M96 '+y+' Q130 '+(y+10)+' 165 '+(y+4)+'M175 '+(y+4)+' Q210 '+(y+10)+' 244 '+y+'" fill="none" stroke="#e2e8f0" stroke-width="3"/><text x="262" y="'+(y+5)+'" font-size="10" fill="#94a3b8">xs '+(i+1)+'</text>'}).join('')+
+'<path d="M132 40V225" stroke="#7dd3fc" stroke-dasharray="3 3"/><text x="132" y="244" font-size="11" fill="#0369a1" text-anchor="middle">giữa đòn</text>'+
+'<path d="M88 60V225" stroke="#fca5a5" stroke-dasharray="3 3"/><text x="60" y="244" font-size="11" fill="#b91c1c" text-anchor="middle">nách giữa</text>'+
+'<circle cx="132" cy="106" r="8" fill="#0284c7"/><text x="146" y="110" font-size="12" font-weight="700" fill="#0369a1">Trẻ em: LS 2, giữa đòn</text>'+
+'<circle cx="96" cy="156" r="8" fill="#dc2626"/><text x="110" y="154" font-size="12" font-weight="700" fill="#b91c1c">Người lớn: LS 4–5</text>'+
+'<text x="110" y="170" font-size="11" fill="#b91c1c">ngay trước đường nách giữa</text></svg><figcaption>Chọc bên tràn khí. Hình vẽ bên phải người bệnh, nhìn từ phía trước. LS: khoang liên sườn.</figcaption></figure>';
+
 var S={
 mh:function(){var w=k(),dm=w?2.5*w:0,K=te();
  return sg(['EtCO₂ tăng dù tăng thông khí','Nhịp nhanh','Co cứng cơ, cứng hàm','Toan hỗn hợp','K⁺ tăng','Sốt (thường muộn)'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
@@ -91,14 +133,1684 @@ last:function(){var w=k(),lb=w?Math.min(1.5*w,100):0;
   ['Rồi truyền liên tục','Chưa ổn: tiêm lại tối đa 2 lần, tăng lên 0,5 mL/kg/ph',w?D(f(0.25*w,1),'mL/ph','0,25 mL/kg/ph')+D(f(12*w),'mL','tổng tối đa','k'):D('0,25','mL/kg/ph','tổng tối đa 12 mL/kg')],
   ['Ngừng tim','Cấp cứu ngừng tuần hoàn',w?D('≤ '+f(w),'mcg','adrenalin ≤ 1 mcg/kg'):D('≤ 1','mcg/kg','adrenalin liều nhỏ')]])+'</div><div><h2>Lưu ý</h2>'+
   det('Tránh dùng',ul(['Vasopressin','Chẹn kênh canxi, chẹn beta','Thuốc tê khác (lidocain chống loạn nhịp)','Propofol liều cao khi huyết động không ổn']),1)+
-  det('Thêm',ul(['Người béo phì: tính lipid theo cân nặng nạc','Không đáp ứng: cân nhắc ECMO','Theo dõi ≥ 2 giờ nếu chỉ co giật, ≥ 4–6 giờ nếu có loạn nhịp, tụt huyết áp','Liều tối đa thuốc tê: mục Gây tê vùng']))+'</div></div>'}};
-function src(){return det('Nguồn','<p class="src">UpToDate 01/2027 (Malignant hyperthermia rapid overview; Perioperative anaphylaxis; Epinephrine pediatric). Association of Anaesthetists QRH 2021 (tăng thân nhiệt ác tính). Resuscitation Council UK và Association of Anaesthetists 2024 (phản vệ trong mổ). ASRA 2020 (ngộ độc thuốc tê). Tóm tắt để xử trí nhanh, không thay thế phác đồ khoa.</p>')}
+  det('Thêm',ul(['Người béo phì: tính lipid theo cân nặng nạc','Không đáp ứng: cân nhắc ECMO','Theo dõi ≥ 2 giờ nếu chỉ co giật, ≥ 4–6 giờ nếu có loạn nhịp, tụt huyết áp','Liều tối đa thuốc tê: mục Gây tê vùng']))+'</div></div>'},
+ngt:function(){var w=k(),K=te();
+ return sg(['Mất mạch, mất sóng động mạch','EtCO₂ tụt đột ngột','Rung thất, nhanh thất, vô tâm thu, PEA'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, báo phẫu thuật viên, lấy máy sốc điện','Ghi giờ. Tắt khí mê, oxy 100%'],
+  ['Ép tim 100–120 lần/phút',K?'Sâu 1/3 lồng ngực, 15 ép : 2 thổi nếu chưa đặt ống':'Sâu 5–6 cm, đổi người ép mỗi 2 phút. EtCO₂ nên > 20 mmHg'],
+  ['Rung thất, nhanh thất mất mạch: sốc điện ngay','Ép tim tiếp 2 phút rồi mới xem lại nhịp',K?Dk('4','J',200,'mỗi lần sốc (ERC); AHA: lần đầu 2 J/kg'):D('150–200','J','hai pha, hoặc theo máy')],
+  ['Adrenalin','Vô tâm thu, PEA: tiêm ngay. Rung thất: sau lần sốc thứ 3. Nhắc lại mỗi 3–5 phút',K?Dk('10','mcg',1000):D('1','mg','')],
+  ['Amiodaron sau lần sốc thứ 3','Thêm một liều sau lần sốc thứ 5',K?Dk('5','mg',300):D('300','mg','lần 2: 150 mg')],
+  ['Tìm và xử trí nguyên nhân','Xem danh sách bên cạnh']])+'</div><div><h2>Nguyên nhân hay gặp trong mổ</h2>'+
+  det('Xem danh sách',ul(['Thiếu oxy: ống, máy, nguồn oxy','Mất máu: truyền nhanh, báo cầm máu','Phản xạ phế vị khi co kéo, bơm hơi: ngừng kích thích, atropin','K⁺ cao hoặc thấp, toan: khí máu ngay','Tràn khí màng phổi áp lực, chèn ép tim','Tắc mạch: phổi, khí, xi măng','Thuốc: thuốc tê (lipid 20%), quá liều thuốc mê, phản vệ','Hạ thân nhiệt, tê tủy cao']),1)+
+  det('Sau khi có mạch lại',ul(['SpO₂ 94–98%, PaCO₂ bình thường','Huyết áp trung bình ≥ 65 mmHg','Kiểm soát thân nhiệt, tránh sốt ít nhất 72 giờ','Điện tim 12 chuyển đạo, siêu âm tim, chuyển hồi sức']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách (2009) cho atropin 3 mg khi vô tâm thu: ERC và AHA đã bỏ từ 2010, trừ khi do phản xạ phế vị','Sách làm hạ thân nhiệt 32–34 °C sau ngừng tim: ERC, AHA 2025 nay chỉ kiểm soát thân nhiệt, tránh sốt']))+'</div></div>'},
+cham:function(){var w=k(),K=te();
+ return sg([K?'Nhịp tim < 60/phút':'Nhịp tim < 50/phút','Tụt huyết áp, thiếu tưới máu'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Ngừng kích thích phế vị','Co kéo phúc mạc, mắt, xoang cảnh, bơm hơi ổ bụng'],
+  ['Oxy 100%, kiểm tra thông khí',K?'Ở trẻ em thiếu oxy là nguyên nhân hàng đầu':'Loại trừ thiếu oxy, tê tủy cao, quá liều thuốc'],
+  ['Atropin','Nhắc lại mỗi 3–5 phút'+(K?'':', tổng tối đa 3 mg'),K?Dk('20','mcg',500):D('1','mg','hoặc 0,5 mg, xem ghi chú')],
+  ['Không đáp ứng: truyền adrenalin','Chỉnh theo nhịp và huyết áp',K?Dk('0,1–1','mcg/ph',null,'',1).replace('mcg/ph/kg','mcg/kg/ph'):D('2–10','mcg/ph','')],
+  ['Tạo nhịp qua da','Block nhĩ thất độ 2 Mobitz II, độ 3']].concat(K?[['Vẫn < 60/phút kèm tưới máu kém dù đã thông khí tốt: ép tim','','','!']]:[]))+'</div><div><h2>Lưu ý</h2>'+
+  det('Thuốc khác',ul(['Glycopyrrolat 0,2–0,4 mg (trẻ em 5–10 mcg/kg)','Ephedrin khi kèm tụt huyết áp','Chẹn beta quá liều: glucagon; chẹn kênh canxi: canxi']),1)+
+  det('Các hướng dẫn khác nhau',ul(['Atropin người lớn: AHA 2020, 2025 và UpToDate 1 mg; ERC và sách 0,5 mg','Trẻ em không còn liều atropin tối thiểu 0,1 mg (AHA 2020)']))+'</div></div>'},
+nhanh:function(){var w=k(),K=te();
+ return sg(['Nhịp > 150/phút','Không ổn định: tụt huyết áp, thiếu máu cơ tim, phù phổi'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Tìm nguyên nhân trong mổ','Mê nông, đau, thiếu thể tích, thiếu oxy, tăng CO₂, thuốc, tăng thân nhiệt ác tính'],
+  ['Không ổn định: sốc điện đồng bộ','An thần trước nếu còn tỉnh; tối đa 3 lần',K?Dk('0,5–1','J',null,'lần đầu, sau đó 2 J/kg',1):D('120–200','J','rung nhĩ · QRS rộng đều từ 100 J')+D('50–100','J','QRS hẹp đều, cuồng nhĩ','k')],
+  ['QRS hẹp, đều, ổn định: nghiệm pháp phế vị rồi adenosin','Tiêm thật nhanh, đẩy ngay 20 mL NaCl 0,9%',K?Dk('0,1','mg',6,'lần 2: 0,2 mg/kg, tối đa 12 mg',2):D('6','mg','lần 2: 12 mg')],
+  ['QRS rộng ổn định: amiodaron',K?'Truyền trong 20–60 phút':'Truyền trong 10–20 phút',K?Dk('5','mg',300):D('150–300','mg','')],
+  ['Rung nhĩ nhanh, ổn định: giảm tần số','Esmolol, chẹn beta nếu không suy tim; amiodaron nếu suy tim']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Các hướng dẫn khác nhau',ul(['Adenosin lần 3: ERC 18 mg; AHA dừng ở 12 mg','Amiodaron khi ổn định: AHA 150 mg trong 10 phút; ERC 300 mg trong 10–60 phút','Năng lượng sốc: theo khuyến cáo của từng máy']),1)+'</div></div>'},
+ha:function(){var w=k(),K=te();
+ return sg(['HA trung bình < 65 mmHg','Hoặc giảm > 20–30% so với nền'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Kiểm tra lại','Băng đo, đầu dò động mạch, có bắt được mạch'],
+  ['Giảm thuốc mê, nâng chân','Hỏi phẫu thuật viên: chảy máu, ép mạch chủ, bơm hơi, co kéo'],
+  ['Bù dịch nếu thiếu thể tích','Đánh giá lại sau mỗi lần',K?Dk('10–20','mL',null,'mỗi lần'):D('250–500','mL','mỗi lần')],
+  ['Vận mạch tiêm từng liều',K?'Ephedrin':'Ephedrin khi nhịp chậm, phenylephrin khi nhịp nhanh',K?Dk('0,1','mg',10,'ephedrin',1):D('5–10','mg','ephedrin')+D('50–100','mcg','phenylephrin','k')],
+  ['Vẫn tụt: truyền noradrenalin','Chỉnh theo huyết áp',D('0,05–0,3','mcg/kg/ph','noradrenalin')],
+  ['Không đáp ứng: nghĩ nguyên nhân khác','Phản vệ, tràn khí áp lực, chèn ép tim, tắc mạch, nhồi máu cơ tim, tê tủy cao, suy thượng thận']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Siêu âm tim tại giường để phân biệt thiếu dịch, suy tim, chèn ép','Đang dùng ức chế men chuyển, chẹn thụ thể: cân nhắc vasopressin 1–2 đơn vị','Suy thượng thận hoặc dùng corticoid lâu: hydrocortison '+(K?'2 mg/kg, tối đa 100 mg':'100 mg')]),1)+'</div></div>'},
+oxy:function(){var K=te();
+ return sg(['SpO₂ < 90%','Tím, nhịp nhanh rồi chậm'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, bóp bóng bằng tay','Cảm nhận áp lực, xem ngực nhô, nghe phổi'],
+  ['Kiểm tra từ máy đến người bệnh','Nguồn oxy, máy, dây thở, ống: tuột, gập, tắc, lệch, vào sâu'],
+  ['Hút ống; nghi ngờ thì soi lại hoặc đặt lại','Mất EtCO₂: ống vào thực quản hoặc ngừng tuần hoàn'],
+  ['Kiểm tra phổi','Co thắt phế quản, tràn khí, xẹp phổi, hít sặc, phù phổi'],
+  ['Kiểm tra tuần hoàn','Tụt huyết áp, tắc mạch phổi, phản vệ'],
+  ['Huy động phế nang, tăng PEEP','Nếu huyết động cho phép'],
+  ['Xem lại đầu đo SpO₂','Tay lạnh, sơn móng, thuốc nhuộm xanh methylen']])+'</div><div><h2>Kiểm tra theo đường khí</h2>'+OXY_SVG+
+  det('Thêm',ul(['Không đỡ nhanh: gọi hỗ trợ, báo phẫu thuật viên tạm ngừng','Khí máu động mạch để so với SpO₂',K?'Trẻ nhỏ tụt SpO₂ rất nhanh: xử trí sớm':'Béo phì, có thai: tụt SpO₂ nhanh']))+'</div></div>'},
+cttq:function(){var w=k(),K=te();
+ return sg(['Thở rít, hoặc im lặng hoàn toàn','Rút lõm ngực, bóp bóng không vào','Hay gặp khi khởi mê, rút ống, mê nông'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Ngừng kích thích, hút họng','Gọi hỗ trợ'],
+  ['Oxy 100%, CPAP qua mask kín, ấn hàm','Ấn điểm Larson sau góc hàm'],
+  ['Làm mê sâu bằng propofol','',Dk('0,5–1','mg',null,'',0)],
+  ['Không đỡ: succinylcholin liều nhỏ tĩnh mạch','Chưa có đường truyền: tiêm bắp',Dk('0,25–0,5','mg',null,'tĩnh mạch',1)+Dk('4','mg',150,'tiêm bắp')],
+  ['Nhịp chậm: atropin','',K?Dk('20','mcg',500):D('0,5','mg','')],
+  ['Thông khí qua mask, mask thanh quản hoặc đặt ống đến khi hết giãn cơ','']])+'</div><div><h2>Sau cơn</h2>'+
+  det('Theo dõi',ul(['Phù phổi áp lực âm: có thể xuất hiện muộn đến vài giờ','Nghĩ đến hít sặc nếu có dịch dạ dày','Rút ống khi tỉnh hẳn hoặc mê đủ sâu']),1)+
+  det('Các hướng dẫn khác nhau',ul(['Succinylcholin TM: UpToDate 0,25–0,5 mg/kg; sách 0,1–1 mg/kg tùy mức thiếu oxy','Tiêm bắp: UpToDate 3–4 mg/kg; sách 2–4 mg/kg','Propofol: sách 20–40 mg mỗi lần ở người lớn']))+'</div></div>'},
+ctpq:function(){var w=k(),K=te();
+ return sg(['Áp lực đường thở tăng','EtCO₂ dạng vây cá, thở ra kéo dài','Ran rít, SpO₂ giảm'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, bóp bóng bằng tay, gọi hỗ trợ','Loại trừ ống gập, vào sâu, tắc đờm'],
+  ['Làm mê sâu','Khí mê bốc hơi, propofol hoặc ketamin',Dk('0,5–1','mg',null,'ketamin')],
+  ['Salbutamol qua ống','Xịt qua chạc nối, nhắc lại',D(K?'4–10':'8–10','nhát','bình xịt định liều')+D(K&&w&&w<20?'2,5':'2,5–5','mg','khí dung','k')],
+  ['Adrenalin tĩnh mạch','Co thắt nặng, không đáp ứng',K?Dk('1','mcg',null,'',1):D('10–50','mcg','truyền 2–10 mcg/phút')],
+  ['Magie sulfat','Truyền trong 20 phút',K?Dk('40','mg',2000):D('2','g','')],
+  ['Chỉnh máy thở','Tần số chậm, thở ra dài, chấp nhận tăng CO₂. Căng phồng phổi: tháo máy vài giây']])+'</div><div><h2>Nghĩ đến</h2>'+
+  det('Nguyên nhân khác',ul(['Phản vệ: kèm tụt huyết áp, ban đỏ (xem mục Phản vệ)','Hít sặc','Tràn khí màng phổi','Phù phổi']),1)+
+  det('Thêm',ul(['Hydrocortison '+(K?'4 mg/kg (tối đa 200 mg)':'200 mg')+' tác dụng chậm, không thay thuốc trên','Kháng cholinergic (ipratropium) phối hợp, tác dụng chậm']))+'</div></div>'},
+tkmp:function(){var K=te();
+ return sg(['Áp lực đường thở tăng dần','Tụt huyết áp, SpO₂ giảm','Giảm rì rào một bên; khí quản lệch là dấu hiệu muộn'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, tắt N₂O, gọi hỗ trợ','Không chờ X-quang khi huyết động xấu'],
+  ['Chọc kim giảm áp bên nghi ngờ',K?'Liên sườn 2 đường giữa đòn, kim 18–20G':'Liên sườn 4–5 ngay trước đường nách giữa, kim 14G dài ≥ 5 cm'],
+  ['Người bệnh thở máy: mở màng phổi bằng ngón tay','Nhanh và chắc hơn kim, rồi đặt dẫn lưu'],
+  ['Đặt dẫn lưu màng phổi','Liên sườn 4–5, đường nách giữa'],
+  ['Kiểm tra lại','Áp lực đường thở, huyết áp, SpO₂']])+'</div><div><h2>Vị trí chọc kim</h2>'+TKMP_SVG+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách chọc liên sườn 2 đường giữa đòn cho cả người lớn. ATLS 10 (2018) chuyển sang liên sườn 4–5 trước đường nách giữa cho người lớn vì thành ngực dày, kim ngắn hay không tới. Trẻ em vẫn dùng liên sườn 2']))+'</div></div>'},
+tmk:function(){var K=te();
+ return sg(['EtCO₂ tụt đột ngột','Tụt huyết áp, loạn nhịp, SpO₂ giảm','Mổ tư thế ngồi, nội soi bơm khí, đặt catheter TM trung tâm'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Báo phẫu thuật viên','Tưới nước muối phủ vết mổ, ngừng bơm khí, hạ vị trí mổ thấp hơn tim'],
+  ['Oxy 100%, tắt N₂O',''],
+  ['Nghiêng trái, đầu thấp','Nếu không cản trở ép tim'],
+  ['Hút khí qua catheter tĩnh mạch trung tâm nếu có',''],
+  ['Hỗ trợ tuần hoàn','Dịch, vận mạch; ngừng tim thì ép tim ngay'],
+  ['Có dấu hiệu thần kinh: cân nhắc oxy cao áp','']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Nguy cơ cao',ul(['Mổ sọ tư thế ngồi','Nội soi bơm CO₂, nội soi tử cung','Mổ lấy thai, thay khớp háng','Đặt, rút catheter tĩnh mạch trung tâm']),1)+
+  det('Các hướng dẫn khác nhau',ul(['Tư thế nghiêng trái (Durant): bằng chứng yếu; ép tim có thể làm vỡ bọt khí (UpToDate)']))+'</div></div>'},
+mau:function(){var w=k(),K=te();
+ return sg(['Mất > 150 mL/phút','Cần > 4 đơn vị hồng cầu trong 1 giờ','Tụt huyết áp dù đã bù dịch'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, báo ngân hàng máu truyền máu khối lượng lớn','Lấy máu: nhóm máu, công thức máu, đông máu, fibrinogen, khí máu'],
+  ['Cầm máu ngoại khoa là ưu tiên','Ép, kẹp, chèn gạc'],
+  ['Tranexamic acid trong 3 giờ đầu',K?'Rồi 2 mg/kg/giờ ít nhất 8 giờ':'Rồi 1 g trong 8 giờ',K?Dk('15','mg',1000,'trong 10 phút'):D('1','g','trong 10 phút')],
+  ['Truyền theo tỉ lệ','Hồng cầu : huyết tương 1:1 đến 2:1; tiểu cầu sau mỗi 4–6 đơn vị hồng cầu',K?Dk('20','mL',null,'hồng cầu mỗi lần'):''],
+  ['Canxi','Giữ canxi ion > 1,1 mmol/L',K?Dk('0,2','mL',10,'CaCl₂ 10%',1):D('10','mL','CaCl₂ 10%')],
+  ['Giữ ấm, sửa toan','Đo đông máu mỗi 30–60 phút; dùng máy làm ấm dịch']])+'</div><div><h2>Đích</h2>'+
+  det('Mục tiêu khi truyền',ul(['Hb 70–90 g/L','Tiểu cầu > 50 G/L (> 100 G/L khi chấn thương sọ)','Fibrinogen > 1,5 g/L: '+(K?'fibrinogen 30–50 mg/kg':'fibrinogen 3–4 g hoặc tủa lạnh 15–20 đơn vị'),'PT, aPTT < 1,5 lần chứng','Thân nhiệt > 36 °C, pH > 7,2']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách truyền chế phẩm theo kết quả đông máu. Hướng dẫn châu Âu 2023 và UpToDate: truyền sớm theo tỉ lệ khi chưa có kết quả, tranexamic acid sớm (CRASH-2)']))+'</div></div>'},
+kali:function(){var w=k(),K=te();
+ return sg(['K⁺ > 6,5 mmol/L hoặc thay đổi điện tim','T cao nhọn, QRS giãn, nhịp chậm'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Ngừng nguồn kali','Succinylcholin, máu lưu trữ lâu, dịch có kali'],
+  ['Canxi tĩnh mạch','Bảo vệ tim trong vài phút; nhắc lại sau 5 phút nếu điện tim chưa đỡ',K?Dk('0,2','mL',10,'CaCl₂ 10%',1)+Dk('0,5–1','mL',20,'gluconat 10%',1):D('10','mL','canxi gluconat 10%')+D('5–10','mL','CaCl₂ 10%, TM lớn','k')],
+  ['Insulin và glucose','Thử đường máu mỗi giờ trong 4–6 giờ',K?Dk('0,1','đv',10,'insulin',1)+Dk('0,5','g',25,'glucose'):D('10','đv','insulin nhanh')+D('25','g','glucose (50 mL G50%)','k')],
+  ['Salbutamol khí dung','',K?D(w&&w<25?'2,5':'5','mg',w?'theo cân nặng':'< 25 kg: 2,5 mg'):D('10–20','mg','')],
+  ['Tăng thông khí; toan thì bicarbonat','',K?Dk('1','mL',50,'NaHCO₃ 8,4%'):D('50','mL','NaHCO₃ 8,4%')],
+  ['K⁺ vẫn cao, suy thận: lọc máu','']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Các hướng dẫn khác nhau',ul(['Insulin: UpToDate tiêm 10 đv rồi glucose; suy thận có thể 5 đv để tránh hạ đường máu. Sách pha 10 đv trong 50 mL G50% truyền 30–60 phút','Salbutamol: UpToDate 10–20 mg; sách 5 mg','Canxi gluconat an toàn hơn qua tĩnh mạch ngoại vi; lượng canxi bằng khoảng 1/3 canxi clorid']),1)+'</div></div>'},
+tsp:function(){var w=k(),K=te();
+ return sg(['Tụt huyết áp, nhịp chậm','Tê, yếu hai tay, khó thở, nói khó','Mất ý thức, ngừng thở (tê toàn bộ)'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, ngừng tiêm thuốc tê',''],
+  ['Oxy 100%; ngừng thở thì đặt ống','Khởi mê nhanh liều thấp'],
+  ['Tụt huyết áp: dịch và vận mạch','',K?Dk('0,1','mg',10,'ephedrin',1):D('6–12','mg','ephedrin')+D('100','mcg','phenylephrin','k')],
+  ['Nhịp chậm: atropin; nặng: adrenalin','',K?Dk('20','mcg',500,'atropin')+Dk('1','mcg',null,'adrenalin',1):D('0,5–1','mg','atropin')+D('10–100','mcg','adrenalin','k')],
+  ['Sản phụ: đẩy tử cung sang trái','Theo dõi tim thai; ngừng tim thì mổ lấy thai trong 5 phút'],
+  ['An thần, thở máy đến khi hết tê','Thường 1–2 giờ']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Nguyên nhân',ul(['Liều ngoài màng cứng vào khoang dưới nhện (catheter lạc chỗ)','Tê tủy sống sau khi đã tê ngoài màng cứng','Khối tê gần trục: liên cơ thang, cạnh sống, ESP']),1)+
+  det('Phân biệt',ul(['Ngộ độc thuốc tê: co giật, loạn nhịp (xem mục Ngộ độc thuốc tê)','Phản vệ']))+'</div></div>'},
+chay:function(){
+ return sg(['Lửa, khói, mùi khét','Mổ đầu cổ, laser, dao điện gần nguồn oxy'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Báo cháy to; ngừng dao điện, laser',''],
+  ['Ngừng oxy và mọi khí vào đường thở','Tháo dây thở khỏi ống'],
+  ['Rút ống nội khí quản, đổ nước muối vào đường thở','Cháy trong ống'],
+  ['Dập lửa trên người bệnh','Nước muối, bỏ tấm phủ đang cháy; bình CO₂ nếu còn cháy'],
+  ['Thông khí lại bằng khí trời rồi đặt lại ống','Tránh oxy nồng độ cao nếu được'],
+  ['Soi phế quản đánh giá bỏng đường thở','Giữ lại ống, vật cháy để kiểm tra']])+'</div><div><h2>Phòng ngừa</h2>'+
+  det('Tam giác cháy',ul(['Oxy: FiO₂ thấp nhất đủ SpO₂ (≤ 30%) khi mổ gần đường thở; tránh N₂O','Nguồn lửa: dao điện, laser, đèn','Chất cháy: cồn sát khuẩn chưa khô, tấm phủ, ống nhựa. Dùng ống chịu laser, bơm bóng chèn bằng nước muối']),1)+'</div></div>'},
+o2:function(){
+ return sg(['Báo động áp lực oxy thấp','FiO₂ giảm, lưu lượng kế oxy tụt'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Mở bình oxy dự phòng trên máy','Nghi khí lạ trong đường ống: ngắt ống oxy tường'],
+  ['Giảm lưu lượng khí mới','Máy thở chạy bằng khí oxy: chuyển bóp tay để tiết kiệm'],
+  ['Không có oxy: bóng tự phồng thở khí trời','Chuyển sang mê tĩnh mạch'],
+  ['Báo kỹ thuật, khoa và các phòng mổ khác',''],
+  ['Đo FiO₂ liên tục khi đổi nguồn','']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Bình oxy cỡ E khoảng 680 L: dùng được khoảng 1 giờ ở 10 L/phút','Kiểm tra bình dự phòng đầy trước mỗi ca']),1)+'</div></div>'},
+hs:function(){var K=te();
+ return sg(['Dịch dạ dày trong họng','SpO₂ giảm, co thắt phế quản, áp lực tăng'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Đầu thấp hoặc nghiêng, hút họng','Gọi hỗ trợ'],
+  ['Đặt ống nội khí quản nhanh','Hút qua ống trước khi thông khí áp lực dương'],
+  ['Oxy 100%, PEEP','Thông khí bảo vệ phổi'],
+  ['Hít vật rắn: soi phế quản',''],
+  ['Co thắt phế quản: salbutamol','Xem mục Co thắt phế quản'],
+  ['Sonde dạ dày hút hết dịch','']])+'</div><div><h2>Sau đó</h2>'+
+  det('Điều trị tiếp',ul(['Không dùng corticoid, không rửa phế quản bằng nước muối','Không dùng kháng sinh dự phòng thường quy; dùng khi có viêm phổi hoặc tắc ruột','Sau 2 giờ không triệu chứng, SpO₂ bình thường: ít khi có biến chứng','Có triệu chứng: X-quang, theo dõi tại hồi sức']),1)+'</div></div>'},
+};
+function src(){return det('Nguồn','<p class="src">UpToDate 01/2027 (Malignant hyperthermia rapid overview; Perioperative anaphylaxis; Epinephrine pediatric; Advanced cardiac life support in adults; Treatment and prevention of hyperkalemia in adults; Anesthesia for adult patients with asthma; Complications of pediatric airway management for anesthesia). ERC 2025 và AHA 2025 (hồi sinh tim phổi người lớn, trẻ em). Association of Anaesthetists QRH 2021 (tăng thân nhiệt ác tính). Resuscitation Council UK và Association of Anaesthetists 2024 (phản vệ trong mổ). ASRA 2020 (ngộ độc thuốc tê). ATLS 10 (2018, tràn khí màng phổi áp lực). Hướng dẫn châu Âu về chảy máu do chấn thương 2023 và CRASH-2 (chảy máu ồ ạt). ASA 2013 (cháy phòng mổ). Allman, McIndoe, Wilson. Emergencies in Anaesthesia, 2009 (khung các tình huống). Tóm tắt để xử trí nhanh, không thay thế phác đồ khoa.</p>'+(SRCX.length?'<p class="src">'+SRCX.join(' ')+'</p>':''))}
+var SRCX=[];
 function draw(){var t=T.filter(function(x){return x[0]===CUR})[0];document.documentElement.style.setProperty('--a',t[3]);document.documentElement.style.setProperty('--al',t[4]);
- $('tabs').innerHTML=T.map(function(x){return'<button data-t="'+x[0]+'" class="'+(x[0]===CUR?'on':'')+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('');
+ var G=[],i=-1;T.forEach(function(x,j){if(!G.length||G[G.length-1][0]!==x[5])G.push([x[5],[]]);G[G.length-1][1].push(x);if(x[0]===CUR)i=j});
+ $('tabs').innerHTML='<button type="button" class="pv" data-go="-1" aria-label="Mục trước"'+(i<1?' disabled':'')+'>‹</button><label class="pk"><i>'+t[1]+'</i><span><small>'+t[5]+' · '+(i+1)+'/'+T.length+'</small><b>'+t[2]+'</b></span><em>▾</em><select id="pks" aria-label="Chọn tình huống">'+G.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].map(function(x){return'<option value="'+x[0]+'"'+(x[0]===CUR?' selected':'')+'>'+x[2]+'</option>'}).join('')+'</optgroup>'}).join('')+'</select></label><button type="button" class="pv" data-go="1" aria-label="Mục sau"'+(i>=T.length-1?' disabled':'')+'>›</button>';
+ $('side').innerHTML=G.map(function(g){return'<div class="sgh">'+g[0]+'</div>'+g[1].map(function(x){return'<button type="button" data-t="'+x[0]+'" class="'+(x[0]===CUR?'on':'')+'" style="--c:'+x[3]+';--cl:'+x[4]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')}).join('');
  [].forEach.call($('ag').children,function(b){b.classList.toggle('on',b.dataset.v===AG)});
  var o={};[].forEach.call(document.querySelectorAll('details'),function(d,i){o[i]=d.open});
- $('m').innerHTML=S[CUR]()+src()}
-document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t){CUR=b.dataset.t;draw();scrollTo(0,0)}else if(b.closest('#ag')){AG=b.dataset.v;draw()}});
-$('kg').addEventListener('input',function(e){KG=e.target.value;draw()});
+ $('m').innerHTML=VB()+'<div class="vw '+(VM==='q'?'vq':'vf')+'">'+S[CUR]()+'</div>'+src();if(VM!=='q')[].forEach.call(document.querySelectorAll('.vw details'),function(d){d.open=true})}
+var VM='q';try{VM=localStorage.getItem('DASCAP_CC_VM')||'q'}catch(e){}
+var CTM={mau:[['abl','Máu mất cho phép'],['abc','ABC truyền máu khối lượng lớn']],ha:[['si','Chỉ số sốc']],oxy:[['pf','P/F'],['aa','Chênh áp oxy A–a']],kali:[['ag','Khoảng trống anion']],
+b_bong:[['bo','Dịch bỏng 24 giờ']],e_bong:[['bo','Dịch bỏng 24 giờ']],e_cpm:[['abl','Máu mất cho phép'],['abc','ABC truyền máu']],
+d_hna:[['nac','Na hiệu chỉnh theo đường'],['adro','Na sau 1 lít dịch'],['os','Áp lực thẩm thấu']],d_tna:[['fw','Nước tự do thiếu'],['adro','Na sau 1 lít dịch']],c_tkna:[['fw','Nước tự do thiếu'],['adro','Na sau 1 lít dịch']],
+d_dka:[['ag','Khoảng trống anion'],['nac','Na hiệu chỉnh'],['os','Áp lực thẩm thấu'],['hco','Bicarbonat thiếu']],d_hca:[['cac','Ca hiệu chỉnh']],d_tca:[['cac','Ca hiệu chỉnh']],
+c_tkcs:[['gcs','Glasgow']],c_tkal:[['gcs','Glasgow']],c_tkxh:[['hh2','Hunt-Hess'],['gcs','Glasgow']],c_tkxn:[['ich','ICH score'],['gcs','Glasgow']],d_ycy:[['gcs','Glasgow'],['four','FOUR']],d_dq:[['gcs','Glasgow']],
+d_cth:[['si','Chỉ số sốc'],['abc','ABC truyền máu'],['gcs','Glasgow']],b_ctnhi:[['sipa','Chỉ số sốc theo tuổi'],['pgcs','Glasgow trẻ em'],['gcs','Glasgow']],
+d_nk:[['qs','qSOFA'],['sofa2','SOFA-2']],b_sepnhi:[['phx','Phoenix'],['sipa','Chỉ số sốc theo tuổi']],d_dic:[['dic','DIC (ISTH)']],d_thieu:[['kdigo','KDIGO'],['cg','Cockcroft-Gault']],
+b_ss:[['apgar','APGAR']],a_pp:[['pf','P/F']],c_lnmp:[['pf','P/F'],['aa','Chênh áp A–a']],d_lu:[['cam','CAM-ICU'],['rass','RASS']],d_dau:[['bps','BPS'],['cpot','CPOT']],e_vanchuyen:[['news','NEWS2']],d_uc:[['rass','RASS']],a_co2c:[['pbw','Cân nặng lý tưởng, Vt']],a_apc:[['pbw','Cân nặng lý tưởng, Vt']]};
+function VB(){var c=CTM[CUR]||[];return'<div class="vbar"><div class="vseg"><button type="button" data-vm="q" class="'+(VM==='q'?'on':'')+'">Xem nhanh</button><button type="button" data-vm="f" class="'+(VM!=='q'?'on':'')+'">Xem đầy đủ</button></div>'+(c.length?'<div class="ctl2">'+c.map(function(x){return'<button type="button" class="ctb" data-ct="'+x[0]+'">🧮 '+x[1]+'</button>'}).join('')+'</div>':'')+'</div>'}
+function ctOpen(id,t){var b=document.baseURI||location.href,u=/\/trang\/[^\/]*$/.test(b)?'CongCuTinh.html':'trang/CongCuTinh.html';try{u=new URL(u,b).href}catch(e){}var o=document.getElementById('ctov');if(!o){o=document.createElement('div');o.id='ctov';document.body.appendChild(o)}o.innerHTML='<div class="ctw"><div class="cth"><b>'+t+'</b><button type="button" class="ctx" aria-label="Đóng, quay lại cấp cứu">Quay lại</button></div><iframe src="'+u+'#'+id+(KG?'&kg='+encodeURIComponent(String(KG).replace(',','.')):'')+'" title="'+t+'"></iframe></div>';o.hidden=false;document.body.style.overflow='hidden'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;if(b.dataset.vm){VM=b.dataset.vm;try{localStorage.setItem('DASCAP_CC_VM',VM)}catch(x){}var y=scrollY;draw();scrollTo(0,y);e.stopImmediatePropagation();return}if(b.dataset.ct){ctOpen(b.dataset.ct,b.textContent.replace('🧮 ',''));e.stopImmediatePropagation();return}if(b.classList.contains('ctx')){var o=document.getElementById('ctov');o.hidden=true;o.innerHTML='';document.body.style.overflow='';e.stopImmediatePropagation()}},true);
+document.addEventListener('change',function(e){if(e.target.id==='pks'){CUR=e.target.value;draw();scrollTo(0,0)}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.go){var j=T.map(function(x){return x[0]}).indexOf(CUR)+ +b.dataset.go;if(T[j]){CUR=T[j][0];draw();scrollTo(0,0)}return}if(b.dataset.t){CUR=b.dataset.t;draw();scrollTo(0,0)}else if(b.closest('#ag')){AG=b.dataset.v;draw()}});
+$('kg').addEventListener('input',function(e){KG=e.target.value;try{localStorage.setItem('DASCAP_CC_KG',KG)}catch(x){}draw()});
+try{var k0=localStorage.getItem('DASCAP_CC_KG');if(k0){KG=k0;$('kg').value=k0}}catch(e){}
+/*EXT-START*/
+T.push(['a_tha','📈','Tăng huyết áp trong mổ','#b45309','#fffbeb','Tim mạch']);
+S.a_tha=function(){var w=k(),K=te();
+ return sg(['HA tăng > 20–30% so với nền','Hoặc HA tâm thu > 180, tâm trương > 110 mmHg'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Kiểm tra lại số đo','Băng đo đúng cỡ, đầu dò động mạch đặt ngang tim'],
+  ['Tìm nguyên nhân dễ sửa','Mê nông, đau, thiếu oxy, tăng CO₂, bàng quang căng, garô, thuốc co mạch tiêm nhầm'],
+  ['Làm mê sâu, thêm giảm đau','Thuốc mê bốc hơi, propofol, opioid'],
+  ['Kèm nhịp nhanh: chẹn beta',K?'Labetalol tiêm chậm':'Labetalol từng liều, tổng tới 25 mg; hoặc esmolol',K?Dk('0,2–1','mg',40,'labetalol',1):D('5–10','mg','labetalol, nhắc lại')+D('10–50','mg','esmolol, tiêm từng liều','k')],
+  ['Kèm nhịp chậm: giãn mạch','Hydralazin mỗi 5 phút, tổng tới 20 mg; hoặc nicardipin',K?'':D('2,5–5','mg','hydralazin')+D('100–500','mcg','nicardipin từng liều','k')],
+  ['Kéo dài: truyền liên tục','Chỉnh theo huyết áp',K?'':D('5–15','mg/giờ','nicardipin')+D('10–200','mcg/ph','nitroglycerin','k')]])+'</div><div><h2>Lưu ý</h2>'+
+  det('Nguyên nhân hiếm cần nghĩ tới',ul(['Tăng thân nhiệt ác tính, cơn bão giáp','U tủy thượng thận chưa biết','Cocain, amphetamin, hội chứng serotonin','Tăng áp lực nội sọ (kèm nhịp chậm)','Thừa dịch, bỏ thuốc lợi tiểu buổi sáng']),1)+
+  det('Thêm',ul(['Bệnh mạch vành: nitroglycerin được ưu tiên vì giảm tiền gánh','Không hạ quá nhanh, nhất là người tăng huyết áp lâu năm: giữ trong khoảng ±20% huyết áp nền','Esmolol truyền 50–300 mcg/kg/phút khi nhịp nhanh kéo dài']))+'</div></div>'};
+T.push(['a_tmct','🫀','Thiếu máu cơ tim trong mổ','#be123c','#fff1f2','Tim mạch']);
+S.a_tmct=function(){var K=te();
+ return sg(['ST chênh lên hoặc chênh xuống mới','Loạn nhịp mới, tụt huyết áp','Siêu âm: rối loạn vận động vùng mới'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, báo phẫu thuật viên','Đo điện tim 12 chuyển đạo nếu được'],
+  ['Kéo nhịp tim về bình thường thấp','Đủ mê, đủ giảm đau. Nhịp nhanh: chẹn beta nếu huyết áp cho phép',D('2,5–5','mg','metoprolol TM, nhắc lại, tổng 15 mg')+D('10–50','mg','esmolol từng liều','k')],
+  ['Giữ huyết áp tâm trương đủ','Tụt huyết áp: bù dịch vừa đủ, phenylephrin hoặc noradrenalin'],
+  ['Huyết áp bình thường hoặc cao: nitroglycerin','Tránh khi tụt huyết áp, nhồi máu thất phải',D('10–200','mcg/ph','nitroglycerin truyền')],
+  ['Sửa thiếu máu, thiếu oxy','Hb thấp kèm thiếu máu cơ tim: truyền máu'],
+  ['Hội chẩn tim mạch','Troponin, siêu âm tim. ST chênh lên: bàn can thiệp mạch vành cấp']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Chống kết tập tiểu cầu, chống đông',ul(['Aspirin 162–325 mg nhai hoặc qua sonde nếu phẫu thuật viên chấp nhận nguy cơ chảy máu','Heparin, thuốc kháng tiểu cầu thứ hai: chỉ sau khi bàn với phẫu thuật viên và tim mạch']),1)+
+  det('Sau mổ',ul(['Theo dõi điện tim, troponin ít nhất 48–72 giờ','Tổn thương cơ tim sau mổ không đau ngực rất hay gặp: vẫn cần theo dõi và điều trị']))+'</div></div>'};
+T.push(['a_cep','🫙','Chèn ép tim','#7c2d12','#fff7ed','Tim mạch']);
+S.a_cep=function(){var w=k(),K=te();
+ return sg(['Tụt huyết áp, nhịp nhanh, CVP cao','Tiếng tim mờ, mạch nghịch','Sau mổ tim, đặt catheter, chấn thương ngực'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, báo phẫu thuật viên','Siêu âm tim tại giường xác định dịch màng tim, thất phải xẹp'],
+  ['Bù dịch để giữ tiền gánh','',K?Dk('10–20','mL',null,'dịch tinh thể'):D('250–500','mL','dịch tinh thể')],
+  ['Giữ nhịp nhanh, giữ sức co, giữ sức cản','Tránh chẹn beta, giãn mạch. Dùng noradrenalin, adrenalin'],
+  ['Giảm áp lực lồng ngực','Thể tích khí lưu thông thấp, PEEP thấp. Nếu được, để thở tự nhiên'],
+  ['Dẫn lưu cấp cứu','Chọc dịch màng tim dưới mũi ức dưới siêu âm, hoặc mở ngực. Sau mổ tim: mở lại vết mổ']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Khởi mê khi còn chèn ép',ul(['Sát trùng, trải khăn, phẫu thuật viên sẵn sàng trước khi khởi mê','Ketamin hoặc etomidat liều thấp, tránh propofol liều lớn','Thông khí áp lực dương có thể gây ngừng tim: giữ thở tự nhiên càng lâu càng tốt']),1)+'</div></div>'};
+T.push(['a_pe','🩸','Thuyên tắc phổi','#1d4ed8','#eff6ff','Tim mạch']);
+S.a_pe=function(){var w=k(),K=te();
+ return sg(['EtCO₂ tụt đột ngột, SpO₂ giảm','Tụt huyết áp, nhịp nhanh, CVP cao','Siêu âm: thất phải giãn'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, gọi hỗ trợ, báo phẫu thuật viên','Nghĩ cả tắc mạch khí, mỡ, xi măng, nước ối'],
+  ['Hỗ trợ thất phải','Noradrenalin. Bù dịch thận trọng, không quá 500 mL',D('0,05–0,3','mcg/kg/ph','noradrenalin')],
+  ['Tránh tăng áp lực phổi','Tránh thiếu oxy, tăng CO₂, toan; PEEP và áp lực đường thở vừa phải'],
+  ['Heparin nếu chưa có chống chỉ định','Bàn với phẫu thuật viên về nguy cơ chảy máu',K?'':D('80','UI/kg','heparin tiêm, rồi 18 UI/kg/giờ')],
+  ['Sốc kéo dài: tiêu sợi huyết hoặc lấy huyết khối','Vừa mổ xong: cân nhắc can thiệp qua catheter, mổ lấy huyết khối, ECMO',K?'':D('100','mg','alteplase truyền 2 giờ')],
+  ['Ngừng tim nghi do thuyên tắc phổi','Tiêm nhanh rồi ép tim tiếp 60–90 phút',K?'':D('50','mg','alteplase tiêm trong 2 phút')]])+'</div><div><h2>Lưu ý</h2>'+
+  det('Vừa mổ',ul(['Tiêu sợi huyết toàn thân sau mổ lớn có nguy cơ chảy máu cao: ưu tiên can thiệp qua catheter hoặc mổ lấy huyết khối nếu có','Siêu âm tim qua thực quản: thấy huyết khối, thất phải giãn, vách liên thất dẹt']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách không nói về can thiệp qua catheter và ECMO: nay là lựa chọn khi có chống chỉ định tiêu sợi huyết (UpToDate, ESC)']))+'</div></div>'};
+T.push(['a_cttim','🔪','Chấn thương tim','#991b1b','#fef2f2','Tim mạch']);
+S.a_cttim=function(){var w=k(),K=te();
+ return sg(['Vết thương ngực, vùng trước tim','Chấn thương ngực kín, gãy xương ức','Sốc không giải thích được'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi phẫu thuật viên tim lồng ngực','Chuẩn bị mở ngực cấp cứu, máu, truyền nhanh'],
+  ['Siêu âm FAST, màng tim','Có dịch màng tim kèm sốc: xem mục Chèn ép tim'],
+  ['Giữ huyết áp thấp cho phép khi còn chảy máu','Huyết áp tâm thu khoảng 80–90 mmHg đến khi cầm máu, trừ khi có chấn thương sọ não'],
+  ['Khởi mê khi phẫu thuật viên đã sẵn sàng','Ketamin hoặc etomidat liều thấp, tránh tụt áp'],
+  ['Dị vật còn cắm: để nguyên','Chỉ rút trong phòng mổ'],
+  ['Chấn thương kín: điện tim, troponin','Theo dõi loạn nhịp, suy tim, tổn thương van']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Truyền máu theo tỉ lệ, tranexamic acid trong 3 giờ đầu: xem mục Chảy máu ồ ạt','Ngừng tim do vết thương xuyên ngực: mở ngực cấp cứu nếu có người làm được']),1)+'</div></div>'};
+T.push(['a_btdmc','⚡','Tách thành động mạch chủ ngực','#6d28d9','#f5f3ff','Tim mạch']);
+S.a_btdmc=function(){var w=k(),K=te();
+ return sg(['Đau ngực lan lưng dữ dội','Chênh lệch huyết áp hai tay, mất mạch','Siêu âm, CT: vạt nội mạc'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Giảm đau đủ','Opioid tĩnh mạch'],
+  ['Chẹn beta trước: nhịp tim < 60/phút','Esmolol hoặc labetalol',D('500','mcg/kg','esmolol trong 1 phút, rồi 25–300 mcg/kg/ph')+D('20','mg','labetalol, rồi 20–80 mg mỗi 10 phút, tổng 300 mg','k')],
+  ['Sau đó giãn mạch nếu cần','Huyết áp tâm thu 100–120 mmHg',D('0,25–0,5','mcg/kg/ph','nitroprussid khởi đầu')],
+  ['Gọi phẫu thuật viên mạch máu, tim','Type A: mổ cấp cứu. Type B: điều trị nội hoặc đặt stent graft'],
+  ['Tụt huyết áp: nghĩ biến chứng','Chèn ép tim, vỡ, hở van chủ cấp, tắc động mạch vành']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Không dùng giãn mạch đơn độc khi chưa chẹn beta: nhịp nhanh phản xạ làm rách thêm','Không dung nạp chẹn beta: diltiazem hoặc verapamil','Đo huyết áp ở tay có trị số cao hơn','Chỉ chọc dịch màng tim khi sắp ngừng tim và chưa mổ ngay được']),1)+'</div></div>'};
+T.push(['a_co2c','⬆️','Tăng CO₂','#c2410c','#fff7ed','Hô hấp, đường thở']);
+S.a_co2c=function(){var K=te();
+ return sg(['EtCO₂ hoặc PaCO₂ > 50 mmHg','Nhịp nhanh, tăng huyết áp, vã mồ hôi'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Tăng thông khí phút','Tăng tần số hoặc thể tích khí lưu thông'],
+  ['Kiểm tra hít lại CO₂','Đường nền EtCO₂ > 0: vôi sô đa hết hạn, van một chiều kẹt, lưu lượng khí mới thấp'],
+  ['Kiểm tra máy và dây thở','Rò khí, cài đặt sai, thông khí bằng tay để so'],
+  ['Tìm nguyên nhân tăng sinh CO₂','Bơm CO₂ ổ bụng, tràn khí dưới da, sốt, tháo garô, truyền bicarbonat'],
+  ['Tăng nhanh, kèm cứng cơ, sốt','Nghĩ tăng thân nhiệt ác tính: xem mục riêng']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Thở tự nhiên sau mổ: opioid, thuốc mê tồn dư, giãn cơ tồn dư, béo phì','Tăng áp lực nội sọ, tăng áp phổi: tăng CO₂ đặc biệt nguy hiểm','Bệnh phổi tắc nghẽn: tăng thời gian thở ra, tránh bẫy khí']),1)+'</div></div>'};
+T.push(['a_co2t','⬇️','Giảm CO₂','#0e7490','#ecfeff','Hô hấp, đường thở']);
+S.a_co2t=function(){var K=te();
+ return sg(['EtCO₂ < 30–35 mmHg','Tụt đột ngột hay từ từ?'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Tụt đột ngột: loại trừ nguy hiểm trước','Tuột ống, ống vào thực quản, tắc ống, ngừng tim, tắc mạch phổi, tụt huyết áp nặng'],
+  ['Kiểm tra dây lấy mẫu khí','Gập, tắc nước, rò'],
+  ['Tuần hoàn ổn: giảm thông khí phút','Đưa EtCO₂ về 35–40 mmHg'],
+  ['Đánh giá cung lượng tim','EtCO₂ thấp kèm tụt huyết áp: thiếu dịch, mất máu, suy tim']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Giảm CO₂ làm co mạch não, giảm lưu lượng máu não, dịch chuyển đường cong phân ly oxy','Chênh lệch PaCO₂ và EtCO₂ tăng khi tắc mạch phổi, giảm cung lượng tim, bệnh phổi: đo khí máu']),1)+'</div></div>'};
+T.push(['a_tkmp','🎈','Tràn khí màng phổi không áp lực','#be185d','#fdf2f8','Hô hấp, đường thở']);
+S.a_tkmp=function(){var K=te();
+ return sg(['Giảm rì rào phế nang một bên','SpO₂ giảm nhẹ, áp lực đường thở tăng','Sau đặt catheter, gây tê, mổ gần cơ hoành'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, ngừng N₂O','N₂O làm khoang khí to nhanh'],
+  ['Xác định','Siêu âm phổi (mất trượt màng phổi, điểm phổi), X-quang'],
+  ['Đang thở máy: dẫn lưu màng phổi','Thông khí áp lực dương dễ chuyển thành tràn khí áp lực'],
+  ['Tràn khí nhỏ, thở tự nhiên, ổn định','Có thể theo dõi, chụp lại'],
+  ['Tụt huyết áp, khó thông khí tăng nhanh','Xử trí như tràn khí áp lực: chọc giải áp ngay']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Trước khi đưa máy bay, gây mê lại: phải dẫn lưu','Mổ nội soi, mổ thận, gan: có thể rách cơ hoành gây tràn khí màng phổi do CO₂, thường tự hết khi xả hơi']),1)+'</div></div>'};
+T.push(['a_pp','🌊','Phù phổi','#0369a1','#f0f9ff','Hô hấp, đường thở']);
+S.a_pp=function(){var w=k(),K=te();
+ return sg(['SpO₂ giảm, ran ẩm, bọt hồng trong ống','Siêu âm: nhiều đường B hai bên'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, hút ống','Đang mổ: tăng PEEP 8–10 cmH₂O nếu huyết áp cho phép. Chưa đặt ống: ngồi dậy, CPAP'],
+  ['Ngừng truyền dịch','Đánh giá lại lượng dịch đã truyền, lượng nước tiểu'],
+  ['Huyết áp bình thường hoặc cao: nitroglycerin','Giảm tiền gánh',K?'':D('10–200','mcg/ph','nitroglycerin truyền')],
+  ['Lợi tiểu khi thừa dịch',K?'Furosemid tiêm tĩnh mạch':'Chưa dùng furosemid: 20–40 mg. Đang dùng: tối thiểu bằng liều uống hằng ngày',K?Dk('1','mg',40,'furosemid',0):D('20–40','mg','furosemid TM')],
+  ['Tụt huyết áp: hỗ trợ co bóp','Siêu âm tim. Dobutamin hoặc noradrenalin'],
+  ['Tìm nguyên nhân','Thừa dịch, suy tim, nhồi máu cơ tim, phù phổi áp lực âm, TRALI, hít sặc']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Phù phổi áp lực âm',ul(['Sau co thắt thanh quản, cắn ống, tắc đường thở ở người trẻ khỏe','Xử trí: oxy, CPAP hoặc PEEP, thường hết trong 24 giờ. Lợi tiểu không bắt buộc']),1)+
+  det('TRALI',ul(['Trong 6 giờ sau truyền máu, không do thừa dịch','Ngừng truyền, báo ngân hàng máu, thở máy bảo vệ phổi, không dùng lợi tiểu thường quy']))+'</div></div>'};
+T.push(['a_hrm','🩸','Ho ra máu ồ ạt','#9f1239','#fff1f2','Hô hấp, đường thở']);
+S.a_hrm=function(){var w=k(),K=te();
+ return sg(['Máu trào từ ống NKQ','Tụt SpO₂ nhanh','Sau sinh thiết, catheter động mạch phổi, u, lao'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, oxy 100%, hút liên tục','Mục tiêu là cứu phổi lành'],
+  ['Nằm nghiêng, phổi chảy máu ở dưới','Biết bên chảy máu thì máu không tràn sang phổi lành'],
+  ['Cô lập phổi','Ống hai nòng, chẹn phế quản, hoặc đẩy ống NKQ vào phế quản gốc bên lành'],
+  ['Ống NKQ cỡ lớn để soi phế quản','Người lớn từ số 8 trở lên; soi ống cứng nếu có'],
+  ['Tranexamic acid, sửa rối loạn đông máu','Tĩnh mạch hoặc khí dung',K?'':D('1','g','tranexamic TM')+D('500','mg','tranexamic khí dung','k')],
+  ['Cầm máu triệt để','Nút động mạch phế quản, soi phế quản cầm máu, hoặc mổ']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Catheter động mạch phổi làm vỡ động mạch phổi: rút nhẹ, bơm bóng lại để chèn, PEEP cao, báo phẫu thuật viên lồng ngực','Truyền máu theo tỉ lệ nếu mất nhiều','Chuẩn bị máy hút thứ hai']),1)+'</div></div>'};
+T.push(['a_apc','🧱','Khó thông khí, áp lực đường thở cao','#4338ca','#eef2ff','Hô hấp, đường thở']);
+S.a_apc=function(){var w=k(),K=te();
+ return sg(['Áp lực đỉnh tăng cao đột ngột','Thể tích khí lưu thông giảm','Bóp bóng nặng tay'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, bóp bóng bằng tay','Tách máy: bóp nhẹ ngay thì lỗi ở máy, dây'],
+  ['Kiểm tra ống','Gập, cắn, tắc đờm máu, vào sâu một bên, bóng chèn thoát vị: luồn ống hút, nghe phổi, soi ống mềm'],
+  ['Kiểm tra phổi','Co thắt phế quản, tràn khí màng phổi, phù phổi, hít sặc'],
+  ['Kiểm tra thành ngực, bụng','Mê nông, thiếu giãn cơ, cứng cơ do opioid, bơm hơi ổ bụng, tư thế đầu thấp'],
+  ['Làm mê sâu, thêm giãn cơ','Cứng cơ do opioid: giãn cơ'],
+  ['Tắc không giải quyết được: thay ống','Có bougie hoặc ống soi mềm, người hỗ trợ']])+'</div><div><h2>Lưu ý</h2>'+
+  det('Thêm',ul(['Áp lực đỉnh cao, áp lực bình nguyên bình thường: tắc đường dẫn khí. Cả hai cao: phổi, thành ngực cứng','Co thắt phế quản, tràn khí: xem mục riêng']),1)+'</div></div>'};
+SRCX.push('Chương Tim mạch, Hô hấp bổ sung: UpToDate 01/2027 (Intraoperative use of vasoactive agents; Hemodynamic management during anesthetic care in adults; Overview of acute aortic dissection; Alteplase drug information), ESC 2019 thuyên tắc phổi, ESC 2021 suy tim.');
+
+/* fork B: chương Đường thở và Nhi khoa (sách Emergencies in Anaesthesia, viết lại theo hướng dẫn mới) */
+T.push(['b_mask','😮‍💨','Khó bóp bóng mask','#2563eb','#eff6ff','Hô hấp, đường thở']);
+S.b_mask=function(){var w=k(),K=te();
+ return sg(['Bóng căng, ngực không nhô','Đường CO₂ phẳng','SpO₂ tụt, rất nhanh khi đã dưới 90%'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100% lưu lượng cao, gọi hỗ trợ','Nói to cho cả kíp'],
+  ['Chỉnh tư thế, ấn hàm hai tay',K?'Dưới 2 tuổi kê vai, trên 2 tuổi đầu trung gian':'Tư thế ngửi, nâng đầu giường nếu béo phì'],
+  ['Canuyn miệng, canuyn mũi','Bóp bóng 2 người 4 tay, thổi chậm, không đẩy áp lực cao'],
+  ['Mê nông, co thắt thanh quản: làm mê sâu','Propofol hoặc tăng khí mê',Dk('0,5–1','mg',null,'propofol',0)],
+  ['Vẫn khó: đặt mask thanh quản thế hệ 2','Cứu được đa số trường hợp'],
+  ['Hoặc giãn cơ rồi đặt NKQ','Rocuronium (có sugammadex sẵn) hoặc succinylcholin',Dk('1,2','mg',null,'rocuronium')+Dk(K?'2':'1,5','mg',150,'succinylcholin')],
+  ['Không oxy hóa được: tuyên bố CICO','Xem trang Đặt NKQ khó, Plan D','','→']])+'</div><div><h2>Nghĩ đến</h2>'+
+  det('Bóng đầy mà ngực không nhô',ul(['Tư thế, canuyn sai: hay gặp nhất','Tắc dây, lọc, nối, mask','Mê nông, co thắt thanh quản','Khối u, áp xe, dị vật đường thở trên','Co thắt phế quản, tràn khí màng phổi']),1)+
+  det('Bóng không đầy',ul(['Rò khí quanh mask, râu, mất răng','Hở dây máy, hết oxy: chuyển bóng tự phồng']))+
+  det('Sau đó',ul(['Căng dạ dày: đặt sonde hút hơi','Ghi hồ sơ đường thở khó, báo người bệnh bằng văn bản']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['DAS 2025 ưu tiên mask thanh quản thế hệ 2 và cho giãn cơ sớm khi bóp khó (giãn cơ thường làm bóp dễ hơn), thay vì đánh thức ngay','Rocuronium kèm sugammadex sẵn nay được dùng rộng rãi thay succinylcholin']))+'</div></div>'};
+
+T.push(['b_dkh','🚧','Đặt NKQ khó không dự kiến','#0f766e','#f0fdfa','Hô hấp, đường thở']);
+S.b_dkh=function(){var K=te();
+ return sg(['Soi thanh quản không thấy thanh môn','Đặt ống thất bại'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi hỗ trợ, oxy qua mũi lưu lượng cao suốt quá trình','Giữ mê đủ sâu, giãn cơ đủ'],
+  ['Tối đa '+(K?'4':'3 + 1')+' lần soi','Đèn video, bougie, ấn thanh quản từ ngoài. Mỗi lần phải khác lần trước'],
+  ['Thất bại: mask thanh quản thế hệ 2','Tối đa 3 lần'],
+  ['Không oxy hóa được: bóp mask 2 người','Vẫn thất bại: CICO, mở màng nhẫn giáp'],
+  ['Sơ đồ đầy đủ A–B–C–D','Xem trang Đặt NKQ khó (có cả phần trẻ em)','','→']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Dừng lại và nghĩ',ul(['Oxy hóa là ưu tiên, không phải đặt được ống','Nếu oxy tốt qua mask thanh quản: đánh thức, mổ tiếp qua mask thanh quản, hoặc đặt ống qua mask thanh quản bằng ống soi mềm']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách theo DAS 2004 (nhiều lần soi, mask thanh quản kinh điển). DAS 2025: giới hạn số lần, đèn video ngay từ đầu, mask thanh quản thế hệ 2, mở màng nhẫn giáp bằng dao – bougie – ống']))+'</div></div>'};
+
+T.push(['b_cico','🆘','CICO: không đặt được, không oxy hóa được','#b91c1c','#fef2f2','Hô hấp, đường thở']);
+S.b_cico=function(){var w=k(),K=te();
+ return sg(['Thất bại NKQ, mask thanh quản và bóp mask','SpO₂ tụt, nhịp chậm'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Tuyên bố to: CICO, mở màng nhẫn giáp','Gọi hỗ trợ, gọi tai mũi họng'],
+  ['Giãn cơ đủ liều','Tiếp tục thổi oxy đường trên',Dk('1,2','mg',null,'rocuronium')],
+  [K?'Trẻ 1–8 tuổi: chọc kim 14–16G qua màng nhẫn giáp':'Dao mổ số 10 – bougie – ống NKQ có bóng số 6.0',K?'Oxy lưu lượng (L/phút) bằng số tuổi, chờ ngực xẹp rồi mới thổi tiếp':'Ngửa cổ, rạch ngang qua màng (dọc nếu không sờ thấy)'],
+  ['Chi tiết từng bước, hình giải phẫu','Xem trang Đặt NKQ khó, Plan D và phần Trẻ em','','→']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Sugammadex',ul(['16 mg/kg chỉ khi đã quyết định đánh thức và vẫn còn oxy; không thay cho mở màng nhẫn giáp']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách ưu tiên chọc kim và thông khí phản lực ở người lớn. DAS 2025 bỏ kim cho người lớn, chỉ dùng dao – bougie – ống','Trẻ em (APA/DAS): vẫn dùng kim ở trẻ nhỏ; mở bằng dao thường từ khoảng 12 tuổi']))+'</div></div>'};
+
+T.push(['b_tac','🚫','Tắc nghẽn đường thở trên (khối u, máu)','#9a3412','#fff7ed','Hô hấp, đường thở']);
+S.b_tac=function(){var K=te();
+ return sg(['Thở rít, khó thở khi nằm','Khối u, áp xe, máu hoặc dị vật đường thở','Phải gây mê hoặc giữ đường thở gấp'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Gọi bác sĩ gây mê có kinh nghiệm và tai mũi họng','Chuẩn bị mổ mở khí quản tại chỗ, đánh dấu màng nhẫn giáp'],
+  ['Đánh giá mức tắc','Trên thanh môn, tại thanh môn hay khí quản; xem CT, nội soi mũi họng'],
+  ['Để ngồi, oxy, giữ tự thở','Heliox nếu có để giảm công thở'],
+  ['Chọn cách đặt ống theo vị trí','Trên thanh môn: đặt ống tỉnh bằng ống soi mềm. Tại hoặc dưới thanh môn: khởi mê hô hấp giữ tự thở'],
+  ['Tắc nặng, bất hợp tác: mở khí quản dưới tê tại chỗ','Hoặc mở khí quản khi tỉnh trước khi khởi mê'],
+  ['Tắc tại khí quản thấp, u trung thất','Cần ống soi cứng, có thể cần tim phổi nhân tạo hoặc ECMO chờ sẵn','','→']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Tránh',ul(['Giãn cơ trước khi chắc chắn thông khí được','Ống soi mềm qua khối u dễ chảy máu: có thể bít hoàn toàn (nút chai)','Nằm ngửa khi người bệnh chỉ thở được ở tư thế ngồi']),1)+
+  det('Chảy máu trong đường thở',ul(['Đầu thấp, nghiêng bên chảy máu, hút mạnh','Đèn video tốt hơn ống soi mềm khi nhiều máu','Chảy máu sau cắt amidan: xem mục riêng ở nhóm Nhi khoa']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['DAS 2025 và khuyến cáo đường thở đầu cổ cho phép oxy qua mũi lưu lượng cao khi đặt ống tỉnh, và ưu tiên mở khí quản khi tỉnh nếu tắc nặng']))+'</div></div>'};
+
+T.push(['b_rsi','⏱️','Khởi mê nhanh (RSI)','#4338ca','#eef2ff','Hô hấp, đường thở']);
+S.b_rsi=function(){var w=k(),K=te();
+ return sg(['Dạ dày đầy, tắc ruột, mổ cấp cứu','Thai trên 20 tuần','Nguy cơ hít sặc'])+'<div class="cols"><div><h2>Các bước</h2>'+steps([
+  ['Chuẩn bị: hút mạnh, ống nhỏ hơn một cỡ, đèn video, bougie','Kế hoạch A–D nói to trước khởi mê'],
+  ['Tư thế đầu cao 20–30°, tiền oxy 3 phút','Đích EtO₂ ≥ 90%. Oxy mũi lưu lượng cao suốt quá trình'],
+  ['Thuốc mê theo huyết động','Ketamin khi tụt áp',K?Dk('2–3','mg',null,'propofol',0)+Dk('1–2','mg',null,'ketamin'):Dk('1,5–2,5','mg',null,'propofol',0)+Dk('1–2','mg',null,'ketamin')],
+  ['Giãn cơ liều cao','Có sugammadex sẵn nếu dùng rocuronium',Dk('1,2','mg',null,'rocuronium')+Dk(K?'2':'1,5','mg',150,'succinylcholin')],
+  ['Ấn sụn nhẫn (tùy chọn) 30 N','Nới ngay nếu khó soi, khó đặt hoặc nôn'],
+  ['Bóp mask nhẹ được (dưới 20 cmH₂O)','Giúp tránh tụt SpO₂, nhất là trẻ em, béo phì, nặng'],
+  ['Xác nhận bằng sóng CO₂','Không có sóng = ống sai chỗ']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Nôn khi khởi mê',ul(['Đầu thấp, nghiêng, hút','Đặt ống rồi hút qua ống trước khi thông khí','Xem mục Hít sặc']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách: thiopental và succinylcholin, ấn sụn nhẫn bắt buộc, không bóp mask. DAS 2025: cho phép bóp mask nhẹ, ấn sụn nhẫn là tùy chọn, rocuronium 1,2 mg/kg tương đương succinylcholin']))+'</div></div>'};
+
+T.push(['b_thq','❌','Đặt nhầm thực quản','#dc2626','#fef2f2','Hô hấp, đường thở']);
+S.b_thq=function(){
+ return sg(['Không có sóng CO₂ hoặc sóng tắt dần','SpO₂ tụt, bụng chướng','Nghe tiếng ọc ở thượng vị'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Không có sóng = ống sai chỗ','Ngừng tim vẫn có sóng CO₂ thấp khi ép tim tốt'],
+  ['Rút ống ngay, oxy 100% qua mask','Không chờ thêm dấu hiệu khác'],
+  ['Thông khí lại qua mask hoặc mask thanh quản','Đặt lại bằng đèn video, có người thứ hai xem màn hình'],
+  ['Hút dạ dày qua sonde','Giảm căng dạ dày và nguy cơ hít sặc']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Ống đúng chỗ khi',ul(['Có sóng CO₂ ổn định ít nhất 7 nhịp thở, EtCO₂ trên 1 kPa (7,5 mmHg)','Thấy ống qua dây thanh trên đèn video','Nghe phổi, ngực nhô chỉ là dấu hiệu hỗ trợ']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Khuyến cáo quốc tế 2022 về phòng đặt nhầm thực quản: dùng sóng CO₂ là tiêu chuẩn bắt buộc, câu “không có sóng = ống sai chỗ” áp dụng cả khi ngừng tim']))+'</div></div>'};
+
+T.push(['b_pq','↘️','Ống NKQ vào phế quản','#0369a1','#f0f9ff','Hô hấp, đường thở']);
+S.b_pq=function(){var K=te();
+ return sg(['Áp lực đường thở tăng, SpO₂ giảm','Rì rào giảm một bên (thường bên trái)','Sau đổi tư thế, bơm hơi ổ bụng, gập cổ'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100%, xem vạch ống ở mép môi',K?'Độ sâu ước tính: 3 × cỡ ống (cm)':'Thường 21 cm ở nữ, 23 cm ở nam'],
+  ['Xả bóng, rút ống lùi dần','Từng 1 cm, nghe lại hai phổi'],
+  ['Kiểm tra bằng ống soi mềm nếu có','Đầu ống cách carina 2–4 cm ở người lớn'],
+  ['Cố định lại, ghi độ sâu mới','X-quang ngực nếu ở hồi sức']])+'</div><div><h2>Nghĩ đến</h2>'+
+  det('Chẩn đoán khác',ul(['Tràn khí màng phổi','Tắc đờm, xẹp phổi','Co thắt phế quản']),1)+
+  det('Ghi nhớ',ul(['Trẻ nhỏ khí quản ngắn: gập cổ đẩy ống vào sâu, ngửa cổ kéo ống ra','Bơm hơi ổ bụng, đầu thấp đẩy carina lên']))+'</div></div>'};
+
+T.push(['b_rut','⤴️','Rút NKQ khó','#7c3aed','#f5f3ff','Hô hấp, đường thở']);
+S.b_rut=function(){var w=k(),K=te();
+ return sg(['Đặt ống đã khó','Phù nề, mổ vùng đầu cổ, cố định hàm','Béo phì, ngưng thở khi ngủ'])+'<div class="cols"><div><h2>Kế hoạch</h2>'+steps([
+  ['Lên kế hoạch rút ống trước khi mổ xong','Có người kinh nghiệm, dụng cụ đặt lại sẵn'],
+  ['Tối ưu: hết giãn cơ (TOF ≥ 0,9), ấm, không quá tải dịch','Ngồi dậy, tiền oxy 100%'],
+  ['Phù nề: dexamethason trước rút vài giờ','Thử rò quanh bóng chèn',K?Dk('0,15–0,5','mg',10,'dexamethason',1):D('8','mg','dexamethason')],
+  ['Rút khi tỉnh hẳn','Hoặc luồn ống trao đổi đường thở (AEC) rồi mới rút, giữ đến khi chắc chắn'],
+  ['Nguy cơ rất cao: hoãn rút, hoặc mở khí quản','Chuyển hồi sức'],
+  ['Sau rút thất bại: oxy, CPAP, đặt lại qua AEC','Xem trang Đặt NKQ khó','','→']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Oxy sau rút',ul(['Oxy mũi lưu lượng cao hoặc CPAP cho người béo phì, ngưng thở khi ngủ','Theo dõi sát ở hồi tỉnh']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Hướng dẫn rút ống DAS 2012 (vẫn dùng) thêm kỹ thuật thay ống bằng mask thanh quản, remifentanil khi rút, và phân tầng nguy cơ thấp – cao']))+'</div></div>'};
+
+/* ===== Nhi khoa ===== */
+T.push(['b_ss','👶','Hồi sinh sơ sinh','#db2777','#fdf2f8','Nhi khoa']);
+S.b_ss=function(){var w=k();
+ return sg(['Trẻ mềm, tím hoặc tái','Không thở, thở nấc','Nhịp tim dưới 100/phút'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Lau khô, ủ ấm, đánh giá trương lực, thở, nhịp tim','Trẻ non tháng dưới 32 tuần: cho vào túi nilon, không lau'],
+  ['Mở đường thở, đầu trung gian','Hút chỉ khi có tắc'],
+  ['5 nhịp thổi phồng phổi, mỗi nhịp 2–3 giây','Đủ tháng 30 cmH₂O (non tháng 25). Khí trời, non tháng 21–30% oxy',D('30','cmH₂O','đủ tháng')],
+  ['Nhịp tim vẫn dưới 100: kiểm tra ngực nhô, thông khí 30 lần/phút','Ấn hàm 2 người, mask thanh quản nếu cần'],
+  ['Thông khí tốt 30 giây mà nhịp tim dưới 60: ép tim','3 ép : 1 thổi, oxy 100%, hai ngón cái ôm ngực'],
+  ['Adrenalin tĩnh mạch rốn hoặc tủy xương','Nhắc lại mỗi 3–5 phút',Dk('20','mcg',null,'tĩnh mạch',0)+Dk('100','mcg',null,'qua ống NKQ')],
+  ['Bù thể tích nếu nghi mất máu','NaCl 0,9% hoặc máu O âm',Dk('10','mL',null,'',0)],
+  ['Hạ đường huyết','Glucose 10%',Dk('2','mL',null,'',1)]])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Mốc',ul(['Nhịp tim là dấu hiệu tốt nhất để đánh giá thông khí có hiệu quả','SpO₂ tay phải: phút 5 khoảng 85%, phút 10 trên 90%','Ống NKQ: cân nặng dưới 1 kg số 2,5; 1–2 kg số 3,0; trên 2 kg số 3,5']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng oxy 100% từ đầu: NLS ERC 2025 và AHA 2025 bắt đầu bằng khí trời cho trẻ đủ tháng','Adrenalin: sách 10–30 mcg/kg, nay khuyến cáo 20 mcg/kg tĩnh mạch','Không còn hút thường quy khi nước ối có phân su']))+'</div></div>'};
+
+T.push(['b_ngtnhi','🧒','Ngừng tim trẻ em','#b91c1c','#fef2f2','Nhi khoa']);
+S.b_ngtnhi=function(){var w=k();
+ return sg(['Không đáp ứng, không thở bình thường','Nhịp tim dưới 60/phút kèm tưới máu kém: ép tim như ngừng tim'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['5 nhịp thổi ban đầu','Vì ngừng tim trẻ em hay do thiếu oxy'],
+  ['Ép tim 100–120 lần/phút, sâu 1/3 lồng ngực','Nhũ nhi khoảng 4 cm (hai ngón cái), trẻ lớn khoảng 5 cm. 15 ép : 2 thổi'],
+  ['Rung thất, nhanh thất mất mạch: sốc điện','Ép tim tiếp 2 phút',Dk('4','J',200,'mỗi lần')],
+  ['Adrenalin tĩnh mạch hoặc tủy xương','Vô tâm thu: tiêm ngay. Nhắc lại mỗi 3–5 phút',Dk('10','mcg',1000,'',0)],
+  ['Amiodaron sau lần sốc thứ 3 và thứ 5','',Dk('5','mg',300)],
+  ['Tìm nguyên nhân 4H 4T','Thiếu oxy, giảm thể tích, tăng kali, hạ thân nhiệt; tràn khí, chèn ép tim, nhiễm độc, huyết khối']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Thêm',ul(['Dịch bolus 10 mL/kg tinh thể','Tủy xương nếu 1 phút chưa lấy được tĩnh mạch','Đổi người ép mỗi 2 phút']),1)+
+  det('Cũng xem',ul(['Mục Ngừng tim trong mổ, chọn Trẻ em ở thanh trên để có liều theo cân nặng']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách ERC 2005: 15:2 chỉ cho nhân viên y tế, 2 nhịp thổi. ERC 2025 giữ 5 nhịp thổi ban đầu, 15:2','AHA 2025 sốc lần đầu 2 J/kg, sau 4 J/kg; ERC dùng 4 J/kg ngay']))+'</div></div>'};
+
+T.push(['b_duoi','🌊','Đuối nước','#0e7490','#ecfeff','Nhi khoa']);
+S.b_duoi=function(){var w=k();
+ return sg(['Ngừng thở, ngừng tim sau ngạt nước','Hạ thân nhiệt','Tổn thương cột sống cổ nếu lặn, nhảy'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['5 nhịp thổi ban đầu, oxy 100%','Không ép bụng, không dốc ngược để ra nước'],
+  ['Ngừng tim: hồi sinh tim phổi như thường','Trẻ em 15:2'],
+  ['Đặt NKQ sớm, PEEP cao','Phù phổi, hít sặc; đặt sonde dạ dày'],
+  ['Đo nhiệt độ trung tâm, làm ấm','Dưới 30 °C: hạn chế adrenalin, sốc điện tối đa 3 lần đến khi ấm lên'],
+  ['Khí máu, điện giải, đường huyết','Thường toan chuyển hóa; nước ngọt hay nước mặn xử trí như nhau']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Tiên lượng',ul(['Hạ thân nhiệt nặng: tiếp tục hồi sinh đến khi ấm, có thể cần ECMO','Người tỉnh sau đuối nước vẫn theo dõi ít nhất 6–8 giờ vì phù phổi muộn']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['ERC 2025 nhấn mạnh 5 nhịp thổi trước khi ép tim, và không làm thủ thuật đẩy nước ra']))+'</div></div>'};
+
+T.push(['b_henhi','🌬️','Hen nặng ở trẻ em','#0891b2','#ecfeff','Nhi khoa']);
+S.b_henhi=function(){var w=k();
+ return sg(['Không nói được câu, rút lõm','SpO₂ dưới 92%','Phổi im lặng, lơ mơ: đe dọa tính mạng'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy đích SpO₂ 94–98%','Để trẻ ngồi, ở với bố mẹ'],
+  ['Salbutamol khí dung, nhắc lại mỗi 20 phút','Kèm ipratropium trong giờ đầu',D(w&&w<15?'2,5':'5','mg','salbutamol khí dung')+D(w&&w<15?'125–250':'250','mcg','ipratropium','k')],
+  ['Corticoid','Uống nếu được, không thì tĩnh mạch',Dk('1–2','mg',40,'prednisolon uống')+Dk('4','mg',100,'hydrocortison TM')],
+  ['Không đáp ứng: magie sulfat tĩnh mạch','Truyền trong 20 phút',Dk('40','mg',2000,'',0)],
+  ['Vẫn nặng: salbutamol tĩnh mạch','Bolus trong 5–10 phút, rồi truyền 1–2 mcg/kg/phút',Dk('15','mcg',250,'bolus',0)],
+  ['Cân nhắc aminophylin ở hồi sức','Liều nạp trong 20 phút, bỏ nếu đang dùng theophyllin',Dk('5','mg',500,'',0)]])+'</div><div><h2>Đặt ống khi</h2>'+
+  det('Chỉ định và cách làm',ul(['Kiệt sức, lơ mơ, thiếu oxy không cải thiện','Ketamin khởi mê, ống có bóng','Máy thở: tần số chậm, thở ra dài, chấp nhận tăng CO₂, đề phòng tràn khí màng phổi']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['BTS/SIGN 2019 và GINA: magie tĩnh mạch dùng sớm khi không đáp ứng khí dung đầu tiên; aminophylin chỉ khi thất bại các thuốc trên']))+'</div></div>'};
+
+T.push(['b_stridor','🗣️','Thở rít trẻ em (viêm thanh khí quản, viêm nắp thanh môn, dị vật)','#9333ea','#faf5ff','Nhi khoa']);
+S.b_stridor=function(){var w=k();
+ return sg(['Thở rít, rút lõm','Trẻ lơ mơ, thở yếu đi: sắp tắc hoàn toàn','Chảy nước dãi, ngồi cúi ra trước: nghĩ viêm nắp thanh môn'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Để trẻ ngồi yên trong lòng bố mẹ','Không khám họng, không lấy ven khi chưa sẵn sàng'],
+  ['Viêm thanh khí quản: dexamethason','Uống hoặc tĩnh mạch',Dk('0,15–0,6','mg',16,'',1)],
+  ['Nặng: adrenalin 1 mg/mL khí dung','Tác dụng 1–2 giờ, theo dõi hồi ứng',Dk('0,5','mL',5,'không pha',1)],
+  ['Đe dọa tính mạng: đưa vào phòng mổ','Gây mê có kinh nghiệm và tai mũi họng sẵn sàng mở khí quản'],
+  ['Khởi mê hô hấp bằng sevofluran, oxy 100%','Giữ tự thở, CPAP nhẹ; mê sâu mất nhiều thời gian'],
+  ['Atropin chống tiết dịch','',Dk('20','mcg',600,'',0)],
+  ['Soi thanh quản khi đủ sâu, không giãn cơ','Ống nhỏ hơn dự kiến 0,5–1 cỡ; viêm nắp thanh môn: tìm bọt khí, dùng bougie']])+'</div><div><h2>Dị vật đường thở</h2>'+
+  det('Trẻ còn ho được',ul(['Khuyến khích ho, không móc họng','Soi phế quản ống cứng trong phòng mổ, giữ tự thở hoặc thông khí qua ống soi']),1)+
+  det('Trẻ không ho được, còn tỉnh',ul(['Nhũ nhi: 5 vỗ lưng, 5 ấn ngực','Trẻ lớn: 5 vỗ lưng, 5 ấn bụng','Bất tỉnh: hồi sinh tim phổi, nhìn miệng lấy dị vật thấy được']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng halothan: nay sevofluran','Viêm nắp thanh môn ít gặp nhờ vắc-xin Hib, nhưng vẫn có','Dexamethason 0,15 mg/kg hiệu quả tương đương 0,6 mg/kg ở thể nhẹ']))+'</div></div>'};
+
+T.push(['b_ctnhi','🚑','Chấn thương nặng trẻ em','#c2410c','#fff7ed','Nhi khoa']);
+S.b_ctnhi=function(){var w=k();
+ return sg(['Đa chấn thương','Sốc mất máu: nhịp nhanh, chi lạnh, huyết áp tụt muộn'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Cầm máu ngoài, giữ cột sống cổ','Theo thứ tự C-ABCDE'],
+  ['Đường truyền, tủy xương nếu khó','Truyền máu sớm, tránh truyền nhiều tinh thể'],
+  ['Bolus máu hoặc dịch, đánh giá lại sau mỗi lần','Máu khối : huyết tương : tiểu cầu gần 1:1:1',Dk('10','mL',null,'',0)],
+  ['Tranexamic acid trong 3 giờ đầu','Dưới 12 tuổi, rồi truyền 2 mg/kg/giờ',Dk('15','mg',1000,'',0)],
+  ['Đặt NKQ khi cần: khởi mê nhanh','Ketamin, rocuronium',Dk('1–2','mg',null,'ketamin')+Dk('1','mg',null,'rocuronium')],
+  ['Chấn thương sọ não: tránh thiếu oxy, tụt áp','PaCO₂ 4,5–5 kPa, đầu cao 30°']])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Ước tính ở trẻ',ul(['Thể tích máu khoảng 80 mL/kg','Huyết áp tâm thu tối thiểu: 70 + 2 × tuổi (mmHg)','Hạ thân nhiệt nhanh: ủ ấm, làm ấm dịch']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách bolus tinh thể 20 mL/kg. ATLS 10 và APLS: bolus 10 mL/kg, chuyển sang máu sớm, tranexamic acid cho trẻ']))+'</div></div>'};
+
+T.push(['b_bong','🔥','Bỏng nặng','#ea580c','#fff7ed','Nhi khoa']);
+S.b_bong=function(){var w=k(),K=te();
+ return sg(['Bỏng rộng (trẻ trên 10%, người lớn trên 15–20%)','Bỏng mặt, lông mũi cháy, giọng khàn: tổn thương đường thở','Cháy trong nhà kín: ngộ độc CO, xyanua'])+'<div class="cols"><div><h2>Làm ngay</h2>'+steps([
+  ['Oxy 100% lưu lượng cao','Ngộ độc CO: SpO₂ đo sai, cần khí máu đo CO-Hb'],
+  ['Đường thở bỏng: đặt ống sớm','Ống có bóng, không cắt ngắn vì mặt sẽ phù'],
+  ['Dịch Ringer lactat 24 giờ đầu theo công thức','Nửa trong 8 giờ đầu kể từ lúc bỏng; chỉnh theo nước tiểu',D(K?'3':'2','mL/kg/%','diện tích bỏng (ABA)')],
+  ['Nước tiểu đích',K?'1 mL/kg/giờ (dưới 30 kg)':'0,5 mL/kg/giờ',''],
+  ['Trẻ dưới 30 kg: thêm dịch duy trì có glucose',''],
+  ['Giảm đau đủ, ủ ấm','Morphin hoặc ketamin chỉnh liều'],
+  ['Nghi ngộ độc xyanua: hydroxocobalamin','Lactat cao, tụt áp không giải thích được',K?Dk('70','mg',5000,'',0):D('5','g','truyền 15 phút')]])+'</div><div><h2>Ghi nhớ</h2>'+
+  det('Succinylcholin',ul(['An toàn trong 24–48 giờ đầu','Sau đó tránh đến khi lành bỏng vì tăng kali máu']),1)+
+  det('Bỏng vòng quanh ngực, chi',ul(['Cắt lọc giải áp nếu khó thông khí hoặc thiếu máu chi']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng Parkland 4 mL/kg/%. Hội Bỏng Mỹ (ABA) nay khởi đầu 2 mL/kg/% ở người lớn, 3 mL/kg/% ở trẻ, tránh truyền quá nhiều dịch']))+'</div></div>'};
+
+T.push(['b_sepnhi','🦠','Nhiễm khuẩn nặng, sốc nhiễm khuẩn trẻ em','#7c2d12','#fff7ed','Nhi khoa']);
+S.b_sepnhi=function(){var w=k();
+ return sg(['Sốt hoặc hạ thân nhiệt, nhịp nhanh','Da nổi vân, refill trên 3 giây, lơ mơ','Lactat tăng, tụt huyết áp (dấu hiệu muộn)'])+'<div class="cols"><div><h2>Giờ đầu</h2>'+steps([
+  ['Oxy, đường truyền hoặc tủy xương','Cấy máu, khí máu, lactat, đường huyết'],
+  ['Kháng sinh phổ rộng trong 1 giờ','Theo phác đồ khoa, không chờ cấy'],
+  ['Bolus dịch tinh thể, đánh giá lại sau mỗi lần','Tổng đến 40–60 mL/kg giờ đầu nếu có hồi sức; dừng khi gan to, ran phổi',Dk('10–20','mL',null,'',0)],
+  ['Không đáp ứng dịch: adrenalin hoặc noradrenalin','Chạy được qua ven ngoại vi tạm thời',D('0,05–0,3','mcg/kg/ph','khởi đầu')],
+  ['Hạ đường huyết: glucose 10%','',Dk('2','mL',null,'',1)],
+  ['Sốc kháng thuốc vận mạch: cân nhắc hydrocortison','',Dk('1–2','mg',100,'',1)]])+'</div><div><h2>Gây mê, đặt ống</h2>'+
+  det('Đặt ống ở trẻ sốc',ul(['Ketamin khởi mê, tránh propofol liều cao','Chuẩn bị adrenalin pha sẵn, dịch bolus trước','Rocuronium 1 mg/kg']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách bolus 20 mL/kg lặp lại đến 60 mL/kg. Surviving Sepsis Campaign trẻ em 2020: bolus 10–20 mL/kg, thận trọng nơi không có hồi sức; ưu tiên adrenalin hoặc noradrenalin hơn dopamin']))+'</div></div>'};
+
+SRCX.push('Đường thở và Nhi khoa: DAS 2025; DAS rút ống 2012; khuyến cáo quốc tế phòng đặt nhầm thực quản 2022; APA/DAS 2015; ERC 2025 (NLS, PLS); AHA 2025; BTS/SIGN 2019; Hội Bỏng Mỹ (ABA); Surviving Sepsis Campaign trẻ em 2020; ATLS 10; UpToDate 01/2027.');
+
+/* Fork C: Sản khoa, Thần kinh, Lồng ngực, Gây tê vùng (khung tình huống theo Emergencies in Anaesthesia 2009, nội dung cập nhật theo hướng dẫn hiện hành) */
+function cfP(s,a,b){return sg(s)+'<div class="cols"><div><h2>Làm ngay</h2>'+steps(a)+'</div><div><h2>Lưu ý</h2>'+b+'</div></div>'}
+function cfO(a){return det('Sách cũ khác hướng dẫn mới',ul(a))}
+var cfSK=['#be185d','#fdf2f8','Sản khoa'],cfTK=['#6d28d9','#f5f3ff','Thần kinh'],cfLN=['#0e7490','#ecfeff','Lồng ngực'],cfGT=['#15803d','#f0fdf4','Gây tê vùng'];
+function cfT(id,e,t,g){T.push([id,e,t,g[0],g[1],g[2]])}
+
+/* ===== SẢN KHOA ===== */
+cfT('c_sktm','🤰','Ngừng tim, trụy mạch ở sản phụ',cfSK);
+S.c_sktm=function(){return cfP(['Thai từ 20 tuần, trụy mạch hoặc ngừng tim','Khó thở, co giật, mất ý thức'],[
+ ['Gọi kíp sản, sơ sinh, gây mê; ghi giờ',''],
+ ['Đẩy tử cung sang trái bằng tay','Ép tim trên nền cứng, tay đặt giữa xương ức như người thường'],
+ ['Cấp cứu ngừng tim như người lớn','Sốc điện, adrenalin, amiodaron: liều không đổi',D('1','mg','adrenalin mỗi 3–5 phút')],
+ ['Đặt ống sớm, người giỏi nhất đặt','Ống nhỏ hơn 0,5–1 cỡ; oxy 100%'],
+ ['Mổ lấy thai cấp cứu ngay tại chỗ','Bắt đầu ở phút thứ 4, lấy thai xong trước phút thứ 5 nếu chưa có mạch'],
+ ['Tìm nguyên nhân 4H 4T và nguyên nhân sản khoa','Chảy máu, tắc mạch ối, sản giật, ngộ độc magie, tê tủy cao']],
+ det('Nguyên nhân sản khoa',ul(['Chảy máu: truyền máu nhóm O ngay, không chờ','Ngộ độc magie: ngừng magie, canxi gluconat 10% 10–20 mL TM','Ngộ độc thuốc tê: lipid 20% (mục Ngộ độc thuốc tê)','Tê tủy cao (mục Tê tủy cao)','Tắc mạch ối, tắc mạch phổi, bệnh tim (bóc tách động mạch chủ, bệnh cơ tim chu sinh)']),1)+
+ cfO(['Sách cho nghiêng cả người hoặc đệm nghiêng: ERC 2025 ưu tiên đẩy tử cung bằng tay để ép tim hiệu quả','Sách dùng ấn sụn nhẫn thường quy khi chậm đặt ống: DAS/OAA 2015 cho phép nới hoặc bỏ khi cản trở thông khí']))};
+
+cfT('c_sktt','💓','Hồi sức thai trong tử cung',cfSK);
+S.c_sktt=function(){return cfP(['Tim thai chậm kéo dài hoặc bất thường','Cơn co cường tính'],[
+ ['Nằm nghiêng trái hoàn toàn','Đổi sang bên phải nếu không cải thiện'],
+ ['Ngừng truyền oxytocin',''],
+ ['Điều trị tụt huyết áp mẹ','Dịch tinh thể và vận mạch',D('50–100','mcg','phenylephrin')+D('6–12','mg','ephedrin','k')],
+ ['Cơn co cường tính: giảm co','',D('250','mcg','terbutalin tiêm dưới da')+D('400','mcg','glyceryl trinitrat ngậm, nhắc lại 1 lần','k')],
+ ['Báo bác sĩ sản, chuẩn bị mổ lấy thai','Chọn cách vô cảm theo mức độ khẩn']],
+ det('Thêm',ul(['Không thở oxy thường quy nếu SpO₂ mẹ bình thường','Tránh truyền quá nhiều dịch có glucose','Khám âm đạo loại trừ sa dây rốn']),1)+
+ cfO(['Sách cho thở oxy 100% thường quy: ACOG và RCOG nay không khuyên dùng khi mẹ không thiếu oxy']))};
+
+cfT('c_skcm','🩸','Chảy máu sản khoa nặng',cfSK);
+S.c_skcm=function(){return cfP(['Mất máu ≥ 1.000 mL hoặc kèm sốc','Đờ tử cung, rau tiền đạo, rau bong non, vỡ tử cung'],[
+ ['Gọi kíp, báo ngân hàng máu: truyền khối lượng lớn','Hai đường truyền lớn, ủ ấm dịch và máu'],
+ ['Xoa tử cung, thông bàng quang',''],
+ ['Oxytocin',"Sau đó truyền 40 IU/500 mL, 125 mL/giờ",D('5','IU','TM chậm')+D('10','IU','tiêm bắp','k')],
+ ['Tranexamic acid trong 3 giờ đầu','Nhắc lại 1 g sau 30 phút nếu còn chảy',D('1','g','TM trong 10 phút')],
+ ['Thuốc co tử cung hàng hai','Không dùng ergometrin khi tăng huyết áp',D('250','mcg','carboprost TB, mỗi 15 phút, tối đa 8 lần')+D('0,5','mg','ergometrin TB','k')+D('800','mcg','misoprostol ngậm dưới lưỡi','k')],
+ ['Truyền máu sớm, giữ fibrinogen > 2 g/L','Hồng cầu : huyết tương ≈ 1:1 khi chưa có xét nghiệm; canxi ion > 1,1'],
+ ['Vẫn chảy: bóng chèn, mổ, nút mạch, cắt tử cung','Sớm quyết định, không chờ']],
+ det('Đánh giá',ul(['4T: đờ tử cung, tổn thương đường sinh dục, sót rau, rối loạn đông máu','Theo dõi bằng cân gạc, đo lượng máu mất','Xét nghiệm nhanh tại chỗ (ROTEM/TEG) nếu có']),1)+
+ cfO(['Sách không có tranexamic acid: WOMAN 2017 và WHO 2023 khuyến cáo dùng sớm trong 3 giờ','WHO 2023 khuyến cáo gói xử trí đồng thời (xoa tử cung, thuốc co, tranexamic acid, dịch, khám, chuyển tuyến) thay vì làm tuần tự']))};
+
+cfT('c_skto','🫧','Tắc mạch ối',cfSK);
+S.c_skto=function(){return cfP(['Đột ngột: khó thở, tụt SpO₂, trụy mạch','Co giật, ngừng tim, chảy máu không đông'],[
+ ['Gọi kíp; ngừng tim thì cấp cứu như sản phụ ngừng tim','Lấy thai trong 5 phút'],
+ ['Oxy 100%, đặt ống, thông khí','',''],
+ ['Suy thất phải: vận mạch, tránh truyền quá nhiều dịch','',D('0,05–0,3','mcg/kg/ph','noradrenalin')+D('2,5–5','mcg/kg/ph','dobutamin','k')],
+ ['Rối loạn đông máu: truyền sớm','',D('4','g','fibrinogen, giữ > 2 g/L')],
+ ['Chảy máu: xử trí như chảy máu sản khoa nặng','Tranexamic acid 1 g'],
+ ['Không đáp ứng: cân nhắc ECMO','Siêu âm tim tại giường']],
+ det('Thêm',ul(['Chẩn đoán lâm sàng, loại trừ; không có xét nghiệm đặc hiệu','Một số trung tâm dùng phác đồ A-OK (atropin, ondansetron, ketorolac): chưa đủ bằng chứng','Chuyển hồi sức, có thể cần nitric oxide hít khi tăng áp phổi']),1)+
+ cfO(['Sách nêu dùng steroid, heparin: SMFM 2021 không khuyến cáo','SMFM 2021 nhấn mạnh tránh quá tải dịch, dùng sớm thuốc tăng co bóp cho thất phải']))};
+
+cfT('c_sktg','🩺','Tiền sản giật nặng',cfSK);
+S.c_sktg=function(){return cfP(['Huyết áp ≥ 160/110 mmHg','Đau đầu, nhìn mờ, đau thượng vị, HELLP'],[
+ ['Hạ áp trong 30–60 phút','Đích < 150/100, không hạ quá nhanh',D('20','mg','labetalol TM; sau 10 phút 40, rồi 80 mg (tối đa 300 mg)')+D('10–20','mg','nifedipin uống tác dụng nhanh','k')+D('5–10','mg','hydralazin TM mỗi 20 phút','k')],
+ ['Magie sulfat dự phòng co giật','Duy trì 24 giờ sau đẻ hoặc sau cơn giật cuối',D('4','g','TM trong 5–15 phút')+D('1','g/giờ','duy trì','k')],
+ ['Hạn chế dịch','Khoảng 80 mL/giờ, theo dõi nước tiểu'],
+ ['Xét nghiệm: tiểu cầu, men gan, creatinin, đông máu','Tiểu cầu < 75 G/L: cân nhắc kỹ gây tê trục'],
+ ['Gây mê toàn thân: kiềm chế tăng áp khi đặt ống','',D('1','mcg/kg','remifentanil hoặc fentanyl')+D('1','mg/kg','labetalol hoặc esmolol','k')]],
+ det('Ngộ độc magie',ul(['Mất phản xạ gân xương (> 5 mmol/L), thở chậm, ngừng tim','Ngừng truyền, canxi gluconat 10% 10 mL TM trong 10 phút','Nước tiểu < 20 mL/giờ: giảm hoặc ngừng duy trì']),1)+
+ cfO(['Sách nêu đích huyết áp < 160/110: NICE 2019 nay đặt đích ≤ 135/85 khi điều trị duy trì','Gây tê trục được ưu tiên hơn gây mê khi không có rối loạn đông máu']))};
+
+cfT('c_sksg','⚡','Sản giật',cfSK);
+S.c_sksg=function(){return cfP(['Co giật ở sản phụ từ 20 tuần hoặc sau đẻ','Có thể chưa có tăng huyết áp trước đó'],[
+ ['Gọi hỗ trợ; nằm nghiêng trái, oxy, bảo vệ đường thở','Đa số cơn tự hết sau 1–2 phút'],
+ ['Magie sulfat ngay','',D('4','g','TM trong 5–15 phút')+D('1','g/giờ','duy trì 24 giờ','k')],
+ ['Co giật lại','',D('2','g','TM (4 g nếu > 70 kg)')],
+ ['Vẫn co giật: thuốc chống co giật khác, đặt ống','Diazepam, midazolam, propofol, thiopental'],
+ ['Hạ áp như tiền sản giật nặng','Labetalol, nifedipin, hydralazin'],
+ ['Ổn định mẹ rồi mới lấy thai','']],
+ det('Phân biệt',ul(['Động kinh, hạ đường huyết, xuất huyết não, huyết khối tĩnh mạch não','Ngộ độc thuốc tê','Co giật kéo dài hoặc có dấu thần kinh khu trú: chụp não']),1)+
+ cfO(['Sách dùng diazepam trước: magie sulfat là lựa chọn đầu tiên theo WHO, ACOG, NICE']))};
+
+cfT('c_sktm2','🧠','Thủng màng cứng ngoài ý muốn',cfSK);
+S.c_sktm2=function(){return cfP(['Kim Tuohy ra dịch não tủy','Đau đầu tư thế sau 24–72 giờ'],[
+ ['Luồn catheter vào khoang dưới nhện hoặc làm lại ở khe khác','Catheter tủy sống: ghi rõ, chỉ bác sĩ gây mê bơm thuốc, liều nhỏ'],
+ ['Báo sản phụ, ghi hồ sơ, theo dõi hằng ngày',''],
+ ['Đau đầu: giảm đau thường, đủ nước','Paracetamol, NSAID, caffein liều thấp'],
+ ['Đau đầu nặng, kéo dài: vá máu ngoài màng cứng','Sau 24–48 giờ',D('20','mL','máu tự thân, ngừng khi căng đau lưng')],
+ ['Đau đầu kèm dấu thần kinh, sốt: tìm nguyên nhân khác','Chụp não: tụ máu dưới màng cứng, huyết khối tĩnh mạch não']],
+ det('Thêm',ul(['Vá máu không dự phòng thường quy','Có thể thử phong bế hạch bướm khẩu cái, phong bế thần kinh chẩm lớn']),1)+
+ cfO(['Sách cho nằm nghỉ và truyền nhiều dịch: không còn khuyến cáo (OAA 2019)']))};
+
+cfT('c_sk1','⏱️','Mổ lấy thai cấp 1',cfSK);
+S.c_sk1=function(){return cfP(['Đe dọa tức thì tính mạng mẹ hoặc thai','Lấy thai trong 30 phút, càng sớm càng tốt'],[
+ ['Có catheter ngoài màng cứng: nâng liều ngay','Bắt đầu ngay tại phòng đẻ',D('15–20','mL','lidocain 2% + adrenalin 1/200.000 + bicarbonat 8,4% 2 mL')],
+ ['Không có catheter: tê tủy sống nhanh nếu kịp','',D('2,2–2,5','mL','bupivacain 0,5% tỷ trọng cao + fentanyl 15–25 mcg')],
+ ['Gây mê: khởi mê nhanh, đèn video','Thở oxy trước 3 phút hoặc 8 nhịp thở sâu',D('2–2,5','mg/kg','propofol')+D('1','mg/kg','rocuronium (hoặc suxamethonium 1–1,5)','k')],
+ ['Đặt ống thất bại: xem mục Đặt NKQ khó','Tối đa 2 lần, lần 3 người giỏi nhất'],
+ ['Sau lấy thai: oxytocin, kháng sinh','',D('3–5','IU','oxytocin TM chậm')+D('2','g','cefazolin','k')]],
+ det('Giao tiếp',ul(['Thống nhất mức khẩn với bác sĩ sản: cấp 1 đến 4','Đánh giá lại tim thai trên bàn mổ','Sau gây mê: bù giảm đau, theo dõi thức tỉnh trong mổ']),1)+
+ cfO(['Sách dùng thiopental: propofol nay phổ biến, rocuronium có sugammadex thay cho suxamethonium (OAA/DAS 2015)']))};
+
+cfT('c_skls','🔪','Sự cố khi mổ lấy thai dưới gây tê',cfSK);
+S.c_skls=function(){return cfP(['Tụt huyết áp, buồn nôn','Đau trong mổ, tê không đủ'],[
+ ['Tụt huyết áp: phenylephrin truyền dự phòng','Đích ≥ 90% huyết áp nền',D('25–50','mcg/phút','phenylephrin truyền')+D('50–100','mcg','phenylephrin tiêm','k')],
+ ['Nhịp chậm kèm tụt áp: ephedrin hoặc glycopyrrolat','',D('6–12','mg','ephedrin')+D('200','mcg','glycopyrrolat','k')],
+ ['Đau: hỏi sản phụ, ghi lại, xử trí ngay','Cho thêm opioid TM, N₂O',D('25–50','mcg','fentanyl TM')],
+ ['Vẫn đau: đề nghị gây mê toàn thân','Không để sản phụ chịu đau'],
+ ['Buồn nôn: trước hết nâng huyết áp','Ondansetron 4 mg']],
+ det('Kiểm tra khối tê trước rạch',ul(['Mất cảm giác lạnh đến T4 và sờ nhẹ đến T5 hai bên','Ghi mức tê vào hồ sơ']),1)+
+ cfO(['Sách dùng ephedrin là chính: đồng thuận quốc tế 2018 ưu tiên phenylephrin truyền dự phòng; noradrenalin liều nhỏ là lựa chọn khác']))};
+
+cfT('c_skdo','😮','Đặt NKQ thất bại ở sản phụ',cfSK);
+S.c_skdo=function(){return cfP(['Không đặt được ống sau khởi mê nhanh','SpO₂ giảm'],[
+ ['Tuyên bố đặt ống thất bại, gọi hỗ trợ','Tối đa 2 lần soi, lần 3 người giỏi nhất'],
+ ['Oxy qua mặt nạ hoặc mask thanh quản thế hệ 2','Nới ấn sụn nhẫn nếu khó thông khí'],
+ ['Quyết định: đánh thức hay mổ tiếp','Theo bảng OAA/DAS: mẹ, thai, nguy cơ, dụng cụ'],
+ ['Không thông khí được: mở màng nhẫn giáp','Xem Plan D trang Đặt NKQ khó'],
+ ['Đã dùng rocuronium và quyết định đánh thức','',D('16','mg/kg','sugammadex')]],
+ det('Thêm',ul(['Chi tiết lưu đồ ở trang Đặt nội khí quản khó','Dự kiến khó: đặt catheter ngoài màng cứng sớm khi chuyển dạ']),1)+
+ cfO(['Sách cũ chưa có bảng quyết định đánh thức hay mổ tiếp của OAA/DAS 2015']))};
+
+cfT('c_sktd','🩸','Rau tiền đạo, rau cài răng lược',cfSK);
+S.c_sktd=function(){return cfP(['Rau bám thấp, sẹo mổ cũ','Dự kiến chảy máu lớn'],[
+ ['Chuẩn bị: 2 đường truyền lớn, máu sẵn, thu hồi máu','Báo ngân hàng máu trước mổ'],
+ ['Chọn vô cảm theo kế hoạch','Gây tê trục được, chuyển mê khi chảy máu lớn'],
+ ['Chảy máu: xử trí như chảy máu sản khoa nặng','Tranexamic acid 1 g'],
+ ['Cài răng lược: mổ theo kế hoạch, có bóng chèn động mạch nếu có','Cắt tử cung để nguyên bánh rau']],
+ det('Thêm',ul(['Đo huyết áp động mạch xâm lấn','Theo dõi đông máu, canxi, thân nhiệt']),1)+
+ cfO(['Sách chưa nêu thu hồi máu trong mổ lấy thai: NICE và OAA nay khuyên dùng khi dự kiến mất máu lớn']))};
+
+cfT('c_skso','🫙','Sót rau',cfSK);
+S.c_skso=function(){return cfP(['Rau chưa ra sau 30–60 phút','Có thể chảy máu nhiều'],[
+ ['Đánh giá mất máu, huyết động','Chảy máu nhiều: xử trí như chảy máu sản khoa nặng'],
+ ['Huyết động ổn: gây tê tủy sống hoặc nâng liều ngoài màng cứng',''],
+ ['Cần giãn tử cung: nitroglycerin TM','',D('50–100','mcg','nitroglycerin, nhắc lại')],
+ ['Sau bóc rau: oxytocin truyền','']],
+ det('Thêm',ul(['Kháng sinh dự phòng','Gây mê khi huyết động không ổn']),1))};
+
+cfT('c_skcn','⚠️','Chửa ngoài tử cung vỡ',cfSK);
+S.c_skcn=function(){return cfP(['Đau bụng, sốc, thử thai dương tính','Có thể ngất, đau vai'],[
+ ['Hai đường truyền lớn, truyền máu sớm','Nhóm O nếu chưa có máu'],
+ ['Chuyển mổ ngay, không chờ hồi sức đủ','Cầm máu là điều trị chính'],
+ ['Khởi mê nhanh, giảm liều thuốc mê','',D('1–2','mg/kg','ketamin')+D('1','mg/kg','rocuronium','k')],
+ ['Truyền máu theo tỷ lệ, tranexamic acid','']],
+ det('Thêm',ul(['Bác sĩ phẫu thuật sẵn sàng rạch trước khi khởi mê','Huyết áp có thể tụt mạnh khi khởi mê']),1))};
+
+/* ===== THẦN KINH ===== */
+cfT('c_tkal','🧠','Tăng áp lực nội sọ',cfTK);
+S.c_tkal=function(){var K=te();return cfP(['Đồng tử giãn, nhịp chậm kèm tăng huyết áp','Não phồng khi mở màng cứng'],[
+ ['Đầu cao 30°, cổ thẳng, không buộc dây chặt cổ',''],
+ ['Oxy, PaCO₂ 35–38 mmHg','Thoáng qua 30–35 khi dọa tụt kẹt'],
+ ['Giữ huyết áp, áp lực tưới máu não 60–70 mmHg',''],
+ ['Thuốc thẩm thấu','',K?Dk('0,5–1','g',null,'mannitol')+Dk('3–5','mL',250,'muối 3%',1):D('0,25–1','g/kg','mannitol TM 15 phút')+D('2–5','mL/kg','muối 3%','k')],
+ ['Làm mê sâu, tránh ho','Propofol, thuốc giãn cơ; ngừng khí mê > 1 MAC'],
+ ['Thân nhiệt bình thường, đường máu bình thường','Điều trị co giật']],
+ det('Thêm',ul(['Báo phẫu thuật viên: dẫn lưu dịch não tủy nếu có','Tránh dịch nhược trương, glucose','Natri đích 145–155 khi dùng muối ưu trương']),1)+
+ cfO(['Sách cho tăng thông khí đến PaCO₂ 30–35 thường quy: hướng dẫn BTF chỉ dùng tạm thời khi dọa tụt kẹt']))};
+
+cfT('c_tkcs','🤕','Chấn thương sọ não nặng',cfTK);
+S.c_tkcs=function(){return cfP(['Glasgow ≤ 8','Kèm chấn thương cột sống cổ cho đến khi loại trừ'],[
+ ['Đặt ống, giữ thẳng cột sống cổ','Khởi mê nhanh, tránh tụt áp'],
+ ['SpO₂ > 94%, PaCO₂ 35–40 mmHg',''],
+ ['Huyết áp tâm thu ≥ 100–110 mmHg','Tuổi 15–49 hoặc > 70: ≥ 110; 50–69: ≥ 100'],
+ ['Tranexamic acid trong 3 giờ (chấn thương nhẹ, vừa)','',D('1','g','TM 10 phút, rồi 1 g trong 8 giờ')],
+ ['Tăng áp lực nội sọ: xem mục Tăng áp lực nội sọ',''],
+ ['Chụp CT, hội chẩn phẫu thuật thần kinh','']],
+ det('Thêm',ul(['Áp lực nội sọ điều trị khi > 22 mmHg (BTF 2016)','Không dùng corticoid','Đường máu 6–10 mmol/L, thân nhiệt bình thường']),1)+
+ cfO(['Sách đích tâm thu > 90: BTF 2016 nâng lên 100–110 tùy tuổi','Sách chưa có tranexamic acid: CRASH-3 2019']))};
+
+cfT('c_tkxh','💥','Xuất huyết dưới nhện do vỡ phình mạch',cfTK);
+S.c_tkxh=function(){return cfP(['Đau đầu đột ngột dữ dội','Vỡ lại trong can thiệp: tăng huyết áp, nhịp chậm đột ngột'],[
+ ['Trước can thiệp: tâm thu < 160 mmHg','Tránh tụt áp, tránh tăng đột ngột khi đặt ống'],
+ ['Nimodipin uống 21 ngày','',D('60','mg','mỗi 4 giờ')],
+ ['Giữ đẳng tích, natri bình thường',''],
+ ['Vỡ lại trong nút mạch, kẹp túi phình','Báo kíp; protamin nếu đã dùng heparin; hạ áp ngắn khi kẹp tạm'],
+ ['Co thắt mạch muộn: giữ huyết áp, can thiệp nội mạch','']],
+ det('Thêm',ul(['Hạ natri thường gặp: phân biệt mất muối và SIADH','Không hạn chế dịch']),1)+
+ cfO(['Sách cho liệu pháp triple-H: AHA 2023 bỏ, chỉ giữ đẳng tích','AHA 2023 không khuyến cáo tranexamic acid kéo dài']))};
+
+cfT('c_tkxn','🧠','Xuất huyết não tự phát',cfTK);
+S.c_tkxn=function(){return cfP(['Đau đầu, liệt, giảm ý thức','Có thể đang dùng chống đông'],[
+ ['Tâm thu đích ≈ 140 mmHg','Không hạ dưới 130',D('10–20','mg','labetalol TM')+D('5','mg/giờ','nicardipin truyền, tăng dần','k')],
+ ['Đảo ngược chống đông ngay','Warfarin: PCC + vitamin K 10 mg TM; dabigatran: idarucizumab 5 g; nhóm xaban: PCC 50 UI/kg'],
+ ['Bảo vệ đường thở khi Glasgow ≤ 8',''],
+ ['Hội chẩn phẫu thuật thần kinh','Tụ máu tiểu não lớn, não úng thủy']],
+ det('Thêm',ul(['Liều PCC theo INR: xem trang Chống đông, tab Đảo ngược','Không truyền tiểu cầu thường quy khi dùng thuốc chống kết tập']),1)+
+ cfO(['AHA 2022: hạ áp sớm nhưng tránh dao động và tránh tâm thu < 130']))};
+
+cfT('c_tkna','🧂','Rối loạn natri sau tổn thương não',cfTK);
+S.c_tkna=function(){return cfP(['Natri < 130 hoặc > 150 mmol/L','Lú lẫn, co giật'],[
+ ['Hạ natri có triệu chứng nặng: muối 3%','Nhắc lại đến 3 lần tới khi đỡ',D('150','mL','muối 3% trong 20 phút')],
+ ['Không nâng quá 10 mmol/L trong 24 giờ','Tránh hủy myelin'],
+ ['Phân biệt mất muối do não và SIADH','Mất muối: thiếu dịch, bù dịch và muối; SIADH: hạn chế dịch'],
+ ['Đái tháo nhạt: nước tiểu nhiều, loãng, natri tăng','',D('1–2','mcg','desmopressin TM hoặc dưới da')],
+ ['Đo natri mỗi 4–6 giờ','']],
+ det('Thêm',ul(['Sau xuất huyết dưới nhện: không hạn chế dịch','Fludrocortison có thể giúp khi mất muối']),1))};
+
+cfT('c_tkdk','⚡','Trạng thái động kinh',cfTK);
+S.c_tkdk=function(){var K=te();return cfP(['Co giật ≥ 5 phút hoặc các cơn liên tiếp không tỉnh','Kiểm tra đường máu'],[
+ ['Đường thở, oxy, đường máu','Hạ đường máu: glucose 10% 2 mL/kg (trẻ) hoặc 50–100 mL glucose 20–50%'],
+ ['Benzodiazepin, nhắc lại 1 lần sau 5 phút','',K?Dk('0,1','mg',4,'lorazepam TM',1)+Dk('0,3','mg',10,'midazolam má hoặc mũi',1):D('4','mg','lorazepam TM')+D('10','mg','midazolam TB, má','k')],
+ ['Sau 10 phút: thuốc hàng hai','',K?Dk('60','mg',4500,'levetiracetam')+Dk('20','mg',1500,'phenytoin'):D('60','mg/kg','levetiracetam, tối đa 4,5 g')+D('20','mg/kg','phenytoin, tối đa 1,5 g, chậm','k')+D('40','mg/kg','valproat, tối đa 3 g','k')],
+ ['Sau 30 phút: gây mê, đặt ống','',K?Dk('2','mg',null,'propofol',1):D('1–2','mg/kg','propofol')+D('0,2','mg/kg','midazolam rồi truyền','k')],
+ ['Theo dõi điện não nếu được','Tìm nguyên nhân']],
+ det('Thêm',ul(['Sản phụ: nghĩ đến sản giật, dùng magie','Thiếu thiamin: thiamin trước glucose ở người nghiện rượu']),1)+
+ cfO(['Sách dùng phenytoin hàng hai: ESETT 2019 cho thấy levetiracetam, valproat, fosphenytoin tương đương']))};
+
+cfT('c_tkst','🦴','Sốc tủy, sốc thần kinh',cfTK);
+S.c_tkst=function(){return cfP(['Chấn thương tủy cổ hoặc ngực cao','Tụt áp kèm nhịp chậm, da ấm'],[
+ ['Giữ thẳng cột sống, đặt ống có bất động cổ','Đèn video'],
+ ['Huyết áp trung bình 85–90 mmHg trong 7 ngày','Dịch vừa đủ rồi vận mạch',D('0,05–0,3','mcg/kg/ph','noradrenalin')],
+ ['Nhịp chậm: atropin; nặng: adrenalin, tạo nhịp','',D('0,5–1','mg','atropin')],
+ ['Tránh suxamethonium sau 48–72 giờ','Nguy cơ tăng kali']],
+ det('Thêm',ul(['Tổn thương trên C5: thường cần thở máy','Hút đờm có thể gây ngừng tim do phế vị: cho atropin trước']),1)+
+ cfO(['Sách nêu methylprednisolone liều cao: không dùng thường quy (AANS/CNS 2013)']))};
+
+cfT('c_tkpx','📈','Tăng phản xạ thần kinh tự động',cfTK);
+S.c_tkpx=function(){return cfP(['Tổn thương tủy từ T6 trở lên','Tăng huyết áp đột ngột, nhịp chậm, vã mồ hôi trên mức tổn thương'],[
+ ['Ngồi dậy nếu được, nới chật',''],
+ ['Bỏ kích thích: thông tiểu, bóng đái, trực tràng','Thường do bàng quang căng'],
+ ['Trong mổ: làm mê sâu, tê thêm','Gây tê tủy sống phòng ngừa tốt'],
+ ['Tâm thu ≥ 150 mmHg còn cao: hạ áp nhanh','',D('0,4–0,8','mg','glyceryl trinitrat ngậm')+D('10','mg','nifedipin tác dụng nhanh','k')]],
+ det('Thêm',ul(['Có thể gây xuất huyết não, co giật, phù phổi','Theo dõi huyết áp 2 giờ sau khi hết cơn']),1))};
+
+cfT('c_tklt','🌀','Phản ứng loạn trương lực cấp',cfTK);
+S.c_tklt=function(){var K=te();return cfP(['Co cứng cổ, mắt trợn ngược, lưỡi thè','Sau metoclopramid, droperidol, haloperidol'],[
+ ['Ngừng thuốc nghi ngờ',''],
+ ['Kháng cholinergic TM','',K?Dk('1','mg',50,'diphenhydramin'):D('1–2','mg','benztropin TM')+D('25–50','mg','diphenhydramin TM','k')],
+ ['Kiểm tra đường thở nếu co thắt thanh quản','']],
+ det('Thêm',ul(['Có thể tái phát: uống tiếp 2–3 ngày','Procyclidin 5–10 mg TM là lựa chọn khác']),1))};
+
+/* ===== LỒNG NGỰC ===== */
+cfT('c_lnu','🫁','Tắc khí phế quản do khối trung thất',cfLN);
+S.c_lnu=function(){return cfP(['Khó thở tư thế, thở rít','Khối trung thất trước'],[
+ ['Khởi mê giữ tự thở','Khởi mê hơi hoặc đặt ống tỉnh bằng ống soi mềm'],
+ ['Tránh giãn cơ đến khi chắc thông khí được',''],
+ ['Tắc khi khởi mê: đổi tư thế','Nằm nghiêng, sấp, ngồi'],
+ ['Chuẩn bị ống soi phế quản cứng, ECMO sẵn sàng','Bác sĩ phẫu thuật trong phòng']],
+ det('Thêm',ul(['Đánh giá trước: CT, tư thế gây khó thở','Tắc tĩnh mạch chủ trên: đường truyền chi dưới']),1))};
+
+cfT('c_lndv','🔩','Dị vật đường thở',cfLN);
+S.c_lndv=function(){var K=te();return cfP(['Ho, khó thở, thở rít đột ngột','Thường ở trẻ nhỏ'],[
+ ['Khởi mê hơi hoặc TM, giữ tự thở','Tránh thông khí áp lực dương đẩy dị vật sâu'],
+ ['Soi phế quản cứng lấy dị vật','Thông khí qua ống soi'],
+ ['Tắc hoàn toàn khi soi: đẩy dị vật vào một phế quản','Để thông khí được phổi bên kia'],
+ ['Co thắt, phù nề sau lấy','',K?Dk('0,15','mg',8,'dexamethason',1):D('8','mg','dexamethason')]],
+ det('Thêm',ul(['Bóng bay, hạt: nguy cơ cao','Kiểm tra lại toàn bộ cây phế quản sau lấy']),1))};
+
+cfT('c_lnkq','🩹','Rách khí quản',cfLN);
+S.c_lnkq=function(){return cfP(['Tràn khí dưới da, tràn khí trung thất','Rò khí, thông khí kém'],[
+ ['Giữ tự thở nếu được',''],
+ ['Đặt ống qua chỗ rách dưới ống soi mềm','Bóng chèn nằm dưới chỗ rách'],
+ ['Thông khí áp lực thấp',''],
+ ['Hội chẩn phẫu thuật sửa chữa','']],
+ det('Thêm',ul(['Nguyên nhân: đặt ống khó, nòng cứng, bóng chèn căng, ống hai nòng','Tràn khí màng phổi: dẫn lưu']),1))};
+
+cfT('c_lnro','💨','Rò phế quản màng phổi',cfLN);
+S.c_lnro=function(){return cfP(['Rò khí qua dẫn lưu','Sau cắt phổi, thông khí kém'],[
+ ['Ngồi, nghiêng về bên bệnh','Tránh dịch tràn sang phổi lành'],
+ ['Dẫn lưu màng phổi trước khởi mê',''],
+ ['Cô lập phổi: ống hai nòng vào phổi lành','Đặt tỉnh hoặc giữ tự thở'],
+ ['Thông khí áp lực thấp, thể tích nhỏ','']],
+ det('Thêm',ul(['Không thông khí áp lực dương trước khi cô lập','Lỗ rò lớn: thông khí tần số cao hoặc ECMO']),1))};
+
+cfT('c_lnmp','😮‍💨','Thiếu oxy khi thông khí một phổi',cfLN);
+S.c_lnmp=function(){return cfP(['SpO₂ < 90% khi thông khí một phổi'],[
+ ['Oxy 100%',''],
+ ['Kiểm tra vị trí ống bằng ống soi mềm','Hút đờm, máu'],
+ ['Huy động phổi đang thở, PEEP 5 cmH₂O',''],
+ ['CPAP 5–10 cmH₂O cho phổi không thở','Báo phẫu thuật viên'],
+ ['Còn thấp: thông khí hai phổi ngắt quãng','Kẹp động mạch phổi nếu cắt cả phổi'],
+ ['Kiểm tra tim, huyết áp, thiếu máu','']],
+ det('Thêm',ul(['SpO₂ giảm nhanh: thông khí lại hai phổi ngay','Thể tích khí lưu thông 4–6 mL/kg']),1))};
+
+cfT('c_lnap','📈','Áp lực đường thở tăng đột ngột khi thông khí một phổi',cfLN);
+S.c_lnap=function(){return cfP(['Áp lực đỉnh tăng, thể tích giảm'],[
+ ['Tách máy, bóp bóng bằng tay',''],
+ ['Kiểm tra ống: gập, lệch, cục máu, đờm','Soi bằng ống soi mềm'],
+ ['Co thắt phế quản: thuốc giãn phế quản',''],
+ ['Tràn khí màng phổi bên phổi đang thở','Báo phẫu thuật viên, xem mục Tràn khí bên phổi dưới']],
+ det('Thêm',ul(['Lệch ống hai nòng là nguyên nhân hay gặp nhất']),1))};
+
+cfT('c_lntk','🎈','Tràn khí màng phổi bên phổi đang thở',cfLN);
+S.c_lntk=function(){return cfP(['Thiếu oxy nặng, áp lực tăng, tụt áp','Khi đang mổ ngực bên kia'],[
+ ['Báo phẫu thuật viên ngay',''],
+ ['Phẫu thuật viên mở màng phổi trung thất để giảm áp','Hoặc dẫn lưu bên dưới'],
+ ['Thông khí lại phổi đang mổ nếu được',''],
+ ['Đặt dẫn lưu sau đó','']],
+ det('Thêm',ul(['Nghĩ đến khi bệnh nhân có bóng khí, khí phế thũng']),1))};
+
+cfT('c_lnuk','🫧','Ứ khí phế nang, auto-PEEP',cfLN);
+S.c_lnuk=function(){return cfP(['Tụt huyết áp tăng dần khi thông khí','Bệnh phổi tắc nghẽn'],[
+ ['Tách máy 30–60 giây','Huyết áp lên thì chẩn đoán xác định'],
+ ['Giảm tần số, I:E 1:3 đến 1:4',''],
+ ['Giảm thể tích khí lưu thông',''],
+ ['Điều trị co thắt phế quản','']],
+ det('Thêm',ul(['Có thể giống tràn khí màng phổi áp lực','Cho phép tăng CO₂']),1))};
+
+cfT('c_lntv','💓','Thoát vị tim sau cắt phổi',cfLN);
+S.c_lntv=function(){return cfP(['Trụy mạch đột ngột sau cắt phổi','Thường khi đổi tư thế, ho'],[
+ ['Nghiêng về phía bên không mổ',''],
+ ['Không hút dẫn lưu màng phổi',''],
+ ['Vận mạch, gọi phẫu thuật viên','Mổ lại ngay'],
+ ['Ngừng tim: mở ngực','']],
+ det('Thêm',ul(['Hay gặp khi mở màng ngoài tim trong mổ']),1))};
+
+cfT('c_lnxm','🩸','Chảy máu đường thở lớn',cfLN);
+S.c_lnxm=function(){return cfP(['Ho ra máu lớn','Máu trào qua ống'],[
+ ['Nằm nghiêng, bên chảy máu ở dưới',''],
+ ['Cô lập phổi: ống hai nòng hoặc ống thường vào phế quản bên lành','Hoặc chẹn phế quản'],
+ ['Hút, oxy 100%',''],
+ ['Soi phế quản cứng, nút động mạch phế quản','',D('1','g','tranexamic acid TM')],
+ ['Truyền máu theo tỷ lệ','']],
+ det('Thêm',ul(['Bên chảy máu thường biết từ phim hoặc soi']),1))};
+
+cfT('c_lntt','🩸','Chảy máu khi soi trung thất',cfLN);
+S.c_lntt=function(){return cfP(['Chảy máu tĩnh mạch hoặc động mạch lớn'],[
+ ['Phẫu thuật viên chèn gạc',''],
+ ['Đường truyền lớn ở chi dưới','Có thể tổn thương tĩnh mạch chủ trên'],
+ ['Máu sẵn, chuẩn bị mở ngực hoặc mở xương ức',''],
+ ['Cô lập phổi nếu cần','']],
+ det('Thêm',ul(['Theo dõi mạch ở tay phải: động mạch thân tay đầu có thể bị chèn']),1))};
+
+cfT('c_lnhn','🔧','Ống hai nòng, chẹn phế quản',cfLN);
+S.c_lnhn=function(){return cfP(['Tra cứu khi đặt hoặc kiểm tra ống'],[
+ ['Chọn cỡ ống hai nòng','Nữ thường 35–37 Fr, nam 39–41 Fr'],
+ ['Kiểm tra bằng ống soi mềm sau đặt và sau đổi tư thế','Ống trái: bóng phế quản vừa dưới carina'],
+ ['Ống phải: lỗ bên thẳng nhánh thùy trên phải',''],
+ ['Chẹn phế quản khi đặt ống khó hoặc đã có ống','']],
+ det('Thêm',ul(['Ống lệch là nguyên nhân chính gây thiếu oxy, áp lực cao']),1))};
+
+/* ===== GÂY TÊ VÙNG ===== */
+cfT('c_gtap','🦠','Áp xe ngoài màng cứng',cfGT);
+S.c_gtap=function(){return cfP(['Đau lưng, sốt, yếu chân','Sau đặt catheter ngoài màng cứng'],[
+ ['Rút catheter, cấy đầu catheter',''],
+ ['Chụp MRI cột sống khẩn',''],
+ ['Hội chẩn phẫu thuật thần kinh','Giải áp sớm khi có dấu thần kinh'],
+ ['Kháng sinh phủ tụ cầu','Sau cấy máu']],
+ det('Thêm',ul(['Kiểm tra vị trí chọc mỗi ngày','Dấu thần kinh xuất hiện muộn']),1))};
+
+cfT('c_gttm','🩸','Tụ máu ngoài màng cứng',cfGT);
+S.c_gttm=function(){return cfP(['Yếu, tê chân tăng dần sau gây tê trục','Đau lưng, rối loạn cơ tròn'],[
+ ['Ngừng truyền thuốc tê, đánh giá lại sau 30 phút',''],
+ ['Chụp MRI khẩn',''],
+ ['Phẫu thuật giải áp trong 8 giờ','Kết quả tốt hơn khi mổ sớm'],
+ ['Xem thời gian chống đông','Trang Chống đông, tab Tụ máu ngoài màng cứng']],
+ det('Thêm',ul(['Dùng thuốc tê nồng độ thấp để phát hiện yếu chân sớm']),1))};
+
+cfT('c_gtbi','🩹','Tê tĩnh mạch vùng: tuột garo',cfGT);
+S.c_gtbi=function(){return cfP(['Garo tuột hoặc xả sớm','Ù tai, tê miệng, co giật, loạn nhịp'],[
+ ['Bơm lại garo nếu được',''],
+ ['Xử trí ngộ độc thuốc tê','Xem mục Ngộ độc thuốc tê',D('1,5','mL/kg','lipid 20%')],
+ ['Oxy, cắt cơn co giật','']],
+ det('Thêm',ul(['Không xả garo trước 20 phút','Dùng prilocain hoặc lidocain, không dùng bupivacain']),1))};
+
+cfT('c_gtad','🖐️','Tiêm nhầm thuốc tê có adrenalin vào ngón',cfGT);
+S.c_gtad=function(){return cfP(['Ngón trắng, lạnh sau tiêm'],[
+ ['Theo dõi: đa số tự hồi phục',''],
+ ['Ngón trắng kéo dài: phentolamin tiêm tại chỗ','',D('1','mg','phentolamin pha loãng 1–5 mL')],
+ ['Ủ ấm','']],
+ det('Thêm',ul(['Adrenalin liều thấp ở ngón nay được coi là an toàn']),1)+
+ cfO(['Sách coi adrenalin ở ngón là chống chỉ định: nay nhiều nghiên cứu cho thấy an toàn']))};
+
+cfT('c_gtnc','👁️','Chảy máu sau nhãn cầu',cfGT);
+S.c_gtnc=function(){return cfP(['Mắt lồi, căng, mí sưng nhanh sau tê hậu nhãn cầu','Mất thị lực'],[
+ ['Báo bác sĩ mắt ngay',''],
+ ['Ép nhẹ nếu không có tăng áp lực',''],
+ ['Tăng nhãn áp: rạch góc mắt ngoài','Bác sĩ mắt làm',D('500','mg','acetazolamid TM')]],
+ det('Thêm',ul(['Hoãn mổ']),1))};
+
+cfT('c_gtth','👁️','Thủng nhãn cầu',cfGT);
+S.c_gtth=function(){return cfP(['Đau, mất thị lực, nhãn áp thấp sau tê quanh mắt'],[
+ ['Ngừng tiêm, báo bác sĩ mắt',''],
+ ['Khám đáy mắt, xử trí bong võng mạc','']],
+ det('Thêm',ul(['Nguy cơ cao khi cận thị nặng (trục nhãn cầu > 26 mm)','Tê dưới bao Tenon an toàn hơn']),1))};
+
+SRCX.push('Sản khoa, thần kinh, lồng ngực, gây tê vùng: ERC 2025 (ngừng tim ở sản phụ); WHO 2023 và WOMAN 2017 (chảy máu sau đẻ); RCOG Green-top 52; SMFM 2021 (tắc mạch ối); ACOG 2020, NICE NG133 2019 (tiền sản giật); OAA/DAS 2015 (đặt ống thất bại ở sản phụ); đồng thuận quốc tế 2018 (tụt áp khi tê tủy sống mổ lấy thai); OAA 2019 (thủng màng cứng); BTF 2016, CRASH-3 (chấn thương sọ não); AHA/ASA 2023 (xuất huyết dưới nhện), AHA 2022 (xuất huyết não); ESETT 2019, AES 2016 (động kinh); AANS/CNS 2013 (tủy); ASRA 2025 (tụ máu ngoài màng cứng).');
+
+/* ===== Fork D: Nội tiết, chuyển hóa · Hồi tỉnh · Ngoài phòng mổ (sách chương 9–11, cập nhật theo hướng dẫn mới) ===== */
+function dW(a,b){return '<div class="cols"><div><h2>Làm ngay</h2>'+a+'</div><div><h2>Lưu ý</h2>'+b+'</div></div>'}
+
+/* ---------- NỘI TIẾT, CHUYỂN HÓA ---------- */
+T.push(['d_dka','🍬','Nhiễm toan ceton đái tháo đường','#b45309','#fffbeb','Nội tiết, chuyển hóa']);
+S.d_dka=function(){var w=k(),K=te();
+ return sg(['Đường máu > 11 mmol/L hoặc đã biết ĐTĐ','Ceton máu ≥ 3 mmol/L','pH < 7,3 hoặc HCO₃⁻ < 15'])+dW(steps([
+  ['Dịch NaCl 0,9%',K?'Chỉ bolus khi sốc; còn lại bù thiếu đều trong 48 giờ':'Giờ đầu; sau đó theo huyết động, nước tiểu',K?Dk('10','mL',500,'nếu sốc'):D('1000','mL','trong giờ đầu')],
+  ['Insulin truyền liều cố định theo cân nặng',K?'Bắt đầu sau khi truyền dịch 1–2 giờ, không tiêm liều nạp':'Không cần liều nạp',K?Dk('0,05–0,1','đv/giờ',null,'',1):Dk('0,1','đv/giờ',null,'',1)],
+  ['Kali theo K⁺ máu','K⁺ 3,5–5,5: thêm 40 mmol vào mỗi lít dịch. K⁺ < 3,5: hoãn insulin, bù kali trước (ADA)'],
+  ['Glucose khi đường máu < 14 mmol/L','Giữ insulin, thêm glucose 10% chạy song song',K?'':D('125','mL/giờ','glucose 10%')],
+  ['Thử đường máu mỗi giờ, khí máu và ceton mỗi 2 giờ','Hết nhiễm toan khi pH > 7,3, ceton < 0,6, HCO₃⁻ > 15'],
+  ['Mổ cấp: ổn định trước nếu có thể','Nặng: dạ dày chậm tiêu, khởi mê nhanh']]),
+  (K?det('Phù não ở trẻ em',ul(['Đau đầu, lơ mơ, nhịp chậm, tăng huyết áp','Mannitol 0,5–1 g/kg trong 10–15 phút hoặc NaCl 3% 2,5–5 mL/kg (ISPAD 2022)','Nâng đầu, giảm dịch, gọi hồi sức nhi']),1):'')+
+  det('Tăng áp lực thẩm thấu (HHS)',ul(['Đường máu thường > 30 mmol/L, áp lực thẩm thấu > 320, ceton thấp','Dịch NaCl 0,9% là chính; insulin 0,05 đv/kg/giờ chỉ khi đường máu thôi giảm với dịch hoặc ceton > 1','Na⁺ máu không giảm quá 10 mmol/L trong 24 giờ; nguy cơ huyết khối cao: chống đông dự phòng']),!K)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng insulin 6 đv/giờ cố định: JBDS 2023 và ADA 2024 tính 0,1 đv/kg/giờ','Sách chỉnh theo đường máu; nay theo ceton và pH là chính']))
+ )};
+
+T.push(['d_hdh','🧃','Hạ đường huyết','#ca8a04','#fefce8','Nội tiết, chuyển hóa']);
+S.d_hdh=function(){var w=k(),K=te();
+ return sg(['Đường máu < 4 mmol/L (< 3,5 ở trẻ nhỏ)','Vã mồ hôi, nhịp nhanh, tăng huyết áp','Chậm tỉnh, co giật sau mổ'])+dW(steps([
+  ['Thử đường máu mao mạch ngay','Người đang mê không có triệu chứng: thử mỗi giờ nếu có nguy cơ'],
+  ['Glucose tĩnh mạch','Thử lại sau 10–15 phút, nhắc lại nếu vẫn thấp',K?Dk('2','mL',250,'glucose 10%',1):D('150–200','mL','glucose 10% trong 15 phút')+D('75–100','mL','glucose 20%','k')],
+  ['Chưa có đường truyền: glucagon tiêm bắp','Kém hiệu quả khi suy gan, nhịn đói lâu, rượu',K?D(w&&w<25?'0,5':'1','mg',w?'theo cân nặng':'< 25 kg: 0,5 mg'):D('1','mg','tiêm bắp')],
+  ['Sau đó truyền glucose 10% duy trì','Tìm nguyên nhân: insulin, sulfonylurê, suy gan, suy thượng thận, sau cắt u tủy thượng thận']]),
+  det('Lưu ý',ul(['Tránh glucose 50% qua tĩnh mạch nhỏ: dễ hoại tử nếu thoát mạch','Sulfonylurê: hạ đường huyết kéo dài, theo dõi ít nhất 24 giờ, có thể cần octreotid']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng glucose 50% 50 mL: JBDS 2021 ưu tiên glucose 10% hoặc 20%']))
+ )};
+
+T.push(['d_giap','🦋','Cơn bão giáp','#be123c','#fff1f2','Nội tiết, chuyển hóa']);
+S.d_giap=function(){var w=k(),K=te();
+ return sg(['Sốt cao, nhịp nhanh, rung nhĩ','Kích động, lú lẫn','Suy tim, tiêu chảy, vàng da','Dễ nhầm tăng thân nhiệt ác tính'])+dW(steps([
+  ['Gọi hỗ trợ, oxy, làm mát','Paracetamol; tránh aspirin (đẩy hormon giáp tự do)'],
+  ['Chẹn beta','Kiểm soát nhịp; thận trọng khi suy tim',K?Dk('500','mcg',null,'esmolol nạp')+Dk('50–200','mcg/phút',null,'/kg duy trì'):D('0,5–1','mg','propranolol TM, nhắc lại')+D('250–500','mcg/kg','esmolol nạp, rồi 50–100 mcg/kg/phút','k')],
+  ['Thuốc kháng giáp','Cho trước iod ít nhất 1 giờ',K?'':D('500–1000','mg','PTU nạp, rồi 250 mg mỗi 4 giờ')+D('20','mg','thiamazol mỗi 4–6 giờ','k')],
+  ['Iod sau thuốc kháng giáp 1 giờ','Dung dịch Lugol hoặc SSKI uống qua sonde'],
+  ['Hydrocortison','Giảm chuyển T4 thành T3, bù suy thượng thận tương đối',K?Dk('2','mg',100,'',1):D('300','mg','nạp, rồi 100 mg mỗi 8 giờ')],
+  ['Dịch, glucose, chuyển hồi sức','Tìm yếu tố khởi phát: nhiễm khuẩn, mổ khi chưa điều trị bình giáp']]),
+  det('Phân biệt',ul(['Tăng thân nhiệt ác tính: CO₂ cuối thở ra tăng nhanh, co cứng cơ, CK tăng','U tủy thượng thận, hội chứng serotonin, nhiễm khuẩn huyết']),1)+
+  det('Các hướng dẫn khác nhau',ul(['UpToDate: propranolol uống 60–80 mg mỗi 4 giờ khi dùng được đường uống','Thiamazol (methimazol) 60–80 mg/ngày thay PTU, trừ khi có thai 3 tháng đầu']))
+ )};
+
+T.push(['d_uttt','🫘','U tủy thượng thận (cơn tăng huyết áp)','#7c3aed','#f5f3ff','Nội tiết, chuyển hóa']);
+S.d_uttt=function(){var w=k(),K=te();
+ return sg(['Tăng huyết áp dữ dội từng cơn','Nhịp nhanh, loạn nhịp','Xảy ra khi khởi mê, bơm hơi, chạm u'])+dW(steps([
+  ['Báo phẫu thuật viên ngừng chạm u, làm mê sâu','Oxy 100%'],
+  ['Chẹn alpha trước',K?'':'Nhắc lại mỗi 2–5 phút',K?Dk('0,05–0,1','mg',5,'phentolamin',1):D('1–5','mg','phentolamin TM')],
+  ['Hoặc thuốc giãn mạch truyền','Nitroprussid, nicardipin',K?Dk('0,5–5','mcg/phút',null,'nitroprussid/kg',1):D('0,5–5','mcg/kg/phút','nitroprussid')+D('5–15','mg/giờ','nicardipin','k')],
+  ['Magie sulfat','Giảm giải phóng catecholamin',K?Dk('40','mg',2000,'nạp'):D('2–4','g','nạp, rồi 1–2 g/giờ')],
+  ['Nhịp nhanh: chẹn beta sau khi đã chẹn alpha',K?'':'Esmolol dễ chỉnh',K?Dk('500','mcg',null,'esmolol'):D('0,5','mg/kg','esmolol, rồi 50–200 mcg/kg/phút')],
+  ['Sau khi kẹp tĩnh mạch u: tụt huyết áp, hạ đường máu','Dịch, noradrenalin, thử đường máu mỗi giờ']]),
+  det('Lưu ý',ul(['Không dùng chẹn beta đơn độc trước chẹn alpha: tăng huyết áp nặng hơn','Nghi u chưa biết: hoãn mổ phiên, làm metanephrin, chuẩn bị chẹn alpha 10–14 ngày']),1)
+ )};
+
+T.push(['d_ttt','🧂','Suy thượng thận cấp','#0f766e','#f0fdfa','Nội tiết, chuyển hóa']);
+S.d_ttt=function(){var w=k(),K=te();
+ return sg(['Tụt huyết áp không đáp ứng dịch, vận mạch','Đang hoặc mới dùng corticoid','Hạ natri, tăng kali, hạ đường máu'])+dW(steps([
+  ['Hydrocortison ngay, không chờ xét nghiệm','Lấy cortisol trước nếu không làm chậm',K?Dk('2','mg',100,'',1):D('100','mg','TM, rồi 200 mg/24 giờ')],
+  ['Dịch NaCl 0,9%','Theo huyết động',K?Dk('20','mL',1000,''):D('1000','mL','trong giờ đầu')],
+  ['Thử đường máu; hạ thì glucose',''],
+  ['Duy trì hydrocortison, giảm dần khi ổn định','Trẻ em: 50–100 mg/m²/ngày chia liều'],
+  ['Tìm nguyên nhân khởi phát','Nhiễm khuẩn, mổ lớn, quên thuốc']]),
+  det('Liều corticoid quanh mổ (đang dùng ≥ 5 mg prednisolon)',ul(['Mổ nhỏ: liều thường dùng hằng ngày','Mổ vừa, lớn: hydrocortison 100 mg khi khởi mê, rồi 200 mg/24 giờ truyền hoặc 50 mg mỗi 6 giờ (Association of Anaesthetists 2020)']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách cho 100 mg mỗi 6 giờ tiêm: nay ưu tiên truyền liên tục 200 mg/24 giờ']))
+ )};
+
+T.push(['d_por','🟣','Cơn porphyria cấp','#6d28d9','#f5f3ff','Nội tiết, chuyển hóa']);
+S.d_por=function(){var w=k(),K=te();
+ return sg(['Đau bụng dữ dội, nôn','Nhịp nhanh, tăng huyết áp','Yếu cơ, co giật, lú lẫn, hạ natri'])+dW(steps([
+  ['Ngừng mọi thuốc có thể khởi phát','Barbiturat, etomidat, nhiều kháng sinh, thuốc chống động kinh: tra danh sách an toàn'],
+  ['Haem arginat (hoặc hemin) càng sớm càng tốt','Truyền tĩnh mạch lớn mỗi ngày trong 4 ngày',Dk('3','mg',250,'mỗi ngày')],
+  ['Chưa có haem: glucose','Glucose 10% truyền; cẩn thận hạ natri'],
+  ['Giảm đau opioid, chống nôn an toàn','Morphin, fentanyl; ondansetron'],
+  ['Điều chỉnh natri, magie; co giật dùng thuốc an toàn','Propofol, benzodiazepin ngắn; gabapentin'],
+  ['Theo dõi hô hấp','Yếu cơ hô hấp có thể cần thở máy']]),
+  det('Gây mê an toàn',ul(['Propofol, ketamin, opioid, giãn cơ không khử cực, sevofluran, thuốc tê thường dùng được coi là an toàn','Tra cơ sở dữ liệu thuốc porphyria châu Âu (EPNET) trước khi dùng thuốc mới']),1)
+ )};
+
+T.push(['d_dic','🩸','Đông máu rải rác trong lòng mạch','#991b1b','#fef2f2','Nội tiết, chuyển hóa']);
+S.d_dic=function(){var w=k(),K=te();
+ return sg(['Chảy máu rỉ rả nhiều chỗ, chân kim','Tiểu cầu giảm, PT, aPTT kéo dài','Fibrinogen thấp, D-dimer cao'])+dW(steps([
+  ['Điều trị nguyên nhân','Nhiễm khuẩn, sản khoa, chấn thương, truyền nhầm nhóm máu'],
+  ['Tiểu cầu khi chảy máu và < 50 G/L','',K?Dk('10–15','mL',null,'khối tiểu cầu'):D('1','đơn vị người lớn','')],
+  ['Huyết tương khi PT hoặc aPTT > 1,5 lần','',Dk('15–20','mL',null,'huyết tương tươi')],
+  ['Fibrinogen < 1,5 g/L','Tủa lạnh hoặc fibrinogen cô đặc',K?Dk('30–50','mg',null,'fibrinogen'):D('3–4','g','fibrinogen cô đặc')+D('10','đơn vị','tủa lạnh','k')],
+  ['Xét nghiệm lại sau mỗi lần bù','Đông máu đồ nhớt đàn hồi (ROTEM, TEG) nếu có']]),
+  det('Lưu ý',ul(['Không truyền chế phẩm chỉ vì xét nghiệm bất thường khi không chảy máu và không làm thủ thuật (ISTH)','Tranexamic acid thường không dùng trong DIC, trừ khi tiêu sợi huyết nổi trội (sản khoa, chấn thương)']),1)
+ )};
+
+T.push(['d_gan','🟫','Suy gan cấp','#92400e','#fffbeb','Nội tiết, chuyển hóa']);
+S.d_gan=function(){var w=k(),K=te();
+ return sg(['Vàng da, rối loạn ý thức','INR > 1,5 không do thuốc','Hạ đường máu, toan lactic'])+dW(steps([
+  ['Liên hệ trung tâm ghép gan sớm',''],
+  ['Đặt ống khi hôn mê gan độ 3–4','Khởi mê nhanh; tránh thuốc chuyển hóa qua gan kéo dài'],
+  ['Ngộ độc paracetamol: N-acetylcystein','Dùng kể cả khi đến muộn'],
+  ['Thử đường máu mỗi 1–2 giờ, truyền glucose','Giữ đường máu 8–10 mmol/L'],
+  ['Huyết áp trung bình ≥ 65 mmHg','Dịch tinh thể, noradrenalin'],
+  ['Tăng áp lực nội sọ','Nâng đầu 30°, PaCO₂ 4,5–5 kPa, NaCl ưu trương giữ Na⁺ 145–155',Dk('0,5','g',null,'mannitol',1)]]),
+  det('Lưu ý',ul(['Không bù huyết tương chỉ để sửa INR, trừ khi chảy máu hoặc làm thủ thuật: INR là chỉ số tiên lượng','Tránh benzodiazepin; propofol, remifentanil, atracurium phù hợp hơn']),1)
+ )};
+
+T.push(['d_hc','🔴','Cơn hồng cầu hình liềm','#b91c1c','#fef2f2','Nội tiết, chuyển hóa']);
+S.d_hc=function(){var w=k(),K=te();
+ return sg(['Đau xương, ngực, bụng dữ dội','Hội chứng ngực cấp: sốt, khó thở, thâm nhiễm phổi mới','Thiếu oxy, nhiễm toan, lạnh, mất nước làm nặng'])+dW(steps([
+  ['Oxy giữ SpO₂ ≥ 95%',''],
+  ['Giảm đau opioid trong 30 phút','Chỉnh liều mỗi 20–30 phút; giảm đau đa mô thức',K?Dk('0,1','mg',10,'morphin',1):D('0,1','mg/kg','morphin, chỉnh dần')],
+  ['Dịch duy trì, tránh quá tải','Ủ ấm'],
+  ['Kháng sinh nếu sốt, hội chứng ngực cấp',''],
+  ['Thiếu oxy, hội chứng ngực cấp nặng: truyền máu','Truyền thường hoặc thay máu; hội chẩn huyết học'],
+  ['Trước mổ: truyền máu lên Hb khoảng 100 g/L','Theo phác đồ huyết học (HbSS, mổ vừa và lớn)']]),
+  det('Lưu ý',ul(['Tránh garo, hạ thân nhiệt, toan, mất nước trong mổ','Theo dõi sau mổ ít nhất 24–48 giờ: hội chứng ngực cấp hay xảy ra ngày 2–3']),1)
+ )};
+
+T.push(['d_turp','💧','Hội chứng TURP (hấp thu dịch rửa)','#0369a1','#f0f9ff','Nội tiết, chuyển hóa']);
+S.d_turp=function(){var w=k(),K=te();
+ return sg(['Cắt đốt nội soi tuyến tiền liệt, bàng quang, tử cung dùng dịch glycin','Lú lẫn, buồn nôn, nhìn mờ (tê tủy sống còn tỉnh)','Tăng rồi tụt huyết áp, nhịp chậm','Na⁺ máu giảm'])+dW(steps([
+  ['Báo phẫu thuật viên, kết thúc sớm, cầm máu','Ngừng dịch rửa, hạ độ cao túi dịch'],
+  ['Thử Na⁺ máu ngay',''],
+  ['Na⁺ < 120 hoặc co giật, hôn mê: NaCl 3%','Nhắc lại đến khi Na⁺ tăng 4–6 mmol/L hoặc hết triệu chứng',D('100–150','mL','NaCl 3% trong 10–20 phút')],
+  ['Quá tải dịch: furosemid','',D('20–40','mg','furosemid TM')],
+  ['Co giật: benzodiazepin, đặt ống nếu cần','Magie nếu thấp'],
+  ['Không tăng Na⁺ quá 10 mmol/L trong 24 giờ','']]),
+  det('Lưu ý',ul(['Dịch rửa NaCl 0,9% (cắt đốt lưỡng cực) giảm nhiều hạ natri nhưng vẫn gây quá tải dịch','Glycin gây mù tạm thời, tăng amoniac']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng NaCl 1,8% hoặc furosemid là chính: nay NaCl 3% bolus theo đồng thuận châu Âu 2014 cho hạ natri có triệu chứng nặng']))
+ )};
+
+T.push(['d_hth','🥶','Hạ thân nhiệt','#1d4ed8','#eff6ff','Nội tiết, chuyển hóa']);
+S.d_hth=function(){var w=k(),K=te();
+ return sg(['Nhiệt độ trung tâm < 36 °C','Run, tỉnh chậm, rối loạn đông máu','< 30 °C: nhịp chậm, rung thất'])+dW(steps([
+  ['Đo nhiệt độ trung tâm','Thực quản, bàng quang, màng nhĩ'],
+  ['Sưởi ấm chủ động','Chăn khí nóng, dịch và máu làm ấm, tăng nhiệt độ phòng'],
+  ['Run sau mổ: pethidin hoặc clonidin',K?'':'',K?Dk('0,2–0,5','mg',25,'pethidin',1):D('25','mg','pethidin')+D('75','mcg','clonidin','k')],
+  ['Hạ thân nhiệt nặng có mạch: di chuyển nhẹ nhàng','Tránh kích thích gây rung thất'],
+  ['Ngừng tim < 30 °C: sốc điện tối đa 3 lần, hoãn adrenalin','30–35 °C: adrenalin cách liều gấp đôi. Cân nhắc ECMO làm ấm'],
+  ['Ưu tiên chuyển trung tâm ECMO khi ngừng tim do lạnh','']]),
+  det('Phòng ngừa quanh mổ',ul(['Giữ ≥ 36 °C trước khởi mê; sưởi ấm nếu mổ > 30 phút','Đo nhiệt độ mỗi 30 phút trong mổ']),1)
+ )};
+
+T.push(['d_hk','🍌','Hạ kali máu','#a16207','#fefce8','Nội tiết, chuyển hóa']);
+S.d_hk=function(){var w=k(),K=te();
+ return sg(['K⁺ < 3,0 mmol/L hoặc có triệu chứng','Sóng U, ST chênh xuống, loạn nhịp','Yếu cơ, liệt ruột'])+dW(steps([
+  ['Kiểm tra lại mẫu, điện tim, magie',''],
+  ['Kali clorid tĩnh mạch','Ngoại vi tối đa 10 mmol/giờ; tĩnh mạch trung tâm có theo dõi điện tim đến 20 mmol/giờ',K?Dk('0,25','mmol/giờ',10,'',1):D('10–20','mmol/giờ','KCl pha loãng')],
+  ['Bù magie nếu thấp','Không bù magie thì khó tăng kali'],
+  ['Thử lại K⁺ sau mỗi 20–40 mmol',''],
+  ['Loạn nhịp nặng: bù nhanh hơn ở hồi sức','']]),
+  det('Lưu ý',ul(['Không tiêm kali đẩy nhanh','Hoãn mổ phiên nếu K⁺ < 3,0; mổ cấp thì bù trong lúc chuẩn bị']),1)
+ )};
+
+T.push(['d_tna','🧪','Tăng natri máu','#0e7490','#ecfeff','Nội tiết, chuyển hóa']);
+S.d_tna=function(){var w=k(),K=te();
+ return sg(['Na⁺ > 145 mmol/L','Khát, lơ mơ, co giật','Đái tháo nhạt sau mổ tuyến yên, sọ não'])+dW(steps([
+  ['Sốc, giảm thể tích: NaCl 0,9% trước',''],
+  ['Tính lượng nước thiếu','Nước thiếu = 0,6 × cân nặng × (Na⁺/140 − 1)',w?D(Math.max(0,Math.round(0.6*w*(150/140-1)*10)/10).toString().replace('.',','),'L','ví dụ Na⁺ 150'):''],
+  ['Bù bằng glucose 5% hoặc nước qua sonde',''],
+  ['Giảm Na⁺ không quá 10 mmol/L mỗi 24 giờ','Tăng natri cấp (< 48 giờ) có thể giảm nhanh hơn'],
+  ['Đái tháo nhạt: desmopressin',K?'':'',D('1–2','mcg','desmopressin TM')],
+  ['Thử Na⁺ mỗi 2–4 giờ','']]),
+  det('Lưu ý',ul(['Giảm natri quá nhanh: phù não, nhất là trẻ em']),1)
+ )};
+
+T.push(['d_hna','🧪','Hạ natri máu','#0284c7','#f0f9ff','Nội tiết, chuyển hóa']);
+S.d_hna=function(){var w=k(),K=te();
+ return sg(['Na⁺ < 135 mmol/L','Nặng: co giật, hôn mê, nôn, ngừng thở','Sau TURP, nội soi tử cung, SIADH, truyền dịch nhược trương'])+dW(steps([
+  ['Triệu chứng nặng: NaCl 3% ngay','Nhắc lại tối đa 2–3 lần đến khi Na⁺ tăng 5 mmol/L hoặc hết triệu chứng',K?Dk('2','mL',100,'NaCl 3%'):D('150','mL','NaCl 3% trong 20 phút')],
+  ['Thử Na⁺ sau mỗi liều',''],
+  ['Không tăng quá 10 mmol/L trong 24 giờ','Nguy cơ cao (nghiện rượu, suy dinh dưỡng, hạ kali): ≤ 8'],
+  ['Không triệu chứng: tìm nguyên nhân','Giảm thể tích: NaCl 0,9%; SIADH: hạn chế nước'],
+  ['Tăng quá nhanh: glucose 5% hoặc desmopressin','Hội chẩn hồi sức']]),
+  det('Các hướng dẫn khác nhau',ul(['Châu Âu 2014: NaCl 3% 150 mL trong 20 phút','Mỹ (UpToDate): 100 mL trong 10 phút, nhắc lại tối đa 3 lần']),1)
+ )};
+
+T.push(['d_tca','🦴','Tăng canxi máu','#475569','#f8fafc','Nội tiết, chuyển hóa']);
+S.d_tca=function(){var w=k(),K=te();
+ return sg(['Canxi hiệu chỉnh > 3,0 mmol/L hoặc có triệu chứng','Lơ mơ, nôn, khát, đa niệu','QT ngắn, loạn nhịp'])+dW(steps([
+  ['Truyền NaCl 0,9%','Giữ nước tiểu 100–150 mL/giờ',K?Dk('10–20','mL/giờ',null,''):D('200–300','mL/giờ','rồi chỉnh theo nước tiểu')],
+  ['Bisphosphonat','Tác dụng sau 2–4 ngày',K?'':D('4','mg','zoledronic acid trong 15 phút')],
+  ['Calcitonin nếu cần giảm nhanh','Tác dụng trong vài giờ, nhờn thuốc sau 48 giờ',Dk('4','đv',null,'tiêm dưới da mỗi 12 giờ')],
+  ['Furosemid chỉ khi quá tải dịch','Sau khi đã bù đủ dịch'],
+  ['Suy thận, canxi rất cao: lọc máu','']]),
+  det('Lưu ý',ul(['Nguyên nhân hay gặp: cường cận giáp, ung thư','Tránh thiazid, lithi, canxi, vitamin D']),1)
+ )};
+
+T.push(['d_hca','🦴','Hạ canxi máu','#334155','#f1f5f9','Nội tiết, chuyển hóa']);
+S.d_hca=function(){var w=k(),K=te();
+ return sg(['Canxi ion < 1,0 mmol/L','Tê quanh miệng, co cứng, co thắt thanh quản','Tụt huyết áp, QT dài; sau cắt tuyến giáp, truyền máu nhiều'])+dW(steps([
+  ['Canxi gluconat 10% tĩnh mạch','Trong 10 phút, theo dõi điện tim',K?Dk('0,5','mL',20,'canxi gluconat 10%',1):D('10–20','mL','canxi gluconat 10%')],
+  ['Hoặc canxi clorid 10% qua tĩnh mạch lớn','Lượng canxi gấp 3 lần gluconat',K?Dk('0,2','mL',10,'CaCl₂ 10%',1):D('5–10','mL','CaCl₂ 10%')],
+  ['Kéo dài: truyền canxi liên tục','Thử canxi ion mỗi 4–6 giờ'],
+  ['Kiểm tra và bù magie','Hạ magie gây hạ canxi khó sửa'],
+  ['Sau cắt tuyến giáp: thêm calcitriol và canxi uống','']]),
+  det('Lưu ý',ul(['Truyền máu nhiều: giữ canxi ion > 1,1 mmol/L','Không pha canxi chung đường truyền với bicarbonat']),1)
+ )};
+
+T.push(['d_tmg','⚗️','Tăng magie máu','#7e22ce','#faf5ff','Nội tiết, chuyển hóa']);
+S.d_tmg=function(){var w=k(),K=te();
+ return sg(['Thường do truyền magie (tiền sản giật)','Mất phản xạ gân xương (khoảng > 3,5 mmol/L)','Suy hô hấp (> 5), ngừng tim (> 7,5)'])+dW(steps([
+  ['Ngừng magie',''],
+  ['Canxi gluconat 10% đối kháng','',K?Dk('0,5','mL',20,'canxi gluconat 10%',1):D('10–20','mL','canxi gluconat 10% trong 10 phút')],
+  ['Hỗ trợ hô hấp, đặt ống nếu cần',''],
+  ['Dịch và furosemid nếu thận còn tốt',''],
+  ['Suy thận: lọc máu','']]),
+  det('Lưu ý',ul(['Magie kéo dài tác dụng giãn cơ không khử cực: theo dõi TOF']),1)
+ )};
+
+T.push(['d_hmg','⚗️','Hạ magie máu','#9333ea','#faf5ff','Nội tiết, chuyển hóa']);
+S.d_hmg=function(){var w=k(),K=te();
+ return sg(['Mg²⁺ < 0,7 mmol/L','Xoắn đỉnh, loạn nhịp, co giật','Đi kèm hạ kali, hạ canxi khó sửa'])+dW(steps([
+  ['Xoắn đỉnh, loạn nhịp: magie sulfat tiêm chậm','',K?Dk('25–50','mg',2000,''):D('2','g','trong 2–15 phút')],
+  ['Sau đó truyền duy trì','',K?'':D('4–8','g','trong 12–24 giờ')],
+  ['Bù kali, canxi kèm theo',''],
+  ['Suy thận: giảm liều, thử lại mỗi 6 giờ','']]),
+  det('Lưu ý',ul(['Magie sulfat 1 g = 4 mmol','Theo dõi phản xạ gân xương, nhịp thở khi truyền nhanh']),1)
+ )};
+
+/* ---------- HỒI TỈNH ---------- */
+T.push(['d_vanh','❤️‍🩹','Đau ngực, hội chứng vành cấp','#dc2626','#fef2f2','Hồi tỉnh']);
+S.d_vanh=function(){var w=k(),K=te();
+ return sg(['Đau ngực, khó thở, vã mồ hôi','ST chênh, sóng T mới','Nhiều nhồi máu sau mổ không đau: chỉ tăng troponin'])+dW(steps([
+  ['Điện tim 12 chuyển đạo trong 10 phút, troponin',''],
+  ['Oxy chỉ khi SpO₂ < 90%',''],
+  ['Giảm đau, nitrat nếu huyết áp tâm thu > 90','',D('0,4','mg','nitroglycerin ngậm')+D('2–4','mg','morphin chỉnh liều','k')],
+  ['Aspirin sau khi bàn với phẫu thuật viên','Cân nhắc nguy cơ chảy máu',D('150–300','mg','aspirin')],
+  ['ST chênh lên: gọi tim mạch can thiệp','Sau mổ thường chống chỉ định tiêu sợi huyết'],
+  ['Loại trừ thuyên tắc phổi, tràn khí màng phổi, tách thành động mạch chủ','']]),
+  det('Nguyên nhân cung cầu sau mổ',ul(['Thiếu máu, tụt huyết áp, nhịp nhanh, đau, thiếu oxy: sửa trước','Chẹn beta liều cao mới bắt đầu sau mổ: không khuyến cáo']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách cho oxy lưu lượng cao mọi trường hợp: ESC 2023 chỉ cho khi SpO₂ < 90%']))
+ )};
+
+T.push(['d_stim','🫀','Suy tim cấp, phù phổi','#b91c1c','#fef2f2','Hồi tỉnh']);
+S.d_stim=function(){var w=k(),K=te();
+ return sg(['Khó thở, ran ẩm hai phổi, bọt hồng','SpO₂ giảm, tăng huyết áp hoặc sốc','Quá tải dịch, nhồi máu, loạn nhịp'])+dW(steps([
+  ['Ngồi dậy, oxy; thở áp lực dương (CPAP 5–10)',''],
+  ['Lợi tiểu',K?'':'Đang dùng: 1–2,5 lần liều uống hằng ngày',K?Dk('1','mg',40,'furosemid',1):D('40','mg','furosemid TM')],
+  ['Huyết áp tâm thu > 110: nitroglycerin truyền','',D('10–200','mcg/phút','nitroglycerin')],
+  ['Sốc tim: dobutamin hoặc noradrenalin','',D('2–20','mcg/kg/phút','dobutamin')+D('0,05–0,5','mcg/kg/phút','noradrenalin','k')],
+  ['Siêu âm tim, điện tim, troponin',''],
+  ['Thất bại: đặt ống, chuyển hồi sức','']]),
+  det('Lưu ý',ul(['Tránh morphin thường quy (ESC 2021)','Tìm nhồi máu, loạn nhịp, van tim, quá tải dịch trong mổ']),1)
+ )};
+
+T.push(['d_tha','📈','Tăng huyết áp sau mổ','#c2410c','#fff7ed','Hồi tỉnh']);
+S.d_tha=function(){var w=k(),K=te();
+ return sg(['Huyết áp > 180/110 hoặc > 20% nền','Nguy cơ chảy máu mổ, thiếu máu cơ tim, đột quỵ'])+dW(steps([
+  ['Tìm nguyên nhân dễ sửa','Đau, bàng quang căng, thiếu oxy, tăng CO₂, hạ thân nhiệt, run, quên thuốc'],
+  ['Giảm đau, đặt thông tiểu nếu cần',''],
+  ['Labetalol',K?'':'Nhắc lại mỗi 10 phút',K?Dk('0,2–0,5','mg',20,'',1):D('5–20','mg','labetalol TM')],
+  ['Hoặc hydralazin, nicardipin','',D('5–10','mg','hydralazin')+D('5–15','mg/giờ','nicardipin','k')],
+  ['Giảm không quá 25% trong giờ đầu','Trừ mổ mạch, sọ não có đích riêng']]),
+  det('Lưu ý',ul(['Tăng huyết áp kèm nhịp chậm, lơ mơ: nghĩ tăng áp lực nội sọ','Cocaine, u tủy thượng thận: không dùng chẹn beta đơn độc']),1)
+ )};
+
+T.push(['d_tha2','📉','Tụt huyết áp sau mổ','#0d9488','#f0fdfa','Hồi tỉnh']);
+S.d_tha2=function(){var w=k(),K=te();
+ return sg(['Huyết áp trung bình < 65 hoặc < 20% nền','Da lạnh, tiểu ít, lú lẫn'])+dW(steps([
+  ['Oxy, nâng chân, nghiệm pháp truyền dịch','',K?Dk('10','mL',500,''):D('250','mL','tinh thể trong 5–10 phút')],
+  ['Nghĩ chảy máu trước tiên','Dẫn lưu, vết mổ, bụng căng, Hb tại chỗ; báo phẫu thuật viên'],
+  ['Kiểm tra tê ngoài màng cứng','Giảm hoặc ngừng truyền thuốc tê'],
+  ['Vận mạch tạm thời','',K?Dk('0,1','mg',10,'ephedrin',1):D('6–12','mg','ephedrin')+D('100','mcg','phenylephrin','k')],
+  ['Điện tim, siêu âm tại giường','Nhồi máu, thuyên tắc phổi, chèn ép tim, tràn khí'],
+  ['Nghĩ nhiễm khuẩn, phản vệ, suy thượng thận','']]),
+  det('Lưu ý',ul(['Dùng siêu âm tim, tĩnh mạch chủ dưới để đánh giá đáp ứng dịch']),1)
+ )};
+
+T.push(['d_uc','😴','Ức chế hô hấp sau mổ','#1e40af','#eff6ff','Hồi tỉnh']);
+S.d_uc=function(){var w=k(),K=te();
+ return sg(['Thở chậm < 8 lần/phút, SpO₂ giảm','Đồng tử co, khó đánh thức','EtCO₂ hoặc PaCO₂ tăng'])+dW(steps([
+  ['Đánh thức, nâng hàm, oxy; hỗ trợ bóp bóng',''],
+  ['Opioid: naloxon chỉnh liều','Nhắc lại mỗi 2–3 phút; tác dụng ngắn hơn opioid',K?Dk('1–2','mcg',100,'',1):D('40–100','mcg','naloxon TM')],
+  ['Benzodiazepin: flumazenil','Nhắc lại 0,1 mg mỗi phút, tối đa 1 mg',K?Dk('10','mcg',200,''):D('0,2','mg','flumazenil')],
+  ['Còn giãn cơ: xem mục Giãn cơ tồn dư',''],
+  ['Khí máu; tăng CO₂ kéo dài: thở máy','Người béo phì, ngưng thở khi ngủ: CPAP']]),
+  det('Lưu ý',ul(['Theo dõi ít nhất 2 giờ sau naloxon: ức chế hô hấp tái phát','Flumazenil có thể gây co giật ở người dùng benzodiazepin lâu dài']),1)
+ )};
+
+T.push(['d_lu','🌀','Lú lẫn, kích động sau mổ','#a21caf','#fdf4ff','Hồi tỉnh']);
+S.d_lu=function(){var w=k(),K=te();
+ return sg(['Kích động, mất định hướng','Tự rút đường truyền, ống dẫn lưu','Trẻ em: mê sảng khi tỉnh'])+dW(steps([
+  ['Loại trừ nguyên nhân nguy hiểm trước','Thiếu oxy, tăng CO₂, hạ đường máu, hạ natri, tụt huyết áp, bàng quang căng, đau'],
+  ['An toàn người bệnh, người nhà ở cạnh nếu được',''],
+  ['Trẻ em mê sảng khi tỉnh','Thường tự hết 10–20 phút',K?Dk('0,5–1','mg',null,'propofol',1)+Dk('0,3–0,5','mcg',null,'dexmedetomidin',1):''],
+  ['Người lớn kích động nguy hiểm: haloperidol liều thấp','Tránh ở Parkinson, QT dài',K?'':D('0,5–1','mg','haloperidol TM')],
+  ['Thuốc kháng cholinergic (scopolamin): cân nhắc physostigmin','']]),
+  det('Người cao tuổi',ul(['Sảng sau mổ: tránh benzodiazepin, thuốc kháng cholinergic','Kính, máy trợ thính, ngủ đủ, giảm đau tốt']),1)
+ )};
+
+T.push(['d_cham','💤','Chậm tỉnh sau mê','#4338ca','#eef2ff','Hồi tỉnh']);
+S.d_cham=function(){var w=k(),K=te();
+ return sg(['Không tỉnh sau 30–60 phút ngừng thuốc mê'])+dW(steps([
+  ['ABC, oxy, thử đường máu ngay',''],
+  ['Kiểm tra thuốc còn tác dụng','Opioid, benzodiazepin, thuốc mê, giãn cơ (TOF)'],
+  ['Đối kháng theo nguyên nhân','Naloxon, flumazenil, sugammadex'],
+  ['Khí máu, Na⁺, nhiệt độ','Tăng CO₂, hạ natri (TURP), hạ thân nhiệt'],
+  ['Khám thần kinh: đồng tử, dấu thần kinh khu trú','Bất thường: CT sọ não khẩn, gọi thần kinh'],
+  ['Nghĩ động kinh không co giật, hội chứng serotonin','Điện não nếu nghi']]),
+  det('Nguyên nhân thường gặp',ul(['Thuốc: quá liều, suy gan thận, người cao tuổi','Chuyển hóa: đường máu, natri, CO₂, nhiệt độ','Thần kinh: đột quỵ, xuất huyết, thiếu oxy não, tăng áp lực nội sọ']),1)
+ )};
+
+T.push(['d_dq','🧠','Đột quỵ quanh mổ','#1d4ed8','#eff6ff','Hồi tỉnh']);
+S.d_dq=function(){var w=k(),K=te();
+ return sg(['Yếu nửa người, méo miệng, nói khó','Chậm tỉnh kèm dấu thần kinh khu trú'])+dW(steps([
+  ['Ghi giờ cuối cùng bình thường',''],
+  ['Thử đường máu; oxy nếu SpO₂ < 94%',''],
+  ['Gọi đội đột quỵ, CT và CT mạch não khẩn',''],
+  ['Tắc mạch lớn: lấy huyết khối','Thường làm được sau mổ; tiêu sợi huyết thường chống chỉ định sau mổ lớn'],
+  ['Huyết áp','Không lấy huyết khối, không tiêu sợi huyết: chỉ hạ khi > 220/120'],
+  ['Đầu bằng, nhịn ăn đến khi đánh giá nuốt','']]),
+  det('Lưu ý',ul(['Tránh tụt huyết áp quanh mổ ở người có bệnh mạch não','Rung nhĩ mới sau mổ: nguy cơ đột quỵ, bàn chống đông với phẫu thuật viên']),1)
+ )};
+
+T.push(['d_gcs','💪','Giãn cơ tồn dư','#0f766e','#f0fdfa','Hồi tỉnh']);
+S.d_gcs=function(){var w=k(),K=te();
+ return sg(['Thở nông, yếu, nhìn đôi, không nhấc đầu','TOF < 0,9','Cử động giật, lo lắng'])+dW(steps([
+  ['Oxy, hỗ trợ thông khí; an thần nếu còn tỉnh mà liệt','Người bệnh nghe thấy: trấn an'],
+  ['Đo TOF',''],
+  ['Rocuronium, vecuronium: sugammadex','TOF ≥ 2: 2 mg/kg; đếm sau tetanic 1–2: 4 mg/kg',Dk('2–4','mg',null,'sugammadex')],
+  ['Hoặc neostigmin khi TOF đủ 4 đáp ứng','Kèm glycopyrrolat 10 mcg/kg hoặc atropin',Dk('40–50','mcg',5000,'neostigmin')],
+  ['Sau succinylcholin kéo dài: thiếu cholinesterase','An thần, thở máy đến khi hồi phục; xét nghiệm người bệnh và gia đình'],
+  ['Kiểm tra magie, hạ thân nhiệt, kháng sinh aminoglycosid','']]),
+  det('Lưu ý',ul(['Đánh giá lâm sàng (nhấc đầu 5 giây) không loại trừ được giãn cơ tồn dư: dùng máy đo TOF định lượng','Neostigmin khi TOF ratio đã > 0,9 có thể gây yếu cơ']),1)
+ )};
+
+T.push(['d_thieu','🚱','Thiểu niệu, tổn thương thận cấp','#ca8a04','#fefce8','Hồi tỉnh']);
+S.d_thieu=function(){var w=k(),K=te();
+ return sg(['Nước tiểu < 0,5 mL/kg/giờ trong 6 giờ','Creatinin tăng ≥ 26,5 µmol/L trong 48 giờ'])+dW(steps([
+  ['Kiểm tra ống thông tiểu tắc, bàng quang căng','Siêu âm bàng quang'],
+  ['Đánh giá thể tích, nghiệm pháp truyền dịch','',K?Dk('10','mL',500,''):D('250','mL','tinh thể')],
+  ['Huyết áp trung bình ≥ 65 (hoặc gần nền nếu tăng huyết áp mạn)','Noradrenalin khi đã đủ dịch'],
+  ['Ngừng thuốc độc thận','NSAID, aminoglycosid, thuốc cản quang, ức chế men chuyển'],
+  ['K⁺, khí máu, creatinin',''],
+  ['Lọc máu khi tăng kali, toan, quá tải không đáp ứng','']]),
+  det('Lưu ý',ul(['Furosemid không phòng hay điều trị tổn thương thận; chỉ dùng khi quá tải dịch','Tăng áp lực ổ bụng, hội chứng khoang bụng cũng gây thiểu niệu']),1)
+ )};
+
+T.push(['d_non','🤢','Nôn, buồn nôn sau mổ nặng','#16a34a','#f0fdf4','Hồi tỉnh']);
+S.d_non=function(){var w=k(),K=te();
+ return sg(['Nôn kéo dài dù đã dự phòng'])+dW(steps([
+  ['Loại trừ nguyên nhân','Tụt huyết áp, thiếu oxy, đau, hạ đường máu, tắc ruột, máu nuốt vào, opioid'],
+  ['Dùng thuốc nhóm khác với thuốc dự phòng','Không nhắc lại cùng nhóm trong 6 giờ'],
+  ['Ondansetron','',K?Dk('0,1','mg',4,'',1):D('4','mg','ondansetron')],
+  ['Droperidol hoặc haloperidol liều thấp','Kiểm tra QT',K?Dk('10–15','mcg',1250,'droperidol'):D('0,625–1,25','mg','droperidol')+D('0,5–1','mg','haloperidol','k')],
+  ['Cyclizin hoặc promethazin','',K?'':D('50','mg','cyclizin')],
+  ['Dịch tĩnh mạch, oxy; đặt sonde dạ dày nếu liệt ruột','']]),
+  det('Dự phòng theo đồng thuận 2020',ul(['2 thuốc cho người có 1–2 yếu tố nguy cơ; 3–4 thuốc khi nguy cơ cao','Dexamethason 4–8 mg khi khởi mê (trẻ 0,15 mg/kg, tối đa 8 mg)','Mê tĩnh mạch propofol, giảm opioid']),1)
+ )};
+
+T.push(['d_dau','🔥','Đau sau mổ nặng','#ea580c','#fff7ed','Hồi tỉnh']);
+S.d_dau=function(){var w=k(),K=te();
+ return sg(['Đau ≥ 7/10 dù đã dùng thuốc','Đau bất thường so với cuộc mổ'])+dW(steps([
+  ['Loại trừ biến chứng','Chảy máu, hội chứng khoang, thủng tạng, garo, nhồi máu'],
+  ['Opioid tĩnh mạch chỉnh liều','Mỗi 5 phút đến khi đỡ đau, theo dõi an thần',K?Dk('20–50','mcg',2000,'morphin'):D('1–2','mg','morphin')+D('25','mcg','fentanyl','k')],
+  ['Paracetamol, NSAID nếu không chống chỉ định','',K?Dk('15','mg',1000,'paracetamol'):D('1','g','paracetamol TM')],
+  ['Ketamin liều thấp khi đau khó','',K?Dk('0,1–0,2','mg',null,'',1):D('0,1–0,3','mg/kg','ketamin')],
+  ['Kiểm tra catheter tê, làm thêm gây tê vùng nếu được',''],
+  ['Lập kế hoạch giảm đau đa mô thức, PCA','']]),
+  det('Lưu ý',ul(['Người dùng opioid mạn: cần liều cao hơn, giữ liều nền','Đau tăng dần khi tê ngoài màng cứng đang chạy: nghĩ catheter tuột, biến chứng']),1)
+ )};
+
+T.push(['d_ngmc','💉','Biến chứng tê ngoài màng cứng sau mổ','#0891b2','#ecfeff','Hồi tỉnh']);
+S.d_ngmc=function(){var w=k(),K=te();
+ return sg(['Tụt huyết áp, tê quá cao','Tê không đủ, một bên','Yếu chân kéo dài, đau lưng'])+dW(steps([
+  ['Tụt huyết áp: giảm tốc độ, dịch, vận mạch','',D('6–12','mg','ephedrin')+D('100','mcg','phenylephrin','k')],
+  ['Tê cao, khó thở: ngừng truyền, oxy, hỗ trợ thở','Xem mục Tê tủy cao'],
+  ['Tê không đủ: kiểm tra mức tê, bơm liều thêm','Không đỡ: rút ra 1–2 cm hoặc đặt lại, chuyển giảm đau khác'],
+  ['Yếu chân tăng dần: ngừng truyền, khám lại sau 2–4 giờ','Không cải thiện: MRI khẩn'],
+  ['Tụ máu ngoài màng cứng: mổ giải áp trong 8 giờ','Xem Chống đông, tab Tụ máu ngoài màng cứng'],
+  ['Sốt, đau lưng, đỏ chân catheter: nghĩ áp xe','Cấy, MRI, kháng sinh']]),
+  det('Lưu ý',ul(['Dùng thuốc tê nồng độ thấp để khám được vận động','Rút catheter theo đúng mốc chống đông']),1)
+ )};
+
+/* ---------- NGOÀI PHÒNG MỔ ---------- */
+T.push(['d_cth','🚑','Đa chấn thương','#b91c1c','#fef2f2','Ngoài phòng mổ']);
+S.d_cth=function(){var w=k(),K=te();
+ return sg(['Chảy máu lớn, sốc','Tổn thương đầu, cột sống cổ','Đường thở nguy cơ'])+dW(steps([
+  ['Cầm máu ồ ạt trước tiên','Garo, ép, khung chậu; theo thứ tự <C>ABCDE'],
+  ['Tranexamic acid trong 3 giờ đầu','',K?Dk('15','mg',1000,'trong 10 phút, rồi 2 mg/kg/giờ'):D('1','g','trong 10 phút, rồi 1 g trong 8 giờ')],
+  ['Khởi mê nhanh, giữ thẳng cột sống cổ bằng tay','Giảm liều thuốc mê khi sốc',K?Dk('1–2','mg',null,'ketamin')+Dk('1–1,2','mg',null,'rocuronium',1):D('1–2','mg/kg','ketamin')+D('1,2','mg/kg','rocuronium','k')],
+  ['Chấp nhận huyết áp thấp đến khi cầm máu','HA tâm thu 80–90; không áp dụng khi chấn thương sọ não'],
+  ['Truyền máu tỉ lệ 1:1:1, ủ ấm, canxi','Fibrinogen khi < 1,5 g/L'],
+  ['Kiểm soát tổn thương: mổ hoặc can thiệp mạch sớm','CT toàn thân nếu ổn định']]),
+  det('Chấn thương sọ não',ul(['SpO₂ > 94%, PaCO₂ 4,5–5 kPa','HA tâm thu ≥ 110 (người lớn) để giữ tưới máu não']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách truyền 2 L tinh thể ban đầu: ATLS 10 chỉ 1 L rồi chuyển máu sớm','Sách dùng nẹp cổ cứng thường quy khi đặt ống: nay giữ thẳng bằng tay, tháo phần trước nẹp']))
+ )};
+
+T.push(['d_ngd','☠️','Ngộ độc thuốc','#4d7c0f','#f7fee7','Ngoài phòng mổ']);
+S.d_ngd=function(){var w=k(),K=te();
+ return sg(['Lơ mơ, co giật, loạn nhịp','Đồng tử bất thường, thở chậm'])+dW(steps([
+  ['ABC, đường máu, điện tim, khí máu','Bảo vệ đường thở khi GCS ≤ 8'],
+  ['Opioid: naloxon','',K?Dk('10','mcg',400,''):D('0,4','mg','naloxon, chỉnh liều')],
+  ['Thuốc chống trầm cảm 3 vòng, QRS > 100 ms: bicarbonat','Giữ pH 7,45–7,55',Dk('1–2','mmol',null,'NaHCO₃ 8,4% (1 mL = 1 mmol)')],
+  ['Paracetamol: N-acetylcystein theo giờ uống và nồng độ',''],
+  ['Chẹn beta, chẹn canxi: canxi, insulin liều cao','',Dk('1','đv',null,'insulin nạp, kèm glucose')],
+  ['Than hoạt trong 1 giờ nếu đường thở an toàn','',K?Dk('1','g',50,''):D('50','g','than hoạt')],
+  ['Gọi trung tâm chống độc','']]),
+  det('Thuốc đối kháng khác',ul(['Benzodiazepin: flumazenil thận trọng (co giật)','Digoxin: kháng thể Fab','Thuốc tê: lipid 20% (xem mục Ngộ độc thuốc tê)','Chẹn beta: glucagon 5–10 mg TM']),1)
+ )};
+
+T.push(['d_xhth','🩸','Xuất huyết tiêu hóa nặng','#9f1239','#fff1f2','Ngoài phòng mổ']);
+S.d_xhth=function(){var w=k(),K=te();
+ return sg(['Nôn máu, đi ngoài phân đen, máu đỏ','Sốc, nguy cơ hít sặc'])+dW(steps([
+  ['2 đường truyền lớn, nhóm máu, hồi sức',''],
+  ['Truyền máu giữ Hb 70–80 g/L','Bệnh tim mạch: khoảng 80'],
+  ['Nghi giãn tĩnh mạch: terlipressin và kháng sinh','',D('2','mg','terlipressin mỗi 4 giờ')+D('1','g','ceftriaxon','k')],
+  ['Nội soi sớm','Giãn tĩnh mạch: trong 12 giờ; loét: trong 24 giờ'],
+  ['Đặt ống bảo vệ đường thở trước nội soi khi nôn máu nhiều, lơ mơ','Khởi mê nhanh, 2 máy hút'],
+  ['Không cầm được: bóng chèn, can thiệp mạch, mổ','']]),
+  det('Sách cũ khác hướng dẫn mới',ul(['Tranexamic acid: thử nghiệm HALT-IT 2020 không có lợi, tăng huyết khối; không dùng thường quy','Truyền máu hạn chế (Hb 70) giảm chảy máu lại ở xơ gan']),1)
+ )};
+
+T.push(['d_hoa','☢️','Hóa chất, sinh học, phóng xạ','#854d0e','#fefce8','Ngoài phòng mổ']);
+S.d_hoa=function(){var w=k(),K=te();
+ return sg(['Nhiều người cùng triệu chứng','Đồng tử co, tiết dịch, co giật (phospho hữu cơ)'])+dW(steps([
+  ['Bảo hộ cá nhân, tẩy độc trước khi vào khoa',''],
+  ['Phospho hữu cơ: atropin gấp đôi liều mỗi 5 phút','Đến khi phổi khô, nhịp > 80, HA > 80',K?Dk('20–50','mcg',null,'atropin'):D('1–2','mg','atropin, gấp đôi mỗi 5 phút')],
+  ['Pralidoxim','',Dk('30','mg',2000,'nạp, rồi 8 mg/kg/giờ')],
+  ['Co giật: benzodiazepin','',K?Dk('0,1','mg',10,'diazepam',1):D('10','mg','diazepam')],
+  ['Xyanua: hydroxocobalamin','',K?Dk('70','mg',5000,''):D('5','g','hydroxocobalamin')],
+  ['Phóng xạ: xử trí tổn thương đe dọa tính mạng trước, tẩy xạ sau','']]),
+  det('Lưu ý',ul(['Tránh succinylcholin khi ngộ độc phospho hữu cơ: liệt kéo dài','Báo trung tâm chống độc, chỉ huy ứng phó thảm họa']),1)
+ )};
+
+T.push(['d_sntm','💗','Chăm sóc sau ngừng tim','#be185d','#fdf2f8','Ngoài phòng mổ']);
+S.d_sntm=function(){var w=k(),K=te();
+ return sg(['Có mạch lại sau ngừng tim'])+dW(steps([
+  ['Đặt ống, thở máy','SpO₂ 94–98%, PaCO₂ bình thường'],
+  ['Huyết áp trung bình ≥ 65','Dịch, noradrenalin',D('0,05–0,5','mcg/kg/phút','noradrenalin')],
+  ['Điện tim 12 chuyển đạo: ST chênh lên thì chụp mạch vành',''],
+  ['Kiểm soát thân nhiệt, tránh sốt > 37,7 °C ít nhất 72 giờ',''],
+  ['Đường máu 7,8–10 mmol/L, điều trị co giật',''],
+  ['Tìm nguyên nhân, chuyển hồi sức','Tiên lượng thần kinh sau ít nhất 72 giờ']]),
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách hạ thân nhiệt 32–34 °C 12–24 giờ: ERC, ESICM 2025 chỉ kiểm soát thân nhiệt, tránh sốt']),1)
+ )};
+
+T.push(['d_ycy','🧠','Hôn mê, giảm ý thức cần đặt ống','#3730a3','#eef2ff','Ngoài phòng mổ']);
+S.d_ycy=function(){var w=k(),K=te();
+ return sg(['GCS ≤ 8 hoặc giảm nhanh','Mất phản xạ bảo vệ, co giật kéo dài'])+dW(steps([
+  ['Đường máu, oxy; khởi mê nhanh có người giữ cổ nếu chấn thương',''],
+  ['Giữ tưới máu não','SpO₂ > 94%, PaCO₂ 4,5–5 kPa, tránh tụt huyết áp'],
+  ['Nâng đầu 30°, cổ thẳng, không buộc dây ống chặt',''],
+  ['Dấu hiệu tụt não: mannitol hoặc NaCl ưu trương','',K?Dk('3–5','mL',250,'NaCl 3%'):D('0,5–1','g/kg','mannitol')+D('250','mL','NaCl 3%','k')],
+  ['Co giật: benzodiazepin, rồi levetiracetam','',K?Dk('0,1','mg',10,'midazolam',1)+Dk('40','mg',3000,'levetiracetam'):D('10','mg','midazolam')+D('60','mg/kg','levetiracetam, tối đa 4,5 g','k')],
+  ['CT sọ não khi ổn định, gọi ngoại thần kinh','']]),
+  det('Lưu ý',ul(['Tăng thông khí quá mức chỉ dùng ngắn khi có dấu tụt não','Tìm nguyên nhân: ngộ độc, hạ đường máu, nhiễm khuẩn, động kinh, đột quỵ']),1)
+ )};
+
+T.push(['d_nk','🦠','Nhiễm khuẩn huyết, sốc nhiễm khuẩn','#b45309','#fff7ed','Ngoài phòng mổ']);
+S.d_nk=function(){var w=k(),K=te();
+ return sg(['Nghi nhiễm khuẩn kèm rối loạn chức năng cơ quan','Tụt huyết áp, lactat > 2 mmol/L'])+dW(steps([
+  ['Cấy máu rồi kháng sinh trong 1 giờ','Sốc hoặc nghi nhiễm khuẩn nặng'],
+  ['Dịch tinh thể',K?'Bolus 10–20 mL/kg, đánh giá lại sau mỗi lần':'Trong 3 giờ đầu, đánh giá lại liên tục',K?Dk('10–20','mL',1000,''):Dk('30','mL',null,'')],
+  ['Noradrenalin giữ HA trung bình ≥ 65','Có thể qua tĩnh mạch ngoại vi lúc đầu',D('0,05–0,5','mcg/kg/phút','noradrenalin')],
+  ['Thêm vasopressin khi noradrenalin 0,25–0,5','',K?'':D('0,03','đv/phút','vasopressin')],
+  ['Hydrocortison nếu vẫn cần vận mạch','',K?Dk('1–2','mg',50,'mỗi 6 giờ'):D('200','mg/ngày','hydrocortison')],
+  ['Kiểm soát ổ nhiễm khuẩn sớm; đo lại lactat','']]),
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách theo đích CVP, ScvO₂ (EGDT): Surviving Sepsis 2021 bỏ, dùng đáp ứng dịch và lactat','Trẻ em (Surviving Sepsis nhi 2020): adrenalin hoặc noradrenalin là vận mạch đầu tay']),1)
+ )};
+
+SRCX.push('Chương chuyển hóa, hồi tỉnh, ngoài phòng mổ: JBDS 2023, ADA 2024, ISPAD 2022 (nhiễm toan ceton); JBDS 2021 (hạ đường huyết); UpToDate 01/2027 (cơn bão giáp, u tủy thượng thận, hạ natri, tăng canxi); Association of Anaesthetists 2020 (corticoid quanh mổ); Đồng thuận châu Âu 2014 (hạ natri); ERC, ESICM 2025 (sau ngừng tim, hạ thân nhiệt); ESC 2021, 2023 (suy tim, hội chứng vành cấp); Đồng thuận PONV 2020; ATLS 10 và châu Âu 2023 (chấn thương); HALT-IT 2020 (xuất huyết tiêu hóa); Surviving Sepsis 2021 và nhi 2020.');
+
+/* Fork E: chương 12 Thiết bị, 13 Tình huống khác, 14 Thủ thuật (sách Emergencies in Anaesthesia 2009, viết lại và cập nhật) */
+var E_TB=['#475569','#f1f5f9','Thiết bị'],E_K=['#9a3412','#fff7ed','Khác'],E_TT=['#0f766e','#f0fdfa','Thủ thuật'];
+function eT(id,ic,t,g){T.push([id,ic,t,g[0],g[1],g[2]])}
+function eCols(a,b){return'<div class="cols"><div>'+a+'</div><div>'+b+'</div></div>'}
+function eH(t){return'<h2>'+t+'</h2>'}
+
+/* ===== CHƯƠNG 12: THIẾT BỊ ===== */
+eT('e_tuot','🔌','Tuột, hở dây thở',E_TB);
+S.e_tuot=function(){var K=te();
+ return sg(['Mất sóng EtCO₂','Báo động áp lực thấp, thể tích thở ra thấp','Bóng thở xẹp, ngực không nhô'])+eCols(eH('Làm ngay')+steps([
+  ['Bóp bóng bằng tay, oxy 100%','Lần theo đường khí từ người bệnh ngược về máy: ống, nối, bộ lọc, dây, van'],
+  ['Không tìm ra chỗ hở trong vài giây: bóp bóng tự phồng','Nối thẳng vào ống NKQ hoặc mask thanh quản, nguồn oxy riêng'],
+  ['Giữ mê bằng thuốc tĩnh mạch','Propofol truyền nếu bóng tự phồng kéo dài'],
+  ['Nối lại, kiểm tra kín','Nghe phổi, xem sóng EtCO₂, thể tích thở ra trở lại bình thường']]),
+  det('Chỗ hay tuột',ul(['Nối ống NKQ với khuỷu, bộ lọc','Dây hút khí mê, dây lấy mẫu CO₂','Khi xoay bàn, đổi tư thế, chuyển người bệnh','Van xả (APL) mở, bình vôi lắp lệch']),1)+
+  det('Phòng tránh',ul(['Kiểm tra máy trước mỗi ca, thử rò','Luôn bật báo động EtCO₂ và áp lực thấp','Có bóng tự phồng cạnh mỗi máy']))+
+  det('Sách cũ khác hướng dẫn mới',ul(['Association of Anaesthetists QRH 2023 gộp vào lưu đồ “thiếu oxy, áp lực đường thở bất thường”: bóp tay, oxy 100%, kiểm tra theo đường khí']))+(K?'<p class="src">Trẻ nhỏ: thể tích khí lưu thông nhỏ, báo động thể tích dễ bỏ sót, dựa vào sóng EtCO₂</p>':''))};
+
+eT('e_mtho','🫁','Hỏng máy thở',E_TB);
+S.e_mtho=function(){
+ return sg(['Máy thở ngừng đẩy, báo lỗi','Bóng thở không di động','Mất sóng EtCO₂, SpO₂ giảm'])+eCols(eH('Làm ngay')+steps([
+  ['Chuyển sang bóp bóng tay trên máy','Công tắc máy thở sang tay, van APL chỉnh vừa'],
+  ['Không bóp được trên máy: bóng tự phồng','Nguồn oxy riêng (bình oxy)'],
+  ['Giữ mê bằng propofol tĩnh mạch','Nếu bốc hơi khí mê phụ thuộc máy'],
+  ['Gọi người hỗ trợ, báo phẫu thuật viên','Thay máy nếu không khắc phục được']]),
+  det('Nguyên nhân',ul(['Mất điện, hết pin máy','Mất nguồn khí đẩy (khí nén, oxy)','Cài đặt sai, lỗi phần mềm','Rò, tuột dây']),1)+
+  det('Phòng tránh',ul(['Tự kiểm tra máy đầu ngày và trước mỗi ca','Biết cách chuyển sang thở tay trên máy của khoa'])))};
+
+eT('e_mdien','💡','Mất điện',E_TB);
+S.e_mdien=function(){
+ return sg(['Đèn tắt, máy, monitor tắt hoặc chạy pin','Bơm tiêm báo chạy pin'])+eCols(eH('Làm ngay')+steps([
+  ['Bình tĩnh, bật đèn pin, điện thoại','Báo phẫu thuật viên tạm dừng'],
+  ['Kiểm tra thông khí','Máy chạy pin hay không; không: bóp bóng tay, bóng tự phồng'],
+  ['Giữ mê','Máy bốc hơi cơ học vẫn chạy khi bóp tay trên máy; nếu không: propofol tĩnh mạch qua bơm chạy pin hoặc tiêm nhắc lại'],
+  ['Theo dõi bằng tay','Bắt mạch, đo huyết áp bằng máy cơ, nghe tim, nhìn màu da'],
+  ['Báo kỹ thuật, điện nước','Biết ổ cắm nào có máy phát dự phòng (thường màu đỏ hoặc có dấu)']]),
+  det('Chuẩn bị trước',ul(['Đèn pin trong mỗi phòng mổ','Máy gây mê, monitor, bơm tiêm đều sạc đầy pin','Bình oxy dự phòng và bóng tự phồng','Biết thời gian pin của từng máy']),1))};
+
+eT('e_apcao','📈','Áp lực đường thở cao',E_TB);
+S.e_apcao=function(){var w=k(),K=te();
+ return sg(['Áp lực đỉnh tăng, báo động','Thể tích khí lưu thông giảm','Sóng EtCO₂ dốc lên (vây cá mập) hoặc mất'])+eCols(eH('Làm ngay')+steps([
+  ['Oxy 100%, bóp bóng tay để cảm nhận','Tách máy: bóp bóng tự phồng thẳng vào ống. Dễ bóp: lỗi ở máy, dây'],
+  ['Vẫn khó bóp: kiểm tra ống','Gập, cắn ống, đờm, máu: luồn ống hút. Không qua được: thay ống'],
+  ['Ống vào sâu một phổi?','Nghe hai bên phổi, xem vạch ống ở cung răng'],
+  ['Co thắt phế quản','Làm mê sâu, salbutamol qua dây thở: xem mục Co thắt phế quản'],
+  ['Tràn khí màng phổi áp lực','Rì rào một bên mất, tụt huyết áp: chọc kim giảm áp ngay'],
+  ['Mê nông, ho, rặn, giãn cơ hết tác dụng','Thêm thuốc mê, giãn cơ',K?Dk('0,3–0,6','mg',null,'rocuronium',1):D('0,3–0,6','mg/kg','rocuronium')]]),
+  det('Nguyên nhân theo vị trí',ul(['Máy, dây: van kẹt, bộ lọc ướt, dây gập','Ống: gập, tắc đờm, quá sâu, tụt bóng chèn','Người bệnh: co thắt phế quản, tràn khí, phù phổi, hít sặc','Ngoài phổi: bơm hơi ổ bụng, tư thế Trendelenburg, ép ngực']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['QRH 2023 (Association of Anaesthetists) gộp áp lực cao và thiếu oxy trong một lưu đồ: kiểm tra từ người bệnh ra máy, đổi sang bóng tự phồng sớm'])))};
+
+/* ===== CHƯƠNG 13: TÌNH HUỐNG KHÁC ===== */
+eT('e_cpm','🩸','Dùng chế phẩm máu',E_K);
+S.e_cpm=function(){var w=k(),K=te();
+ return sg(['Chỉ định và liều từng chế phẩm'])+eCols(eH('Liều thường dùng')+steps([
+  ['Hồng cầu','Ngưỡng Hb 70 g/L (80 khi bệnh tim mạch). Chảy máu cấp: theo lâm sàng',K?Dk('10–15','mL',null,'tăng Hb khoảng 10–20 g/L'):D('1','đơn vị','tăng Hb khoảng 10 g/L')],
+  ['Huyết tương tươi đông lạnh','Chảy máu kèm PT, aPTT > 1,5 lần chứng',K?Dk('15','mL'):D('15','mL/kg','')],
+  ['Tiểu cầu','< 50 G/L khi chảy máu hoặc mổ; < 100 G/L khi mổ sọ, mắt',K?Dk('10–15','mL'):D('1','liều người lớn','tăng khoảng 20–40 G/L')],
+  ['Tủa lạnh hoặc fibrinogen','Fibrinogen < 1,5 g/L (sản khoa < 2 g/L)',K?Dk('5','mL',null,'tủa lạnh; hoặc fibrinogen 30–50 mg/kg'):D('3–4','g','fibrinogen; hoặc tủa lạnh 10 đơn vị')]]),
+  det('Trước khi truyền',ul(['Đối chiếu tên, ngày sinh, mã người bệnh với túi máu tại giường, hai người','Truyền hồng cầu xong trong 4 giờ kể từ khi lấy khỏi tủ','Tiểu cầu không để tủ lạnh, không truyền qua máy làm ấm quá 37 °C']),1)+
+  det('Thêm',ul(['Chiếu xạ: suy giảm miễn dịch nặng, ghép tủy, truyền từ người thân','Máu nhóm O âm (nữ tuổi sinh đẻ) hoặc O dương khi cấp cứu chưa kịp làm nhóm'])))};
+
+eT('e_pungmau','⚠️','Phản ứng truyền máu cấp',E_K);
+S.e_pungmau=function(){var w=k(),K=te();
+ return sg(['Sốt, rét run, tụt huyết áp, mạch nhanh','Nổi mẩn, co thắt phế quản','Khó thở, SpO₂ giảm, phù phổi','Đái máu, chảy máu lan tỏa khi đang mê'])+eCols(eH('Làm ngay')+steps([
+  ['Ngừng truyền ngay, giữ đường truyền','Truyền NaCl 0,9% qua dây mới'],
+  ['Kiểm tra túi máu và người bệnh','Sai nhóm ABO là nguyên nhân tử vong hay gặp nhất'],
+  ['ABC, oxy 100%, gọi hỗ trợ','Tụt huyết áp, co thắt: xử trí như phản vệ',K?Dk('1','mcg',50,'adrenalin tiêm tĩnh mạch, nhắc lại'):D('50','mcg','adrenalin tĩnh mạch, nhắc lại')],
+  ['Lấy máu xét nghiệm','Nhóm máu, Coombs, công thức máu, đông máu, bilirubin, LDH, cấy máu. Gửi túi máu về ngân hàng máu'],
+  ['Giữ nước tiểu ≥ 1 mL/kg/giờ','Dịch, lợi tiểu nếu tan máu'],
+  ['Báo ngân hàng máu, ghi hồ sơ','Báo cáo sự cố truyền máu']]),
+  det('Phân biệt nhanh',ul(['Tan máu cấp (sai ABO): tụt huyết áp, đái máu, chảy máu lan tỏa, xuất hiện ngay','Phản vệ: tụt huyết áp, co thắt, mẩn; hay gặp với huyết tương, tiểu cầu','TRALI: phù phổi không do tim trong 6 giờ, huyết áp thường thấp, sốt','TACO: quá tải tuần hoàn, huyết áp cao, đáp ứng lợi tiểu','Nhiễm khuẩn túi máu (hay gặp tiểu cầu): sốt cao, sốc']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Hướng dẫn BSH 2023 và SHOT: tách riêng TACO và TRALI, khuyên đánh giá nguy cơ quá tải tuần hoàn trước mỗi lần truyền'])))};
+
+eT('e_bong','🔥','Bỏng nặng',E_K);
+S.e_bong=function(){var w=k(),K=te();var t='<p class="src">Dịch 24 giờ đầu = '+(K?'3':'2')+' mL × cân nặng × % diện tích bỏng sâu. Nửa đầu trong 8 giờ tính từ lúc bỏng.</p>';
+ return sg(['Bỏng trên 15% (trẻ em trên 10%)','Bỏng mặt, cổ, giọng khàn, khạc bồ hóng','Bỏng kín phòng, ngộ độc khói'])+eCols(eH('Làm ngay')+steps([
+  ['Đường thở trước tiên','Dấu hiệu bỏng đường hô hấp: đặt NKQ sớm trước khi phù. Ống có bóng, không cắt ngắn'],
+  ['Oxy 100%','Nghi ngộ độc CO; đo COHb bằng khí máu'],
+  ['Hai đường truyền lớn, qua da lành nếu được','Tìm chấn thương kèm theo'],
+  ['Dịch Ringer lactat theo diện tích bỏng','Chỉnh theo nước tiểu: người lớn 0,5 mL/kg/giờ, trẻ em 1 mL/kg/giờ'],
+  ['Nghi ngộ độc cyanua (khói, toan lactic nặng)','Hydroxocobalamin',K?Dk('70','mg',5000):D('5','g','truyền 15 phút')],
+  ['Giữ ấm, giảm đau, rạch giải áp khi bỏng chu vi','']])+t,
+  det('Giãn cơ',ul(['Succinylcholin an toàn trong 24–48 giờ đầu; sau đó tránh vì tăng kali nguy hiểm đến khi lành bỏng','Bỏng nặng cần liều rocuronium cao hơn']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách dùng công thức Parkland 4 mL/kg/%: ATLS 10 và Hội Bỏng Mỹ nay khởi đầu 2 mL/kg/% (người lớn), 3 mL/kg/% (trẻ em), 4 mL/kg/% bỏng điện, rồi chỉnh theo nước tiểu để tránh quá tải dịch','Trẻ dưới 30 kg: thêm dịch duy trì có glucose'])))};
+
+eT('e_kim','💉','Kim đâm, phơi nhiễm máu',E_K);
+S.e_kim=function(){
+ return sg(['Kim đâm, dao cắt','Máu, dịch bắn vào mắt, miệng, da tổn thương'])+eCols(eH('Làm ngay')+steps([
+  ['Rửa ngay dưới vòi nước','Để máu chảy tự nhiên, không nặn, không chà. Mắt, miệng: rửa nhiều nước'],
+  ['Báo người phụ trách, ghi sổ sự cố',''],
+  ['Đánh giá nguồn','Xin đồng ý xét nghiệm HIV, viêm gan B, C của người bệnh'],
+  ['Điều trị dự phòng HIV (PEP) nếu nguy cơ','Bắt đầu càng sớm càng tốt, tốt nhất trong vài giờ, không quá 72 giờ; uống 28 ngày theo phác đồ bệnh viện'],
+  ['Viêm gan B','Chưa tiêm phòng hoặc không đáp ứng: globulin miễn dịch viêm gan B và tiêm vắc xin trong 24–48 giờ'],
+  ['Theo dõi xét nghiệm','HIV, viêm gan C theo lịch của khoa kiểm soát nhiễm khuẩn']]),
+  det('Nguy cơ lây sau kim đâm qua da',ul(['Viêm gan B (HBeAg dương): khoảng 30%','Viêm gan C: khoảng 0,5–2%','HIV: khoảng 0,3%']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách ghi phác đồ PEP cũ; nay theo phác đồ quốc gia và bệnh viện (hướng dẫn UK 2021, CDC 2025)'])))};
+
+eT('e_bcis','🦴','Hội chứng xi măng xương',E_K);
+S.e_bcis=function(){var K=te();
+ return sg(['Khi bơm xi măng, lắp khớp','SpO₂ giảm, tụt huyết áp, EtCO₂ giảm','Loạn nhịp, ngừng tim'])+eCols(eH('Làm ngay')+steps([
+  ['Báo phẫu thuật viên, oxy 100%',''],
+  ['Nâng huyết áp ngay','Dịch nhanh; adrenalin tĩnh mạch liều nhỏ, nhắc lại',D('10–50','mcg','adrenalin')],
+  ['Suy thất phải','Vận mạch (noradrenalin), tránh quá tải dịch'],
+  ['Ngừng tim: hồi sinh tim phổi','Xem mục Ngừng tim trong mổ']]),
+  det('Mức độ',ul(['Độ 1: SpO₂ < 94% hoặc huyết áp tâm thu giảm > 20%','Độ 2: SpO₂ < 88% hoặc huyết áp giảm > 40%, hoặc mất ý thức','Độ 3: trụy mạch cần hồi sinh tim phổi']),1)+
+  det('Phòng tránh (hướng dẫn liên hội Anh 2015)',ul(['Nhận diện người nguy cơ cao: tuổi cao, ASA III–IV, tăng áp phổi, gãy bệnh lý','Phẫu thuật viên rửa, hút ống tủy trước khi bơm; bơm xi măng ngược dòng','Gây mê tăng cảnh giác, huyết áp ổn định trước khi bơm; cân nhắc thay khớp không xi măng'])))};
+
+eT('e_thoatm','💧','Thoát mạch thuốc',E_K);
+S.e_thoatm=function(){var w=k(),K=te();
+ return sg(['Sưng, đau, trắng hoặc tím quanh chỗ truyền','Thuốc mê, vận mạch, canxi, kali, dịch ưu trương'])+eCols(eH('Làm ngay')+steps([
+  ['Ngừng truyền, để nguyên kim','Hút bớt thuốc qua kim'],
+  ['Đánh dấu vùng, nâng cao chi','Chườm theo thuốc: lạnh với đa số; ấm với vận mạch và dịch ưu trương'],
+  ['Thoát mạch noradrenalin, adrenalin: phentolamin','Pha trong 10 mL NaCl 0,9%, tiêm nhiều điểm dưới da quanh vùng, trong 12 giờ',K?Dk('0,1–0,2','mg',10):D('5–10','mg','pha 10 mL')],
+  ['Canxi, dịch ưu trương, một số thuốc: hyaluronidase','Tiêm dưới da quanh vùng theo phác đồ bệnh viện'],
+  ['Hội chẩn ngoại khoa tạo hình khi da hoại tử, chèn ép khoang','']]),
+  det('Thuốc gây tổn thương nặng',ul(['Vận mạch: noradrenalin, adrenalin, dopamin','Canxi, kali, bicarbonat, glucose ưu trương','Thiopental, phenytoin']),1))};
+
+eT('e_tiemdm','🎯','Tiêm nhầm vào động mạch',E_K);
+S.e_tiemdm=function(){
+ return sg(['Đau rát dữ dội khi tiêm','Chi trắng, lạnh, tím, mất mạch','Hay gặp ở khuỷu tay, kim ở đường động mạch'])+eCols(eH('Làm ngay')+steps([
+  ['Ngừng tiêm, giữ nguyên kim trong động mạch','Dùng kim này để bơm thuốc điều trị'],
+  ['Pha loãng thuốc','Bơm NaCl 0,9% chậm qua kim'],
+  ['Giảm co mạch, đau','Lidocain hoặc thuốc giãn mạch qua kim; phong bế giao cảm (đám rối cánh tay, hạch sao) để giãn mạch'],
+  ['Chống đông','Heparin theo hội chẩn để tránh huyết khối'],
+  ['Nâng chi, hội chẩn mạch máu','Theo dõi hội chứng chèn ép khoang']]),
+  det('Phòng tránh',ul(['Đánh dấu rõ đường động mạch, dây màu đỏ','Tránh đặt kim tĩnh mạch ở mặt trong khuỷu','Hỏi người bệnh còn tỉnh có đau khi tiêm không']),1))};
+
+eT('e_chaypm','🧯','Cháy phòng mổ, sơ tán',E_K);
+S.e_chaypm=function(){
+ return sg(['Cháy trên người bệnh, ngoài đường thở','Cháy thiết bị, khói trong phòng'])+eCols(eH('Làm ngay')+steps([
+  ['Ngừng khí cháy: tắt oxy, N₂O','Tắt dao điện, laser'],
+  ['Dập lửa trên người bệnh','Bỏ săng, gạc đang cháy, dùng nước muối, khăn ướt; bình CO₂ nếu cần'],
+  ['Thông khí bằng khí trời hoặc bóng tự phồng','Tránh oxy cao khi chưa hết lửa'],
+  ['Báo động cháy, cắt oxy khu vực nếu lan','Người có nhiệm vụ khóa van oxy khu vực'],
+  ['Sơ tán khi không dập được','Đưa người bệnh theo lối thoát, mang bóng tự phồng, bình oxy, thuốc; đóng cửa phòng'],
+  ['Kiểm tra tổn thương bỏng, đường thở','Cháy đường thở: xem mục Cháy đường thở']]),
+  det('Phòng tránh',ul(['Ba yếu tố: nguồn lửa, chất cháy, oxy','Để dung dịch sát khuẩn cồn khô hoàn toàn trước khi trải săng','Dùng FiO₂ thấp nhất khi mổ vùng đầu mặt cổ có dao điện']),1)+
+  det('Nguồn',ul(['ASA 2013, Association of Anaesthetists'])))};
+
+eT('e_amidan','👄','Chảy máu sau cắt amidan',E_K);
+S.e_amidan=function(){var w=k(),K=te();
+ return sg(['Nuốt nhiều, nôn máu, mạch nhanh','Trẻ em: máu mất dễ bị đánh giá thấp','Dạ dày đầy máu'])+eCols(eH('Làm ngay')+steps([
+  ['Hồi sức trước khởi mê','Hai đường truyền, xét nghiệm nhóm máu, bù dịch',K?Dk('20','mL',null,'dịch tinh thể nhanh, nhắc lại'):D('500','mL','dịch tinh thể nhanh')],
+  ['Người có kinh nghiệm, hai máy hút mạnh','Chuẩn bị ống nhỏ hơn 0,5, dụng cụ đường thở khó'],
+  ['Khởi mê nhanh tư thế nghiêng hoặc đầu thấp','Hoặc nằm ngửa đầu thấp; ấn sụn nhẫn nếu khoa dùng'],
+  ['Sau đặt ống: đặt sonde hút dạ dày','Rút ống khi tỉnh hẳn, nghiêng bên']]),
+  det('Lưu ý',ul(['Chảy máu sớm (< 24 giờ) thường nhiều hơn chảy máu muộn (ngày 5–10)','Kiểm tra Hb, đông máu; bù tranexamic acid theo hội chẩn','Trẻ nhỏ: thể tích máu khoảng 75–80 mL/kg']),1))};
+
+eT('e_tuyengiap','🦋','Tụ máu sau mổ tuyến giáp',E_K);
+S.e_tuyengiap=function(){
+ return sg(['Cổ sưng to, căng','Khó thở, thở rít, khó nuốt','Dẫn lưu không ra máu không loại trừ'])+eCols(eH('Làm ngay: SCOOP')+steps([
+  ['S: mở da (Skin exposure)','Bộc lộ vết mổ, gọi hỗ trợ, oxy'],
+  ['C: cắt chỉ da (Cut sutures)','Kéo, dao sẵn ở giường'],
+  ['O: mở mép da (Open skin)','Tách mép vết mổ bằng ngón tay'],
+  ['O: mở lớp cơ (Open muscles)','Lấy khối máu tụ, giải ép khí quản'],
+  ['P: đắp gạc (Pack)','Chuyển phòng mổ cầm máu; đặt NKQ khi đã giải ép']]),
+  det('Đặt ống',ul(['Sau khi mở vết mổ đường thở thường dễ hơn','Chuẩn bị đèn video, ống nhỏ, dụng cụ mở màng nhẫn giáp, người có kinh nghiệm']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách khuyên đặt NKQ trước. Đồng thuận liên hội Anh 2022 (DAS, BAETS, ENT UK): mở vết mổ ngay tại giường theo SCOOP khi có khó thở, không chờ đưa vào phòng mổ'])))};
+
+eT('e_canh','🫀','Chảy máu sau bóc nội mạc cảnh',E_K);
+S.e_canh=function(){var K=te();
+ return sg(['Cổ sưng nhanh, khó thở','Tăng huyết áp, đau đầu, co giật (tăng tưới máu)','Dấu hiệu thần kinh mới'])+eCols(eH('Làm ngay')+steps([
+  ['Gọi phẫu thuật viên, oxy','Tụ máu đe dọa đường thở: mở vết mổ tại giường như sau mổ tuyến giáp'],
+  ['Đặt NKQ người có kinh nghiệm','Phù họng, lệch khí quản: đèn video, ống nhỏ, chuẩn bị mở màng nhẫn giáp'],
+  ['Kiểm soát huyết áp','Giữ huyết áp tâm thu theo đích phẫu thuật viên, thường < 140–160 mmHg; labetalol hoặc nicardipin'],
+  ['Dấu hiệu thần kinh mới','Báo phẫu thuật viên ngay: tắc mạch, huyết khối chỗ bóc']]),
+  det('Lưu ý',ul(['Hội chứng tăng tưới máu: đau đầu một bên, co giật, xuất huyết não; cần kiểm soát huyết áp chặt']),1))};
+
+eT('e_aaa','🩻','Vỡ phình động mạch chủ bụng',E_K);
+S.e_aaa=function(){
+ return sg(['Đau bụng, lưng, khối đập','Tụt huyết áp, ngất','Người lớn tuổi, hút thuốc'])+eCols(eH('Làm ngay')+steps([
+  ['Gọi đủ người, báo ngân hàng máu khối lượng lớn','Hai đường truyền lớn, động mạch quay, máy truyền nhanh, làm ấm'],
+  ['Hạ huyết áp có kiểm soát đến khi kẹp','Giữ tỉnh, nói được, huyết áp tâm thu khoảng 70–90 mmHg; hạn chế dịch'],
+  ['Khởi mê khi phẫu thuật viên đã sát khuẩn, trải săng, sẵn sàng rạch','Khởi mê gây tụt huyết áp nặng; liều thuốc mê nhỏ, vận mạch sẵn'],
+  ['Sau kẹp động mạch chủ','Bù máu theo tỉ lệ, canxi, giữ ấm; chuẩn bị tụt huyết áp khi nhả kẹp'],
+  ['Cân nhắc can thiệp nội mạch (EVAR) nếu có','Có thể làm dưới gây tê tại chỗ']]),
+  det('Sách cũ khác hướng dẫn mới',ul(['Thử nghiệm IMPROVE và hướng dẫn ESVS 2024: ưu tiên can thiệp nội mạch khi giải phẫu phù hợp, giữ huyết áp thấp có kiểm soát trước kẹp'])))};
+
+eT('e_mobung','🩹','Mổ bụng cấp cứu người bệnh nặng',E_K);
+S.e_mobung=function(){
+ return sg(['Nhiễm khuẩn huyết, thủng tạng, thiếu máu ruột','Lactat cao, tụt huyết áp'])+eCols(eH('Làm ngay')+steps([
+  ['Kháng sinh trong 1 giờ','Cấy máu trước nếu không làm chậm'],
+  ['Hồi sức trước mổ nhưng không trì hoãn kiểm soát ổ nhiễm','Dịch tinh thể 30 mL/kg khi tụt huyết áp, noradrenalin sớm'],
+  ['Đánh giá nguy cơ tử vong (NELA, P-POSSUM)','Nguy cơ ≥ 5%: có bác sĩ gây mê và phẫu thuật viên chính, chuyển hồi sức sau mổ'],
+  ['Khởi mê nhanh, động mạch quay','Thuốc mê liều giảm; ketamin hoặc etomidat khi huyết động kém'],
+  ['Theo dõi lactat, nước tiểu, khí máu','Đích huyết áp trung bình ≥ 65 mmHg']]),
+  det('Sách cũ khác hướng dẫn mới',ul(['Surviving Sepsis 2021 và NELA: kháng sinh trong 1 giờ, lượng dịch theo đáp ứng, vận mạch sớm hơn'])))};
+
+eT('e_ludwig','😮','Viêm tấy sàn miệng (Ludwig)',E_K);
+S.e_ludwig=function(){var K=te();
+ return sg(['Sưng sàn miệng, dưới hàm hai bên','Lưỡi bị đẩy lên, há miệng hạn chế','Chảy dãi, khàn giọng, thở rít'])+eCols(eH('Làm ngay')+steps([
+  ['Người có kinh nghiệm đường thở và tai mũi họng cùng có mặt','Kế hoạch A–D thống nhất trước'],
+  ['Kháng sinh tĩnh mạch, dexamethason','Giảm phù',K?Dk('0,15','mg',8):D('8','mg','dexamethason')],
+  ['Đặt NKQ tỉnh qua ống soi mềm là lựa chọn đầu','Hoặc mở khí quản dưới gây tê tại chỗ khi không đặt được'],
+  ['Không dùng giãn cơ trước khi bảo đảm đường thở','Mất trương lực có thể gây tắc hoàn toàn'],
+  ['Sau mổ dẫn lưu: giữ ống đến khi hết phù','Kiểm tra rò quanh bóng chèn trước khi rút']]),
+  det('Xem thêm',ul(['Đặt NKQ tỉnh: trang Đặt NKQ khó, mục Đặt NKQ tỉnh']),1))};
+
+/* ===== CHƯƠNG 14: THỦ THUẬT ===== */
+eT('e_ilma','🫧','Mask thanh quản đặt NKQ (ILMA)',E_TT);
+S.e_ilma=function(){var w=k();
+ return sg(['Cứu đường thở và đặt NKQ qua mask thanh quản'])+eCols(eH('Cách làm')+steps([
+  ['Chọn cỡ','Cỡ 3: 30–50 kg; cỡ 4: 50–70 kg; cỡ 5: 70–100 kg'],
+  ['Đặt theo trục cong, đầu tư thế trung gian','Cầm tay cầm kim loại, lướt theo vòm miệng'],
+  ['Bơm bóng, thông khí','Chỉnh bằng động tác nâng nhẹ tay cầm (Chandy) để thông khí tốt nhất'],
+  ['Luồn ống NKQ chuyên dụng qua mask','Tốt nhất dưới ống soi mềm; vạch 15 cm là đầu ống ra khỏi mask'],
+  ['Kiểm tra sóng EtCO₂','Rút mask bằng que đẩy giữ ống']]),
+  det('Lưu ý',ul(['Dùng ống NKQ mềm đi kèm bộ; ống thường dễ vướng nắp thanh môn','DAS 2025: đặt NKQ qua mask thanh quản thế hệ 2 bằng ống soi mềm là lựa chọn ưu tiên khi đã oxy hóa được qua mask']),1))};
+
+eT('e_mng','🔪','Mở màng nhẫn giáp',E_TT);
+S.e_mng=function(){var K=te();
+ return sg(['Không đặt được, không oxy hóa được (CICO)'])+eCols(eH('Dao – bougie – ống (người lớn)')+steps([
+  ['Giãn cơ đủ, ngửa cổ tối đa, oxy qua đường trên',''],
+  ['Xác định màng nhẫn giáp bằng ngón tay (hoặc siêu âm trước mổ)','Không sờ được: rạch dọc da 8–10 cm'],
+  ['Rạch ngang qua màng bằng lưỡi dao số 10','Xoay dao 90°, lưỡi hướng xuống chân'],
+  ['Luồn bougie dọc lưỡi dao vào khí quản',''],
+  ['Luồn ống có bóng cỡ 6.0, bơm bóng, thông khí, xác nhận EtCO₂','']]),
+  det('Trẻ em',ul(['Dưới khoảng 8–12 tuổi: chọc kim luồn 14–16G, oxy lưu lượng L/phút bằng số tuổi; gọi tai mũi họng mở khí quản','Chi tiết: trang Đặt NKQ khó, mục Trẻ em và Plan D']),K?1:0)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách mô tả cả kim và dao cho người lớn. DAS 2015 và 2025: người lớn chỉ dùng dao – bougie – ống'])))};
+
+eT('e_foi','🔭','Đặt NKQ tỉnh bằng ống soi mềm',E_TT);
+S.e_foi=function(){var w=k();
+ return sg(['Dự kiến khó đặt, khó thông khí'])+eCols(eH('Tóm tắt (DAS 2020: sTOP)')+steps([
+  ['s: an thần nhẹ','Remifentanil TCI 1–3 ng/mL hoặc dexmedetomidin; người bệnh vẫn tự thở, hợp tác'],
+  ['T: tê tại chỗ','Lidocain tổng không quá 9 mg/kg cân nặng nạc',w?D((Math.round(9*w)).toLocaleString('vi-VN'),'mg','tối đa theo cân nặng đã nhập'):''],
+  ['O: oxy mũi lưu lượng cao','30–70 L/phút'],
+  ['P: thực hiện','Soi qua miệng hoặc mũi, tối đa 3 + 1 lần, luồn ống, xác nhận EtCO₂ rồi mới khởi mê']]),
+  det('Xem chi tiết',ul(['Trang Đặt NKQ khó, nhóm Đặt NKQ tỉnh']),1))};
+
+eT('e_dendan','🔦','Đặt ống có đèn dẫn đường, đặt ngược dòng',E_TT);
+S.e_dendan=function(){
+ return sg(['Kỹ thuật dự phòng khi không có đèn video, ống soi mềm'])+eCols(eH('Đèn dẫn (lightwand)')+steps([
+  ['Tắt bớt đèn phòng, đầu trung gian','Luồn ống có que đèn theo đường giữa'],
+  ['Thấy ánh sáng đỏ rõ, gọn ở cổ trước dưới sụn giáp','Sáng mờ, lan rộng: vào thực quản'],
+  ['Đẩy ống khỏi que, xác nhận EtCO₂','']])+eH('Đặt ngược dòng')+steps([
+  ['Chọc kim qua màng nhẫn giáp hướng lên đầu','Tê tại chỗ trước'],
+  ['Luồn dây dẫn ngược lên, lấy ra ở miệng','Dùng kẹp hoặc ống soi'],
+  ['Luồn ống NKQ theo dây dẫn, rút dây khi ống qua dây thanh','Xác nhận EtCO₂']]),
+  det('Hiện nay',ul(['Đèn video và ống soi mềm đã thay thế phần lớn; hai kỹ thuật này ít dùng, cần tập luyện trước']),1))};
+
+eT('e_dlmp','🩺','Đặt dẫn lưu màng phổi',E_TT);
+var E_DL_SVG='<figure class="fg"><svg viewBox="0 0 300 180" role="img" aria-label="Tam giác an toàn đặt dẫn lưu màng phổi"><rect width="300" height="180" rx="10" fill="#f8fafc"/><text x="150" y="20" text-anchor="middle" font-size="10" fill="#475569">đỉnh: hõm nách</text><path d="M150 28 L95 130 L205 130 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="150" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">vùng an toàn</text><text x="10" y="70" font-size="10" fill="#475569">bờ trước</text><text x="10" y="82" font-size="10" fill="#475569">cơ lưng rộng</text><text x="212" y="70" font-size="10" fill="#475569">bờ ngoài</text><text x="212" y="82" font-size="10" fill="#475569">cơ ngực lớn</text><text x="150" y="150" text-anchor="middle" font-size="10" fill="#475569">đáy: liên sườn 5, ngang núm vú</text><circle cx="150" cy="115" r="5" fill="#0f766e"/><text x="150" y="170" text-anchor="middle" font-size="10" fill="#0f766e">rạch ở bờ trên xương sườn dưới</text></svg><figcaption>Tam giác an toàn: đường nách giữa hoặc trước, liên sườn 4–5</figcaption></figure>';
+S.e_dlmp=function(){var K=te();
+ return sg(['Tràn khí, tràn máu, tràn dịch màng phổi'])+eCols(eH('Cách làm')+steps([
+  ['Tư thế: tay dang, để sau đầu','Siêu âm xác định vị trí nếu có dịch'],
+  ['Tê tại chỗ, rạch da bờ trên xương sườn dưới','Trong tam giác an toàn, liên sườn 4–5'],
+  ['Bóc tách tù bằng kẹp, xuyên màng phổi, ngón tay kiểm tra','Không dùng nòng sắt đâm'],
+  ['Luồn ống, nối bình kín dưới nước','Cỡ ống: tràn khí 14–22 Fr; tràn máu chấn thương 28–32 Fr'],
+  ['Khâu cố định, chụp X-quang','Kiểm tra bọt khí, dao động mực nước']])+E_DL_SVG,
+  det('Lưu ý',ul(['Tràn khí áp lực: chọc kim giảm áp liên sườn 4–5 đường nách giữa trước (người lớn), rồi mới đặt ống','Không kẹp ống khi còn sủi bọt','Trẻ em: cỡ ống nhỏ hơn theo cân nặng']),1)+
+  det('Sách cũ khác hướng dẫn mới',ul(['Sách chọc kim giảm áp liên sườn 2 đường giữa đòn. ATLS 10: người lớn chọc liên sườn 4–5 trước đường nách giữa; trẻ em vẫn liên sườn 2 đường giữa đòn','BTS 2023: ưu tiên ống nhỏ cho tràn khí; ATLS 10: tràn máu dùng ống 28–32 Fr'])))};
+
+eT('e_olv','🫁','Thông khí một phổi: tụt SpO₂',E_TT);
+S.e_olv=function(){
+ return sg(['SpO₂ < 90% khi thông khí một phổi'])+eCols(eH('Làm ngay')+steps([
+  ['FiO₂ 1,0','Báo phẫu thuật viên'],
+  ['Kiểm tra vị trí ống hai nòng bằng ống soi mềm','Hút đờm, máu'],
+  ['Kiểm tra huyết động, Hb','Tụt huyết áp, cung lượng tim thấp làm nặng thiếu oxy'],
+  ['Huy động phế nang phổi thông khí, PEEP 5–10 cmH₂O',''],
+  ['CPAP 2–5 cmH₂O phổi không thông khí','Hoặc thổi oxy vào phổi đó'],
+  ['Vẫn thấp: thông khí lại hai phổi từng đợt','Phẫu thuật viên kẹp động mạch phổi bên mổ nếu cắt phổi']]),
+  det('Thông khí bảo vệ',ul(['Thể tích khí lưu thông 4–6 mL/kg cân nặng lý tưởng','PEEP 5 cmH₂O, áp lực bình nguyên < 25 cmH₂O']),1)+
+  det('Chọn ống hai nòng (gợi ý)',ul(['Nữ: 35–37 Fr; Nam: 39–41 Fr','Kiểm tra bằng ống soi mềm sau đặt và sau đổi tư thế'])))};
+
+eT('e_khidung','🌫️','Xịt, khí dung thuốc qua dây thở',E_TT);
+S.e_khidung=function(){var K=te();
+ return sg(['Co thắt phế quản khi đang thở máy'])+eCols(eH('Bình xịt định liều (MDI)')+steps([
+  ['Lắp bình xịt vào bộ nối buồng đệm trên nhánh thở vào, sát ống NKQ',''],
+  ['Xịt đầu thì hít vào, giữ thở 2–3 giây','Mỗi lần xịt cách nhau vài nhịp thở'],
+  ['Salbutamol 100 mcg mỗi lần xịt','Chỉ khoảng 5–10% thuốc vào phổi qua ống',K?D('6–10','lần xịt','trẻ em, nhắc lại theo đáp ứng'):D('6–10','lần xịt','nhắc lại sau 15–20 phút; nặng có thể đến 20')]])+eH('Máy khí dung trong dây')+steps([
+  ['Lắp bầu khí dung ở nhánh thở vào, trước bộ lọc','Tháo bộ lọc ẩm giữa bầu và người bệnh'],
+  ['Salbutamol 2,5–5 mg pha 3–5 mL NaCl','Ipratropium 0,5 mg (trẻ em 0,25 mg) nếu cần']]),
+  det('Lưu ý',ul(['Bộ lọc ở nhánh thở ra có thể tắc do thuốc: theo dõi áp lực','Nặng: adrenalin, magie tĩnh mạch; xem mục Co thắt phế quản']),1))};
+
+eT('e_tmtt','🩸','Đặt catheter tĩnh mạch trung tâm',E_TT);
+S.e_tmtt=function(){
+ return sg(['Tĩnh mạch cảnh trong, dưới đòn, đùi'])+eCols(eH('Cách làm (cảnh trong)')+steps([
+  ['Siêu âm hướng dẫn thời gian thực','Vô khuẩn tối đa: mũ, khẩu trang, áo, găng, săng lớn'],
+  ['Đầu thấp 10–15°, quay nhẹ đầu sang bên','Giảm nguy cơ tắc mạch khí'],
+  ['Chọc kim thấy máu tĩnh mạch, luồn dây dẫn','Thấy dây dẫn trong tĩnh mạch trên siêu âm trước khi nong'],
+  ['Nong vừa đủ, luồn catheter theo dây','Luôn giữ đầu dây dẫn'],
+  ['Độ sâu gợi ý','Cảnh trong phải 13–15 cm, trái 15–17 cm; dưới đòn phải 15–17 cm'],
+  ['Hút máu các nòng, đo áp lực hoặc khí máu trước dùng thuốc','Chụp X-quang: đầu catheter ở chỗ nối tĩnh mạch chủ trên với nhĩ phải']]),
+  det('Nhầm vào động mạch (với ống to)',ul(['Không rút ra. Giữ nguyên, gọi mạch máu hoặc can thiệp']),1)+
+  det('Đùi',ul(['Dưới dây chằng bẹn, tĩnh mạch nằm trong động mạch','Dễ tiếp cận khi cấp cứu, hồi sinh tim phổi'])))};
+
+eT('e_tuy','🦴','Truyền trong xương',E_TT);
+S.e_tuy=function(){var w=k(),K=te();
+ return sg(['Không lấy được tĩnh mạch trong 60–90 giây khi cấp cứu'])+eCols(eH('Cách làm')+steps([
+  ['Vị trí','Trẻ em, người lớn: mặt trước trong xương chày, 1–2 cm dưới lồi củ chày. Người lớn: chỏm xương cánh tay'],
+  ['Chọn kim (máy khoan EZ-IO)','15 mm: 3–39 kg; 25 mm: từ 40 kg; 45 mm: chỏm cánh tay, mô mềm dày'],
+  ['Chọc vuông góc, qua vỏ xương cảm giác mất kháng lực','Kim đứng vững, hút có tủy'],
+  ['Người còn tỉnh: lidocain 2% trước khi bơm',K?'Bơm chậm qua kim, chờ 60 giây':'Bơm chậm qua kim, chờ 60 giây',K?Dk('0,5','mg',40):D('40','mg','lidocain 2%')],
+  ['Bơm nước muối tráng rồi truyền bằng áp lực',K?'Tráng 5 mL':'Tráng 10 mL']]),
+  det('Không dùng',ul(['Xương gãy, đã chọc trước đó, nhiễm khuẩn tại chỗ','Để quá 24 giờ']),1))};
+
+eT('e_boclo','✂️','Bộc lộ tĩnh mạch',E_TT);
+S.e_boclo=function(){
+ return sg(['Cấp cứu khi không đặt được đường truyền khác'])+eCols(eH('Tĩnh mạch hiển lớn ở mắt cá')+steps([
+  ['Vị trí: trước mắt cá trong 1–2 cm','Garô phía trên, tê tại chỗ'],
+  ['Rạch ngang da 2–3 cm','Bóc tách tù tìm tĩnh mạch'],
+  ['Luồn hai sợi chỉ, thắt đầu xa','Mở nhỏ tĩnh mạch, luồn catheter, buộc chỉ đầu gần cố định'],
+  ['Khâu da','']]),
+  det('Hiện nay',ul(['Truyền trong xương nhanh và an toàn hơn, ưu tiên trước bộc lộ tĩnh mạch']),1))};
+
+eT('e_dm','📉','Huyết áp động mạch xâm lấn',E_TT);
+S.e_dm=function(){
+ return sg(['Đặt, chỉnh và đọc sóng động mạch'])+eCols(eH('Cách làm')+steps([
+  ['Động mạch quay, siêu âm nếu khó','Test Allen không dự đoán được thiếu máu'],
+  ['Đặt đầu đo ngang nhĩ phải (đường nách giữa), về 0',''],
+  ['Kiểm tra sóng bằng nghiệm pháp xả nhanh','1–2 dao động rồi về: đúng. Nhiều dao động: cộng hưởng (tâm thu cao giả). Dẹt: tắt (bọt khí, gập, cục máu)'],
+  ['Dán nhãn đỏ dây động mạch, không tiêm thuốc','']]),
+  det('Biến chứng',ul(['Thiếu máu bàn tay, huyết khối, tụ máu','Tiêm nhầm thuốc: xem mục Tiêm nhầm vào động mạch']),1)+
+  det('Thêm',ul(['Biến thiên áp lực mạch (PPV) > 12–13% gợi ý đáp ứng dịch khi thở máy thể tích ≥ 8 mL/kg, nhịp xoang, ngực kín'])))};
+
+eT('e_doppler','〰️','Doppler thực quản, catheter động mạch phổi',E_TT);
+S.e_doppler=function(){
+ return sg(['Theo dõi cung lượng tim, đánh giá đáp ứng dịch'])+eCols(eH('Doppler thực quản')+steps([
+  ['Đặt đầu dò qua miệng, sâu khoảng 35–40 cm','Xoay đến khi sóng động mạch chủ xuống rõ, âm thanh sắc'],
+  ['Đọc thông số','FTc bình thường 330–360 ms; thấp gợi ý thiếu dịch hoặc co mạch'],
+  ['Thử dịch 200–250 mL','Thể tích nhát bóp tăng > 10%: còn đáp ứng dịch']])+eH('Catheter động mạch phổi')+steps([
+  ['Luồn qua tĩnh mạch cảnh trong phải, bơm bóng 1,5 mL','Nhĩ phải khoảng 20–25 cm, thất phải 30–35 cm, động mạch phổi 40–45 cm, bít 45–55 cm'],
+  ['Luôn xẹp bóng khi rút lùi','Không để bóng bơm ở vị trí bít'],
+  ['Loạn nhịp khi qua thất phải','Đẩy nhanh qua hoặc rút lùi']]),
+  det('Lưu ý',ul(['Doppler thực quản kém tin cậy khi có bóng chèn động mạch chủ, tổn thương thực quản','Catheter động mạch phổi: nguy cơ vỡ động mạch phổi; siêu âm tim qua thực quản ngày càng được dùng thay']),1))};
+
+eT('e_pace','⚡','Tạo nhịp cấp cứu',E_TT);
+S.e_pace=function(){var w=k(),K=te();
+ return sg(['Nhịp chậm có triệu chứng không đáp ứng atropin','Block nhĩ thất độ cao, vô tâm thu có sóng P'])+eCols(eH('Tạo nhịp qua da')+steps([
+  ['Dán điện cực trước – sau','Trước: cạnh trái xương ức; sau: giữa hai xương bả vai'],
+  ['Chọn chế độ theo yêu cầu (demand), tần số 60–80 lần/phút',K?'Trẻ em theo tuổi':''],
+  ['Tăng dòng đến khi bắt nhịp điện, thêm 5–10 mA','Thường 50–100 mA'],
+  ['Kiểm tra bắt nhịp cơ học: mạch bẹn, sóng SpO₂, huyết áp động mạch','Điện tim có gai nhưng không có mạch: chưa bắt'],
+  ['An thần, giảm đau','Ví dụ fentanyl, midazolam liều nhỏ'],
+  ['Chuẩn bị tạo nhịp qua tĩnh mạch','Tạo nhịp qua da chỉ là cầu nối']]),
+  det('Thuốc trong khi chờ',ul(['Adrenalin truyền 2–10 mcg/phút hoặc isoprenalin','Tạo nhịp bằng nắm đấm vào ngực trái: chỉ khi ngừng tim có sóng P, chờ máy']),1))};
+
+eT('e_mtn','🔋','Người bệnh có máy tạo nhịp, khử rung (ICD)',E_TT);
+S.e_mtn=function(){
+ return sg(['Chuẩn bị trước mổ và xử trí trong mổ'])+eCols(eH('Làm trước mổ')+steps([
+  ['Biết loại máy, chỉ định, phụ thuộc máy hay không','Thẻ máy, lần kiểm tra gần nhất, pin'],
+  ['ICD: tắt chức năng sốc điện nếu mổ có dao điện trên rốn','Hoặc đặt nam châm (tắt sốc, không đổi tạo nhịp với đa số ICD); dán điện cực sốc ngoài'],
+  ['Phụ thuộc máy tạo nhịp: chuyển chế độ không đồng bộ (VOO, DOO)','Tránh máy ngừng tạo nhịp do nhiễu dao điện'],
+  ['Trong mổ: dao điện lưỡng cực, đốt ngắn','Tấm điện cực trung tính xa máy, đường điện không đi qua máy'],
+  ['Sau mổ: kiểm tra lại, bật lại chức năng sốc','Theo dõi điện tim liên tục đến khi bật lại']]),
+  det('Lưu ý',ul(['Nam châm trên máy tạo nhịp thường gây tạo nhịp không đồng bộ; trên ICD chỉ tắt sốc','Theo đồng thuận HRS/ASA 2011 và 2020'])))};
+
+eT('e_vanchuyen','🚑','Vận chuyển người bệnh nặng',E_TT);
+S.e_vanchuyen=function(){
+ return sg(['Chuyển khoa, chuyển viện, đi chụp'])+eCols(eH('Trước khi đi')+steps([
+  ['Ổn định trước: đường thở, thông khí, huyết động','Đặt NKQ trước nếu có nguy cơ mất đường thở trên đường đi'],
+  ['Tính đủ oxy','Lượng oxy cần = (thông khí phút + 1 L) × thời gian × 2'],
+  ['Thuốc và bơm tiêm','Pin đầy, thuốc đủ gấp đôi thời gian dự kiến, thuốc cấp cứu sẵn'],
+  ['Theo dõi','Điện tim, SpO₂, EtCO₂, huyết áp động mạch nếu được'],
+  ['Cố định ống, đường truyền, dẫn lưu','Báo nơi nhận, mang hồ sơ, phim']]),
+  det('Trên đường đi',ul(['Rung lắc làm đo huyết áp không xâm lấn sai; ưu tiên động mạch','SpO₂ kém khi lạnh: dùng đầu đo tai','Có sự cố: dừng xe ở nơi an toàn để xử trí']),1)+
+  det('Nguồn',ul(['Association of Anaesthetists 2019, Intensive Care Society 2019: hướng dẫn vận chuyển an toàn'])))};
+
+SRCX.push('Chương Thiết bị, Tình huống khác, Thủ thuật: Association of Anaesthetists QRH 2023; DAS 2020 (đặt tỉnh) và 2025; đồng thuận xử trí tụ máu sau mổ tuyến giáp 2022 (Iliff và cs.); hướng dẫn hội chứng xi măng xương 2015; ATLS 10 (2018); BTS 2023 (màng phổi); Hội Bỏng Mỹ và UpToDate (bỏng nặng); UpToDate (phentolamin); BSH 2023 và SHOT (truyền máu); ESVS 2024 (phình động mạch chủ); NELA và Surviving Sepsis 2021; HRS/ASA 2011, 2020 (máy tạo nhịp); Association of Anaesthetists 2019 (vận chuyển).');
+
+/*EXT-END*/
+(function(){var GO=['Tim mạch','Hô hấp, đường thở','Thuốc, chuyển hóa','Nội tiết, chuyển hóa','Nhi khoa','Sản khoa','Thần kinh','Lồng ngực','Gây tê vùng','Hồi tỉnh','Ngoài phòng mổ','Thiết bị','Khác','Thủ thuật'],ix=function(g){var i=GO.indexOf(g);return i<0?99:i};T=T.map(function(x,i){return[x,i]}).sort(function(a,b){return ix(a[0][5])-ix(b[0][5])||a[1]-b[1]}).map(function(x){return x[0]})})();
+try{var q2=location.hash.replace('#','');if(q2&&S[q2])CUR=q2}catch(e){}
 draw()})();
 </script></body></html>
