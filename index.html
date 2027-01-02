@@ -5304,6 +5304,7 @@ span.pqc{cursor:default}span.pqc::after{content:''}
 #userBtn.ub-wide .ub-n{display:inline;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 13fl: Ngoài PM 761–860px vẫn có nút tài khoản (trước bị ẩn như điện thoại) */
 @media(min-width:761px) and (max-width:860px){body[data-tab="gmn"] .acct-corner{display:flex!important}}
+@media(max-width:760px){#userBtn.ub-wide{height:38px;max-width:150px;padding:0 11px 0 4px!important;gap:6px}#userBtn.ub-wide .ub-i{width:28px;height:28px;font-size:11px}#userBtn.ub-wide .ub-n{font-size:13px}}
 </style>
 </head>
 <body>
@@ -14395,8 +14396,12 @@ setTimeout(()=>{try{
       if(!b.querySelector('.ub-i')||b.dataset.n!==full+'|'+ini){b.dataset.n=full+'|'+ini;b.innerHTML=`<span class="ub-i">${esc(ini)}</span>${full?`<span class="ub-n">${esc(full)}</span>`:''}`}
       fit()}catch(e){}};
   /* đủ chỗ thì hiện tên: thử hiện, nếu thanh bị tràn (các nút xô nhau) thì về 2 chữ */
-  const fit=()=>{const b=$('userBtn'),bar=document.querySelector('.topbar');if(!b||!bar)return;if(innerWidth<761||!b.querySelector('.ub-n')){b.classList.remove('ub-wide');return}
-    b.classList.add('ub-wide');if(typeof navFit==='function')navFit();if(b.getBoundingClientRect().right>document.documentElement.clientWidth-2){b.classList.remove('ub-wide');if(typeof navFit==='function')navFit()}};
+  const fit=()=>{const b=$('userBtn'),bar=document.querySelector('.topbar');if(!b||!bar)return;if(!b.querySelector('.ub-n')||!b.offsetParent){b.classList.remove('ub-wide');return}
+    b.classList.add('ub-wide');if(innerWidth>=761&&typeof navFit==='function')navFit();
+    const cw=document.documentElement.clientWidth,r=b.getBoundingClientRect(),cor=b.closest('.acct-corner')||b;let bad=r.right>cw-2||bar.scrollWidth>bar.clientWidth+1;
+    /* điện thoại: không được đè / ép các nút bên trái (ô ngày, nút radio…) */
+    if(!bad){const cl=cor.getBoundingClientRect().left;[...bar.children].forEach(x=>{if(x===cor||!x.offsetParent||x.contains(b))return;const q=x.getBoundingClientRect();if(q.width&&q.left<cl&&q.right>cl+1)bad=true;if(x.scrollWidth>x.clientWidth+2&&getComputedStyle(x).overflow!=='visible')bad=true})}
+    if(bad){b.classList.remove('ub-wide');if(innerWidth>=761&&typeof navFit==='function')navFit()}};
   {const _r=renderUserChip;renderUserChip=function(){const r=_r.apply(this,arguments);setTimeout(paint,0);return r}}
   let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150)});
   {const _s=switchTab;switchTab=function(){const r=_s.apply(this,arguments);setTimeout(fit,60);return r}}
