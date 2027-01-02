@@ -5281,6 +5281,22 @@ span.pqc{cursor:default}span.pqc::after{content:''}
   .pq-g .pqc{max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .pq-search{min-width:0;flex-basis:100%}
 }
+/* 13fk: nhóm linh hoạt */
+.pq-gn{border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:700;color:#0f172a;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-align:left}
+.pq-gn svg{color:#94a3b8}.pq-gn:hover svg{color:#0f766e}
+.pq-mem{display:flex;flex-wrap:wrap;gap:6px;border-top:1px dashed #e2e8f0;padding-top:9px;margin-top:2px}
+.pq-m{display:inline-flex;align-items:center;gap:2px;background:#f1f5f9;border-radius:999px;padding:3px 4px 3px 10px;font-size:12.5px;font-weight:600;color:#334155}
+.pq-m button{border:0;background:none;color:#94a3b8;font-size:15px;line-height:1;cursor:pointer;padding:2px 5px;border-radius:50%}.pq-m button:hover{color:#b91c1c;background:#fee2e2}
+.pq-m.add{border:1px dashed #0f766e;background:#f0fdfa;color:#0f766e;padding:4px 10px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700}
+.pq-ml{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.pq-ml button{border:0;background:none;text-align:left;padding:7px 8px;border-radius:8px;font:inherit;cursor:pointer}.pq-ml button:hover{background:#f0fdfa}
+.pq-ml b{display:block;font-size:13.5px}.pq-ml small{display:block;font-size:11.5px;color:#64748b}
+.pq-hint{font-weight:500;color:#b45309}
+/* 13fk: ô tóm tắt dưới lịch nhỏ Ca trực của tôi */
+.lt2-sm{margin-top:10px;border-top:1px solid #e2e8f0;padding-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#334155;line-height:1.45}
+.lt2-sm-t b{color:#1d4ed8}
+.lt2-sm-n{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;background:#eff6ff;border-radius:10px;padding:8px 10px}
+.lt2-sm-n span{font-size:12px;color:#475569}.lt2-sm-n b{font-size:14px;color:#1e3a8a}.lt2-sm-n em{font-style:normal;font-size:12px;font-weight:600;color:#15803d}
 </style>
 </head>
 <body>
@@ -13552,7 +13568,14 @@ function npShort(d){d=String(d||'').trim().replace(/\s+/g,' ');const m=d.match(/
     const cnt=title==='Lịch tháng'?'':`<span class="lt2-cnt"><b>${days.length}</b> buổi · <b>${wk}</b> T7/CN</span>`;
     return `<aside class="lt2-side"><div class="lt2-pn lt2-pn2"><h4>${esc(title)} <small>${m}/${y}</small>${cnt}</h4>
       ${title==='Lịch tháng'?'<div class="lt2-tip">Gõ tên ở ô tìm để xem ca của một người.</div>':''}${cal}
-      <div class="lt2-lg"><span><i class="a"></i>Sắp tới</span><span><i class="b"></i>Đã qua</span><span><i class="d"></i>Hôm nay</span></div></div></aside>`}
+      <div class="lt2-lg"><span><i class="a"></i>Sắp tới</span><span><i class="b"></i>Đã qua</span><span><i class="d"></i>Hôm nay</span></div>${title==='Lịch tháng'?'':ltSum(days,q?title:'',y,m,today)}</div></aside>`}
+  /* 13fk (anh Hoàng 02/01): ô tóm tắt dưới lịch nhỏ */
+  function ltSum(days,who,y,m,today){try{const L=days.slice().sort((a,b)=>a.ngay-b.ngay),iso=d=>y+'-'+pad(m)+'-'+pad(d.ngay);
+      const wk=L.filter(d=>d.weekend).length,hol=L.filter(d=>{try{return !d.weekend&&window.__holOf&&window.__holOf(y,m,d.ngay)}catch(e){return false}}).length;
+      const nx=L.find(d=>iso(d)>=today),WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+      let nxt='';if(nx){const dt=new Date(y,m-1,nx.ngay),dd=Math.round((dt-new Date(today+'T00:00:00'))/864e5);nxt=`<div class="lt2-sm-n"><span>Buổi sắp tới</span><b>${WD[dt.getDay()]} ${pad(nx.ngay)}/${pad(m)}</b><em>${dd===0?'hôm nay':dd===1?'ngày mai':'còn '+dd+' ngày'}</em></div>`}
+      else if(L.length&&iso(L[L.length-1])<today)nxt='<div class="lt2-sm-n"><span>Đã trực hết các buổi của tháng này</span></div>';
+      return `<div class="lt2-sm"><div class="lt2-sm-t">Tháng ${m}: ${who?esc(who)+' có':'bạn có'} <b>${L.length}</b> buổi trực, <b>${wk}</b> buổi cuối tuần${hol?`, <b>${hol}</b> ngày lễ`:''}.</div>${nxt}</div>`}catch(e){return ''}}
   ltHtml=function(){
     if(!LT)return '<div class="sk"></div>';
     const q=LT_Q.trim().toLowerCase(),ed=pcCanEditLt(),mk=meKey(),today=todayStr(),ph=narrow(),note=canNote();
@@ -14214,7 +14237,9 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
   const LB={'Ẩn':'Ẩn','Xem':'Xem','Sửa':'Sửa'};
   const S={tab:'people',f:'all',pop:null,q:''};
   const pqOf=k=>(PERM&&PERM.pq&&PERM.pq[String(k||'').toLowerCase()])||{parts:[],deleg:false};
-  const gOf=(email,group,role)=>{const roles=(PERM.rows||[]).filter(r=>r.email.startsWith('@'));const who=(String(role||'')+' | '+String(group||'')).toLowerCase();const bi=roleMatch(who,roles.map(r=>r.email.slice(1).trim()));return bi>-1?roles[bi]:null};
+  const gAuto=(email,group,role)=>{const roles=(PERM.rows||[]).filter(r=>r.email.startsWith('@'));const who=(String(role||'')+' | '+String(group||'')).toLowerCase();const bi=roleMatch(who,roles.map(r=>r.email.slice(1).trim()));return bi>-1?roles[bi]:null};
+  /* 13fk: nhóm đặt tay (cột Nhóm trong sheet): '-' = không thuộc nhóm nào, '@tên' = nhóm đó; trống = tự khớp theo chức vụ */
+  const gOf=(email,group,role)=>{const g=String((pqOf(email).grp)||'').trim().toLowerCase();if(g==='-')return null;if(g){const r=(PERM.rows||[]).find(x=>x.email==='@'+g.replace(/^@/,''));if(r)return r}return gAuto(email,group,role)};
   /* giá trị hiển thị 1 ô: {v:'Ẩn'|'Xem'|'Sửa'|'parts'|'all', own:bool, parts:[]} */
   function cell(key,k,isRole,st){
     const row=permRowOf(key),ownV=row&&row.perms[k]||'';let v,own=!!ownV,src=row;
@@ -14222,6 +14247,7 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
     else if(key===PERM.admin){return{v:k==='pc'?'all':'Sửa',own:true,parts:[],admin:true}}
     else{const g=gOf(key,st&&st.group,st&&st.role);v=ownV||(g&&g.perms[k])||'Xem';if(!ownV)src=g}
     let parts=[];
+    if(k==='pc'&&S.pend===key+':pc'){const pp=pqOf(src&&v==='Sửa'?src.email:key).parts||[];return{v:'parts',own:true,parts:v==='Sửa'&&pp[0]!=='all'?pp:[],group:isRole?'':gTxt(key,k,st)}}
     if(k==='pc'&&v==='Sửa'){parts=pqOf(src?src.email:key).parts||[];if(!isRole&&own&&!parts.length){const g=gOf(key,st&&st.group,st&&st.role);/* riêng Sửa, không ghi mục → sửa hết */}
       return{v:parts.length&&parts[0]!=='all'?'parts':'all',own,parts:parts[0]==='all'?[]:parts,group:isRole?'':gTxt(key,k,st)}}
     return{v,own,parts:[],group:isRole?'':gTxt(key,k,st)}}
@@ -14238,7 +14264,7 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
   function people(){const P=PERM,mob=innerWidth<761;
     const L=P.staff.filter(s=>s.name&&s.email&&keepS(s));
     const extra=P.rows.filter(r=>!r.email.startsWith('@')&&!P.staff.some(s=>s.email===r.email)&&(!S.q||`${r.name} ${r.email}`.toLowerCase().includes(S.q.toLowerCase())));
-    const sub=s=>esc(s.role||s.group||'')+(permSt(s.email)?' · <b class="pq-treo">Đang treo</b>':'')+(s.email===P.admin?' · Quản trị chính':'');
+    const sub=s=>esc(s.role||s.group||'')+(()=>{const g=gOf(s.email,s.group,s.role);return g?' · nhóm '+esc((g.name||g.email.slice(1)).replace(/^Nhóm\s+/i,'')):''})()+(permSt(s.email)?' · <b class="pq-treo">Đang treo</b>':'')+(s.email===P.admin?' · Quản trị chính':'');
     const all=[...L.map(s=>({key:s.email,name:s.name,sub:sub(s),st:s})),...extra.map(r=>({key:r.email,name:r.name||r.email,sub:'Ngoài danh bạ'+(r.email===P.admin?' · Quản trị chính':` · <a href="#" onclick="event.preventDefault();delPerm('${esc(r.email)}')">xóa</a>`),st:null}))];
     const filt=[['all','Tất cả'],['own','Có quyền riêng'],['bs','Bác sĩ'],['dd','Điều dưỡng']].map(([k,l])=>`<button type="button" class="pq-chip ${S.f===k?'on':''}" onclick="window.__pqF('${k}')">${l}</button>`).join('');
     const top=`<div class="pq-bar"><label class="pq-search">${ic('search')}<input placeholder="Tìm tên, nhóm…" aria-label="Tìm người" value="${esc(S.q)}" oninput="window.__pqQ(this)"></label><div class="pq-chips">${filt}</div></div>
@@ -14246,10 +14272,13 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
     if(mob)return top+`<div class="pq-list">${all.map(p=>`<div class="pq-card"><div class="pq-n"><b>${esc(p.name)}</b><small>${p.sub}</small></div><div class="pq-grid">${PQ_COLS.map(([k,l])=>`<div class="pq-g"><span>${l}</span>${btn(p.key,k,false,p.st,p.name)}</div>`).join('')}</div></div>`).join('')||'<p class="pq-empty">Không có ai khớp.</p>'}</div>`;
     return top+`<div class="pq-tw"><table class="pq-t"><thead><tr><th>Người</th>${PQ_COLS.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${all.map(p=>`<tr><td><b>${esc(p.name)}</b><small>${p.sub}</small></td>${PQ_COLS.map(([k])=>`<td>${btn(p.key,k,false,p.st,p.name)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="7" class="pq-empty">Không có ai khớp.</td></tr>`}</tbody></table></div>`}
   function groups(){const P=PERM,roles=P.rows.filter(r=>r.email.startsWith('@'));
-    const cnt=r=>(P.staff||[]).filter(s=>{const g=gOf(s.email,s.group,s.role);return g&&g.email===r.email}).length;
-    return `<div class="pq-gs">${roles.map(r=>`<div class="pq-gc"><div class="pq-gh"><b>${esc((r.name||r.email).replace(/^Nhóm\s+/i,''))}</b><small>${cnt(r)} người · <a href="#" onclick="event.preventDefault();delPerm('${esc(r.email)}')">xóa</a></small></div>${PQ_COLS.map(([k,l])=>`<div class="pq-gl"><span>${l}</span>${btn(r.email,k,true,null,r.name||r.email)}</div>`).join('')}</div>`).join('')}
-      <button type="button" class="pq-add" onclick="addPermRole()">＋ Thêm nhóm</button></div>
-      <p class="pq-note">Nhóm khớp theo nhóm / chức vụ trong Danh bạ. Người nào không đặt riêng thì lấy quyền của nhóm mình.</p>`}
+    const nm=r=>(r.name||r.email.slice(1)).replace(/^Nhóm\s+/i,'');
+    return `<div class="pq-gs">${roles.map(r=>{const M=(P.staff||[]).filter(s=>{if(!s.email||!s.name)return false;const g=gOf(s.email,s.group,s.role);return g&&g.email===r.email});
+      return `<div class="pq-gc"><div class="pq-gh"><button type="button" class="pq-gn" title="Đổi tên nhóm" onclick="window.__pqRen('${esc(r.email)}')">${esc(nm(r))}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><small>${M.length} người · <a href="#" onclick="event.preventDefault();delPerm('${esc(r.email)}')">xoá nhóm</a></small></div>
+        ${PQ_COLS.map(([k,l])=>`<div class="pq-gl"><span>${l}</span>${btn(r.email,k,true,null,nm(r))}</div>`).join('')}
+        <div class="pq-mem">${M.map(s=>`<span class="pq-m">${esc(typeof dispName==='function'?dispName(s.name):s.name)}<button type="button" aria-label="Bỏ ${esc(s.name)} khỏi nhóm" onclick="window.__pqMemOut('${esc(s.email)}','${esc(r.email)}')">×</button></span>`).join('')}<button type="button" class="pq-m add" data-g="${esc(r.email)}" onclick="window.__pqMemAdd(this)">＋ Thêm người</button></div></div>`}).join('')}
+      <button type="button" class="pq-add" onclick="window.__pqNewG()">＋ Tạo nhóm mới</button></div>
+      <p class="pq-note">Người trong nhóm lấy quyền của nhóm (trừ mục đặt riêng cho người đó). Người mới có chức vụ trong Danh bạ trùng tên nhóm sẽ tự vào nhóm.</p>`}
   function admins(){const P=PERM;if(P.noPq)return '<div class="info-bar warn">Cần thêm file PhanQuyenMoi vào Apps Script để dùng phần này.</div>';
     const q=S.q.toLowerCase(),on=s=>pqOf(s.email).deleg;
     const L=(P.staff||[]).filter(s=>s.email&&s.email!==P.admin&&(on(s)||(q&&`${s.name} ${s.email} ${s.group} ${s.role}`.toLowerCase().includes(q))));
@@ -14274,7 +14303,7 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
       renderPerm()}catch(e){$('permBody').innerHTML=`<div class="info-bar warn">${esc(errMsg(e))}</div>`}};
   /* ô chọn nổi */
   let pop=null;
-  function closePop(){S.pop=null;if(pop)pop.hidden=true}
+  function closePop(){S.pop=null;if(S.pend){S.pend=null;if(S.tab)setTimeout(renderPerm,0)}if(pop)pop.hidden=true}
   function openPop(key,k,keep){const el=document.querySelector(`#permBody .pqc[data-key="${CSS.escape(key)}"][data-k="${k}"]`);if(!el){closePop();return}
     const isRole=!!el.dataset.role,name=el.dataset.name,st=stOf(key),c=cell(key,k,isRole,st);S.pop={key,k};
     if(!pop){pop=document.createElement('div');pop.id='pqPop';pop.setAttribute('role','dialog');document.body.appendChild(pop);
@@ -14284,7 +14313,7 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
     const noPq=PERM.noPq;
     pop.innerHTML=`<div class="pq-ph"><b>${esc(name||key)}</b><span>${esc((PQ_COLS.find(x=>x[0]===k)||[,k])[1])}</span></div>
       <div class="pq-seg">${opts.map(([v,l])=>`<button type="button" class="${c.v===v?'on':''}" ${noPq&&v==='parts'?'disabled title="Cần file PhanQuyenMoi"':''} onclick="window.__pqSet('${v}')">${l}</button>`).join('')}</div>
-      ${isPc&&c.v==='parts'?`<div class="pq-pl">Được sửa các mục:</div><div class="pq-parts">${PQ_PARTS.map(([pk,pl])=>`<button type="button" class="pq-chip ${c.parts.includes(pk)?'on':''}" onclick="window.__pqPart('${pk}')">${c.parts.includes(pk)?'✓ ':''}${pl}</button>`).join('')}</div>`:''}
+      ${isPc&&c.v==='parts'?`<div class="pq-pl">Được sửa các mục:${c.parts.length?'':' <span class="pq-hint">chọn ít nhất 1 mục, chưa chọn thì vẫn là Sửa hết</span>'}</div><div class="pq-parts">${PQ_PARTS.map(([pk,pl])=>`<button type="button" class="pq-chip ${c.parts.includes(pk)?'on':''}" onclick="window.__pqPart('${pk}')">${c.parts.includes(pk)?'✓ ':''}${pl}</button>`).join('')}</div>`:''}
       <div class="pq-pf">${isRole?`<button type="button" class="pq-lnk" onclick="window.__pqSet('')">Về mặc định (Xem)</button>`:c.own?`<button type="button" class="pq-lnk" onclick="window.__pqSet('')">Về theo nhóm (${esc(c.group||'Xem')})</button>`:'<span class="pq-lnk0">Đang theo nhóm</span>'}<button type="button" class="pq-ok" onclick="window.__pqClose()">Xong</button></div>`;
     pop.hidden=false;const mob=innerWidth<761;
     if(mob){pop.className='mob';pop.style.left=pop.style.top='';}else{pop.className='';const r=el.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';pop.style.top=(r.bottom+6+H<innerHeight?r.bottom+6:Math.max(8,r.top-H-6))+'px'}}
@@ -14301,9 +14330,25 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
       showToast('Đã lưu')}
     catch(e){r.perms[k]=old;if(k==='pc'&&P.pq[key])P.pq[key].parts=oldP||[];renderPerm();showToast(errMsg(e))}}
   window.__pqSet=v=>{if(!S.pop)return;const {key,k}=S.pop,c=cell(key,k,key.startsWith('@'),stOf(key));
-    if(v==='parts'){save(key,k,'parts',c.v==='parts'?c.parts:[]);return}
+    if(v==='parts'){if(c.v==='parts'&&c.parts.length)return;S.pend=key+':pc';openPop(key,k,true);return}
+    S.pend=null;
     save(key,k,v)};
-  window.__pqPart=pk=>{if(!S.pop)return;const {key,k}=S.pop,c=cell(key,k,key.startsWith('@'),stOf(key));const p=c.parts.includes(pk)?c.parts.filter(x=>x!==pk):c.parts.concat(pk);save(key,k,'parts',p)};
+  window.__pqPart=pk=>{if(!S.pop)return;const {key,k}=S.pop,c=cell(key,k,key.startsWith('@'),stOf(key));const p=c.parts.includes(pk)?c.parts.filter(x=>x!==pk):c.parts.concat(pk);S.pend=key+':pc';save(key,k,'parts',p)};
+  const saveGrp=async(email,grp)=>{const P=PERM,st=stOf(email),old=(P.pq[email]||{}).grp||'';P.pq[email]=Object.assign({parts:[],deleg:false},P.pq[email]||{},{grp});renderPerm();
+    try{await call('waSavePq',email,(st&&st.name)||'',{grp},getToken());showToast('Đã lưu')}catch(e){P.pq[email].grp=old;renderPerm();showToast(errMsg(e))}};
+  window.__pqMemOut=(email,gkey)=>{const st=stOf(email),a=gAuto(email,st&&st.group,st&&st.role);saveGrp(email,a&&a.email===gkey?'-':'')};
+  window.__pqMemAdd=el=>{const gkey=el.dataset.g;if(!pop){openPop('__','__')}if(!pop)return;S.pop=null;
+    const draw=q=>{const L=(PERM.staff||[]).filter(s=>{if(!s.email||!s.name)return false;const g=gOf(s.email,s.group,s.role);if(g&&g.email===gkey)return false;return !q||`${s.name} ${s.group} ${s.role}`.toLowerCase().includes(q.toLowerCase())}).slice(0,60);
+      pop.querySelector('.pq-ml').innerHTML=L.map(s=>{const g=gOf(s.email,s.group,s.role);return `<button type="button" onclick="window.__pqMemPick('${esc(s.email)}','${esc(gkey)}')"><b>${esc(s.name)}</b><small>${esc(s.role||s.group||'')}${g?' · đang ở '+esc((g.name||g.email).replace(/^Nhóm\s+/i,'')):''}</small></button>`}).join('')||'<p class="pq-empty">Không có ai khớp.</p>'};
+    pop.innerHTML=`<div class="pq-ph"><b>Thêm người vào nhóm</b><span>chọn nhiều người được</span></div><label class="pq-search">${ic('search')}<input placeholder="Tìm tên…" aria-label="Tìm người"></label><div class="pq-ml"></div><div class="pq-pf"><span></span><button type="button" class="pq-ok" onclick="window.__pqClose()">Xong</button></div>`;
+    pop.hidden=false;pop.className=innerWidth<761?'mob':'';if(innerWidth>=761){const r=el.getBoundingClientRect(),W=pop.offsetWidth,H=Math.min(pop.offsetHeight,420);pop.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';pop.style.top=(r.bottom+6+H<innerHeight?r.bottom+6:Math.max(8,r.top-H-6))+'px'}
+    const inp=pop.querySelector('input');inp.oninput=()=>draw(inp.value);draw('');setTimeout(()=>inp.focus(),30);window.__pqMemQ=()=>draw(inp.value)};
+  window.__pqMemPick=async(email,gkey)=>{await saveGrp(email,gkey.slice(1));if(window.__pqMemQ)window.__pqMemQ()};
+  window.__pqRen=async gkey=>{const r=permRowOf(gkey);if(!r)return;const cur=(r.name||gkey.slice(1)).replace(/^Nhóm\s+/i,'');const t=((await askText('Đổi tên nhóm','Tên mới của nhóm',cur,cur))||'').trim();if(!t||t===cur)return;
+    const old=r.name;r.name='Nhóm '+t;renderPerm();try{await call('waSavePerm',gkey,'Nhóm '+t,{},undefined,getToken());showToast('Đã đổi tên nhóm')}catch(e){r.name=old;renderPerm();showToast(errMsg(e))}};
+  window.__pqNewG=async()=>{const t=((await askText('Tạo nhóm mới','Tên nhóm (VD: Tổ giao ban, Điều dưỡng hành chính). Tạo xong bấm Thêm người để chọn người vào nhóm.','tên nhóm'))||'').trim();if(!t)return;
+    const key='@'+t.toLowerCase().replace(/^@/,'').replace(/\s+/g,' ');if(permRowOf(key))return showToast('Đã có nhóm này');
+    try{await call('waSavePerm',key,'Nhóm '+t,{},'',getToken());PERM.rows.push({email:key,name:'Nhóm '+t,perms:{},note:''});S.tab='groups';renderPerm();showToast('Đã tạo nhóm '+t+'. Bấm Thêm người để chọn người vào nhóm.')}catch(e){showToast(errMsg(e))}};
   window.__pqDeleg=async(email,name,on)=>{const P=PERM;if(!P.main)return;P.pq[email]=Object.assign({parts:[]},P.pq[email]||{},{deleg:!!on});renderPerm();
     try{await call('waSavePq',email,name,{deleg:!!on},getToken());showToast(on?'Đã bật phân quyền cho '+name:'Đã tắt phân quyền của '+name)}catch(e){P.pq[email].deleg=!on;renderPerm();showToast(errMsg(e))}};
   addEventListener('resize',()=>{if(S.pop&&$('drawerPerm')&&$('drawerPerm').classList.contains('open'))openPop(S.pop.key,S.pop.k,true)});
@@ -14326,6 +14371,13 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
   setTimeout(()=>{if(typeof window.p2Open==='function'&&!window.p2Open.__pq){const _f=window.p2Open;window.p2Open=function(i,k){if(k&&PART_OF[k]&&!okPart(PART_OF[k])){deny();return}return _f.apply(this,arguments)};window.p2Open.__pq=1}
     if(typeof pcCanEditLt==='function'){const _l=pcCanEditLt;pcCanEditLt=function(){return _l.apply(this,arguments)&&okPart('lt')}}},0);
 }
+/* 13fk: tên tắt khắp app – tên trong sheet gõ khác kiểu (dấu tổ hợp, 2 dấu cách) vẫn khớp danh bạ; tên không có trong danh bạ
+   mà dài 3 chữ trở lên thì hiện tên (2 chữ cuối nếu tên 4 chữ trở lên), tên đầy đủ vẫn xem được khi rê chuột */
+setTimeout(()=>{try{
+  if(typeof dirMap==='function'&&!dirMap.__nfc){const _dm=dirMap;dirMap=function(){const m=_dm.apply(this,arguments);try{if(m&&!m.__nfc){Object.keys(m).forEach(k=>{const k2=k.normalize('NFC').replace(/[\s\u00a0]+/g,' ').trim();if(!(k2 in m))m[k2]=m[k]});Object.defineProperty(m,'__nfc',{value:1})}}catch(e){}return m};dirMap.__nfc=1}
+  if(typeof dispName==='function'&&!dispName.__nfc){const _dn=dispName;dispName=function(n){const raw=String(n==null?'':n);let norm=raw;try{norm=raw.normalize('NFC').replace(/[\s\u00a0]+/g,' ').trim()}catch(e){}
+    let r=_dn.call(this,norm);try{if(r===norm&&norm.split(' ').length>=3&&!/^(NT|BSNT)\.?\s/i.test(norm)){const t=(typeof stripTitle==='function'?stripTitle(norm):norm).trim(),w=t.split(' ');if(w.length>=3)r=w.length>=4?w.slice(-2).join(' '):w[w.length-1]}}catch(e){}return r};dispName.__nfc=1}
+}catch(e){}},0);
 
 
 </script>
