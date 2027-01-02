@@ -5952,12 +5952,12 @@ function migrateOld(){
      Không tải lại khi đang nhập dở, đang lưu, đang đăng nhập (kể cả lúc sang Mail lấy mã). Tối đa 1 lần / 3 phút. */
   try{const had=!!navigator.serviceWorker.controller;let reloaded=false,want=false,chk=Date.now();
     const vis=id=>{const e=document.getElementById(id);return !!(e&&!e.classList.contains('hidden')&&e.offsetParent)};
-    const busyEdit=()=>document.fullscreenElement||document.body.classList.contains('tv')||(innerWidth>=screen.width-8&&innerHeight>=screen.height-8)||(!document.hidden&&innerWidth>=1024)||document.querySelector('.view-modal.open,.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
-    const go=()=>{if(!want||reloaded||busyEdit())return;if(!document.hidden&&!(TAB==='home'&&Date.now()-LAST_ACT>3000))return;
-      if(Date.now()-(+SS.getItem('DASCAP_UPD')||0)<180000)return;reloaded=true;SS.setItem('DASCAP_UPD',Date.now());location.reload()};
+    const busyEdit=()=>document.fullscreenElement||document.body.classList.contains('tv')||(innerWidth>=screen.width-8&&innerHeight>=screen.height-8)||document.querySelector('.view-modal.open,.drawer.open,.modal.open,.ai-modal.open,.ask.open,.df.editing,tr.editing')||PC_EDIT||XBUSY>0||GMN.ai||(PICK_AT&&Date.now()-PICK_AT<300000)||OB.length||LOGIN_PENDING||ML||vis('authStep2')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+    const go=()=>{if(!want||reloaded||busyEdit())return;if(!document.hidden&&Date.now()-LAST_ACT<45000)return;
+      if(Date.now()-(+SS.getItem('DASCAP_UPD')||0)<180000)return;reloaded=true;SS.setItem('DASCAP_UPD',Date.now());try{window.__saveResume&&window.__saveResume()}catch(e){}location.reload()};
     const mark=()=>{want=true;setTimeout(()=>{try{go()}catch(e){}},50)};
     /* app để mở lâu (nhất là iPhone, mở lại không tải trang) → tự hỏi bản mới 10 phút/lần và khi mở lại app */
-    const ask=()=>{if(want||document.hidden||navigator.onLine===false||Date.now()-chk<600000)return;chk=Date.now();fetch('./',{cache:'no-cache'}).catch(()=>{});navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
+    const ask=()=>{if(want||document.hidden||navigator.onLine===false||Date.now()-chk<180000)return;chk=Date.now();fetch('./',{cache:'no-cache'}).catch(()=>{});navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)mark()});
     navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.t==='dascap-new')mark()});
     document.addEventListener('visibilitychange',()=>{try{go();ask()}catch(e){}});
@@ -14038,6 +14038,29 @@ setTimeout(()=>{if(typeof pcIsHead!=='function')return;const _h=pcIsHead;pcIsHea
       try{if(DASH&&$('khoaBody')){const vs=khoaViews();if(!vs.length){if(c)c.classList.add('lich-off');return}if(!vs.some(x=>x[0]===KHOA_VIEW))KHOA_VIEW=vs[0][0]}}catch(e){}
       if(c)c.classList.remove('lich-off');return _r.apply(this,arguments)}}
   addEventListener('resize',()=>{try{if(TAB==='home'&&DASH)renderKhoa()}catch(e){}});
+}
+/* ===== 13fg (02/01, anh Hoàng: "cập nhật xong để nguyên trang người ta đang xem"): trước khi tự tải lại bản mới, lưu mục đang xem
+   (tab, chế độ Phân công, ngày đã chọn tay, tháng lịch trực, Ngoài PM, vị trí cuộn); mở lại thì về đúng chỗ đó ===== */
+{
+  const K='DASCAP_RESUME';
+  window.__saveResume=function(){try{const o={t:Date.now(),tab:TAB,pc:typeof PC_MODE!=='undefined'?PC_MODE:'',date:curDate(),man:!!AUTO_OFF,y:Math.round(scrollY||0),
+      lt:(typeof LT!=='undefined'&&LT&&LT.nam)?LT.nam+'-'+String(LT.thang).padStart(2,'0'):'',gm:(typeof GMN!=='undefined'&&GMN)?{m:GMN.mode,d:GMN.d,v:GMN.view}:null};
+    SS.setItem(K,JSON.stringify(o))}catch(e){}};
+  let o=null;try{o=JSON.parse(SS.getItem(K)||'null');SS.removeItem(K)}catch(e){}
+  let moved=false;try{['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{moved=true},{once:true,capture:true,passive:true}))}catch(e){}
+  if(o&&o.tab&&Date.now()-(o.t||0)<180000){let n=0;
+    const tryGo=()=>{n++;try{if(!window.__RDY||!APP||(!APP.user&&!GUEST)||(LOADING&&n<40)){if(n<80)setTimeout(tryGo,250);return}
+        if(o.tab!=='home'&&canView(o.tab)){
+          if(o.man&&o.date&&o.date!==curDate()&&['lich','pc','spt'].includes(o.tab)){AUTO_OFF=true;$('datePicker').value=o.date}
+          if(o.tab==='gmn'&&o.gm&&typeof GMN!=='undefined'){GMN.mode=o.gm.m||GMN.mode;GMN.d=o.gm.d||GMN.d;if(o.gm.v)GMN.view=o.gm.v}
+          if(o.tab==='pc'&&o.pc)PC_MODE=o.pc;
+          switchTab(o.tab);
+          if(o.man&&AUTO_OFF&&['lich','pc','spt'].includes(o.tab))loadData();
+          if(o.tab==='pc'&&o.pc==='lt'&&o.lt&&!(typeof LT!=='undefined'&&LT&&LT.nam+'-'+String(LT.thang).padStart(2,'0')===o.lt))loadLt(o.lt);
+        }
+        if(o.y>0)[400,1200].forEach(t=>setTimeout(()=>{try{if(!moved)window.scrollTo(0,o.y)}catch(e){}},t));
+      }catch(e){}};
+    setTimeout(tryGo,300)}
 }
 
 
